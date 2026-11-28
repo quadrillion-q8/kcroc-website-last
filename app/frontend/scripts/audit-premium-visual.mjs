@@ -81,7 +81,7 @@ try {
    for(const image of imageFrames){
     if(!image.loaded||image.padding>1||image.heroGap>4||image.fit!=='cover'||(image.diagram&&image.mismatch>.03))failures.push({route,width,error:'Editorial image frame regression',image});
    }
-   const pairs=await page.$('[data-kcroc-contextual-pair="true"]');
+   const pairs=await page.$$('[data-kcroc-contextual-pair="true"]');
    if(pairs.length!==expected)failures.push({route,width,error:'Wrong contextual image count',actual:pairs.length,expected});
    for(const pair of pairs){
     await pair.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
