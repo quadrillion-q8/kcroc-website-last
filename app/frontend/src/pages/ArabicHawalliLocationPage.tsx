@@ -137,6 +137,8 @@ export default function ArabicHawalliLocationPage() {
   const business = KCROC_GRAPH.business;
   const reviews = KCROC_GRAPH.reviews;
   const services = KCROC_GRAPH.services.filter((service) => ARABIC_SERVICES[service.id]);
+  const coreServiceIds = new Set(["srv-motherboard","srv-desktop-pc","srv-macbook","srv-gaming","srv-gaming-laptop","srv-laptop"]);
+  const serviceTiers = [{ title:"خدمات التصليح الرئيسية", items:services.filter(service=>coreServiceIds.has(service.id)) }, {title:"خدمات وتصليحات متخصصة",items:services.filter(service=>!coreServiceIds.has(service.id))}];
   const localizedProblems = KCROC_GRAPH.problems.filter(problem => !["problem-malware","problem-wifi-fail"].includes(problem.id)).flatMap((problem) => {
     const path = ENGLISH_TO_ARABIC['/' + problem.slug];
     const title = HAWALLI_AR_PROBLEM_LABELS[problem.slug];
@@ -362,7 +364,7 @@ export default function ArabicHawalliLocationPage() {
         </div>
       </section>
 
-      <nav data-hawalli-jump-nav="true" aria-label="أقسام صفحة المختبر"><a href="#hawalli-visit">زيارة المختبر</a><a href="#hawalli-services">الخدمات</a><a href="#hawalli-ar-pricing-cta">الأسعار</a><a href="#hawalli-ar-reviews">التقييمات</a><a href="#hawalli-faq">الأسئلة الشائعة</a></nav>
+      <nav data-hawalli-jump-nav="true" aria-label="أقسام صفحة المختبر"><a href="#hawalli-visit">زيارة المختبر</a><a href="#hawalli-services">الخدمات</a><a href="#hawalli-ar-pricing-cta">الأسعار</a>{hawalliReviews.length > 0 && <a href="#hawalli-ar-reviews">التقييمات</a>}<a href="#hawalli-faq">الأسئلة الشائعة</a></nav>
       <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" id="hawalli-visit" className="border-y border-cyan-500/20 bg-slate-950 px-4 py-10 sm:px-6 sm:py-14">
         <div className="container mx-auto max-w-6xl">
           <div className="mb-7 max-w-3xl">
@@ -493,11 +495,11 @@ export default function ArabicHawalliLocationPage() {
             <Link to="/ar/pricing" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-cyan-300 hover:text-cyan-200">شاهد الأسعار <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
           <p data-thermal-inbound="location" className="mb-5 rounded-xl border border-cyan-500/30 p-4 leading-loose text-slate-200">لابتوبات الدوام والدراسة لها خدمة تبريد مستقلة في مختبرنا بحولي. <Link to="/ar/laptop-cleaning-thermal-paste-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">تنظيف اللابتوب العادي والمعجون الحراري</Link> — سعر إرشادي 15–20 د.ك، وتبديل المعجون حسب الفحص.</p>
-          <div data-hawalli-grid={services.length} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => {
+          {serviceTiers.map(tier => <div key={tier.title} className="mt-6"><h3 className="mb-4 text-lg font-black">{tier.title}</h3><div data-hawalli-grid={tier.items.length} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {tier.items.map((service) => {
               const copy = ARABIC_SERVICES[service.id];
               return (
-                <Link key={service.id} data-hawalli-ar-service={service.id} data-hawalli-core={["srv-motherboard","srv-desktop-pc","srv-macbook","srv-gaming","srv-gaming-laptop","srv-laptop"].includes(service.id) ? "true" : "false"} to={copy.path} className="group rounded-2xl border border-slate-800 bg-slate-900/40 p-5 transition-colors hover:border-cyan-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                <Link key={service.id} data-hawalli-ar-service={service.id} data-hawalli-core={coreServiceIds.has(service.id) ? "true" : "false"} to={copy.path} className="group rounded-2xl border border-slate-800 bg-slate-900/40 p-5 transition-colors hover:border-cyan-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-300">
                       {service.id === 'srv-motherboard' ? <Cpu className="h-5 w-5" aria-hidden="true" /> : service.id === 'srv-screen' ? <Monitor className="h-5 w-5" aria-hidden="true" /> : service.id === 'srv-battery' ? <BatteryCharging className="h-5 w-5" aria-hidden="true" /> : service.id === 'srv-macbook' ? <Apple className="h-5 w-5" aria-hidden="true" /> : service.id === 'srv-gaming' || service.id === 'srv-gaming-laptop' ? <Gamepad2 className="h-5 w-5" aria-hidden="true" /> : service.id === 'srv-laptop' ? <Laptop className="h-5 w-5" aria-hidden="true" /> : <Wrench className="h-5 w-5" aria-hidden="true" />}
@@ -509,7 +511,7 @@ export default function ArabicHawalliLocationPage() {
                 </Link>
               );
             })}
-          </div>
+          </div></div>)}
         </div>
       </section>
 
@@ -758,7 +760,7 @@ export default function ArabicHawalliLocationPage() {
         <div className="container mx-auto max-w-6xl">
           <div className="mb-7"><p className="text-sm font-black text-cyan-300">تغطية الكويت</p><h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">المختبر في حولي ونخدم مناطق أخرى بالاستلام</h2><p className="mt-2 max-w-3xl text-sm leading-7 text-slate-400">هذه روابط لمناطق وخدمات ذات صلة. لا تعني وجود فروع فعلية خارج مختبر حولي.</p></div>
           {locationGroups.filter(group => group.items.length > 0).map(group => <div key={group.title} className="mt-5"><h3 className="mb-3 font-bold">{group.title}</h3><div className="flex flex-wrap gap-3">
-            {group.items.map((item) => <Link key={item.path} data-hawalli-ar-area={item.slug} to={item.path} className="rounded-full border border-slate-800 bg-slate-900/50 px-4 py-2 text-sm font-bold text-slate-200 transition-colors hover:border-cyan-500/40 hover:text-cyan-300">{item.title}</Link>)}
+            {group.items.map((item) => <Link key={item.path} data-hawalli-ar-area={item.slug} to={item.path} className="min-h-11 inline-flex items-center rounded-full border border-slate-800 bg-slate-900/50 px-4 py-2 text-sm font-bold text-slate-200 transition-colors hover:border-cyan-500/40 hover:text-cyan-300">{item.title}</Link>)}
           </div></div>)}
           <div className="mt-5 flex flex-wrap gap-3"><Link to="/ar/locations" className="rounded-full border border-cyan-500/40 bg-cyan-950/20 px-4 py-2 text-sm font-bold text-cyan-300 hover:bg-cyan-950/40">كل مناطق الخدمة</Link>
             <Link to="/ar/near-me" className="rounded-full border border-slate-800 bg-slate-900/50 px-4 py-2 text-sm font-bold text-slate-200 hover:text-cyan-300">تصليح كمبيوتر بالقرب مني</Link>
