@@ -209,7 +209,7 @@ try {
  // Service Expansion 2.0 Phase 1B: check each commercial twin in a real browser.
  for(const width of [390,768,1440]){
   await page.setViewport({width,height:900,deviceScaleFactor:1});
-  for(const slug of ['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait']){
+  for(const slug of ['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait']){
    for(const prefix of ['','/ar']){
     const route=prefix+'/'+slug;
     await page.goto(new URL(route,base).href,{waitUntil:'networkidle2',timeout:60000});
