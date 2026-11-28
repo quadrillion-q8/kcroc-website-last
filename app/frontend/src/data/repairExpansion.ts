@@ -504,12 +504,348 @@ export const REPAIR_EXPANSION = [
       ],
       "scope": "فحص وإصلاح هاردوير الماك بعد السوائل حسب الحالة، بدون استعادة بيانات."
     }
+  },
+{
+  "slug": "windows-installation-kuwait",
+  "id": "srv-windows-installation",
+  "title": "Windows Installation, Formatting & OS Repair Kuwait",
+  "arabicTitle": "فورمات كمبيوتر وتنزيل ويندوز في الكويت",
+  "primary": "Windows installation Kuwait",
+  "photo": "/images/gallery/hp-laptop-windows-installation-getting-ready-screen-kuwait.webp",
+  "pricingPhoto": "/images/gallery/dell-laptop-windows-11-working-after-repair-kuwait.webp",
+  "parent": "/laptop-repair-kuwait",
+  "related": [
+    "srv-laptop",
+    "srv-desktop-pc",
+    "srv-ssd-ram"
+  ],
+  "scope": "Clean Windows installation, formatting and boot repair on laptops and desktop PCs in Kuwait using official installation media and legitimate licensing.",
+  "symptoms": [
+    "Windows fails to start or loops into automatic repair",
+    "You need a fresh Windows installation on an existing or new SSD",
+    "System files or a failed update prevent normal startup",
+    "A fresh installation needs model-specific drivers and updates"
+  ],
+  "checks": [
+    "Check storage health and hardware compatibility before recommending reinstalling Windows; check Windows 11 CPU, TPM and Secure Boot requirements.",
+    "Discuss accessible-file backup, BitLocker recovery keys, Windows edition and licence; obtain approval before any formatting or partition deletion.",
+    "Attempt appropriate non-destructive boot repair where feasible; otherwise install from official Microsoft media using the customer's legitimate licence.",
+    "Install compatible OEM drivers and essential updates, then verify activation status, startup, audio, display and device functionality."
+  ],
+  "faqs": [
+    [
+      "How much does Windows installation cost in Kuwait?",
+      "The existing published Windows restoration guide is 10–15 KWD. Any licence, hardware or additional repair is quoted separately before work."
+    ],
+    [
+      "Will formatting delete my files?",
+      "Yes, a clean installation can erase files and applications. Keep your own backup of accessible files and confirm the target drive before approval."
+    ],
+    [
+      "Can you install Windows 10?",
+      "Windows 11 is preferred on eligible PCs. Standard Windows 10 support ended on 14 October 2025; remaining security coverage depends on eligibility for an applicable extended support programme or edition. We discuss the risks before installation."
+    ],
+    [
+      "Can you fix Windows without formatting?",
+      "Sometimes. We check storage health and assess boot configuration and system repair options first."
+    ],
+    [
+      "Do you provide Windows activation keys?",
+      "Only legitimate customer licensing is accepted. We do not use cracks or bypass activation. Licence costs are separate if required."
+    ],
+    [
+      "What if the SSD is failing?",
+      "We explain the hardware diagnosis and can quote a compatible SSD replacement separately. We do not offer data recovery."
+    ],
+    [
+      "Can you remove malware?",
+      "No. This service is limited to installation, drivers and operating-system or boot repair; virus and malware removal are not offered."
+    ],
+    [
+      "Do you collect computers across Kuwait?",
+      "Yes, free pickup and delivery are available across Kuwait for eligible bookings. Work takes place at our Hawalli lab."
+    ]
+  ],
+  "ar": {
+    "intro": "تبي تسوي فورمات للكمبيوتر أو تنزّل ويندوز 11؟ نفحص الهاردوير والإقلاع أول، ونوضح إذا يحتاج إصلاح النظام أو تثبيت نظيف قبل أي مسح للملفات.",
+    "scope": "تنزيل ويندوز من وسائط رسمية، فورمات بموافقة العميل، تعريفات وإصلاح الإقلاع والنظام بترخيص قانوني فقط. بدون إزالة فيروسات أو استرجاع بيانات.",
+    "symptoms": [
+      "ويندوز ما يقلع أو يعلق على الإصلاح التلقائي",
+      "تبي تثبيت ويندوز من جديد على SSD",
+      "تحديث فاشل أو ملفات نظام تالفة تمنع التشغيل",
+      "النظام يحتاج تعريفات متوافقة عقب التثبيت"
+    ],
+    "checks": [
+      "نفحص صحة التخزين وتوافق الجهاز مع ويندوز 11 ومتطلبات المعالج وTPM وSecure Boot.",
+      "نتفق على النسخة والترخيص والنسخة الاحتياطية ومفتاح BitLocker؛ ما نمسح أي قسم قبل موافقتك.",
+      "نجرب إصلاح الإقلاع بدون مسح إذا أمكن، وإلا نثبت من وسائط مايكروسوفت الرسمية بترخيصك القانوني.",
+      "نثبت التعريفات المتوافقة والتحديثات ونختبر التشغيل والصوت والشاشة وحالة التفعيل."
+    ],
+    "faqs": [
+      [
+        "بكم فورمات وتنزيل ويندوز بالكويت؟",
+        "السعر الإرشادي المنشور لإعادة تثبيت ويندوز 10–15 د.ك. الترخيص أو القطع أو أي إصلاح إضافي له عرض منفصل قبل الشغل."
+      ],
+      [
+        "الفورمات يمسح ملفاتي؟",
+        "إي، التثبيت النظيف ممكن يمسح الملفات والبرامج. احتفظ بنسخة من ملفاتك المتاحة وحدد القرص قبل الموافقة."
+      ],
+      [
+        "تنزلون ويندوز 10؟",
+        "نفضل ويندوز 11 للأجهزة المتوافقة. الدعم العادي لويندوز 10 انتهى 14 أكتوبر 2025؛ التحديثات الأمنية المتبقية تعتمد على أهلية برنامج الدعم الممتد أو الإصدار. نوضح المخاطر قبل التثبيت."
+      ],
+      [
+        "تصلحون ويندوز بدون فورمات؟",
+        "أحيانًا، نفحص التخزين وخيارات إصلاح الإقلاع والنظام قبل ما نقترح المسح."
+      ],
+      [
+        "توفرون مفاتيح تفعيل؟",
+        "نقبل الترخيص القانوني للعميل فقط، بدون كراكات أو تجاوز التفعيل. إذا احتجت ترخيص له تكلفة منفصلة."
+      ],
+      [
+        "إذا الـSSD خربان شنو الحل؟",
+        "نوضح نتيجة الفحص ونعطيك عرض لتبديل SSD متوافق إذا احتاج. ما نقدم استرجاع بيانات."
+      ],
+      [
+        "تزيلون الفيروسات؟",
+        "لا، الخدمة للتثبيت والتعريفات وإصلاح الإقلاع والنظام فقط، وما نقدم إزالة فيروسات."
+      ],
+      [
+        "الاستلام بكل الكويت؟",
+        "إي، الاستلام والتوصيل مجاني للحجوزات المؤهلة بكل الكويت والشغل في مختبر حولي."
+      ]
+    ]
   }
+},
+{
+  "slug": "macbook-keyboard-trackpad-replacement-kuwait",
+  "id": "srv-macbook-keyboard-trackpad",
+  "title": "MacBook Keyboard & Trackpad Replacement Kuwait",
+  "arabicTitle": "تبديل كيبورد وتراك باد ماك بوك في الكويت",
+  "primary": "MacBook keyboard replacement Kuwait",
+  "photo": "/images/gallery/macbook-air-arabic-keyboard-display-test-kuwait.webp",
+  "pricingPhoto": "/images/gallery/macbook-pro-retina-13-inch-opened-on-repair-bench.webp",
+  "parent": "/macbook-repair-kuwait",
+  "related": [
+    "srv-macbook",
+    "srv-motherboard"
+  ],
+  "scope": "Model-specific MacBook Air and Pro keyboard, trackpad, flex cable and top-case diagnosis and compatible replacement after inspection.",
+  "symptoms": [
+    "Keys repeat, stick or stop responding",
+    "Keyboard backlight or selected keys fail",
+    "Trackpad does not click, respond or register gestures",
+    "Trackpad or case lifts, possibly because of battery swelling"
+  ],
+  "checks": [
+    "Identify exact A-number, generation, keyboard mechanism and Arabic or English layout; check compatible parts.",
+    "Inspect keyboard and trackpad connectors, flex cables and signs of liquid damage or swelling; isolate unsafe batteries.",
+    "Distinguish Butterfly or Magic Keyboard assembly faults from logic-board or cable faults and quote the appropriate assembly or top case.",
+    "After approved replacement, verify keys, modifier combinations, backlight, gestures and clicking on supported models."
+  ],
+  "faqs": [
+    [
+      "How much is MacBook keyboard or trackpad replacement?",
+      "The exact A-number, keyboard layout, assembly type and parts availability determine the quote. Initial diagnosis is free."
+    ],
+    [
+      "Do you replace Butterfly and Magic keyboards?",
+      "We assess the exact generation and compatible part availability before quoting either mechanism."
+    ],
+    [
+      "Can I choose Arabic or English keys?",
+      "We check layout availability for your exact model before ordering; we do not guarantee every layout is in stock."
+    ],
+    [
+      "Why has my trackpad lifted?",
+      "A swollen battery may push it upwards. Stop using and charging the MacBook; do not press the trackpad. Arrange safe inspection."
+    ],
+    [
+      "Does a faulty trackpad always need replacement?",
+      "No. A flex cable, battery, connector, settings or logic-board issue can cause similar symptoms."
+    ],
+    [
+      "Does a keyboard repair require a whole top case?",
+      "It depends on the generation and damage. We explain the compatible assembly options and price before work."
+    ],
+    [
+      "Do you test after replacement?",
+      "We verify the affected input functions, including typing, clicks and gestures where supported."
+    ],
+    [
+      "What if liquid caused the fault?",
+      "Keep the MacBook switched off and disconnected. Liquid damage requires separate inspection and quotation."
+    ]
+  ],
+  "ar": {
+    "intro": "كيبورد الماك بوك يكرر الحروف أو التراك باد ما يستجيب؟ نفحص موديل الجهاز والتوصيلات والبطارية قبل ما نحدد القطعة المناسبة والسعر.",
+    "scope": "فحص وتبديل كيبورد وتراك باد وفلاتات أو توب كيس ماك بوك Air وPro حسب الموديل وتوفر القطعة.",
+    "symptoms": [
+      "الحروف تعلق أو تتكرر أو بعض الأزرار ما تشتغل",
+      "إضاءة الكيبورد أو أزرار معينة ما تشتغل",
+      "التراك باد ما يستجيب أو ما يسجل الضغط والحركات",
+      "التراك باد أو الغطاء مرتفع ويمكن السبب بطارية منتفخة"
+    ],
+    "checks": [
+      "نحدد رقم A-number والجيل ونوع الكيبورد واللغة عربي أو إنجليزي ونتأكد من توافق القطعة.",
+      "نفحص الفلاتات والموصلات وآثار السوائل وانتفاخ البطارية ونعزل البطارية إذا فيها خطر.",
+      "نفرق بين عطل Butterfly أو Magic Keyboard وعطل الفلاتة أو اللوجك بورد، ونوضح خيار التبديل أو التوب كيس.",
+      "عقب موافقتك والتبديل نختبر الأزرار والإضاءة والضغط والحركات حسب الموديل."
+    ],
+    "faqs": [
+      [
+        "بكم تبديل كيبورد أو تراك باد ماك بوك؟",
+        "السعر حسب رقم A-number واللغة ونوع التجميعة وتوفر القطعة. الفحص الأولي مجاني."
+      ],
+      [
+        "تبدلون Butterfly وMagic Keyboard؟",
+        "نفحص الجيل وتوفر القطعة المتوافقة قبل عرض السعر لأي نوع."
+      ],
+      [
+        "أقدر أختار كيبورد عربي أو إنجليزي؟",
+        "نتأكد من توفر اللغة لموديلك قبل الطلب، وما نضمن توفر كل اللغات بالمخزون."
+      ],
+      [
+        "ليش التراك باد مرتفع؟",
+        "ممكن البطارية منتفخة وتدفعه لفوق. وقف استخدام وشحن الجهاز ولا تضغط عليه ورتب فحص آمن."
+      ],
+      [
+        "كل عطل بالتراك باد يحتاج تبديل؟",
+        "لا، ممكن السبب فلاتة أو بطارية أو موصل أو إعدادات أو اللوجك بورد."
+      ],
+      [
+        "لازم أبدل التوب كيس كامل؟",
+        "حسب الجيل والضرر. نشرح الخيارات المتوافقة والسعر قبل الشغل."
+      ],
+      [
+        "تختبرون الكيبورد والتراك باد عقب التبديل؟",
+        "إي، نختبر الكتابة والضغط والحركات حسب دعم الموديل."
+      ],
+      [
+        "إذا السبب انسكاب ماي؟",
+        "خل الجهاز مطفي وافصل الشاحن بأمان. أضرار السوائل تحتاج فحص وعرض سعر منفصل."
+      ]
+    ]
+  }
+},
+{
+  "slug": "gaming-pc-cleaning-kuwait",
+  "id": "srv-gaming-pc-cleaning",
+  "title": "Gaming PC Cleaning & Thermal Service Kuwait",
+  "arabicTitle": "تنظيف وتبريد بي سي قيمنق بالكويت",
+  "primary": "Gaming PC cleaning Kuwait",
+  "photo": "/images/gaming-pc-deepcool-aio-liquid-cooler-installation.webp",
+  "pricingPhoto": "/images/gaming-motherboard-cpu-fresh-thermal-paste.webp",
+  "parent": "/gaming-pc-repair-kuwait",
+  "related": [
+    "srv-gaming",
+    "srv-desktop-pc",
+    "srv-desktop-psu"
+  ],
+  "scope": "Cooling maintenance for complete gaming desktop towers: internal dust cleaning, CPU thermal interface service where justified, airflow checks and compatible sealed AIO replacement.",
+  "symptoms": [
+    "CPU temperatures rise quickly or performance drops under sustained gaming load",
+    "Case fans are noisy or intake filters are blocked with dust",
+    "The CPU cooler fan or AIO pump reports a fault",
+    "The complete gaming PC shuts down during demanding workloads"
+  ],
+  "checks": [
+    "Record CPU temperature, fan behaviour and load; separate cooling faults from power or system instability.",
+    "Inspect and clean accessible case filters, fans, heatsinks and radiators safely with power isolated.",
+    "Assess CPU cooler mounting and thermal paste; replace paste only when justified and quote compatible case fans or sealed AIO units separately.",
+    "Retest using a comparable workload, verify fan or pump operation and discuss the measured results."
+  ],
+  "faqs": [
+    [
+      "How much does gaming PC cleaning cost in Kuwait?",
+      "The existing published Gaming PC thermal service guide is 20–30 KWD. Parts and additional faults are quoted separately."
+    ],
+    [
+      "Do you replace AIO liquid coolers?",
+      "We assess compatible sealed AIO assemblies, socket, radiator clearance and pump connections. Replacement is quoted separately; we do not open sealed units."
+    ],
+    [
+      "Do I need new thermal paste every time?",
+      "No. CPU thermal interface material is replaced only when inspection or cooler removal justifies it."
+    ],
+    [
+      "How do you check the improvement?",
+      "We compare CPU temperatures, fan behaviour and stability under a comparable workload when the system can be tested safely."
+    ],
+    [
+      "Do you repair standalone GPUs?",
+      "No. This is maintenance for complete desktop systems, not standalone graphics-card repair."
+    ],
+    [
+      "Do you build custom PCs?",
+      "No. This service covers cooling and maintenance of existing complete systems only."
+    ],
+    [
+      "How often should a gaming tower be cleaned in Kuwait?",
+      "Inspect filters regularly in dusty conditions and arrange internal service if airflow, noise or temperature worsens; there is no universal repaste interval."
+    ],
+    [
+      "Is pickup available?",
+      "Yes, free pickup and delivery for eligible repair bookings across Kuwait; work is completed at the Hawalli lab."
+    ]
+  ],
+  "ar": {
+    "intro": "بي سي القيمنق يسخن أو صوت المراوح عالي؟ نفحص حرارة المعالج والهواء ونظف الغبار ونقيّم المعجون والتبريد المائي المغلق حسب حالة الجهاز.",
+    "scope": "تنظيف وتبريد كمبيوتر الألعاب المكتبي الكامل، معجون المعالج عند الحاجة وتبديل مبرد AIO مغلق متوافق بعد الفحص. بدون تصليح كرت شاشة منفصل أو تجميع كمبيوتر جديد.",
+    "symptoms": [
+      "حرارة المعالج ترتفع بسرعة أو الأداء ينزل وقت اللعب",
+      "صوت مراوح الكيس عالي أو الفلاتر مسدودة بالغبار",
+      "خلل بمروحة المعالج أو مضخة AIO",
+      "البي سي يطفي وقت الضغط والألعاب"
+    ],
+    "checks": [
+      "نسجل حرارة المعالج وسلوك المراوح تحت حمل مناسب ونفرق بين خلل التبريد والطاقة.",
+      "نفصل الكهرباء ونفحص وننظف الفلاتر والمراوح والمشتت والراديتر بأمان.",
+      "نقيّم تركيب مبرد المعالج والمعجون؛ نبدله عند الحاجة ونقدم عرض منفصل للمراوح أو AIO المتوافق.",
+      "نعيد الاختبار بحمل مشابه ونتأكد من عمل المراوح والمضخة ونوضح النتائج."
+    ],
+    "faqs": [
+      [
+        "بكم تنظيف وتبريد بي سي قيمنق بالكويت؟",
+        "السعر الإرشادي المنشور لخدمة تبريد Gaming PC هو 20–30 د.ك. القطع والأعطال الإضافية لها عرض منفصل."
+      ],
+      [
+        "تبدلون مبرد مائي AIO؟",
+        "نفحص توافق السوكت ومساحة الراديتر وتوصيلات المضخة ونقدم عرض للتبديل إذا احتاج. ما نفتح الوحدة المغلقة."
+      ],
+      [
+        "لازم أبدل المعجون كل مرة؟",
+        "لا، نبدل معجون المعالج إذا الفحص أو فك المبرد يستدعيه."
+      ],
+      [
+        "شلون تتأكدون من تحسن التبريد؟",
+        "نقارن حرارة المعالج وسلوك المراوح والثبات بحمل مشابه إذا الجهاز يسمح بالفحص الآمن."
+      ],
+      [
+        "تصلحون كروت الشاشة بروحها؟",
+        "لا، الخدمة للكمبيوتر المكتبي الكامل فقط، مو تصليح كرت شاشة منفصل."
+      ],
+      [
+        "تجمعون بي سي جديد؟",
+        "لا، هالخدمة لتبريد وصيانة الجهاز الموجود والكامل فقط."
+      ],
+      [
+        "كل جم أنظف بي سي القيمنق بالكويت؟",
+        "شيك على الفلاتر بشكل منتظم خصوصًا مع الغبار، وإذا زاد الصوت أو الحرارة أو ضعف الهواء رتب فحص. المعجون ما له مدة ثابتة."
+      ],
+      [
+        "في استلام وتوصيل؟",
+        "إي، مجاني للحجوزات المؤهلة بكل الكويت، والشغل في مختبر حولي."
+      ]
+    ]
+  }
+}
 ] as const;
 
 
 const ROOT = 'https://www.computerrepairkuwait.com';
 const stamp = '2026-11-23T00:00:00+03:00';
+export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning"]);
 export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEntity> =
   Object.fromEntries(REPAIR_EXPANSION.flatMap((item) => {
     const enUrl = ROOT + '/' + item.slug;
@@ -535,8 +871,8 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
         : item.scope + ' Diagnosis at our Hawalli lab. Kuwait-wide pickup, quote before work and 30-day warranty on covered completed repairs.',
         canonicalUrl: enUrl, locale: 'en_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.title + ' - KCROC technical service image',
-        schemaTypes: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness'],
-        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : stamp,
+        schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness'],
+        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }, { name: item.title, url: '/' + item.slug }] }
     } as ServiceEntity;
     const arPage = {
@@ -547,8 +883,8 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
       seo: { title: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? item.arabicTitle + ' | السعر 15–20 د.ك | KCROC' : item.arabicTitle + ' | KCROC', description: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? 'اللابتوب يسخن أو المروحة صوتها عالي؟ فحص أولي مجاني وتنظيف داخلي ومعجون حراري حسب الحالة بمختبر حولي. السعر الإرشادي 15–20 د.ك واستلام وتوصيل مجاني بالكويت.' : item.ar.intro + ' فحص في مختبر حولي واستلام وتوصيل بالكويت، وعرض سعر قبل التصليح.',
         canonicalUrl: arUrl, locale: 'ar_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.arabicTitle,
-        schemaTypes: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['WebPage', 'BreadcrumbList', 'LocalBusiness'],
-        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : stamp,
+        schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['WebPage', 'BreadcrumbList', 'LocalBusiness'],
+        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الخدمات', url: '/ar/services' }, { name: item.arabicTitle, url: '/ar/' + item.slug }] }
     } as WebPageEntity;
     return [[service.id, service], [arPage.id, arPage]];
