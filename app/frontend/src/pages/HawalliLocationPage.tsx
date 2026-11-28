@@ -30,7 +30,7 @@ import { Badge } from '@/components/ui/badge';
 
 import { SEOEngine } from '../core/components/SEOEngine';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
-import MapComponent from '../components/MapComponent';
+import HawalliMapPanel from '../components/content/HawalliMapPanel';
 import { KCROC_GRAPH } from '../data/graph';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import CoreRepairPillars from '../components/content/CoreRepairPillars';
@@ -97,11 +97,6 @@ interface LocalFAQ { id: string; question: string; answer: string; }
 // (the hero shot) so the gallery below doesn't just repeat it.
 const HAWALLI_GALLERY_IMAGES = [
   { ...IMAGES.brand.shopInterior, caption: 'Inside the Hawalli lab' },
-  { ...IMAGES.brand.shopEntrance, caption: 'Our entrance at Al Mullah Complex' },
-  { ...IMAGES.brand.technicians, caption: 'Technicians diagnosing a device' },
-  { ...IMAGES.brand.leadTechnician, caption: 'Component-level board work in progress' },
-  { ...IMAGES.brand.inventory, caption: 'Genuine spare parts inventory' },
-  { ...IMAGES.brand.shopExteriorNight, caption: 'The lab after hours' },
 ];
 
 // This workflow is intentionally Hawalli-specific: service-area pages remain
@@ -137,11 +132,13 @@ export default function HawalliLocationPage() {
   const privacyUsp = KCROC_GRAPH.usps?.find((u) => u.id === 'usp-privacy');
   const logisticsUsp = KCROC_GRAPH.usps?.find((u) => u.id === 'usp-logistics');
   const otherLocations = KCROC_GRAPH.locations.filter((l) => l.id !== 'loc-hawalli');
+  const nearbySlugs = new Set(["salmiya","jabriya","rumaithiya","mishref","bayan"]);
+  const locationGroups = [{ title: "Nearby pickup areas", items: otherLocations.filter(l => nearbySlugs.has(l.slug)) }, { title: "Wider Kuwait pickup coverage", items: otherLocations.filter(l => !nearbySlugs.has(l.slug)) }];
 
   // Every service currently on the site, in the order defined in the graph —
   // matches the 7 services named in the brief with zero hardcoded duplicates.
   const services = KCROC_GRAPH.services;
-  const problems = KCROC_GRAPH.problems;
+  const problems = KCROC_GRAPH.problems.filter(problem => !["problem-malware","problem-wifi-fail"].includes(problem.id));
   const brands = KCROC_GRAPH.brands;
 
   if (!location || !business) {
@@ -154,6 +151,12 @@ export default function HawalliLocationPage() {
       .map((serviceId) => services.find((service) => service.id === serviceId))
       .filter((service): service is (typeof services)[number] => Boolean(service)),
   }));
+
+  const coreServiceIds = new Set(["srv-motherboard","srv-desktop-pc","srv-macbook","srv-gaming","srv-gaming-laptop","srv-laptop"]);
+  const displayServiceGroups = [
+    {id:"core",title:"Core workshop repair services",description:"Start with the main repair path for your device.",services:serviceGroups.flatMap(group=>group.services).filter(service=>coreServiceIds.has(service.id))},
+    ...serviceGroups.map(group=>({...group,services:group.services.filter(service=>!coreServiceIds.has(service.id))})).filter(group=>group.services.length>0),
+  ];
 
   const phone = business.telephone; // read from KCROC_GRAPH, e.g. Kuwait mobile in international format
   const phoneDisplay = phone.startsWith('965') ? `+965 ${phone.slice(3)}` : `+${phone}`;
@@ -272,7 +275,7 @@ export default function HawalliLocationPage() {
     });
 
   return (
-    <div className="w-full text-white font-sans selection:bg-cyan-500/30" data-kcroc-rollout="location-hawalli" data-location-scope="physical-lab">
+    <div className="w-full text-white font-sans selection:bg-cyan-500/30" data-kcroc-rollout="location-hawalli" data-location-scope="physical-lab" data-flagship-workshop="5">
       <SEOEngine entityId={location.id} />
       <SchemaMarkup schema={FAQ_SCHEMA} />
 
@@ -286,7 +289,7 @@ export default function HawalliLocationPage() {
       </nav>
 
       {/* ─── HERO ─── */}
-      <section className="relative pt-6 sm:pt-12 pb-10 sm:pb-20 px-4 sm:px-6 overflow-hidden">
+      <section data-hawalli-hero="true" className="relative pt-6 sm:pt-12 pb-10 sm:pb-20 px-4 sm:px-6 overflow-hidden">
         <div className="container mx-auto max-w-6xl">
           <div className="grid lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
             <div className="max-w-2xl space-y-5">
@@ -329,7 +332,7 @@ export default function HawalliLocationPage() {
                   <MapPin className="w-4 h-4" aria-hidden="true" /> Get Directions
                 </a>
               </div>
-              <p className="text-xs sm:text-sm text-slate-400 font-medium">
+              <p className="text-sm text-slate-200 font-medium leading-7">
                 {location.landmark} · {business.openingHours} · No Fix, No Fee · 30-day warranty
               </p>
               <p className="mt-3 text-sm text-slate-400">
@@ -348,10 +351,10 @@ export default function HawalliLocationPage() {
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="w-full h-56 sm:h-72 lg:h-[420px] object-cover"
+                  className="w-full h-auto object-cover"
                 />
                 {location.contentImage.caption && (
-                  <p className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-brand-dark/90 to-transparent text-xs text-slate-200 px-4 py-3">
+                  <p className="text-sm text-slate-200 px-4 py-3">
                     {location.contentImage.caption}
                   </p>
                 )}
@@ -402,263 +405,8 @@ export default function HawalliLocationPage() {
         </div>
       </section>
 
-      {/* ─── FLAGSHIP HAWALLI LAB INTRODUCTION ─── */}
-      <section data-kcroc-editorial-panel="hawalli-content" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
-        <div className="container mx-auto max-w-4xl">
-          <h2 className="text-2xl sm:text-3xl font-black text-white mb-4 tracking-tight">
-            Computer &amp; Laptop Repair at Our Hawalli Micro-Soldering Lab
-          </h2>
-          <p className="text-slate-300 leading-relaxed">
-            KCROC's physical repair laboratory is located at <strong className="text-white">{location.landmark}</strong>.
-            Bring your device directly to the team carrying out the diagnosis and repair: our Hawalli
-            workshop handles laptops, MacBooks, gaming systems and desktop PCs, including component-level
-            motherboard work where the fault is technically repairable. Rather than assuming that a
-            failed board needs a complete replacement, we investigate the affected circuit and explain
-            whether a component-level repair or a replacement is the appropriate option.
-          </p>
-          <p className="mt-4 text-slate-300 leading-relaxed">
-            The lab uses ESD-safe workstations and hardware-focused diagnostic methods. We provide a
-            free initial diagnostic and explain the findings and total quote before paid work begins.
-            You can visit Basement Shop 19 in person or arrange free pickup and delivery from your
-            home or office in Hawalli and across Kuwait. Hardware checks are designed to focus on the
-            reported fault, not browse your personal files; for supported Windows devices, you can
-            also ask about keeping a removable NVMe or SATA drive with you before handover.
-          </p>
-        </div>
-      </section>
-
-      {/* ─── SERVICES ─── */}
-      <section data-kcroc-editorial-panel="hawalli-content" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
-        <div className="container mx-auto max-w-6xl">
-          <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
-            Computer Repair Services in Hawalli
-          </h2>
-          <p data-thermal-inbound="location" className="mb-6 rounded-xl border border-cyan-500/30 bg-slate-900/60 p-4 text-sm leading-7 text-slate-200">For ordinary office and study laptops, our Hawalli lab offers a separate cooling service. <Link to="/laptop-cleaning-thermal-paste-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">Laptop dust cleaning &amp; thermal paste service</Link> — 15–20 KWD published guide; thermal paste only when inspection supports it.</p>
-          <div className="space-y-9 sm:space-y-12">
-            {serviceGroups.map((group) => (
-              <section key={group.id} aria-labelledby={`hawalli-service-group-${group.id}`}>
-                <div className="mb-4 sm:mb-5">
-                  <h3 id={`hawalli-service-group-${group.id}`} className="text-lg sm:text-xl font-black text-white tracking-tight">
-                    {group.title}
-                  </h3>
-                  <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-400">
-                    {group.description}
-                  </p>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {group.services.map((service) => {
-                    const ServiceIcon = SERVICE_ICON_MAP[service.iconKey] || Wrench;
-                    return (
-                      <Link
-                        key={service.id}
-                        to={`/${service.slug}`}
-                        className="group bg-slate-900/50 p-5 sm:p-6 rounded-2xl border border-slate-800 hover:border-cyan-500 transition-all flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-                        aria-label={`Learn more about ${service.title}`}
-                      >
-                        <div className="bg-brand-dark border border-slate-800 w-11 h-11 rounded-xl flex items-center justify-center mb-4 shrink-0">
-                          <ServiceIcon className="w-5 h-5 text-cyan-500" aria-hidden="true" />
-                        </div>
-                        <h4 className="text-base font-bold text-white mb-1.5 group-hover:text-cyan-400 transition-colors">
-                          {service.title.replace(' Kuwait', '')}
-                        </h4>
-                        <p className="text-sm text-slate-400 leading-relaxed mb-3 flex-grow">
-                          {service.shortDescription}
-                        </p>
-                        <span className="text-xs font-bold text-cyan-500 flex items-center">
-                          Learn more <CheckCircle2 className="w-3 h-3 ml-1" aria-hidden="true" />
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </section>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── REPAIR PRICING PATH ─── */}
-      <section
-        id="hawalli-pricing-cta" data-kcroc-editorial-panel="hawalli-pricing"
-        aria-labelledby="hawalli-pricing-heading"
-        className="px-4 py-6 sm:px-6 sm:py-8 border-t border-slate-800/50"
-      >
-        <div className="container mx-auto max-w-6xl">
-          <div className="rounded-2xl border border-cyan-500/20 bg-cyan-950/20 p-5 sm:p-6">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 id="hawalli-pricing-heading" className="text-lg font-black text-white sm:text-xl">
-                  Transparent Hawalli Lab Pricing
-                </h2>
-                <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-400">
-                  Every device starts with a free initial diagnostic. We identify the fault and confirm your quote before paid repair work begins.
-                </p>
-              </div>
-              <Link
-                to="/pricing"
-                aria-label="View KCROC computer and laptop repair prices in Kuwait"
-                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-black text-slate-950 transition-colors hover:bg-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
-              >
-                View Repair Prices &amp; Parts Guide
-                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
-              <div data-hawalli-pricing-card="true" data-hawalli-price="diagnostic" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
-                <p className="text-xs font-semibold text-slate-400">Initial diagnostic</p>
-                <p className="mt-1 text-xl font-black text-white">FREE</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">No-obligation bench assessment</p>
-              </div>
-              <div data-hawalli-pricing-card="true" data-hawalli-price="motherboard" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
-                <p className="text-xs font-semibold text-slate-400">Motherboard repair</p>
-                <p className="mt-1 text-xl font-black text-white">From 25 KWD</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">Component-repair guide range: 25–60 KWD</p>
-              </div>
-              <div data-hawalli-pricing-card="true" data-hawalli-price="macbook" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
-                <p className="text-xs font-semibold text-slate-400">Selected MacBook work</p>
-                <p className="mt-1 text-xl font-black text-white">From 25 KWD</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">MacBook logic-board repair is 45–100+ KWD</p>
-              </div>
-              <div data-hawalli-pricing-card="true" data-hawalli-price="battery" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
-                <p className="text-xs font-semibold text-slate-400">Battery labor</p>
-                <p className="mt-1 text-xl font-black text-white">From 8 KWD</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">Battery cost is separate</p>
-              </div>
-              <div data-hawalli-pricing-card="true" data-hawalli-price="keyboard" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
-                <p className="text-xs font-semibold text-slate-400">Keyboard labor</p>
-                <p className="mt-1 text-xl font-black text-white">From 10 KWD</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">Keyboard/assembly cost is separate</p>
-              </div>
-              <div data-hawalli-pricing-card="true" data-hawalli-price="screen" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
-                <p className="text-xs font-semibold text-slate-400">Screen labor</p>
-                <p className="mt-1 text-xl font-black text-white">From 30 KWD</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">Display panel cost is separate</p>
-              </div>
-            </div>
-            <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              These are guide starting points, not guaranteed totals. The 25 KWD MacBook figure applies to selected work, not logic-board repair; MacBook logic-board work is listed separately at 45–100+ KWD. Device model, part grade and fault complexity affect the final quote. See the pricing page for full ranges and parts guidance.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── PROBLEMS WE FIX ─── */}
-      <section data-kcroc-editorial-panel="hawalli-content" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
-        <div className="container mx-auto max-w-6xl">
-          <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
-            Common Computer &amp; Laptop Problems We Fix in Hawalli
-          </h2>
-          <div className="scroll-row gap-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-3">
-            {problems.map((problem) => (
-              <Link
-                key={problem.id}
-                to={`/${problem.slug}`}
-                className="scroll-row-item w-[80%] sm:w-auto flex items-center gap-3 bg-slate-900/40 hover:bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 rounded-xl px-4 py-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                <Wrench className="w-4 h-4 text-cyan-500 shrink-0" aria-hidden="true" />
-                <span className="text-sm text-slate-200 font-medium">{HAWALLI_PROBLEM_LABEL_OVERRIDES[problem.id] ?? problem.title}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── BRANDS ─── */}
-      <section data-kcroc-editorial-panel="hawalli-content" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
-        <div className="container mx-auto max-w-6xl">
-          <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
-            Laptop Brands We Repair in Hawalli
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {brands.map((brand) => (
-              <Link
-                key={brand.id}
-                to={`/${brand.slug}`}
-                className="text-center bg-slate-900/50 hover:bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 rounded-xl px-3 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                <span className="text-sm font-bold text-white">{brand.brandName}</span>
-              </Link>
-            ))}
-            <Link
-              to="/macbook-repair-kuwait"
-              className="text-center bg-slate-900/50 hover:bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 rounded-xl px-3 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              <span className="text-sm font-bold text-white">Apple</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── INSIDE THE HAWALLI LAB (GALLERY) ─── */}
-      <section data-kcroc-editorial-panel="hawalli-content" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex items-end justify-between gap-4 mb-6 sm:mb-10">
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              Inside the Hawalli Lab
-            </h2>
-            <Link
-              to="/gallery"
-              className="hidden sm:inline-flex items-center text-sm font-bold text-cyan-500 hover:text-cyan-400 shrink-0"
-            >
-              View Full Gallery <CheckCircle2 className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-            {HAWALLI_GALLERY_IMAGES.map((img) => (
-              <div
-                key={img.src}
-                className="group relative rounded-xl overflow-hidden border border-slate-800 aspect-[4/3]"
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  width={img.width}
-                  height={img.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <p className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-brand-dark/90 to-transparent text-[11px] sm:text-xs text-slate-200 px-3 py-2">
-                  {img.caption}
-                </p>
-              </div>
-            ))}
-          </div>
-          <Link
-            to="/gallery"
-            className="sm:hidden mt-6 inline-flex items-center text-sm font-bold text-cyan-500 hover:text-cyan-400"
-          >
-            View Full Gallery <CheckCircle2 className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-
-      {/* ─── HAWALLI WALK-IN + PICKUP WORKFLOW ─── */}
-      <section data-kcroc-editorial-panel="hawalli-content" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
-        <div className="container mx-auto max-w-6xl">
-          <h2 className="text-2xl sm:text-3xl font-black mb-3 text-white tracking-tight">
-            How Computer Repair Works at Our Hawalli Lab
-          </h2>
-          <p className="mb-6 sm:mb-10 max-w-3xl text-sm leading-relaxed text-slate-400">
-            Choose the handover method that suits you: visit the physical workshop at Al Mullah Complex
-            or arrange free collection from your home or office.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            {HAWALLI_WORKFLOW_STEPS.map((step) => (
-              <div key={step.step} className="bg-slate-900/50 backdrop-blur-sm p-6 rounded-2xl border border-slate-800">
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-cyan-500 text-slate-950 font-black text-sm mb-4">
-                  {step.step}
-                </span>
-                <h3 className="text-white font-bold mb-2">{step.title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── PHYSICAL LOCATION ─── */}
-      <section data-kcroc-editorial-panel="hawalli-content" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
+      <nav data-hawalli-jump-nav="true" aria-label="Workshop page sections"><a href="#hawalli-visit">Visit the lab</a><a href="#hawalli-services">Repair services</a><a href="#hawalli-pricing-cta">Prices</a>{hawalliReviews.length > 0 && <a href="#hawalli-reviews">Reviews</a>}<a href="#hawalli-faq">FAQs</a></nav>
+      <section id="hawalli-visit" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
             Visit or Arrange Pickup From Our Hawalli Location
@@ -733,14 +481,272 @@ export default function HawalliLocationPage() {
                 </Button>
               </div>
             </div>
-            <MapComponent />
+            <div className="space-y-4"><HawalliMapPanel locale="en" onDirections={() => trackConversion("cta_click", { cta_name: "hawalli_directions", button_position: "map_panel" })} /><figure data-hawalli-entrance="true" className="overflow-hidden rounded-xl border"><img src={IMAGES.brand.shopEntrance.src} alt={IMAGES.brand.shopEntrance.alt} width={IMAGES.brand.shopEntrance.width} height={IMAGES.brand.shopEntrance.height} loading="lazy" decoding="async" className="w-full h-auto" /><figcaption className="p-3 text-sm">Al Mullah Complex entrance — contact us if you need help finding Basement Shop 19.</figcaption></figure></div>
           </div>
         </div>
       </section>
 
+      {/* ─── FLAGSHIP HAWALLI LAB INTRODUCTION ─── */}
+      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
+        <div className="container mx-auto max-w-4xl">
+          <h2 className="text-2xl sm:text-3xl font-black text-white mb-4 tracking-tight">
+            Computer &amp; Laptop Repair at Our Hawalli Micro-Soldering Lab
+          </h2>
+          <p className="text-slate-300 leading-relaxed">
+            KCROC's physical repair laboratory is located at <strong className="text-white">{location.landmark}</strong>.
+            Bring your device directly to the team carrying out the diagnosis and repair: our Hawalli
+            workshop handles laptops, MacBooks, gaming systems and desktop PCs, including component-level
+            motherboard work where the fault is technically repairable. Rather than assuming that a
+            failed board needs a complete replacement, we investigate the affected circuit and explain
+            whether a component-level repair or a replacement is the appropriate option.
+          </p>
+          <p className="mt-4 text-slate-300 leading-relaxed">
+            The lab uses ESD-safe workstations and hardware-focused diagnostic methods. We provide a
+            free initial diagnostic and explain the findings and total quote before paid work begins.
+            You can visit Basement Shop 19 in person or arrange free pickup and delivery from your
+            home or office in Hawalli and across Kuwait. Hardware checks are designed to focus on the
+            reported fault, not browse your personal files; for supported Windows devices, you can
+            also ask about keeping a removable NVMe or SATA drive with you before handover.
+          </p>
+        </div>
+      </section>
+
+      {/* ─── SERVICES ─── */}
+      <section id="hawalli-services" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
+            Computer Repair Services in Hawalli
+          </h2>
+          <p data-thermal-inbound="location" className="mb-6 rounded-xl border border-cyan-500/30 bg-slate-900/60 p-4 text-sm leading-7 text-slate-200">For ordinary office and study laptops, our Hawalli lab offers a separate cooling service. <Link to="/laptop-cleaning-thermal-paste-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">Laptop dust cleaning &amp; thermal paste service</Link> — 15–20 KWD published guide; thermal paste only when inspection supports it.</p>
+          <div className="space-y-9 sm:space-y-12">
+            {displayServiceGroups.map((group) => (
+              <section key={group.id} aria-labelledby={`hawalli-service-group-${group.id}`}>
+                <div className="mb-4 sm:mb-5">
+                  <h3 id={`hawalli-service-group-${group.id}`} className="text-lg sm:text-xl font-black text-white tracking-tight">
+                    {group.title}
+                  </h3>
+                  <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-400">
+                    {group.description}
+                  </p>
+                </div>
+                <div data-hawalli-grid={group.services.length} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {group.services.map((service) => {
+                    const ServiceIcon = SERVICE_ICON_MAP[service.iconKey] || Wrench;
+                    return (
+                      <Link
+                        key={service.id}
+                        data-hawalli-service={service.id}
+                        data-hawalli-core={coreServiceIds.has(service.id) ? "true" : "false"}
+                        to={`/${service.slug}`}
+                        className="group bg-slate-900/50 p-5 sm:p-6 rounded-2xl border border-slate-800 hover:border-cyan-500 transition-all flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                        aria-label={`Learn more about ${service.title}`}
+                      >
+                        <div className="bg-brand-dark border border-slate-800 w-11 h-11 rounded-xl flex items-center justify-center mb-4 shrink-0">
+                          <ServiceIcon className="w-5 h-5 text-cyan-500" aria-hidden="true" />
+                        </div>
+                        <h4 className="text-base font-bold text-white mb-1.5 group-hover:text-cyan-400 transition-colors">
+                          {service.title.replace(' Kuwait', '')}
+                        </h4>
+                        <p className="text-sm text-slate-400 leading-relaxed mb-3 flex-grow">
+                          {service.shortDescription}
+                        </p>
+                        <span className="text-xs font-bold text-cyan-500 flex items-center">
+                          Learn more <CheckCircle2 className="w-3 h-3 ml-1" aria-hidden="true" />
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── REPAIR PRICING PATH ─── */}
+      <section
+        id="hawalli-pricing-cta" data-kcroc-editorial-panel="hawalli-pricing" data-kcroc-surface="light"
+        aria-labelledby="hawalli-pricing-heading"
+        className="px-4 py-6 sm:px-6 sm:py-8 border-t border-slate-800/50"
+      >
+        <div className="container mx-auto max-w-6xl">
+          <div className="rounded-2xl border border-cyan-500/20 bg-cyan-950/20 p-5 sm:p-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 id="hawalli-pricing-heading" className="text-lg font-black text-white sm:text-xl">
+                  Transparent Hawalli Lab Pricing
+                </h2>
+                <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-400">
+                  Every device starts with a free initial diagnostic. We identify the fault and confirm your quote before paid repair work begins.
+                </p>
+              </div>
+              <Link
+                to="/pricing"
+                aria-label="View KCROC computer and laptop repair prices in Kuwait"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-black text-slate-950 transition-colors hover:bg-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+              >
+                View Repair Prices &amp; Parts Guide
+                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
+              <div data-hawalli-pricing-card="true" data-hawalli-price="diagnostic" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
+                <p className="text-xs font-semibold text-slate-400">Initial diagnostic</p>
+                <p className="mt-1 text-xl font-black text-white">FREE</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">No-obligation bench assessment</p>
+              </div>
+              <div data-hawalli-pricing-card="true" data-hawalli-price="motherboard" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
+                <p className="text-xs font-semibold text-slate-400">Motherboard repair</p>
+                <p className="mt-1 text-xl font-black text-white">From 25 KWD</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">Component-repair guide range: 25–60 KWD</p>
+              </div>
+              <div data-hawalli-pricing-card="true" data-hawalli-price="macbook" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
+                <p className="text-xs font-semibold text-slate-400">Selected MacBook work</p>
+                <p className="mt-1 text-xl font-black text-white">From 25 KWD</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">MacBook logic-board repair is 45–100+ KWD</p>
+              </div>
+              <div data-hawalli-pricing-card="true" data-hawalli-price="battery" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
+                <p className="text-xs font-semibold text-slate-400">Battery labor</p>
+                <p className="mt-1 text-xl font-black text-white">From 8 KWD</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">Battery cost is separate</p>
+              </div>
+              <div data-hawalli-pricing-card="true" data-hawalli-price="keyboard" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
+                <p className="text-xs font-semibold text-slate-400">Keyboard labor</p>
+                <p className="mt-1 text-xl font-black text-white">From 10 KWD</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">Keyboard/assembly cost is separate</p>
+              </div>
+              <div data-hawalli-pricing-card="true" data-hawalli-price="screen" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
+                <p className="text-xs font-semibold text-slate-400">Screen labor</p>
+                <p className="mt-1 text-xl font-black text-white">From 30 KWD</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">Display panel cost is separate</p>
+              </div>
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-slate-500">
+              These are guide starting points, not guaranteed totals. The 25 KWD MacBook figure applies to selected work, not logic-board repair; MacBook logic-board work is listed separately at 45–100+ KWD. Device model, part grade and fault complexity affect the final quote. See the pricing page for full ranges and parts guidance.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── PROBLEMS WE FIX ─── */}
+      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
+            Common Computer &amp; Laptop Problems We Fix in Hawalli
+          </h2>
+          <div data-hawalli-grid={problems.length} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {problems.map((problem) => (
+              <Link
+                key={problem.id}
+                to={`/${problem.slug}`}
+                data-hawalli-problem={problem.id} className="min-h-11 flex items-center gap-3 bg-slate-900/40 hover:bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 rounded-xl px-4 py-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <Wrench className="w-4 h-4 text-cyan-500 shrink-0" aria-hidden="true" />
+                <span className="text-sm text-slate-200 font-medium">{HAWALLI_PROBLEM_LABEL_OVERRIDES[problem.id] ?? problem.title}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── BRANDS ─── */}
+      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
+            Laptop Brands We Repair in Hawalli
+          </h2>
+          <div data-hawalli-brands="true" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {brands.map((brand) => (
+              <Link
+                key={brand.id}
+                data-hawalli-brand={brand.id}
+                to={`/${brand.slug}`}
+                className="text-center bg-slate-900/50 hover:bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 rounded-xl px-3 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <span className="text-sm font-bold text-white">{brand.brandName}</span>
+              </Link>
+            ))}
+            <Link
+              to="/macbook-repair-kuwait" data-hawalli-brand="apple-macbook"
+              className="text-center bg-slate-900/50 hover:bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 rounded-xl px-3 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              <span className="text-sm font-bold text-white">Apple</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── INSIDE THE HAWALLI LAB (GALLERY) ─── */}
+      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
+        <div className="container mx-auto max-w-6xl">
+          <div className="flex items-end justify-between gap-4 mb-6 sm:mb-10">
+            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              Inside the Hawalli Lab
+            </h2>
+            <Link
+              to="/gallery"
+              className="hidden sm:inline-flex items-center text-sm font-bold text-cyan-500 hover:text-cyan-400 shrink-0"
+            >
+              View Full Gallery <CheckCircle2 className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
+            </Link>
+          </div>
+          <div data-hawalli-gallery="true" className="grid grid-cols-1 gap-4">
+            {HAWALLI_GALLERY_IMAGES.map((img) => (
+              <figure
+                key={img.src}
+                className="rounded-xl overflow-hidden border border-slate-800"
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  width={img.width}
+                  height={img.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto object-cover"
+                />
+                <figcaption className="px-4 py-3 text-sm leading-6">{img.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <Link
+            to="/gallery"
+            className="sm:hidden mt-6 inline-flex items-center text-sm font-bold text-cyan-500 hover:text-cyan-400"
+          >
+            View Full Gallery <CheckCircle2 className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      {/* ─── HAWALLI WALK-IN + PICKUP WORKFLOW ─── */}
+      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="text-2xl sm:text-3xl font-black mb-3 text-white tracking-tight">
+            How Computer Repair Works at Our Hawalli Lab
+          </h2>
+          <p className="mb-6 sm:mb-10 max-w-3xl text-sm leading-relaxed text-slate-400">
+            Choose the handover method that suits you: visit the physical workshop at Al Mullah Complex
+            or arrange free collection from your home or office.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {HAWALLI_WORKFLOW_STEPS.map((step) => (
+              <div key={step.step} className="bg-slate-900/50 backdrop-blur-sm p-6 rounded-2xl border border-slate-800">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-cyan-500 text-slate-950 font-black text-sm mb-4">
+                  {step.step}
+                </span>
+                <h3 className="text-white font-bold mb-2">{step.title}</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── PHYSICAL LOCATION ─── */}
+      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" data-hawalli-inline-cta="true"><div className="container mx-auto max-w-6xl flex flex-col gap-4 md:flex-row md:items-center md:justify-between"><div><h2 className="text-xl font-black">Not sure which repair you need?</h2><p>Send the model and symptoms to our Hawalli technician before arranging a visit or pickup.</p></div><a href={WA_LINK} target="_blank" rel="noopener noreferrer" onClick={() => handleWhatsAppClick("workshop_inline")} className="inline-flex min-h-11 items-center justify-center font-bold">WhatsApp a Technician</a></div></section>
       {/* ─── LOCAL COVERAGE ─── */}
       {otherLocations.length > 0 && (
-        <section data-kcroc-editorial-panel="hawalli-content" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
+        <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
           <div className="container mx-auto max-w-6xl">
             <h2 className="text-2xl sm:text-3xl font-black mb-4 text-white tracking-tight">
               Hawalli-Based Repair With Kuwait-Wide Pickup & Delivery
@@ -748,28 +754,30 @@ export default function HawalliLocationPage() {
             <p className="text-slate-400 text-sm mb-6 max-w-2xl">
               Our Hawalli lab is the physical repair hub. The other links below are pickup and delivery service areas, not additional walk-in branches:
             </p>
-            <div className="flex flex-wrap gap-3">
-              {otherLocations.map((loc) => (
+            {locationGroups.filter(group => group.items.length > 0).map(group => <div key={group.title} className="mt-5"><h3 className="mb-3 font-bold">{group.title}</h3><div className="flex flex-wrap gap-3">
+              {group.items.map((loc) => (
                 <Link
                   key={loc.id}
+                  data-hawalli-area={loc.slug}
                   to={`/location/${loc.slug}`}
-                  className="px-4 py-2 rounded-full bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 text-slate-200 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="min-h-11 inline-flex items-center px-4 py-2 rounded-full bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 text-slate-200 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   {loc.title}
                 </Link>
               ))}
-            </div>
+            </div></div>)}
+            <Link to="/locations" className="mt-5 inline-flex min-h-11 items-center font-bold text-cyan-300">View all service areas</Link>
           </div>
         </section>
       )}
 
       {/* ─── WHY KCROC ─── */}
-      <section data-kcroc-editorial-panel="hawalli-content" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
+      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
             Why KCROC
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div data-hawalli-grid={2 + Number(Boolean(componentRepairUsp)) + Number(Boolean(privacyUsp)) + Number(Boolean(logisticsUsp)) + Number(Boolean(noFixNoFee))} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {componentRepairUsp && (
               <div className="bg-slate-900/50 p-6 rounded-2xl border border-slate-800">
                 <Cpu className="w-5 h-5 text-cyan-400 mb-3" aria-hidden="true" />
@@ -801,13 +809,13 @@ export default function HawalliLocationPage() {
               </p>
             </div>
             {noFixNoFee && (
-              <div className="bg-slate-900/50 p-6 rounded-2xl border border-slate-800 sm:col-span-2 lg:col-span-2">
+              <div className="bg-slate-900/50 p-6 rounded-2xl border border-slate-800">
                 <ShieldCheck className="w-5 h-5 text-cyan-400 mb-3" aria-hidden="true" />
                 <h3 className="text-white font-bold mb-1.5">{noFixNoFee.title}</h3>
                 <p className="text-sm text-slate-400 leading-relaxed">{noFixNoFee.description}</p>
               </div>
             )}
-            <div className="bg-slate-900/50 p-6 rounded-2xl border border-slate-800 sm:col-span-2 lg:col-span-2">
+            <div className="bg-slate-900/50 p-6 rounded-2xl border border-slate-800">
               <Zap className="w-5 h-5 text-cyan-400 mb-3" aria-hidden="true" />
               <h3 className="text-white font-bold mb-1.5">
                 {trustBadges?.find((b) => b.id === 'badge-esd')?.title || 'ESD-Safe Lab'}
@@ -823,7 +831,7 @@ export default function HawalliLocationPage() {
 
       {/* ─── LOCATION-VERIFIED GOOGLE REVIEWS ─── */}
       {hawalliReviews.length > 0 && reviews && (
-        <section data-kcroc-editorial-panel="hawalli-content" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
+        <section id="hawalli-reviews" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
           <div className="container mx-auto max-w-5xl">
             <div className="text-center mb-7">
               <div className="flex items-center justify-center gap-2 mb-2">
@@ -843,7 +851,7 @@ export default function HawalliLocationPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {hawalliReviews.map((review) => (
-                <blockquote key={review.name + review.time} className="flex flex-col rounded-2xl bg-slate-900/50 border border-slate-800 p-5">
+                <blockquote data-hawalli-review="true" key={review.name + review.time} className="flex flex-col rounded-2xl bg-slate-900/50 border border-slate-800 p-5">
                   <p className="flex-1 text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
                     “{review.text}”
                   </p>
@@ -869,12 +877,12 @@ export default function HawalliLocationPage() {
       )}
 
       {/* ─── FAQ ─── */}
-      <section data-kcroc-editorial-panel="hawalli-content" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
+      <section id="hawalli-faq" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
         <div className="container mx-auto max-w-3xl">
           <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white text-center tracking-tight">
             Frequently Asked Questions
           </h2>
-          <div className="space-y-2.5" data-hawalli-faq-list="true">
+          <div className="space-y-2.5" data-hawalli-faq-list="true" data-kcroc-faq-list="true">
             {localFaqs.map((faq) => (
               <details
                 key={faq.id}
@@ -910,7 +918,7 @@ export default function HawalliLocationPage() {
       </section>
 
       {/* ─── KUWAIT-WIDE SERVICE LINKS (consolidates head-term signals) ─── */}
-      <section className="px-4 sm:px-6 pb-4">
+      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="px-4 sm:px-6 pb-4">
         <p className="container mx-auto max-w-4xl text-center text-sm sm:text-base text-slate-400">
           Part of KCROC's Kuwait-wide service: see our main{' '}
           <Link to="/laptop-repair-kuwait" className="text-cyan-400 hover:text-cyan-300 font-semibold">laptop repair in Kuwait</Link>
@@ -921,14 +929,14 @@ export default function HawalliLocationPage() {
       </section>
 
       {/* ─── FINAL CTA ─── */}
-      <section data-kcroc-editorial-panel="hawalli-conversion" className="py-12 sm:py-20 px-4 sm:px-6 border-t border-slate-800/50 text-center">
+      <section data-kcroc-editorial-panel="hawalli-conversion" data-kcroc-surface="light" className="py-12 sm:py-20 px-4 sm:px-6 border-t border-slate-800/50 text-center">
         <div className="container mx-auto max-w-4xl">
           <div className="bg-slate-900/40 backdrop-blur-lg border border-slate-800 rounded-3xl p-8 sm:p-10 shadow-2xl">
             <h2 className="text-2xl sm:text-3xl font-black text-white mb-4">
-              Ready to fix your device?
+              Need your computer repaired in Hawalli?
             </h2>
             <p className="text-slate-400 mb-8 max-w-2xl mx-auto text-sm sm:text-base">
-              Book a free pickup from Hawalli, or send us your device's symptoms on WhatsApp to
+              Visit our Hawalli workshop, book a free pickup, or send us your device's symptoms on WhatsApp to
               arrange a free diagnosis.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -943,6 +951,7 @@ export default function HawalliLocationPage() {
                 </a>
               </Button>
             </div>
+            <a data-hawalli-directions="true" href={HAWALLI_MAPS_PLACE_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("cta_click", {cta_name:"hawalli_directions",button_position:"final_cta"})} className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold"><MapPin className="h-4 w-4" aria-hidden="true" /> Visit the workshop / Get directions</a>
             <div role="list" aria-label="KCROC repair assurances" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-slate-800 pt-6 text-xs sm:text-sm font-semibold text-slate-300">
               <div role="listitem" className="inline-flex items-center gap-2">
                 <Truck className="h-4 w-4 text-cyan-400" aria-hidden="true" />
