@@ -60,53 +60,8 @@ const KUWAIT_CITY_BRAND_FAMILIES: Record<string, string> = {
 
 const KUWAIT_CITY_GALLERY_TAGS = [
   'WORKSHOP INTERIOR',
-  'TECHNICIAN DIAGNOSTICS',
-  'BOARD-LEVEL WORKBENCH',
-  'PARTS INVENTORY',
-] as const;
-
-// Service areas that have a dedicated Arabic page (hreflang-linked in graph.ts).
-const ARABIC_LOCATION_PAGES: Record<string, string> = {
-  salmiya: '/ar/computer-repair-salmiya',
-  farwaniya: '/ar/computer-repair-farwaniya',
-  'kuwait-city': '/ar/computer-repair-kuwait-city',
-  jahra: '/ar/computer-repair-jahra',
-  ahmadi: '/ar/computer-repair-ahmadi',
-  fahaheel: '/ar/computer-repair-fahaheel',
-  mangaf: '/ar/computer-repair-mangaf',
-};
-
-const SERVICE_ICON_MAP: Record<string, React.ElementType> = {
-  apple: Apple,
-  laptop: Laptop,
-  gaming: Gamepad2,
-  cpu: Cpu,
-  monitor: Monitor,
-  battery: BatteryCharging,
-};
-
-// Keep the Salmiya problem card specific to local gaming intent while linking to
-// the existing overheating problem entity (no duplicate problem URL is created).
-const LOCATION_PROBLEM_LABEL_OVERRIDES: Record<string, Record<string, string>> = {
-  salmiya: {
-    'problem-overheating': 'Gaming Laptop Overheating, Loud Fans, or GPU Black Screen',
-  },
-  kaifan: {
-    'problem-overheating': 'Laptop Overheating, Thermal Throttling & Shutdowns',
-  },
-};
-
-interface LocalFAQ { id: string; question: string; answer: string; }
-
-// Real photos of KCROC's central Hawalli workshop — this is where every
-// device collected from these service areas is actually diagnosed and
-// repaired, so the gallery is honest about location while still giving
-// visitors a look at the team and lab behind the pickup.
-const WORKSHOP_GALLERY_IMAGES = [
-  { ...IMAGES.brand.shopInterior, caption: 'Inside our central repair workshop' },
-  { ...IMAGES.brand.technicians, caption: 'Technicians diagnosing a device' },
-  { ...IMAGES.brand.leadTechnician, caption: 'Component-level board work in progress' },
-  { ...IMAGES.brand.inventory, caption: 'Tested replacement components, checked for model compatibility' },
+  'DEVICE DIAGNOSTICS',
+  'REPLACEMENT COMPONENTS',
 ];
 
 export default function LocationDeepTemplate() {
@@ -1112,7 +1067,7 @@ export default function LocationDeepTemplate() {
               View Full Gallery <CheckCircle2 className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             {WORKSHOP_GALLERY_IMAGES.map((original, index) => {
               const img = original.src === location.contentImage?.src
                 ? { ...IMAGES.brand.shopEntrance, caption: 'Entrance to the central Hawalli workshop' }
