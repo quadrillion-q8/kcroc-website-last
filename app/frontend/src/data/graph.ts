@@ -6665,11 +6665,11 @@ export const rawGraphData: RawGraphData = {
       ],
       relatedLocationIds: ['loc-shamiya', 'loc-abdullah-al-salem', 'loc-kaifan', 'loc-nuzha'],
       contentImage: {
-        src: IMAGES.brand.leadTechnician.src,
-        alt: IMAGES.brand.leadTechnician.alt,
-        width: IMAGES.brand.leadTechnician.width,
-        height: IMAGES.brand.leadTechnician.height,
-        caption: 'Component-level board diagnostics at KCROC’s Hawalli repair lab.'
+        src: IMAGES.laptopHardware.laptopOpenRepairBench.src,
+        alt: IMAGES.laptopHardware.laptopOpenRepairBench.alt,
+        width: IMAGES.laptopHardware.laptopOpenRepairBench.width,
+        height: IMAGES.laptopHardware.laptopOpenRepairBench.height,
+        caption: 'Opened laptop on a repair bench for hardware diagnostics.'
       },
       seo: {
         title: 'MacBook & Computer Repair Shuwaikh B | Free Pickup | KCROC',
