@@ -137,7 +137,7 @@ export default function ArabicHawalliLocationPage() {
   const business = KCROC_GRAPH.business;
   const reviews = KCROC_GRAPH.reviews;
   const services = KCROC_GRAPH.services.filter((service) => ARABIC_SERVICES[service.id]);
-  const localizedProblems = KCROC_GRAPH.problems.flatMap((problem) => {
+  const localizedProblems = KCROC_GRAPH.problems.filter(problem => !["problem-malware","problem-wifi-fail"].includes(problem.id)).flatMap((problem) => {
     const path = ENGLISH_TO_ARABIC['/' + problem.slug];
     const title = HAWALLI_AR_PROBLEM_LABELS[problem.slug];
     return path && title ? [{ id: problem.id, title, path }] : [];
@@ -147,6 +147,8 @@ export default function ArabicHawalliLocationPage() {
     return path ? [{ id: brand.id, title: brand.brandName, path }] : [];
   });
   const nearbyLocations = arabicLocationInventory().filter((item) => item.slug !== 'hawalli' && item.hasArabic);
+  const nearbySlugs = new Set(["salmiya","jabriya","rumaithiya","mishref","bayan"]);
+  const locationGroups = [{title:"مناطق قريبة للاستلام",items:nearbyLocations.filter(item => nearbySlugs.has(item.slug))},{title:"باقي مناطق الخدمة بالكويت",items:nearbyLocations.filter(item => !nearbySlugs.has(item.slug))}];
   const hawalliReviews = reviews?.items.filter((review) => review.location === 'Hawalli' && isReviewPublishable(review)).slice(0, 3) ?? [];
 
   if (!location || !business) return null;
@@ -360,6 +362,7 @@ export default function ArabicHawalliLocationPage() {
         </div>
       </section>
 
+      <nav data-hawalli-jump-nav="true" aria-label="أقسام صفحة المختبر"><a href="#hawalli-visit">زيارة المختبر</a><a href="#hawalli-services">الخدمات</a><a href="#hawalli-ar-pricing-cta">الأسعار</a><a href="#hawalli-ar-reviews">التقييمات</a><a href="#hawalli-faq">الأسئلة الشائعة</a></nav>
       <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" id="hawalli-visit" className="border-y border-cyan-500/20 bg-slate-950 px-4 py-10 sm:px-6 sm:py-14">
         <div className="container mx-auto max-w-6xl">
           <div className="mb-7 max-w-3xl">
@@ -483,7 +486,7 @@ export default function ArabicHawalliLocationPage() {
         </div>
       </section>
 
-      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="border-t border-slate-800/70 px-4 py-10 sm:px-6 sm:py-14">
+      <section id="hawalli-services" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="border-t border-slate-800/70 px-4 py-10 sm:px-6 sm:py-14">
         <div className="container mx-auto max-w-6xl">
           <div className="mb-7 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div><p className="text-sm font-black text-cyan-300">خدمات المختبر</p><h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">تصليح الكمبيوتر واللابتوب في حولي</h2></div>
@@ -736,7 +739,8 @@ export default function ArabicHawalliLocationPage() {
         </div>
       </section>
 
-      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="border-t border-slate-800/70 bg-slate-900/20 px-4 py-10 sm:px-6 sm:py-14">
+      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" data-hawalli-inline-cta="true"><div className="container mx-auto max-w-6xl flex flex-col gap-4 md:flex-row md:items-center md:justify-between"><div><h2 className="text-xl font-black">مو متأكد شنو التصليح اللي يحتاجه جهازك؟</h2><p>أرسل الموديل والعطل لفني مختبر حولي قبل ترتيب الزيارة أو الاستلام.</p></div><a href={waLink} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click','hawalli_ar_whatsapp_inline','workshop_inline')} className="inline-flex min-h-11 items-center justify-center font-bold">راسل الفني على واتساب</a></div></section>
+      <section id="hawalli-faq" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="border-t border-slate-800/70 bg-slate-900/20 px-4 py-10 sm:px-6 sm:py-14">
         <div className="container mx-auto max-w-6xl">
           <div className="mb-7"><p className="text-sm font-black text-cyan-300">إجابات محلية</p><h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">أسئلة شائعة عن تصليح الكمبيوتر في حولي</h2></div>
           <div data-kcroc-faq-list="true" className="space-y-3">
@@ -753,9 +757,10 @@ export default function ArabicHawalliLocationPage() {
       <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="border-t border-slate-800/70 px-4 py-10 sm:px-6 sm:py-14">
         <div className="container mx-auto max-w-6xl">
           <div className="mb-7"><p className="text-sm font-black text-cyan-300">تغطية الكويت</p><h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">المختبر في حولي ونخدم مناطق أخرى بالاستلام</h2><p className="mt-2 max-w-3xl text-sm leading-7 text-slate-400">هذه روابط لمناطق وخدمات ذات صلة. لا تعني وجود فروع فعلية خارج مختبر حولي.</p></div>
-          <div className="flex flex-wrap gap-3">
-            {nearbyLocations.map((item) => <Link key={item.path} data-hawalli-ar-area={item.slug} to={item.path} className="rounded-full border border-slate-800 bg-slate-900/50 px-4 py-2 text-sm font-bold text-slate-200 transition-colors hover:border-cyan-500/40 hover:text-cyan-300">{item.title}</Link>)}
-            <Link to="/ar/locations" className="rounded-full border border-cyan-500/40 bg-cyan-950/20 px-4 py-2 text-sm font-bold text-cyan-300 hover:bg-cyan-950/40">كل مناطق الخدمة</Link>
+          {locationGroups.filter(group => group.items.length > 0).map(group => <div key={group.title} className="mt-5"><h3 className="mb-3 font-bold">{group.title}</h3><div className="flex flex-wrap gap-3">
+            {group.items.map((item) => <Link key={item.path} data-hawalli-ar-area={item.slug} to={item.path} className="rounded-full border border-slate-800 bg-slate-900/50 px-4 py-2 text-sm font-bold text-slate-200 transition-colors hover:border-cyan-500/40 hover:text-cyan-300">{item.title}</Link>)}
+          </div></div>)}
+          <div className="mt-5 flex flex-wrap gap-3"><Link to="/ar/locations" className="rounded-full border border-cyan-500/40 bg-cyan-950/20 px-4 py-2 text-sm font-bold text-cyan-300 hover:bg-cyan-950/40">كل مناطق الخدمة</Link>
             <Link to="/ar/near-me" className="rounded-full border border-slate-800 bg-slate-900/50 px-4 py-2 text-sm font-bold text-slate-200 hover:text-cyan-300">تصليح كمبيوتر بالقرب مني</Link>
           </div>
         </div>
@@ -772,7 +777,7 @@ export default function ArabicHawalliLocationPage() {
               <Button size="lg" variant="outline" className="border-slate-700 text-white hover:bg-slate-800" asChild><a href={waLink} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', 'hawalli_ar_whatsapp_bottom', 'bottom')}><MessageCircle className="ml-2 h-5 w-5" aria-hidden="true" /> واتساب</a></Button>
             </div>
           </div>
-          
+          <a data-hawalli-directions="true" href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click','hawalli_ar_directions','bottom')} className="mt-4 inline-flex min-h-11 items-center font-bold">زيارة المختبر · الاتجاهات</a>
         </div>
       </section>
 
