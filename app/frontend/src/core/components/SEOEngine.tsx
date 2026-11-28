@@ -33,7 +33,7 @@
 import React from 'react';
 import { Head } from 'vite-react-ssg';
 import { SEO_GRAPH } from '../../data/seoGraph.generated';
-import { REPAIR_EXPANSION } from '../../data/repairExpansion';
+import { REPAIR_EXPANSION, PHASE_TWO_SERVICE_IDS } from '../../data/repairExpansion';
 import {
   ServiceEntity,
   LocationEntity,
@@ -294,6 +294,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
             "@id": `${fullCanonicalUrl}#service`,
             "name": service.title,
             "description": service.description,
+            ...(PHASE_TWO_SERVICE_IDS.has(service.id) ? { "url": fullCanonicalUrl, "inLanguage": "en-KW", "serviceType": service.title } : {}),
             ...(service.id === 'srv-laptop-thermal-service' ? {
               "serviceType": "Standard Windows laptop internal dust cleaning and condition-based thermal paste replacement",
               "inLanguage": "en-KW",
@@ -541,6 +542,18 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
               "priceValidUntil": new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0]
             } : undefined
           });
+        } else if (entity.entityType === 'WebPage' && isArabicLocale && PHASE_TWO_SERVICE_IDS.has(entity.id.replace(/^page-ar-/, ''))) {
+          const item = REPAIR_EXPANSION.find(service => 'page-ar-' + service.id === entity.id);
+          if (item) schemaGraph.push({
+            "@type": "Service", "@id": `${fullCanonicalUrl}#service`, "url": fullCanonicalUrl,
+            "name": item.arabicTitle, "description": item.ar.scope + ' ' + item.ar.checks.join('. '),
+            "serviceType": item.arabicTitle, "inLanguage": "ar-KW",
+            "provider": { "@id": `${business.websiteUrl}/#business` },
+            "areaServed": { "@type": "Country", "name": "الكويت" },
+            "availableChannel": { "@type": "ServiceChannel", "serviceUrl": `${business.websiteUrl}/ar/book`,
+              "servicePhone": { "@type": "ContactPoint", "telephone": "+" + business.telephone },
+              "serviceLocation": { "@type": "Place", "name": "مختبر KCROC لتصليح الكمبيوتر — حولي", "address": baseLocalBusiness.address } }
+          });
         } else if (entity.entityType === 'WebPage' && entity.id === 'page-ar-srv-laptop-thermal-service' && isArabicLocale) {
           // The Arabic twin is a WebPage entity, but describes the same
           // standard-laptop service and published guide range as the EN route.
@@ -698,7 +711,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
             : [];
           
           const thermalService = REPAIR_EXPANSION.find(service => 'page-ar-' + service.id === webPage.id);
-          questions = thermalService?.slug === 'laptop-cleaning-thermal-paste-kuwait'
+          questions = thermalService && (thermalService.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(thermalService.id))
             ? thermalService.ar.faqs.map(([title, answer]) => ({ title, answer }))
             : sourceFaqs.map(faq => ({ title: faq.title, answer: faq.answer }));
         }

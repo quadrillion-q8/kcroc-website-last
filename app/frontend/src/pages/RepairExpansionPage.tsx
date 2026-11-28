@@ -19,6 +19,9 @@ type VisualCopy = { intro: string; hero: Bilingual; detail: Bilingual };
 // Editorial image descriptions are specific to the photographed component.
 // Never imply that an illustrative photograph is a verified customer case.
 const VISUALS: Record<string, VisualCopy> = {
+  "windows-installation-kuwait": {"intro":"Need a clean Windows installation or a PC that will boot again? We diagnose storage and boot faults first, use official installation media and agree on licensing and data-erasure risks before work.","hero":{"en":"HP laptop showing the Windows installation getting-ready screen","ar":"لابتوب HP أثناء تجهيز تثبيت ويندوز"},"detail":{"en":"Dell laptop running Windows 11 after repair","ar":"لابتوب Dell يعمل بنظام ويندوز 11 بعد التصليح"}},
+  "macbook-keyboard-trackpad-replacement-kuwait": {"intro":"Unresponsive keys, repeated characters or a trackpad that will not click? We check the exact MacBook generation, input assemblies, cables and battery before quoting a compatible repair.","hero":{"en":"MacBook Air with Arabic keyboard during a display test","ar":"ماك بوك Air بكيبورد عربي أثناء اختبار الشاشة"},"detail":{"en":"Opened MacBook Pro Retina on a repair bench for internal inspection","ar":"ماك بوك Pro Retina مفتوح على طاولة التصليح للفحص الداخلي"}},
+  "gaming-pc-cleaning-kuwait": {"intro":"Dust and restricted airflow can make a gaming tower noisy or hot. We measure the cooling behaviour, clean the complete system and service the CPU cooler only as needed.","hero":{"en":"Gaming PC with a DeepCool sealed AIO CPU cooler installed","ar":"بي سي قيمنق مع مبرد معالج مائي مغلق DeepCool"},"detail":{"en":"Gaming motherboard CPU with fresh thermal paste","ar":"معالج على مذربورد قيمنق مع معجون حراري جديد"}},
   'laptop-cleaning-thermal-paste-kuwait': {
     intro: 'Reduce heat and fan noise with a diagnosis-led internal clean. We check airflow and temperatures before deciding whether fresh thermal material is appropriate.',
     hero: { en: 'Laptop fan and heatsink fins during internal dust cleaning', ar: 'مروحة اللابتوب وزعانف المشتت أثناء تنظيف الغبار الداخلي' },
@@ -82,6 +85,7 @@ export default function RepairExpansionPage() {
   const visual = VISUALS[item.slug];
   const title = ar ? item.arabicTitle : item.title;
   const isEverydayThermal = slug === 'laptop-cleaning-thermal-paste-kuwait';
+  const publishedGuide = slug === 'windows-installation-kuwait' ? t('Guide: 10–15 KWD', 'السعر الإرشادي: 10–15 د.ك') : slug === 'gaming-pc-cleaning-kuwait' ? t('Guide: 20–30 KWD', 'السعر الإرشادي: 20–30 د.ك') : null;
   const intro = ar ? item.ar.intro : isEverydayThermal
     ? 'Loud fan, blocked vents or a laptop that gets hot during everyday work? We check temperatures and airflow before deciding whether internal dust cleaning or condition-based thermal paste service is needed.'
     : visual.intro;
@@ -137,6 +141,7 @@ export default function RepairExpansionPage() {
                 <div className="kcroc-repair-hero-facts">
                   <span><MapPin aria-hidden="true" />{t('Repair work at our Hawalli lab', 'التصليح داخل مختبر حولي')}</span>
                   <span><ShieldCheck aria-hidden="true" />{t('Quote before paid work', 'السعر واضح قبل أي عمل')}</span>
+                  {publishedGuide && <span>{publishedGuide}</span>}
                   {isEverydayThermal && <>
                     <span data-thermal-guide-price="true">{t('Guide: 15–20 KWD', 'السعر الإرشادي: 15–20 د.ك')}</span>
                     <span>{t('Typical: same day / 24h*', 'المدة المعتادة: نفس اليوم أو 24 ساعة*')}</span>
@@ -198,7 +203,7 @@ export default function RepairExpansionPage() {
               <p className="kcroc-repair-eyebrow">{t('RECOGNIZE THE SIGNS', 'اعرف علامات العطل')}</p>
               <h2 id="kcroc-repair-symptoms-title">{t('When this service may help', 'متى تحتاج هالخدمة؟')}</h2>
               <p>{t(
-                'These are useful clues, not a final diagnosis. The same symptom can have several different hardware causes.',
+                'These are useful clues, not a final diagnosis. The same symptom can have several different hardware or software causes.',
                 'هذي علامات تساعدنا نحدد مكان الفحص، لكنها مو تشخيص نهائي. نفس العَرَض ممكن يكون له أكثر من سبب.'
               )}</p>
             </div>

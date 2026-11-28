@@ -6,6 +6,9 @@
 
 export const ENGLISH_TO_ARABIC: Record<string, string> = {
   '/laptop-cleaning-thermal-paste-kuwait': '/ar/laptop-cleaning-thermal-paste-kuwait',
+  '/windows-installation-kuwait': '/ar/windows-installation-kuwait',
+  '/macbook-keyboard-trackpad-replacement-kuwait': '/ar/macbook-keyboard-trackpad-replacement-kuwait',
+  '/gaming-pc-cleaning-kuwait': '/ar/gaming-pc-cleaning-kuwait',
   '/laptop-fan-replacement-kuwait': '/ar/laptop-fan-replacement-kuwait',
   '/macbook-charging-port-repair-kuwait': '/ar/macbook-charging-port-repair-kuwait',
   '/bios-repair-kuwait': '/ar/bios-repair-kuwait',
@@ -99,6 +102,9 @@ export const ENGLISH_TO_ARABIC: Record<string, string> = {
 
 export const ARABIC_TO_ENGLISH: Record<string, string> = {
   '/ar/laptop-cleaning-thermal-paste-kuwait': '/laptop-cleaning-thermal-paste-kuwait',
+  '/ar/windows-installation-kuwait': '/windows-installation-kuwait',
+  '/ar/macbook-keyboard-trackpad-replacement-kuwait': '/macbook-keyboard-trackpad-replacement-kuwait',
+  '/ar/gaming-pc-cleaning-kuwait': '/gaming-pc-cleaning-kuwait',
   '/ar/laptop-fan-replacement-kuwait': '/laptop-fan-replacement-kuwait',
   '/ar/macbook-charging-port-repair-kuwait': '/macbook-charging-port-repair-kuwait',
   '/ar/bios-repair-kuwait': '/bios-repair-kuwait',
