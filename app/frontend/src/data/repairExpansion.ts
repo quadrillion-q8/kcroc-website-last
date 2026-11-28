@@ -734,7 +734,7 @@ export const REPAIR_EXPANSION = [
   "title": "Gaming PC Cleaning & Thermal Service Kuwait",
   "arabicTitle": "تنظيف وتبريد بي سي قيمنق بالكويت",
   "primary": "Gaming PC cleaning Kuwait",
-  "photo": "/images/gaming-pc-deepcool-aio-liquid-cooler-installation.webp",
+  "photo": "/images/gallery/acer-predator-gaming-pc-cooler-master-liquid-cooler-and-z37h4-aa-motherboard-kuwait.webp",
   "pricingPhoto": "/images/gaming-motherboard-cpu-fresh-thermal-paste.webp",
   "parent": "/gaming-pc-repair-kuwait",
   "related": [
