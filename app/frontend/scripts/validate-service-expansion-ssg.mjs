@@ -4,6 +4,18 @@ import path from 'node:path';
 import { load } from 'cheerio';
 const specs = [{"slug":"laptop-charger-replacement-kuwait","id":"srv-laptop-charger","photo":"/images/gallery/macbook-box-magsafe-charger-uk-plug-accessories-kuwait.webp"},{"slug":"laptop-cleaning-thermal-paste-kuwait","id":"srv-laptop-thermal-service","photo":"/images/gallery/laptop-fan-and-heatsink-deep-cleaning-kuwait.webp"},{"slug":"laptop-fan-replacement-kuwait","id":"srv-laptop-fan","photo":"/images/gallery/lenovo-laptop-replacement-cooling-fan-part-number-label-kuwait.webp"},{"slug":"macbook-charging-port-repair-kuwait","id":"srv-macbook-charging-port","photo":"/images/gallery/macbook-pro-thunderbolt-usb-c-port-replacement-board-repair.webp"},{"slug":"bios-repair-kuwait","id":"srv-bios-repair","photo":"/images/gallery/asus-prime-z590-p-bios-ez-mode-core-i7-10700k.webp"},{"slug":"pc-power-supply-replacement-kuwait","id":"srv-desktop-psu","photo":"/images/gallery/hp-desktop-pc-opened-motherboard-psu-ssd-and-hard-drive-kuwait.webp"},{"slug":"macbook-liquid-damage-repair-kuwait","id":"srv-macbook-liquid","photo":"/images/gallery/macbook-pro-16-m1-logic-board-motherboard-repair.webp"},{"slug":"windows-installation-kuwait","id":"srv-windows-installation","photo":"/images/gallery/hp-laptop-windows-installation-getting-ready-screen-kuwait.webp"},{"slug":"macbook-keyboard-trackpad-replacement-kuwait","id":"srv-macbook-keyboard-trackpad","photo":"/images/gallery/macbook-air-arabic-keyboard-display-test-kuwait.webp"},{"slug":"gaming-pc-cleaning-kuwait","id":"srv-gaming-pc-cleaning","photo":"/images/gallery/acer-predator-gaming-pc-cooler-master-liquid-cooler-and-z37h4-aa-motherboard-kuwait.webp"}];
 const root = process.cwd();
+ // The locale map owns canonical routes; Arabic URLs are not always /ar + English slug.
+const localeSource = readFileSync(path.join(root, 'src/utils/locale.ts'), 'utf8');
+const enMapSource = localeSource.slice(localeSource.indexOf('export const ENGLISH_TO_ARABIC:'), localeSource.indexOf('export const ARABIC_TO_ENGLISH:'));
+const localeMap = new Map([...enMapSource.matchAll(/'([^']+)':\s*'([^']+)'/g)].map(m => [m[1],m[2]]));
+const localized = (route, prefix) => {
+  if (!prefix) return route;
+  const target = localeMap.get(route);
+  assert.ok(target, 'Missing Arabic counterpart for ' + route);
+  return target;
+};
+assert.equal(localized('/battery-replacement-kuwait','/ar'),'/ar/laptop-battery-replacement-kuwait');
+
 const read = (url) => {
   const rel = url.slice(1);
   const options = [path.join(root, 'dist', rel + '.html'),path.join(root, 'dist', rel, 'index.html')];
@@ -164,8 +176,10 @@ console.log('Repair expansion: ten bilingual service pairs, twelve thermal FAQs/
 
 for (const [slug, parents] of Object.entries({"laptop-charger-replacement-kuwait":["/laptop-repair-kuwait","/macbook-repair-kuwait","/laptop-charging-port-repair-kuwait","/macbook-charging-port-repair-kuwait","/battery-replacement-kuwait","/motherboard-repair-kuwait"],"windows-installation-kuwait":["/laptop-repair-kuwait","/desktop-pc-repair-kuwait","/windows-wont-boot-kuwait","/ssd-ram-upgrade-kuwait"],"macbook-keyboard-trackpad-replacement-kuwait":["/macbook-repair-kuwait","/macbook-battery-replacement-kuwait","/macbook-liquid-damage-repair-kuwait","/laptop-keyboard-replacement-kuwait"],"gaming-pc-cleaning-kuwait":["/gaming-pc-repair-kuwait","/desktop-pc-repair-kuwait","/pc-power-supply-replacement-kuwait","/gaming-laptop-cleaning-kuwait"]})) {
   for (const parent of parents) for (const prefix of ['', '/ar']) {
-    const $=read(prefix+parent);
-    assert.equal($('main [data-expansion-inbound] a[href="'+prefix+'/'+slug+'"]').length,1,prefix+parent+' contextual inbound '+slug);
+    const source=localized(parent,prefix);
+    const destination=localized('/'+slug,prefix);
+    const $=read(source);
+    assert.equal($('main [data-expansion-inbound] a[href="'+destination+'"]').length,1,source+' contextual inbound '+destination);
   }
 }
 console.log('Expansion 2.0 Phase 1B: eight premium pages, three unique photos per page, FAQ/Service parity and contextual inbound links.');
