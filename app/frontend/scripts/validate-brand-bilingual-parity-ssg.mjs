@@ -35,3 +35,23 @@ for(const id of ids){
  assert.equal(directory('[data-brand-card="brand-'+id+'"]').attr('href'),route,route+' directory destination');
 }
 console.log('Brand bilingual parity: six manufacturer counterparts and shared directory; localized repair relationships, symptoms, models, FAQ, photos and conversion links verified.');
+
+
+// HP Signature Brand reference: protect explicit surfaces, semantic tables,
+// keyboard-scrollable regions, resource composition and consolidated service areas.
+const hp=read('/hp-laptop-repair-kuwait'), hpAr=read('/ar/brands/hp-laptop-repair-kuwait');
+for(const $ of [hp,hpAr]){
+ const root=$('[data-brand-id="brand-hp"]');
+ assert.equal(root.length,1,'HP brand shell');
+ assert.equal(root.find('[data-brand-content][data-kcroc-surface="light"]').length,1,'HP light content surface');
+ const images=root.find('img[src]').map((_,el)=>$(el).attr('src')).get();
+ assert.equal(new Set(images).size,images.length,'HP unique content images');
+}
+assert.equal(hp('[data-kcroc-readable-table]').length,2,'HP fault matrix and pricing table');
+assert.equal(hp('[data-brand-table-scroll][role="region"][tabindex="0"]').length,2,'Keyboard table scroll');
+assert.equal(hp('[data-brand-grid="4"]').length>=1,true,'Four-stage workflow');
+assert.equal(hp('[data-brand-hardware-evidence]').length,1,'Hardware evidence');
+assert.equal(hp('[aria-labelledby="brand-service-areas"]').length,1,'Consolidated HP location section');
+assert.equal(hp('[aria-labelledby="lenovo-kuwait"]').length,0,'No duplicate HP location section');
+assert.ok(hp('[data-brand-content] a[href="/near-me"]').length>=1,'Preserved nearby repair link');
+console.log('HP Signature Brand reference markup validated (rendered browser checks still required).');
