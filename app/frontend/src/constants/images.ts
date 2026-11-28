@@ -30,18 +30,11 @@ export const IMAGES = {
     shopInterior: { src: "/images/computer-repair-shop-hawalli-kuwait.webp", alt: "Interior of KCROC shop", width: 1200, height: 800 },
     inventory: { src: "/images/kcroc-laptop-repair-parts-inventory-shelves.webp", alt: "Spare parts inventory", width: 1000, height: 800 },
     technicians: { src: "/images/kcroc-pc-doctor-windows-repair-services.webp", alt: "Technicians at work", width: 1200, height: 800 },
-    leadTechnician: { src: "/images/kcroc-lead-technician-laptop-repair-workbench.webp", alt: "Lead technician working", width: 1200, height: 800 },
     pcDoctor: { src: "/images/kcroc-pc-doctor-windows-repair-services.webp", alt: "PC Doctor services", width: 800, height: 600 },
     teamFun: { src: "/images/kcroc-team-member-imran-hat-fun.webp", alt: "KCROC team fun", width: 800, height: 800 },
     logo: { src: "/logo.webp", alt: "KCROC Logo", width: 1024, height: 1024 },
     logoOptimized: { src: "/logo-256.webp", alt: "KCROC Logo", width: 256, height: 256 },
-    // ✅ Updated to the verified lead technician workbench image
-    heroBanner: { 
-      src: "/images/kcroc-lead-technician-laptop-repair-workbench.webp", 
-      alt: "Professional technician working on a laptop at the KCROC workshop in Hawalli", 
-      width: 1200, 
-      height: 600 
-    },
+    heroBanner: { src: "/images/laptop-repair-shop-workbench-laptops.webp", alt: "Laptop repair workbench with laptops and diagnostic equipment", width: 800, height: 600 },
     kcrocKuwaitComputerRepairLogo: { src: "/images/kcroc-kuwait-computer-repair-logo.webp", alt: "KCROC Kuwait Computer Repair Logo", width: 800, height: 600 },
     kcrocShopPcCaseRetailDisplay: { src: "/images/kcroc-shop-pc-case-retail-display.webp", alt: "KCROC Shop PC Case Retail Display", width: 800, height: 600 },
     kcrocShopPcCasesRetailShelf: { src: "/images/kcroc-shop-pc-cases-retail-shelf.webp", alt: "KCROC Shop PC Cases Retail Shelf", width: 800, height: 600 },
