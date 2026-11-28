@@ -96,7 +96,7 @@ const BrandTemplate: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-slate-200" data-kcroc-rollout="brand">
+    <div className="min-h-screen bg-transparent text-slate-200" data-kcroc-rollout="brand" data-brand-id={brand.id} data-brand-locale="en">
       <SEOEngine entityId={brand.id} />
 
       {/* Premium brand hero */}
@@ -190,7 +190,7 @@ const BrandTemplate: React.FC = () => {
         </section>
       )}
 
-      <div className="mx-auto max-w-6xl px-6 py-16" data-brand-content="true">
+      <div className="mx-auto max-w-6xl px-6 py-16" data-brand-content="true" data-kcroc-surface="light">
         {/* Brand families */}
         {familyGroups.length > 0 && (
           <section aria-labelledby="lenovo-families" className="mb-20">
@@ -206,7 +206,7 @@ const BrandTemplate: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div data-brand-grid={familyGroups.length} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {familyGroups.map((family) => (
                 <article key={family.name} className="rounded-2xl border border-slate-800 bg-slate-900/55 p-6 backdrop-blur-sm">
                   <h3 className="text-xl font-bold text-white">{family.name}</h3>
@@ -236,8 +236,8 @@ const BrandTemplate: React.FC = () => {
               <p className="mt-4 leading-7 text-slate-400">These are diagnostic pathways, not assumptions that every model has the same fault. The exact product number and physical inspection determine which repair is suitable.</p>
             </div>
             <div className="overflow-hidden rounded-2xl border border-slate-800">
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[880px] border-collapse text-left text-sm">
+              <div className="overflow-x-auto" role="region" aria-labelledby="brand-repair-matrix" tabIndex={0} data-brand-table-scroll>
+                <table data-kcroc-readable-table="true" className="w-full min-w-[880px] border-collapse text-left text-sm">
                   <thead className="bg-slate-900 text-slate-200">
                     <tr>
                       <th scope="col" className="px-5 py-4 font-black">HP series</th>
@@ -277,7 +277,7 @@ const BrandTemplate: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div data-brand-grid={commonIssues.length} className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {commonIssues.map((issue) => {
               const relatedId = issueProblemMap[issue.id];
               const related = relatedProblems.find((problem) => problem?.id === relatedId);
@@ -367,7 +367,7 @@ const BrandTemplate: React.FC = () => {
               {brand.brandName} repair services
             </h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div data-brand-grid={relatedServices.length} className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {relatedServices.map((service) => service && (
               <Link
                 key={service.id}
@@ -395,7 +395,7 @@ const BrandTemplate: React.FC = () => {
               How KCROC handles a {brand.brandName} repair
             </h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div data-brand-grid={repairProcess.length} className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {repairProcess.map((step) => (
               <div key={step.step} className="rounded-2xl border border-slate-800 bg-slate-900/55 p-6">
                 <span className="text-sm font-black text-cyan-400">0{step.step}</span>
@@ -415,8 +415,8 @@ const BrandTemplate: React.FC = () => {
               <p className="mt-4 leading-7 text-slate-300">KCROC provides a free initial hardware diagnosis and a fixed quotation before paid work begins. These are the published rates for the corresponding service categories—not a guaranteed price for every HP model or fault.</p>
             </div>
             <div className="overflow-hidden rounded-2xl border border-slate-800">
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <div className="overflow-x-auto" role="region" aria-labelledby="brand-price-guide" tabIndex={0} data-brand-table-scroll>
+                <table data-kcroc-readable-table="true" data-brand-price-table="true" className="w-full min-w-[680px] border-collapse text-left text-sm">
                   <thead className="bg-slate-900 text-slate-200">
                     <tr>
                       <th scope="col" className="px-5 py-4 font-black">Repair category</th>
@@ -452,7 +452,7 @@ const BrandTemplate: React.FC = () => {
         )}
 
         {/* Guides + evidence */}
-        <section aria-labelledby="lenovo-resources" className="mb-20 grid gap-6 lg:grid-cols-2">
+        <section aria-labelledby={relatedResourcePaths.length > 0 ? "lenovo-resources" : "brand-hardware-context"} data-brand-resources={relatedResourcePaths.length > 0 ? "paired" : "solo"} className={`mb-20 grid gap-6 ${relatedResourcePaths.length > 0 ? "lg:grid-cols-2" : "grid-cols-1"}`}>
           {relatedResourcePaths.length > 0 && (
           <div className="rounded-3xl border border-slate-800 bg-slate-900/50 p-7">
             <div className="flex items-center gap-3">
@@ -473,19 +473,19 @@ const BrandTemplate: React.FC = () => {
           </div>
           )}
 
-          <div className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/50">
+          <div data-brand-hardware-evidence className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/50">
             {brand.contentImages?.[1] && (
               <img
                 src={brand.contentImages[1].src}
                 alt={brand.contentImages[1].alt}
-                className="h-64 w-full object-cover"
+                className="aspect-[3/2] w-full object-contain"
                 loading="lazy"
                 width="1200"
                 height="800"
               />
             )}
             <div className="p-7">
-              <h2 className="text-2xl font-black text-white">Real hardware context matters</h2>
+              <h2 id="brand-hardware-context" className="text-2xl font-black text-white">Real hardware context matters</h2>
               <p className="mt-3 text-sm leading-6 text-slate-400">
                 KCROC's repair content is built around the actual hardware, symptoms and
                 diagnostic path rather than generic brand descriptions.
@@ -498,7 +498,7 @@ const BrandTemplate: React.FC = () => {
         </section>
 
         {/* Kuwait service */}
-        <section aria-labelledby="lenovo-kuwait" className="mb-20 rounded-3xl border border-slate-800 bg-slate-900/55 p-7 md:p-10">
+        {(brand.id !== "brand-hp" || relatedLocationIds.length === 0) && <section aria-labelledby="lenovo-kuwait" className="mb-20 rounded-3xl border border-slate-800 bg-slate-900/55 p-7 md:p-10">
           <div className="flex items-start gap-4">
             <MapPin className="mt-1 h-7 w-7 flex-shrink-0 text-cyan-400" aria-hidden="true" />
             <div>
@@ -518,7 +518,7 @@ const BrandTemplate: React.FC = () => {
               </div>
             </div>
           </div>
-        </section>
+        </section>}
 
         {/* FAQ */}
         {faqs.length > 0 && (
@@ -551,6 +551,7 @@ const BrandTemplate: React.FC = () => {
                 <p className="mt-3 max-w-3xl leading-7 text-slate-400">
                   Brand-specific repair is available through KCROC pickup and delivery. Use the local page that matches your area, then send the model and symptoms to a technician.
                 </p>
+                {brand.id === "brand-hp" && <div id="lenovo-kuwait" className="mt-5"><p className="max-w-3xl leading-7">KCROC provides pickup and delivery service across Kuwait. If your {brand.brandName} has a power, charging, screen, hinge, thermal, battery or motherboard problem, start with the symptom and model; the repair path can then be determined from the diagnosis.</p><div className="mt-4 flex flex-wrap gap-3"><Link to="/near-me" className="rounded-full border border-slate-700 px-5 py-2.5 font-bold text-slate-200">Computer repair near me</Link><Link to="/laptop-repair-kuwait" className="rounded-full border border-slate-700 px-5 py-2.5 font-bold text-slate-200">General laptop repair Kuwait</Link></div></div>}
                 <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                   {relatedLocationIds.map((id) => {
                     const location = KCROC_GRAPH.locations.find((item) => item.id === id);
