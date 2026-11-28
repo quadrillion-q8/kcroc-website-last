@@ -132,11 +132,13 @@ export default function HawalliLocationPage() {
   const privacyUsp = KCROC_GRAPH.usps?.find((u) => u.id === 'usp-privacy');
   const logisticsUsp = KCROC_GRAPH.usps?.find((u) => u.id === 'usp-logistics');
   const otherLocations = KCROC_GRAPH.locations.filter((l) => l.id !== 'loc-hawalli');
+  const nearbySlugs = new Set(["salmiya","jabriya","rumaithiya","mishref","bayan"]);
+  const locationGroups = [{ title: "Nearby pickup areas", items: otherLocations.filter(l => nearbySlugs.has(l.slug)) }, { title: "Wider Kuwait pickup coverage", items: otherLocations.filter(l => !nearbySlugs.has(l.slug)) }];
 
   // Every service currently on the site, in the order defined in the graph —
   // matches the 7 services named in the brief with zero hardcoded duplicates.
   const services = KCROC_GRAPH.services;
-  const problems = KCROC_GRAPH.problems;
+  const problems = KCROC_GRAPH.problems.filter(problem => !["problem-malware","problem-wifi-fail"].includes(problem.id));
   const brands = KCROC_GRAPH.brands;
 
   if (!location || !business) {
@@ -397,6 +399,7 @@ export default function HawalliLocationPage() {
         </div>
       </section>
 
+      <nav data-hawalli-jump-nav="true" aria-label="Workshop page sections"><a href="#hawalli-visit">Visit the lab</a><a href="#hawalli-services">Repair services</a><a href="#hawalli-pricing-cta">Prices</a><a href="#hawalli-reviews">Reviews</a><a href="#hawalli-faq">FAQs</a></nav>
       <section id="hawalli-visit" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
@@ -503,7 +506,7 @@ export default function HawalliLocationPage() {
       </section>
 
       {/* ─── SERVICES ─── */}
-      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
+      <section id="hawalli-services" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
             Computer Repair Services in Hawalli
@@ -734,6 +737,7 @@ export default function HawalliLocationPage() {
       </section>
 
       {/* ─── PHYSICAL LOCATION ─── */}
+      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" data-hawalli-inline-cta="true"><div className="container mx-auto max-w-6xl flex flex-col gap-4 md:flex-row md:items-center md:justify-between"><div><h2 className="text-xl font-black">Not sure which repair you need?</h2><p>Send the model and symptoms to our Hawalli technician before arranging a visit or pickup.</p></div><a href={WA_LINK} target="_blank" rel="noopener noreferrer" onClick={() => handleWhatsAppClick("workshop_inline")} className="inline-flex min-h-11 items-center justify-center font-bold">WhatsApp a Technician</a></div></section>
       {/* ─── LOCAL COVERAGE ─── */}
       {otherLocations.length > 0 && (
         <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
@@ -744,8 +748,8 @@ export default function HawalliLocationPage() {
             <p className="text-slate-400 text-sm mb-6 max-w-2xl">
               Our Hawalli lab is the physical repair hub. The other links below are pickup and delivery service areas, not additional walk-in branches:
             </p>
-            <div className="flex flex-wrap gap-3">
-              {otherLocations.map((loc) => (
+            {locationGroups.filter(group => group.items.length > 0).map(group => <div key={group.title} className="mt-5"><h3 className="mb-3 font-bold">{group.title}</h3><div className="flex flex-wrap gap-3">
+              {group.items.map((loc) => (
                 <Link
                   key={loc.id}
                   data-hawalli-area={loc.slug}
@@ -755,7 +759,8 @@ export default function HawalliLocationPage() {
                   {loc.title}
                 </Link>
               ))}
-            </div>
+            </div></div>)}
+            <Link to="/locations" className="mt-5 inline-flex min-h-11 items-center font-bold text-cyan-300">View all service areas</Link>
           </div>
         </section>
       )}
@@ -820,7 +825,7 @@ export default function HawalliLocationPage() {
 
       {/* ─── LOCATION-VERIFIED GOOGLE REVIEWS ─── */}
       {hawalliReviews.length > 0 && reviews && (
-        <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
+        <section id="hawalli-reviews" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
           <div className="container mx-auto max-w-5xl">
             <div className="text-center mb-7">
               <div className="flex items-center justify-center gap-2 mb-2">
@@ -866,7 +871,7 @@ export default function HawalliLocationPage() {
       )}
 
       {/* ─── FAQ ─── */}
-      <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
+      <section id="hawalli-faq" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
         <div className="container mx-auto max-w-3xl">
           <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white text-center tracking-tight">
             Frequently Asked Questions
