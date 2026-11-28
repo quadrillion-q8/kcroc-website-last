@@ -61,6 +61,29 @@ for (const [en,ar] of pairs) {
       assert.ok(href.startsWith('/ar/'), 'Arabic service must link to Arabic destination: ' + href);
     }
 
+
+    for (const [route, $] of [[en,enPage],[ar,arPage]]) {
+      const root=$('[data-flagship-workshop="5"]');
+      assert.equal(root.length,1,route+' flagship shell');
+      assert.equal(root.find('[data-hawalli-hero]').length,1,route+' hero');
+      assert.equal(root.find('[data-hawalli-map-panel]').length,1,route+' map fallback');
+      assert.equal(root.find('[data-hawalli-map-panel] iframe').length,0,route+' map loads only on request');
+      assert.equal(root.find('[data-hawalli-map-panel] [data-hawalli-directions]').attr('href'),'https://maps.google.com/?cid=3928987856909945446',route+' verified directions destination');
+      assert.ok(root.find('#hawalli-visit').index()<root.find('#hawalli-services').index(),route+' visit before services');
+      assert.equal(root.find('[data-hawalli-core="true"]').length,6,route+' core services');
+      assert.equal(root.find('[data-hawalli-core="false"]').length,9,route+' specialized services');
+      assert.equal(root.find('[data-hawalli-inline-cta]').length,1,route+' mid-page conversion');
+      assert.equal(root.find('[data-hawalli-entrance]').length,1,route+' wayfinding image');
+      for (const link of root.find('[data-hawalli-jump-nav] a').toArray()){
+        const href=$(link).attr('href');
+        assert.equal(root.find(href).length,1,route+' jump link '+href);
+      }
+      const images=root.find('img[src]').map((_,el)=>$(el).attr('src')).get();
+      assert.equal(new Set(images).size,images.length,route+' unique images');
+      for(const image of images) assert.ok(!/kcroc-(?:computer-repair-technician-team|technician-at-repair-workstation-hawalli-kuwait|technician-portrait-computer-repair-kuwait|imran-natiq-laptop-repair-workshop-owner|computer-parts-shop-interior-shelves|lead-technician-laptop-repair-workbench|laptop-repair-parts-inventory-shelves|pc-doctor-windows-repair-services|al-mullah-complex-hawalli-night-view)|laptop-dc-power-jack-connector-replacement-kuwait-1000/i.test(image),route+' retired or quarantined image '+image);
+      for(const grid of root.find('[data-hawalli-grid]').toArray()) assert.equal($(grid).children().length,Number($(grid).attr('data-hawalli-grid')),route+' adaptive grid item count');
+      for(const link of root.find('a[href]').toArray()) assert.ok(!/\/(?:virus-malware-removal-kuwait|laptop-wifi-not-connecting)(?:\/|$)/.test($(link).attr('href')),route+' excluded repair link');
+    }
     const englishPricing = enMain.find('[data-hawalli-pricing-card]');
     const arabicPricing = arMain.find('[data-hawalli-pricing-card]');
     assert.equal(englishPricing.length, 6, 'English Hawalli baseline price-card count');
