@@ -91,6 +91,7 @@ assert.ok(fs.existsSync(dist), 'Run the production build before auditing images.
 const pages = walk(dist).sort();
 assert.ok(pages.length, 'No prerendered HTML files found.');
 const forbiddenImageStems = [
+  'kcroc-lead-technician-laptop-repair-workbench',
   'kcroc-technician-portrait-computer-repair-kuwait',
   'kcroc-technician-at-repair-workstation-hawalli-kuwait',
   'kcroc-imran-natiq-laptop-repair-workshop-owner',
