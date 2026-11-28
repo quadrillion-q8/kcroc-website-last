@@ -113,7 +113,7 @@ try {
     return {open,closed:!toc.open,position:getComputedStyle(toc).position,top:toc.getBoundingClientRect().top,header:document.querySelector('header[data-premium-chrome="header"]')?.getBoundingClientRect().bottom,overflow:document.documentElement.scrollWidth-innerWidth,geometry};
    });
    if(result.error||!result.open||!result.closed||result.position!=='sticky'||Math.abs(result.top-result.header-8)>5||result.overflow>2||result.geometry.some(x=>!x.loaded||x.fit!=='cover'||x.ratio>.04))failures.push({route,width,signature:result});
-   await page.screenshot({path:'premium-visual-evidence/signature-'+route.replace(/^\\//,'').replaceAll('/','-')+'-'+width+'.png'});
+   await page.screenshot({path:'premium-visual-evidence/signature-'+route.slice(1).replaceAll('/','-')+'-'+width+'.png'});
   }
  }
  for(const width of [390,1440]){
@@ -204,6 +204,38 @@ try {
     await page.screenshot({path:'premium-visual-evidence/thermal-'+(route.startsWith('/ar/')?'ar':'en')+'-'+width+'.png'});
    }
    console.log(JSON.stringify({route,width,thermalPageVisual:result}));
+  }
+ }
+ // Service Expansion 2.0 Phase 1B: check each commercial twin in a real browser.
+ for(const width of [390,768,1440]){
+  await page.setViewport({width,height:900,deviceScaleFactor:1});
+  for(const slug of ['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait']){
+   for(const prefix of ['','/ar']){
+    const route=prefix+'/'+slug;
+    await page.goto(new URL(route,base).href,{waitUntil:'networkidle2',timeout:60000});
+    const result=await page.evaluate(async()=>{
+     const root=document.querySelector('[data-expansion-premium-layout="true"]');
+     if(!root)return {error:'Missing premium service layout'};
+     const images=await Promise.all([...root.querySelectorAll('img[data-kcroc-service-photo]')].map(async img=>{
+      img.loading='eager';await img.decode().catch(()=>{});
+      const box=img.getBoundingClientRect();
+      return {src:img.getAttribute('src'),loaded:img.naturalWidth>0,ratioError:Math.abs((box.width/box.height)/(img.naturalWidth/img.naturalHeight)-1)};
+     }));
+     const faq=root.querySelector('details[data-kcroc-faq-item]');
+     const summary=faq?.querySelector('summary');
+     let faqWorks=false;
+     if(summary){const initial=faq.open;summary.click();const changed=faq.open!==initial;summary.click();faqWorks=changed&&faq.open===initial;}
+     return {dir:root.getAttribute('dir'),images,overflow:document.documentElement.scrollWidth-innerWidth,h1:root.querySelectorAll('h1').length,faqWorks,
+      scenarios:root.querySelectorAll('[data-expansion-premium="decision"] article').length,
+      handover:root.querySelectorAll('[data-expansion-premium="handover"] article').length};
+    });
+    if(result.error||result.dir!==(prefix?'rtl':'ltr')||result.h1!==1||result.overflow>2||!result.faqWorks||result.scenarios!==3||result.handover!==4||result.images?.length!==3||new Set(result.images?.map(x=>x.src)).size!==3||result.images?.some(x=>!x.loaded||!Number.isFinite(x.ratioError)||x.ratioError>.05))failures.push({route,width,expansion:result});
+    for(const [label,selector] of [['hero','.kcroc-repair-hero'],['decision','[data-expansion-premium="decision"]'],['handover','[data-expansion-premium="handover"]']]){
+     const target=await page.$(selector);
+     if(target){await target.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await page.screenshot({path:'premium-visual-evidence/expansion-'+route.slice(1).replaceAll('/','-')+'-'+width+'-'+label+'.png'});}
+    }
+    console.log(JSON.stringify({route,width,expansion:result}));
+   }
   }
  }
  // Phase 7G.2: verify actual shared chrome on both home languages.
