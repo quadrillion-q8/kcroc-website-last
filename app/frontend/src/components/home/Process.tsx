@@ -24,34 +24,14 @@ export const Process = () => {
           align="center"
         />
 
-        {/* Visual Diagnostic Process Banner — unchanged */}
-        <div className="mb-7 sm:mb-14 rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/60 backdrop-blur-md shadow-2xl relative group">
-          <div className="aspect-[2.2/1] sm:aspect-[2.4/1] relative overflow-hidden">
-            <picture>
-              <source media="(max-width: 640px)" srcSet="/images/kcroc-lead-technician-laptop-repair-workbench.webp" />
-              <img
-                src="/images/kcroc-lead-technician-laptop-repair-workbench.webp"
-                alt={t("KCROC Computer Repair and Precision Diagnostic Process in Kuwait","فني KCROC أثناء الفحص الدقيق للكمبيوتر في الكويت")}
-                width="960"
-                height="524"
-                sizes="(max-width: 640px) 100vw, (max-width: 1023px) 92vw, 960px"
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out opacity-90"
-                loading="lazy"
-                decoding="async"
-                fetchPriority="low"
-              />
-            </picture>
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent"></div>
-            <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-              <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-bold text-[#D4DBDE] bg-white/[0.04] backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-white/[0.12]">
-                <Cpu className="w-4 h-4 text-[#AAB5B9]" aria-hidden="true" />
-                <span>{t("Thermal Imaging & Motherboard Tracing","تصوير حراري وفحص مسارات المذربورد")}</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-bold text-[#D4DBDE] bg-white/[0.04] backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-white/[0.12]">
-                <ShieldCheck className="w-4 h-4 text-[#AAB5B9]" aria-hidden="true" />
-                <span>{t("Data Privacy Guaranteed","خصوصية بياناتك")}</span>
-              </div>
-            </div>
+        <div className="mb-7 sm:mb-12 flex flex-wrap items-center justify-center gap-3 sm:gap-5 rounded-2xl border border-slate-700 bg-slate-900/60 p-4 sm:p-6">
+          <div className="inline-flex items-center gap-2 text-sm font-bold text-[#D4DBDE]">
+            <Cpu className="h-5 w-5 text-[#AAB5B9]" aria-hidden="true" />
+            <span>{t("Thermal Imaging & Motherboard Tracing","تصوير حراري وفحص مسارات المذربورد")}</span>
+          </div>
+          <div className="inline-flex items-center gap-2 text-sm font-bold text-[#D4DBDE]">
+            <ShieldCheck className="h-5 w-5 text-[#AAB5B9]" aria-hidden="true" />
+            <span>{t("Data Privacy Guaranteed","خصوصية بياناتك")}</span>
           </div>
         </div>
 
