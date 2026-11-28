@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { load } from 'cheerio';
-const specs = [{"slug":"laptop-cleaning-thermal-paste-kuwait","id":"srv-laptop-thermal-service","photo":"/images/gallery/laptop-fan-and-heatsink-deep-cleaning-kuwait.webp"},{"slug":"laptop-fan-replacement-kuwait","id":"srv-laptop-fan","photo":"/images/gallery/lenovo-laptop-replacement-cooling-fan-part-number-label-kuwait.webp"},{"slug":"macbook-charging-port-repair-kuwait","id":"srv-macbook-charging-port","photo":"/images/gallery/macbook-pro-thunderbolt-usb-c-port-replacement-board-repair.webp"},{"slug":"bios-repair-kuwait","id":"srv-bios-repair","photo":"/images/gallery/asus-prime-z590-p-bios-ez-mode-core-i7-10700k.webp"},{"slug":"pc-power-supply-replacement-kuwait","id":"srv-desktop-psu","photo":"/images/gallery/hp-desktop-pc-opened-motherboard-psu-ssd-and-hard-drive-kuwait.webp"},{"slug":"macbook-liquid-damage-repair-kuwait","id":"srv-macbook-liquid","photo":"/images/gallery/macbook-pro-16-m1-logic-board-motherboard-repair.webp"},{"slug":"windows-installation-kuwait","id":"srv-windows-installation","photo":"/images/gallery/hp-laptop-windows-installation-getting-ready-screen-kuwait.webp"},{"slug":"macbook-keyboard-trackpad-replacement-kuwait","id":"srv-macbook-keyboard-trackpad","photo":"/images/gallery/macbook-air-arabic-keyboard-display-test-kuwait.webp"},{"slug":"gaming-pc-cleaning-kuwait","id":"srv-gaming-pc-cleaning","photo":"/images/gallery/acer-predator-gaming-pc-cooler-master-liquid-cooler-and-z37h4-aa-motherboard-kuwait.webp"}];
+const specs = [{"slug":"laptop-charger-replacement-kuwait","id":"srv-laptop-charger","photo":"/images/gallery/macbook-box-magsafe-charger-uk-plug-accessories-kuwait.webp"},{"slug":"laptop-cleaning-thermal-paste-kuwait","id":"srv-laptop-thermal-service","photo":"/images/gallery/laptop-fan-and-heatsink-deep-cleaning-kuwait.webp"},{"slug":"laptop-fan-replacement-kuwait","id":"srv-laptop-fan","photo":"/images/gallery/lenovo-laptop-replacement-cooling-fan-part-number-label-kuwait.webp"},{"slug":"macbook-charging-port-repair-kuwait","id":"srv-macbook-charging-port","photo":"/images/gallery/macbook-pro-thunderbolt-usb-c-port-replacement-board-repair.webp"},{"slug":"bios-repair-kuwait","id":"srv-bios-repair","photo":"/images/gallery/asus-prime-z590-p-bios-ez-mode-core-i7-10700k.webp"},{"slug":"pc-power-supply-replacement-kuwait","id":"srv-desktop-psu","photo":"/images/gallery/hp-desktop-pc-opened-motherboard-psu-ssd-and-hard-drive-kuwait.webp"},{"slug":"macbook-liquid-damage-repair-kuwait","id":"srv-macbook-liquid","photo":"/images/gallery/macbook-pro-16-m1-logic-board-motherboard-repair.webp"},{"slug":"windows-installation-kuwait","id":"srv-windows-installation","photo":"/images/gallery/hp-laptop-windows-installation-getting-ready-screen-kuwait.webp"},{"slug":"macbook-keyboard-trackpad-replacement-kuwait","id":"srv-macbook-keyboard-trackpad","photo":"/images/gallery/macbook-air-arabic-keyboard-display-test-kuwait.webp"},{"slug":"gaming-pc-cleaning-kuwait","id":"srv-gaming-pc-cleaning","photo":"/images/gallery/acer-predator-gaming-pc-cooler-master-liquid-cooler-and-z37h4-aa-motherboard-kuwait.webp"}];
 const root = process.cwd();
 const read = (url) => {
   const rel = url.slice(1);
@@ -41,7 +41,7 @@ for (const spec of specs) {
     assert.ok(alts.toArray().some(e=>$(e).attr('hreflang')==='ar-KW'&&$(e).attr('href')==='https://www.computerrepairkuwait.com'+ar),url+' Arabic hreflang');
     assert.ok(alts.toArray().some(e=>$(e).attr('hreflang')==='en-KW'&&$(e).attr('href')==='https://www.computerrepairkuwait.com'+en),url+' English hreflang');
     assert.ok(main.find('details[data-kcroc-faq-item]').length >= 3,url+' questions');
-    if (['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait'].includes(spec.slug)) {
+    if (['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait'].includes(spec.slug)) {
       const photos=main.find('[data-kcroc-service-photo]').toArray().map(el=>$(el).attr('src'));
       assert.equal(photos.length,3,url+' three contextual photos');
       assert.equal(new Set(photos).size,3,url+' unique photos');
@@ -160,20 +160,20 @@ for(const [route,kind,target] of contextualRoutes){
   assert.ok(link.text().trim().length>10,route+' descriptive thermal anchor');
 }
 
-console.log('Repair expansion: nine bilingual service pairs, twelve thermal FAQs/schema entries, six additive modules, SEO, photos and inbound navigation verified.');
+console.log('Repair expansion: ten bilingual service pairs, twelve thermal FAQs/schema entries, six additive modules, SEO, photos and inbound navigation verified.');
 
-for (const [slug, parents] of Object.entries({"windows-installation-kuwait":["/laptop-repair-kuwait","/desktop-pc-repair-kuwait","/windows-wont-boot-kuwait","/ssd-ram-upgrade-kuwait"],"macbook-keyboard-trackpad-replacement-kuwait":["/macbook-repair-kuwait","/macbook-battery-replacement-kuwait","/macbook-liquid-damage-repair-kuwait","/laptop-keyboard-replacement-kuwait"],"gaming-pc-cleaning-kuwait":["/gaming-pc-repair-kuwait","/desktop-pc-repair-kuwait","/pc-power-supply-replacement-kuwait","/gaming-laptop-cleaning-kuwait"]})) {
+for (const [slug, parents] of Object.entries({"laptop-charger-replacement-kuwait":["/laptop-repair-kuwait","/macbook-repair-kuwait","/laptop-charging-port-repair-kuwait","/macbook-charging-port-repair-kuwait","/battery-replacement-kuwait","/motherboard-repair-kuwait"],"windows-installation-kuwait":["/laptop-repair-kuwait","/desktop-pc-repair-kuwait","/windows-wont-boot-kuwait","/ssd-ram-upgrade-kuwait"],"macbook-keyboard-trackpad-replacement-kuwait":["/macbook-repair-kuwait","/macbook-battery-replacement-kuwait","/macbook-liquid-damage-repair-kuwait","/laptop-keyboard-replacement-kuwait"],"gaming-pc-cleaning-kuwait":["/gaming-pc-repair-kuwait","/desktop-pc-repair-kuwait","/pc-power-supply-replacement-kuwait","/gaming-laptop-cleaning-kuwait"]})) {
   for (const parent of parents) for (const prefix of ['', '/ar']) {
     const $=read(prefix+parent);
     assert.equal($('main [data-expansion-inbound] a[href="'+prefix+'/'+slug+'"]').length,1,prefix+parent+' contextual inbound '+slug);
   }
 }
-console.log('Expansion 2.0 Phase 1B: six premium pages, three unique photos per page, FAQ/Service parity and contextual inbound links.');
+console.log('Expansion 2.0 Phase 1B: eight premium pages, three unique photos per page, FAQ/Service parity and contextual inbound links.');
 
 // Phase 1C: discovery links exist in static markup without expanding the homepage grid.
 for (const [home,prefix] of [['/',''],['/ar','/ar']]) {
   const $=read(home);
-  for(const slug of ["windows-installation-kuwait","macbook-keyboard-trackpad-replacement-kuwait","gaming-pc-cleaning-kuwait"]) {
+  for(const slug of ["laptop-charger-replacement-kuwait","windows-installation-kuwait","macbook-keyboard-trackpad-replacement-kuwait","gaming-pc-cleaning-kuwait"]) {
     assert.equal($('main [data-expansion-home-discovery] a[href="'+prefix+'/'+slug+'"]').length,1,home+' direct discovery '+slug);
     const national=read(prefix+'/computer-repair-kuwait');
     assert.equal(national('main [data-expansion-inbound] a[href="'+prefix+'/'+slug+'"]').length,1,prefix+' national hub discovery '+slug);
@@ -182,7 +182,7 @@ for (const [home,prefix] of [['/',''],['/ar','/ar']]) {
     const wa=page('main [data-service-action="whatsapp"]').attr('href');
     assert.ok(wa,slug+' quote link');
     const msg=new URL(wa).searchParams.get('text')||'';
-    const prompts={"windows-installation-kuwait":["Windows version / startup error: ____. Backup status (do not send files or recovery keys): ____. Repair without formatting or clean installation requested: ____.","إصدار ويندوز / رسالة خطأ الإقلاع: ____. حالة النسخة الاحتياطية (لا ترسل ملفات أو مفاتيح استعادة): ____. تبي إصلاح بدون فورمات أو تثبيت نظيف: ____."],"macbook-keyboard-trackpad-replacement-kuwait":["MacBook A-number / year if known: ____. Keyboard layout (Arabic/English): ____. Affected keys or trackpad symptom: ____. Liquid exposure or lifted trackpad: ____.","رقم A / سنة الماك بوك إذا تعرفها: ____. لغة الكيبورد (عربي/إنجليزي): ____. الأزرار المتضررة أو عطل التراك باد: ____. انسكاب سائل أو ارتفاع التراك باد: ____."],"gaming-pc-cleaning-kuwait":["CPU model / cooler type (air or AIO): ____. Temperature or fan/pump symptoms: ____. Recent shutdowns, leaks or burning smell: ____.","نوع المعالج والمبرد (هوائي أو AIO): ____. أعراض الحرارة أو المراوح والمضخة: ____. انطفاء أو تسريب أو ريحة حرق: ____."]};
+    const prompts={"laptop-charger-replacement-kuwait":["Adapter label (voltage/wattage) and connector type: ____. Laptop charging symptoms: ____. Can you bring the existing adapter with the device? ____.","بيانات الشاحن (الفولت والواط) ونوع المدخل: ____. أعراض الشحن: ____. تقدر تجهز الشاحن الموجود مع الجهاز؟ ____."],"windows-installation-kuwait":["Windows version / startup error: ____. Backup status (do not send files or recovery keys): ____. Repair without formatting or clean installation requested: ____.","إصدار ويندوز / رسالة خطأ الإقلاع: ____. حالة النسخة الاحتياطية (لا ترسل ملفات أو مفاتيح استعادة): ____. تبي إصلاح بدون فورمات أو تثبيت نظيف: ____."],"macbook-keyboard-trackpad-replacement-kuwait":["MacBook A-number / year if known: ____. Keyboard layout (Arabic/English): ____. Affected keys or trackpad symptom: ____. Liquid exposure or lifted trackpad: ____.","رقم A / سنة الماك بوك إذا تعرفها: ____. لغة الكيبورد (عربي/إنجليزي): ____. الأزرار المتضررة أو عطل التراك باد: ____. انسكاب سائل أو ارتفاع التراك باد: ____."],"gaming-pc-cleaning-kuwait":["CPU model / cooler type (air or AIO): ____. Temperature or fan/pump symptoms: ____. Recent shutdowns, leaks or burning smell: ____.","نوع المعالج والمبرد (هوائي أو AIO): ____. أعراض الحرارة أو المراوح والمضخة: ____. انطفاء أو تسريب أو ريحة حرق: ____."]};
     assert.ok(msg.includes(prompts[slug][prefix?1:0]),slug+' service-specific intake');
   }
 }

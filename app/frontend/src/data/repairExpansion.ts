@@ -840,13 +840,128 @@ export const REPAIR_EXPANSION = [
     ]
   }
 }
+,
+{
+  "slug": "laptop-charger-replacement-kuwait",
+  "id": "srv-laptop-charger",
+  "title": "Laptop & MacBook Charger Testing & Replacement Kuwait",
+  "arabicTitle": "فحص وتبديل شاحن اللابتوب وماك بوك بالكويت",
+  "primary": "laptop charger replacement Kuwait",
+  "photo": "/images/gallery/macbook-box-magsafe-charger-uk-plug-accessories-kuwait.webp",
+  "pricingPhoto": "/images/lenovo-laptop-usb-c-charger-adapter.webp",
+  "parent": "/laptop-charging-port-repair-kuwait",
+  "related": [
+    "srv-charging-port",
+    "srv-battery",
+    "srv-motherboard",
+    "srv-macbook-charging-port"
+  ],
+  "scope": "External laptop and MacBook power-adapter diagnosis and compatible charger or cable replacement, subject to sourcing and approval. No opening or repair of sealed mains adapters.",
+  "symptoms": [
+    "Laptop works on battery but will not charge",
+    "USB-C charging is intermittent or reports insufficient power",
+    "MagSafe light or charging behaviour is abnormal",
+    "Adapter or cable is damaged, unusually hot or not recognized"
+  ],
+  "checks": [
+    "Inspect the adapter label, cable, plug and device specification; isolate unsafe equipment before electrical testing.",
+    "Check conventional DC output and manufacturer identification where applicable, or supported USB-C PD profiles and cable rating; match MagSafe generation and required power.",
+    "Compare with a known-good compatible adapter when available and distinguish adapter or cable faults from battery, port and motherboard faults.",
+    "Confirm safe model-matched replacement availability and total quotation; retest charging under suitable load after approval."
+  ],
+  "faqs": [
+    [
+      "How much does laptop charger replacement cost in Kuwait?",
+      "Initial diagnosis is free. The replacement quote depends on model, connector, required power and availability; no fixed price or stock guarantee."
+    ],
+    [
+      "Can you test a charger without replacing it?",
+      "Yes. We assess the adapter, cable and charging behaviour to determine whether replacement is appropriate."
+    ],
+    [
+      "Do you test USB-C Power Delivery chargers?",
+      "Yes, for compatible laptops and MacBooks. We check supported power profiles and cable rating rather than assuming every USB-C charger works."
+    ],
+    [
+      "Can you replace a MacBook MagSafe charger?",
+      "We check the model, MagSafe generation and power requirement; compatible replacement is subject to sourcing and quotation."
+    ],
+    [
+      "Can I use a higher wattage charger?",
+      "Only when voltage, connector, polarity or negotiated power profiles, manufacturer requirements and cable ratings are compatible. Wattage alone does not establish compatibility."
+    ],
+    [
+      "What if a known-good charger still does not charge my laptop?",
+      "The port, battery or board-level charging circuit may need separate diagnosis and quotation."
+    ],
+    [
+      "Do you repair damaged sealed power adapters?",
+      "No. We do not open sealed mains adapters. Stop using equipment with exposed wires, burning smell or excessive heat."
+    ],
+    [
+      "Can you collect my laptop and charger?",
+      "Free pickup and delivery is available for eligible repair bookings across Kuwait; testing takes place at our Hawalli lab."
+    ]
+  ],
+  "ar": {
+    "intro": "اللابتوب ما يشحن أو الشاحن يقطع؟ نفحص الشاحن والكيبل ومدخل الشحن ونحدد إذا تحتاج شاحن متوافق أو تصليح بالجهاز قبل عرض السعر.",
+    "scope": "فحص شواحن اللابتوب وماك بوك وتبديل الشاحن أو الكيبل المتوافق حسب التوفر والموافقة على السعر. ما نفتح ولا نصلح محولات الكهرباء المغلقة.",
+    "symptoms": [
+      "اللابتوب يشتغل على البطارية بس ما يشحن",
+      "شحن USB-C يقطع أو يعطي تنبيه إن الطاقة مو كافية",
+      "لمبة MagSafe أو سلوك الشحن مو طبيعي",
+      "الشاحن أو الكيبل متضرر أو يسخن بشكل غير طبيعي"
+    ],
+    "checks": [
+      "نفحص بيانات الشاحن والكيبل والفيشة ومواصفات الجهاز ونعزل أي قطعة غير آمنة قبل اختبار الكهرباء.",
+      "نفحص خرج DC وتعريف الشاحن حسب الموديل أو بروفايلات USB-C PD وتصنيف الكيبل، ونطابق جيل MagSafe والطاقة المطلوبة.",
+      "نجرب شاحن متوافق سليم إذا توفر ونفرق بين عطل الشاحن والكيبل والبطارية ومدخل الشحن والمذربورد.",
+      "نتأكد من توفر البديل المتوافق ونوضح السعر الإجمالي؛ عقب الموافقة نختبر الشحن بحمل مناسب."
+    ],
+    "faqs": [
+      [
+        "بكم تبديل شاحن اللابتوب بالكويت؟",
+        "الفحص الأولي مجاني. سعر البديل يعتمد على الموديل والمدخل والطاقة والتوفر، وما نضمن سعر ثابت أو مخزون."
+      ],
+      [
+        "تفحصون الشاحن بدون تبديل؟",
+        "إي، نفحص الشاحن والكيبل وسلوك الشحن ونحدد إذا يحتاج تبديل."
+      ],
+      [
+        "تفحصون شواحن USB-C PD؟",
+        "إي للأجهزة المتوافقة. نفحص بروفايلات الطاقة وتصنيف الكيبل، مو كل شاحن USB-C يناسب كل جهاز."
+      ],
+      [
+        "تبدلون شاحن MagSafe للماك بوك؟",
+        "نتأكد من الموديل وجيل MagSafe والطاقة المطلوبة، والبديل حسب التوفر وعرض السعر."
+      ],
+      [
+        "أقدر أستخدم شاحن واط أعلى؟",
+        "لازم يكون الفولت والمدخل والقطبية أو بروفايلات الطاقة ومتطلبات الشركة والكيبل متوافقة؛ الواط بروحه مو كافي."
+      ],
+      [
+        "إذا الشاحن السليم ما شحن الجهاز؟",
+        "ممكن العطل من مدخل الشحن أو البطارية أو دائرة الشحن بالمذربورد ويحتاج فحص وعرض منفصل."
+      ],
+      [
+        "تصلحون الشاحن المغلق المتضرر؟",
+        "لا، ما نفتح محولات الكهرباء المغلقة. وقف استخدام الشاحن إذا فيه سلك مكشوف أو ريحة حرق أو حرارة غير طبيعية."
+      ],
+      [
+        "تستلمون اللابتوب مع الشاحن؟",
+        "إي، استلام وتوصيل مجاني للحجوزات المؤهلة بكل الكويت، والفحص بمختبر حولي."
+      ]
+    ]
+  }
+}
 ] as const;
 
 
 const ROOT = 'https://www.computerrepairkuwait.com';
 const stamp = '2026-11-23T00:00:00+03:00';
-export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning"]);
+export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning", "srv-laptop-charger"]);
 const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
+  "laptop-charger-replacement-kuwait": ["Laptop Charger Replacement Kuwait | MacBook & USB-C | KCROC","Laptop not charging? Test DC, USB-C PD and MagSafe adapters in Hawalli. Model-matched replacement quoted after diagnosis. Free eligible pickup.","فحص وتبديل شاحن لابتوب وماك بوك بالكويت | KCROC","شاحن اللابتوب أو ماك بوك ما يشحن؟ نفحص DC وUSB-C PD وMagSafe ونحدد البديل المتوافق والسعر حسب الموديل. استلام مجاني للحجوزات المؤهلة."],
   "windows-installation-kuwait": [
     "Windows Installation & Formatting Kuwait | 10–15 KWD | KCROC",
     "Windows won't boot or need a clean install? Official Windows media, drivers and boot repair in Hawalli. Guide 10–15 KWD. Free Kuwait-wide pickup.",
