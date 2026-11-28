@@ -11,6 +11,7 @@ import { CookieConsentBanner } from '../CookieConsentBanner';
 import { StickyMobileCTA } from '../../../components/home/StickyMobileCTA';
 import { NAV_GRAPH } from '../../../data/navGraph.generated';
 import { isEnglishTechnicalGuideRoute } from '../../../constants/routes';
+import { ExpansionContextLinks } from '../../../pages/PremiumServiceExpansion';
 
 // 🚀 CWV: AnimatedBackground is a pure SVG/CSS effect now (no particle
 // engine — an earlier tsParticles-based version was already replaced), but
@@ -156,6 +157,7 @@ export const RootLayout: React.FC = () => {
             {/* 🚀 Protects the entire routing tree from white-screen crashes */}
             <ErrorBoundary>
               <Outlet />
+              <ExpansionContextLinks pathname={pathname} ar={isArabicRoute} />
             </ErrorBoundary>
           </main>
 

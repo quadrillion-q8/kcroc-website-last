@@ -41,6 +41,27 @@ for (const spec of specs) {
     assert.ok(alts.toArray().some(e=>$(e).attr('hreflang')==='ar-KW'&&$(e).attr('href')==='https://www.computerrepairkuwait.com'+ar),url+' Arabic hreflang');
     assert.ok(alts.toArray().some(e=>$(e).attr('hreflang')==='en-KW'&&$(e).attr('href')==='https://www.computerrepairkuwait.com'+en),url+' English hreflang');
     assert.ok(main.find('details[data-kcroc-faq-item]').length >= 3,url+' questions');
+    if (['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait'].includes(spec.slug)) {
+      const photos=main.find('[data-kcroc-service-photo]').toArray().map(el=>$(el).attr('src'));
+      assert.equal(photos.length,3,url+' three contextual photos');
+      assert.equal(new Set(photos).size,3,url+' unique photos');
+      for(const src of photos) assert.ok(existsSync(path.join(root,'dist',src.slice(1))),url+' image exists '+src);
+      assert.equal(main.find('[data-expansion-premium="decision"] article').length,3,url+' three diagnostic scenarios');
+      assert.equal(main.find('[data-expansion-premium="handover"] article').length,4,url+' four commercial scope and handover modules');
+      assert.equal(main.find('[data-expansion-premium="handover"] nav a').length,3,url+' contextual links');
+      assert.equal(main.find('details[data-kcroc-faq-item]').length,8,url+' eight FAQs');
+      const schema=$('script[type="application/ld+json"]').toArray().flatMap(node=>{try{return JSON.parse($(node).html()||'{}')['@graph']||[]}catch{return []}});
+      const services=schema.filter(node=>node['@type']==='Service');
+      assert.equal(services.length,1,url+' one localized Service');
+      assert.equal(services[0].name,main.find('h1').text().trim(),url+' Service name');
+      assert.equal(services[0].inLanguage,lang==='ar'?'ar-KW':'en-KW',url+' Service language');
+      const faqs=schema.find(node=>node['@type']==='FAQPage')?.mainEntity;
+      assert.equal(faqs?.length,8,url+' eight schema questions');
+      main.find('details[data-kcroc-faq-item]').each((i,el)=>{
+        assert.equal(faqs[i].name,$(el).find('.kcroc-repair-faq-question').text().trim(),url+' question parity');
+        assert.equal(faqs[i].acceptedAnswer.text,$(el).find('.kcroc-repair-faq-answer p').text().trim(),url+' answer parity');
+      });
+    }
     if(spec.slug==='laptop-cleaning-thermal-paste-kuwait') {
       assert.equal(main.find('[data-thermal-guide-price="true"]').length,1,url+' price fact');
       assert.equal(main.find('a[data-thermal-book-cta="true"]').attr('href'),lang==='ar'?'/ar/book':'/book',url+' booking CTA destination');
@@ -140,3 +161,11 @@ for(const [route,kind,target] of contextualRoutes){
 }
 
 console.log('Repair expansion: nine bilingual service pairs, twelve thermal FAQs/schema entries, six additive modules, SEO, photos and inbound navigation verified.');
+
+for (const [slug, parents] of Object.entries({"windows-installation-kuwait":["/laptop-repair-kuwait","/desktop-pc-repair-kuwait","/windows-wont-boot-kuwait","/ssd-ram-upgrade-kuwait"],"macbook-keyboard-trackpad-replacement-kuwait":["/macbook-repair-kuwait","/macbook-battery-replacement-kuwait","/macbook-liquid-damage-repair-kuwait","/laptop-keyboard-replacement-kuwait"],"gaming-pc-cleaning-kuwait":["/gaming-pc-repair-kuwait","/desktop-pc-repair-kuwait","/pc-power-supply-replacement-kuwait","/gaming-laptop-cleaning-kuwait"]})) {
+  for (const parent of parents) for (const prefix of ['', '/ar']) {
+    const $=read(prefix+parent);
+    assert.equal($('main [data-expansion-inbound] a[href="'+prefix+'/'+slug+'"]').length,1,prefix+parent+' contextual inbound '+slug);
+  }
+}
+console.log('Expansion 2.0 Phase 1B: six premium pages, three unique photos per page, FAQ/Service parity and contextual inbound links.');
