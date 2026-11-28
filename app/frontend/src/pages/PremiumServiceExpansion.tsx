@@ -229,7 +229,7 @@ const CONTENT: Record<string, Spec> = {
     ]
   }
 };
-export const isPremiumExpansion = (slug: string) => Object.hasOwn(CONTENT, slug);
+export const isPremiumExpansion = (slug: string) => Object.prototype.hasOwnProperty.call(CONTENT, slug);
 export function PremiumServiceDecision({ slug, ar }: { slug: string; ar: boolean }) {
   const spec = CONTENT[slug];
   if (!spec) return null;
@@ -268,7 +268,8 @@ const LABELS: Record<string,Pair> = {
   'gaming-pc-cleaning-kuwait':['Gaming PC cleaning and thermal service','تنظيف وتبريد بي سي قيمنق']
 };
 export function ExpansionContextLinks({ pathname, ar }: { pathname: string; ar: boolean }) {
-  const clean = pathname.replace(/^\\/ar(?=\\/)/,'').replace(/\\/$/,'');
+  const normalized = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const clean = normalized.startsWith('/ar/') ? normalized.slice(3) : normalized;
   const links = Object.entries(CONTENT).filter(([,spec]) => spec.inbound.includes(clean));
   if (!links.length) return null;
   return <section className="kcroc-expansion-inbound" data-expansion-inbound="true" aria-labelledby="expansion-inbound-title" dir={ar ? 'rtl' : 'ltr'}>
