@@ -34,6 +34,35 @@ for(const id of ids){
  assert.equal(b('link[rel="canonical"]').attr('href'),'https://www.computerrepairkuwait.com'+e,e);
  assert.equal(directory('[data-brand-card="brand-'+id+'"]').attr('href'),route,route+' directory destination');
 }
+// Signature Brand 4.11: all manufacturer detail pages use the shared shell.
+for (const id of ids) {
+ const routes=['/'+id+'-laptop-repair-kuwait','/ar/brands/'+id+'-laptop-repair-kuwait'];
+ for (const route of routes) {
+  const $=read(route), root=$('[data-brand-id="brand-'+id+'"][data-signature-brand="4"]');
+  assert.equal(root.length,1,route+' signature shell');
+  assert.equal(root.find('[data-brand-content][data-kcroc-surface="light"]').length,1,route+' light surface');
+  const images=root.find('img[src]').map((_,el)=>$(el).attr('src')).get();
+  assert.equal(new Set(images).size,images.length,route+' unique image sources');
+  for(const grid of root.find('[data-brand-grid],[data-brand-triage-grid],[data-brand-photo-grid],[data-brand-location-grid]').toArray()){
+   const el=$(grid), count=Number(el.attr('data-brand-grid')??el.attr('data-brand-triage-grid')??el.attr('data-brand-photo-grid')??el.attr('data-brand-location-grid'));
+   assert.equal(el.children().length,count,route+' adaptive grid item count');
+  }
+  for(const table of root.find('table[data-kcroc-readable-table]').toArray()){
+   const region=$(table).closest('[data-brand-table-scroll]');
+   assert.equal(region.attr('role'),'region',route+' accessible table region');
+   assert.equal(region.attr('tabindex'),'0',route+' keyboard scroll');
+   assert.ok(region.attr('aria-labelledby'),route+' named table region');
+  }
+  if(!route.startsWith('/ar/')){
+   assert.equal(root.find('section[aria-labelledby="lenovo-kuwait"],section[aria-labelledby="brand-service-areas"]').length,1,route+' one service coverage section');
+   assert.ok(root.find('a[href="/near-me"]').length,route+' nearby repair link');
+   assert.ok(root.find('a[href="/laptop-repair-kuwait"]').length,route+' laptop repair link');
+   const resources=root.find('[data-brand-resources]');
+   assert.equal(resources.children().length,resources.attr('data-brand-resources')==='solo'?1:2,route+' resource column count');
+  }
+ }
+}
+console.log('Signature Brand 4.11: 12 detail routes validated for layout markup, images, table semantics and geographic links.');
 console.log('Brand bilingual parity: six manufacturer counterparts and shared directory; localized repair relationships, symptoms, models, FAQ, photos and conversion links verified.');
 
 

@@ -538,19 +538,19 @@
 
 
 /* Signature Brand Experience 4.0 — explicit readable tables and adaptive content.
-   The continuous editorial canvas is piloted on HP (EN + ar-KW). */
-[data-kcroc-rollout="brand"][data-brand-id="brand-hp"] {
+   The continuous editorial canvas is shared by all six brand hubs (EN + ar-KW). */
+[data-kcroc-rollout="brand"][data-signature-brand="4"] {
   background: var(--kcroc-rollout-paper) !important;
 }
-[data-kcroc-rollout="brand"][data-brand-id="brand-hp"] > section {
+[data-kcroc-rollout="brand"][data-signature-brand="4"] > section {
   background: #101b20 !important;
   color: #f8fafc;
 }
-[data-kcroc-rollout="brand"][data-brand-id="brand-hp"] > [data-brand-content] {
+[data-kcroc-rollout="brand"][data-signature-brand="4"] > [data-brand-content] {
   padding-block: clamp(2rem, 4vw, 3.5rem);
   color: var(--kcroc-ui-text-light);
 }
-[data-kcroc-rollout="brand"][data-brand-id="brand-hp"] [data-brand-content] > section {
+[data-kcroc-rollout="brand"][data-signature-brand="4"] [data-brand-content] > section {
   margin-block-end: clamp(1.75rem, 4vw, 3.5rem);
   padding: clamp(1rem, 3vw, 2rem) 0;
   border: 0;
@@ -559,17 +559,17 @@
   box-shadow: none;
   min-width: 0;
 }
-[data-kcroc-rollout="brand"][data-brand-id="brand-hp"] [data-brand-content] > section + section {
+[data-kcroc-rollout="brand"][data-signature-brand="4"] [data-brand-content] > section + section {
   border-block-start: 1px solid var(--kcroc-rollout-line);
 }
-[data-kcroc-rollout="brand"][data-brand-id="brand-hp"] [data-brand-content] > section[data-premium-conversion] {
+[data-kcroc-rollout="brand"][data-signature-brand="4"] [data-brand-content] > section[data-premium-conversion] {
   border: 1px solid var(--kcroc-rollout-line);
   border-radius: 1.25rem;
   padding: clamp(1.5rem, 4vw, 3rem);
   background: var(--kcroc-rollout-white) !important;
   margin-block-end: 0;
 }
-[data-kcroc-rollout="brand"][data-brand-id="brand-hp"] [data-brand-content] > section :is(h2,h3,h4,strong) {
+[data-kcroc-rollout="brand"][data-signature-brand="4"] [data-brand-content] > section :is(h2,h3,h4,strong) {
   color: var(--kcroc-ui-text-light) !important;
 }
 [data-kcroc-rollout="brand"] [data-brand-content] :is([data-premium-model-chip],[data-brand-model]) {
@@ -681,4 +681,103 @@
 [data-kcroc-rollout="brand"][data-brand-locale="ar"] [data-brand-content] :is(h2,h3,h4) {
   letter-spacing: normal;
   line-height: 1.55;
+}
+
+/* Brand 4.11: content-count-aware rows and shared contrast containment. */
+[data-signature-brand="4"] [data-brand-content] > section:not([data-premium-conversion]) {
+  scroll-margin-top: 6rem;
+}
+[data-signature-brand="4"] [data-brand-content] > section + section,
+[data-signature-brand="4"] [data-brand-content] > aside + section {
+  border-block-start: 1px solid var(--kcroc-rollout-line);
+}
+[data-signature-brand="4"] [data-brand-content] > section :is(h2,h3,h4) {
+  text-wrap: balance;
+}
+[data-signature-brand="4"] [data-brand-content] > section :is(article,div,a)[class*="rounded-"][class*="border"]:not([data-kcroc-surface="dark"]):not([data-kcroc-surface="dark"] *) {
+  min-width: 0;
+}
+[data-signature-brand="4"] [data-brand-content] :is(a,button):not([data-premium-action]):focus-visible {
+  outline-offset: 2px;
+}
+[data-signature-brand="4"] [data-brand-content] [data-brand-grid] {
+  grid-template-columns: minmax(0,1fr);
+}
+[data-signature-brand="4"] [data-brand-content] [data-brand-grid] > * {
+  min-width: 0;
+}
+[data-signature-brand="4"] [data-brand-triage-grid] > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-signature-brand="4"] [data-brand-triage-grid="1"] {
+  grid-template-columns: minmax(0,1fr);
+}
+[data-signature-brand="4"] > section:first-of-type nav {
+  color: #cbd5e1;
+}
+[data-signature-brand="4"] > section:first-of-type figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  object-fit: cover;
+}
+[data-signature-brand="4"] [data-brand-content] [data-brand-location-grid] > a {
+  overflow-wrap: anywhere;
+}
+[data-signature-brand="4"] [data-brand-content] [data-brand-photo-grid] figure {
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  [data-signature-brand="4"] [data-brand-triage-grid]:not([data-brand-triage-grid="1"]) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  [data-signature-brand="4"] [data-brand-triage-grid]:not([data-brand-triage-grid="1"]) > :last-child:nth-child(odd),
+  [data-signature-brand="4"] [data-brand-content] [data-brand-photo-grid]:not([data-brand-photo-grid="1"]) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 768px) {
+  [data-signature-brand="4"] [data-brand-content] [data-brand-grid]:not([data-brand-grid="1"]) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  [data-signature-brand="4"] [data-brand-content] [data-brand-grid="3"] {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  [data-signature-brand="4"] [data-brand-content] [data-brand-grid]:not([data-brand-grid="1"]):not([data-brand-grid="3"]) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1100px) {
+  [data-signature-brand="4"] [data-brand-content] :is([data-brand-grid="3"],[data-brand-grid="6"],[data-brand-grid="9"],[data-brand-grid="12"]) {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  [data-signature-brand="4"] [data-brand-content] [data-brand-grid="4"] {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+  [data-signature-brand="4"] [data-brand-content] :is([data-brand-grid="5"],[data-brand-grid="7"]) {
+    grid-template-columns: repeat(6,minmax(0,1fr));
+  }
+  [data-signature-brand="4"] [data-brand-content] :is([data-brand-grid="5"],[data-brand-grid="7"]) > * {
+    grid-column: span 3;
+  }
+  [data-signature-brand="4"] [data-brand-content] :is([data-brand-grid="5"],[data-brand-grid="7"]) > :nth-child(-n+3) {
+    grid-column: span 2;
+  }
+  [data-signature-brand="4"] [data-brand-content] :is([data-brand-grid="6"],[data-brand-grid="9"],[data-brand-grid="12"]) > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  [data-signature-brand="4"] [data-brand-content] :is([data-brand-grid="5"],[data-brand-grid="7"]) > :last-child:nth-child(odd) {
+    grid-column: span 3;
+  }
+  [data-signature-brand="4"] [data-brand-triage-grid="3"] {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  [data-signature-brand="4"] [data-brand-triage-grid="4"] {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+  [data-signature-brand="4"] [data-brand-triage-grid="3"] > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
 }
