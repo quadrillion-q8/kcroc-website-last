@@ -121,6 +121,18 @@ export default function ServicesGrid() {
           </div>
         )}
 
+        <section data-expansion-home-discovery="true" aria-labelledby="expansion-home-discovery-title" className="mt-6 rounded-2xl border border-[#decbb8] bg-white p-4 sm:p-5">
+          <h3 id="expansion-home-discovery-title" className="text-lg font-extrabold text-[#172022]">{t('Specialist services for common repair needs','خدمات متخصصة لأعطال شائعة')}</h3>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {[{"slug":"windows-installation-kuwait","en":"Windows installation & laptop formatting","ar":"فورمات كمبيوتر وتنزيل ويندوز","desc":"10–15 KWD guide · official installation and boot repair","descAr":"10–15 د.ك سعر إرشادي · تثبيت رسمي وإصلاح الإقلاع"},{"slug":"macbook-keyboard-trackpad-replacement-kuwait","en":"MacBook keyboard & trackpad replacement","ar":"تبديل كيبورد وتراك باد ماك بوك","desc":"Air & Pro · quote matched to model and layout","descAr":"Air وPro · السعر حسب الموديل ولغة الكيبورد"},{"slug":"gaming-pc-cleaning-kuwait","en":"Gaming PC deep cleaning & cooling","ar":"تنظيف وتبريد بي سي قيمنق","desc":"20–30 KWD guide · complete desktop systems","descAr":"20–30 د.ك سعر إرشادي · أجهزة مكتبية كاملة"}].map(service => (
+              <Link key={service.slug} to={path('/'+service.slug)} className="flex min-h-12 flex-col gap-2 rounded-xl border border-[#e3dace] bg-[#fffaf3] p-4 text-[#172022] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f4f2c]">
+                <strong className="text-sm underline decoration-[#8f4f2c] underline-offset-4">{t(service.en,service.ar)}</strong>
+                <span className="text-xs leading-5 text-[#40535c]">{t(service.desc,service.descAr)}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {everydayThermalService && <div data-thermal-inbound="homepage" className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#d8c3ac] bg-[#fffaf3] p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0"><p className="text-xs font-extrabold uppercase tracking-wide text-[#7b4528]">{t('Everyday laptop cooling', 'تبريد لابتوبات الاستخدام اليومي')}</p><h3 className="mt-1 text-lg font-black text-[#20343e]">{t('Laptop cleaning & thermal paste service', 'تنظيف اللابتوب والمعجون الحراري')}</h3><p className="mt-1 text-sm leading-6 text-[#40535c]">{t('Standard Windows laptops: free initial check, 15–20 KWD guide and pickup across Kuwait. Gaming devices have a separate specialist service.', 'لابتوبات Windows العادية: فحص أولي مجاني، وسعر إرشادي 15–20 د.ك، واستلام مجاني بالكويت. القيمنق له خدمة ثانية.')}</p></div>
           <Link to={path('/' + everydayThermalService.slug)} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl border border-[#7f4b30] bg-[#233840] px-5 py-3 text-sm font-bold text-white hover:bg-[#345261] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7f4b30]">{t('See standard laptop cleaning','شوف خدمة تنظيف اللابتوب')}</Link>

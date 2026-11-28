@@ -169,3 +169,21 @@ for (const [slug, parents] of Object.entries({"windows-installation-kuwait":["/l
   }
 }
 console.log('Expansion 2.0 Phase 1B: six premium pages, three unique photos per page, FAQ/Service parity and contextual inbound links.');
+
+// Phase 1C: discovery links exist in static markup without expanding the homepage grid.
+for (const [home,prefix] of [['/',''],['/ar','/ar']]) {
+  const $=read(home);
+  for(const slug of ["windows-installation-kuwait","macbook-keyboard-trackpad-replacement-kuwait","gaming-pc-cleaning-kuwait"]) {
+    assert.equal($('main [data-expansion-home-discovery] a[href="'+prefix+'/'+slug+'"]').length,1,home+' direct discovery '+slug);
+    const national=read(prefix+'/computer-repair-kuwait');
+    assert.equal(national('main [data-expansion-inbound] a[href="'+prefix+'/'+slug+'"]').length,1,prefix+' national hub discovery '+slug);
+    const page=read(prefix+'/'+slug);
+    assert.equal(page('main [data-expansion-intent-boundary]').length,1,slug+' explicit intent boundary');
+    const wa=page('main [data-service-action="whatsapp"]').attr('href');
+    assert.ok(wa,slug+' quote link');
+    const msg=new URL(wa).searchParams.get('text')||'';
+    const prompts={"windows-installation-kuwait":["Windows version / startup error: ____. Backup status (do not send files or recovery keys): ____. Repair without formatting or clean installation requested: ____.","إصدار ويندوز / رسالة خطأ الإقلاع: ____. حالة النسخة الاحتياطية (لا ترسل ملفات أو مفاتيح استعادة): ____. تبي إصلاح بدون فورمات أو تثبيت نظيف: ____."],"macbook-keyboard-trackpad-replacement-kuwait":["MacBook A-number / year if known: ____. Keyboard layout (Arabic/English): ____. Affected keys or trackpad symptom: ____. Liquid exposure or lifted trackpad: ____.","رقم A / سنة الماك بوك إذا تعرفها: ____. لغة الكيبورد (عربي/إنجليزي): ____. الأزرار المتضررة أو عطل التراك باد: ____. انسكاب سائل أو ارتفاع التراك باد: ____."],"gaming-pc-cleaning-kuwait":["CPU model / cooler type (air or AIO): ____. Temperature or fan/pump symptoms: ____. Recent shutdowns, leaks or burning smell: ____.","نوع المعالج والمبرد (هوائي أو AIO): ____. أعراض الحرارة أو المراوح والمضخة: ____. انطفاء أو تسريب أو ريحة حرق: ____."]};
+    assert.ok(msg.includes(prompts[slug][prefix?1:0]),slug+' service-specific intake');
+  }
+}
+console.log('Expansion Phase 1C: static bilingual homepage and national hub discovery, service-intent boundaries and tailored WhatsApp intake verified.');

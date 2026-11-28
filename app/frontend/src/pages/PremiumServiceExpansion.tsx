@@ -258,10 +258,12 @@ export function PremiumServiceHandover({ slug, ar }: { slug: string; ar: boolean
       <div className="kcroc-repair-handover-grid">
         {[[t('Included in the agreed service','ضمن الخدمة المتفق عليها'),pick(spec.included)],[t('Separately quoted','بعرض سعر منفصل'),pick(spec.separate)],[t('Prepare for collection','جهز الجهاز للاستلام'),pick(spec.prepare)],[t('Checks before return','الاختبارات قبل التسليم'),pick(spec.handover)]].map(([title,copy]) => <article key={title}><h3>{title}</h3><p>{copy}</p></article>)}
       </div>
+      {INTENT_COPY[slug] && <aside data-expansion-intent-boundary="true" className="kcroc-repair-scope"><div><h3>{pick(INTENT_COPY[slug].heading)}</h3><p>{pick(INTENT_COPY[slug].description)}</p></div></aside>}
       <nav className="kcroc-repair-context-links" aria-label={t('Related diagnostic options','خيارات الفحص المرتبطة')}>{spec.links.map(([href,en,arabic]) => <Link key={href} to={localizedSitePath(href, ar ? 'ar' : 'en')}>{t(en,arabic)}</Link>)}</nav>
     </div>
   </section>;
 }
+const INTENT_COPY: Record<string, {heading:Pair; description:Pair}> = {"windows-installation-kuwait":{"heading":["Choose the right Windows repair service","اختار خدمة ويندوز المناسبة"],"description":["This service is for Windows installation, formatting and operating-system repair. For a PC that cannot reach BIOS or has no power, start with hardware fault diagnosis. If you only need a faster or larger drive, use the SSD upgrade service.","هالخدمة لتنزيل ويندوز والفورمات وإصلاح النظام. إذا الجهاز ما يوصل للـBIOS أو ما فيه باور، ابدأ بفحص الهاردوير. وإذا تبي تخزين أسرع أو أكبر، شوف خدمة ترقية SSD."]},"macbook-keyboard-trackpad-replacement-kuwait":{"heading":["MacBook input repair, not general laptop keyboard replacement","تصليح إدخال ماك بوك مو تبديل كيبورد لابتوب عادي"],"description":["Choose this page for MacBook Air and Pro keyboard, trackpad, flex and top-case faults. Standard Windows laptop keyboards have their own replacement service; swollen MacBook batteries and liquid exposure require separate diagnosis.","هالصفحة لأعطال كيبورد وتراك باد وفلاتة وتوب كيس ماك بوك Air وPro. كيبورد لابتوبات ويندوز له خدمة منفصلة؛ انتفاخ بطارية الماك أو السوائل يحتاج فحص منفصل."]},"gaming-pc-cleaning-kuwait":{"heading":["Desktop gaming cooling, not laptop cleaning","تبريد بي سي مكتبي مو تنظيف لابتوب"],"description":["Choose this service for an existing complete desktop tower with restricted airflow, dust or CPU cooling concerns. Gaming laptops use a separate thermal service. No-power or display faults need full-system diagnosis, not a cleaning promise.","اختار هالخدمة للبي سي المكتبي الكامل إذا فيه غبار أو ضعف هواء أو مشكلة تبريد المعالج. لابتوب القيمنق له خدمة تبريد منفصلة. أعطال عدم التشغيل أو الصورة تحتاج فحص كامل مو وعد إن التنظيف يحلها."]}};
 const LABELS: Record<string,Pair> = {
   'windows-installation-kuwait':['Windows installation, formatting and OS repair','فورمات كمبيوتر وتنزيل ويندوز'],
   'macbook-keyboard-trackpad-replacement-kuwait':['MacBook keyboard and trackpad replacement','تبديل كيبورد وتراك باد ماك بوك'],
@@ -270,7 +272,7 @@ const LABELS: Record<string,Pair> = {
 export function ExpansionContextLinks({ pathname, ar }: { pathname: string; ar: boolean }) {
   const normalized = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
   const clean = normalized.startsWith('/ar/') ? normalized.slice(3) : normalized;
-  const links = Object.entries(CONTENT).filter(([,spec]) => spec.inbound.includes(clean));
+  const links = Object.entries(CONTENT).filter(([,spec]) => spec.inbound.includes(clean) || clean === '/computer-repair-kuwait');
   if (!links.length) return null;
   return <section className="kcroc-expansion-inbound" data-expansion-inbound="true" aria-labelledby="expansion-inbound-title" dir={ar ? 'rtl' : 'ltr'}>
     <h2 id="expansion-inbound-title">{ar ? 'خدمات متخصصة مرتبطة بجهازك' : 'Related specialist repair services'}</h2>
