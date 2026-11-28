@@ -152,6 +152,12 @@ export default function HawalliLocationPage() {
       .filter((service): service is (typeof services)[number] => Boolean(service)),
   }));
 
+  const coreServiceIds = new Set(["srv-motherboard","srv-desktop-pc","srv-macbook","srv-gaming","srv-gaming-laptop","srv-laptop"]);
+  const displayServiceGroups = [
+    {id:"core",title:"Core workshop repair services",description:"Start with the main repair path for your device.",services:serviceGroups.flatMap(group=>group.services).filter(service=>coreServiceIds.has(service.id))},
+    ...serviceGroups.map(group=>({...group,services:group.services.filter(service=>!coreServiceIds.has(service.id))})).filter(group=>group.services.length>0),
+  ];
+
   const phone = business.telephone; // read from KCROC_GRAPH, e.g. Kuwait mobile in international format
   const phoneDisplay = phone.startsWith('965') ? `+965 ${phone.slice(3)}` : `+${phone}`;
   const WA_LINK = `https://wa.me/${phone}?text=${encodeURIComponent(
@@ -399,7 +405,7 @@ export default function HawalliLocationPage() {
         </div>
       </section>
 
-      <nav data-hawalli-jump-nav="true" aria-label="Workshop page sections"><a href="#hawalli-visit">Visit the lab</a><a href="#hawalli-services">Repair services</a><a href="#hawalli-pricing-cta">Prices</a><a href="#hawalli-reviews">Reviews</a><a href="#hawalli-faq">FAQs</a></nav>
+      <nav data-hawalli-jump-nav="true" aria-label="Workshop page sections"><a href="#hawalli-visit">Visit the lab</a><a href="#hawalli-services">Repair services</a><a href="#hawalli-pricing-cta">Prices</a>{hawalliReviews.length > 0 && <a href="#hawalli-reviews">Reviews</a>}<a href="#hawalli-faq">FAQs</a></nav>
       <section id="hawalli-visit" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
@@ -513,7 +519,7 @@ export default function HawalliLocationPage() {
           </h2>
           <p data-thermal-inbound="location" className="mb-6 rounded-xl border border-cyan-500/30 bg-slate-900/60 p-4 text-sm leading-7 text-slate-200">For ordinary office and study laptops, our Hawalli lab offers a separate cooling service. <Link to="/laptop-cleaning-thermal-paste-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">Laptop dust cleaning &amp; thermal paste service</Link> — 15–20 KWD published guide; thermal paste only when inspection supports it.</p>
           <div className="space-y-9 sm:space-y-12">
-            {serviceGroups.map((group) => (
+            {displayServiceGroups.map((group) => (
               <section key={group.id} aria-labelledby={`hawalli-service-group-${group.id}`}>
                 <div className="mb-4 sm:mb-5">
                   <h3 id={`hawalli-service-group-${group.id}`} className="text-lg sm:text-xl font-black text-white tracking-tight">
@@ -530,7 +536,7 @@ export default function HawalliLocationPage() {
                       <Link
                         key={service.id}
                         data-hawalli-service={service.id}
-                        data-hawalli-core={["srv-motherboard","srv-desktop-pc","srv-macbook","srv-gaming","srv-gaming-laptop","srv-laptop"].includes(service.id) ? "true" : "false"}
+                        data-hawalli-core={coreServiceIds.has(service.id) ? "true" : "false"}
                         to={`/${service.slug}`}
                         className="group bg-slate-900/50 p-5 sm:p-6 rounded-2xl border border-slate-800 hover:border-cyan-500 transition-all flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                         aria-label={`Learn more about ${service.title}`}
@@ -771,7 +777,7 @@ export default function HawalliLocationPage() {
           <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white tracking-tight">
             Why KCROC
           </h2>
-          <div data-hawalli-grid="6" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div data-hawalli-grid={2 + Number(Boolean(componentRepairUsp)) + Number(Boolean(privacyUsp)) + Number(Boolean(logisticsUsp)) + Number(Boolean(noFixNoFee))} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {componentRepairUsp && (
               <div className="bg-slate-900/50 p-6 rounded-2xl border border-slate-800">
                 <Cpu className="w-5 h-5 text-cyan-400 mb-3" aria-hidden="true" />
@@ -876,7 +882,7 @@ export default function HawalliLocationPage() {
           <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white text-center tracking-tight">
             Frequently Asked Questions
           </h2>
-          <div className="space-y-2.5" data-hawalli-faq-list="true">
+          <div className="space-y-2.5" data-hawalli-faq-list="true" data-kcroc-faq-list="true">
             {localFaqs.map((faq) => (
               <details
                 key={faq.id}
