@@ -13,7 +13,18 @@ const englishDirectory=read('/services');
 const arabicDirectory=read('/ar/services');
 const cards=($)=>new Map($('main [data-service-id]').toArray().map(el=>[$(el).attr('data-service-id'),$(el).attr('href')]));
 const enCards=cards(englishDirectory), arCards=cards(arabicDirectory);
-assert.equal(enCards.size,22,'Expected 22 distinct repair service cards');
+const expectedCardCount = 25; // Includes the three Service Expansion 2.0 Phase 1 services.
+assert.equal(enCards.size,expectedCardCount,'Expected 25 distinct repair service cards');
+assert.equal(englishDirectory('main [data-service-id]').length,expectedCardCount,'No duplicate English service cards');
+assert.equal(arabicDirectory('main [data-service-id]').length,expectedCardCount,'No duplicate Arabic service cards');
+for (const [id, slug] of [
+  ['srv-windows-installation','windows-installation-kuwait'],
+  ['srv-macbook-keyboard-trackpad','macbook-keyboard-trackpad-replacement-kuwait'],
+  ['srv-gaming-pc-cleaning','gaming-pc-cleaning-kuwait']
+]) {
+  assert.equal(enCards.get(id),'/'+slug,id+' English service card');
+  assert.equal(arCards.get(id),'/ar/'+slug,id+' Arabic service card');
+}
 assert.deepEqual([...arCards.keys()].sort(),[...enCards.keys()].sort(),'Matching service inventory');
 const pairs=[...enCards].map(([id,en])=>{
   const ar=arCards.get(id);
@@ -23,7 +34,7 @@ const pairs=[...enCards].map(([id,en])=>{
 });
 assert.equal(mappings.get('/computer-repair-kuwait'),'/ar/computer-repair-kuwait');
 pairs.push(['/computer-repair-kuwait','/ar/computer-repair-kuwait']);
-assert.equal(new Set(pairs.map(([,ar])=>ar)).size,23,'Expected 23 distinct commercial repair pairs including the computer hub');
+assert.equal(new Set(pairs.map(([,ar])=>ar)).size,expectedCardCount+1,'Expected 26 distinct commercial repair pairs including the computer hub');
 for (const [en,ar] of pairs) {
   const e=read(en),a=read(ar);
   const main=a('main');
