@@ -958,3 +958,53 @@
   [data-flagship-workshop="5"] [data-hawalli-grid="5"] > :last-child { grid-column: span 3; }
   [data-flagship-workshop="5"] [data-hawalli-brands] { grid-template-columns: repeat(6,minmax(0,1fr)); }
 }
+
+
+[data-flagship-workshop="5"] > nav[data-hawalli-jump-nav] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  justify-content: center;
+  padding-block: .75rem;
+  background: #fffdf9 !important;
+  border-block-end: 1px solid #e3dace;
+}
+[data-flagship-workshop="5"] > nav[data-hawalli-jump-nav] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #713b21 !important;
+  font-weight: 700;
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+[data-flagship-workshop="5"] > nav[data-hawalli-jump-nav] a:focus-visible {
+  outline: 3px solid #8f4f2c;
+  outline-offset: 2px;
+}
+[data-flagship-workshop="5"] [data-hawalli-inline-cta] {
+  background: #e9dfd1 !important;
+}
+[data-flagship-workshop="5"] > [data-kcroc-editorial-panel] [data-hawalli-grid="1"] {
+  grid-template-columns: minmax(0,1fr);
+}
+[data-flagship-workshop="5"] > [data-kcroc-editorial-panel] [data-hawalli-core="false"] > div:first-child {
+  margin-block-end: .5rem;
+}
+[data-flagship-workshop="5"] [data-hawalli-map-panel] address { overflow-wrap: anywhere; }
+[data-flagship-workshop="5"] > [data-hawalli-language-links] {
+  background: #faf7f1;
+  color: #172022;
+}
+[data-flagship-workshop="5"] > [data-hawalli-language-links] a {
+  color: #713b21 !important;
+}
+@media (min-width:640px) {
+  [data-flagship-workshop="5"] [data-hawalli-grid="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  [data-flagship-workshop="5"] :is([data-hawalli-grid="3"],[data-hawalli-grid="9"]) > :last-child { grid-column: 1 / -1; }
+}
+@media (min-width:1024px) {
+  [data-flagship-workshop="5"] :is([data-hawalli-grid="3"],[data-hawalli-grid="9"]) > :last-child { grid-column: auto; }
+  [data-flagship-workshop="5"] [data-hawalli-grid="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
