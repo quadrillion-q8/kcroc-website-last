@@ -54,7 +54,7 @@ const AR_GUIDES = [
 const MANGAF_WORKSHOP_GALLERY = [
   { image: IMAGES.brand.shopInterior, alt: 'الجزء الداخلي من مختبر KCROC المركزي في حولي', caption: 'مختبر KCROC في حولي — هنا تتم أعمال الفحص والإصلاح للأجهزة المستلمة من المنقف.' },
   { image: IMAGES.brand.technicians, alt: 'فنيون يفحصون جهاز كمبيوتر داخل مختبر KCROC', caption: 'فحص الأجهزة وتحديد مسار الإصلاح قبل اعتماد أي عمل مدفوع.' },
-  { image: IMAGES.brand.leadTechnician, alt: 'فني مختبر يعمل على لوحة إلكترونية لإصلاحها على مستوى المكونات', caption: 'أعمال فحص وإصلاح اللوحات الإلكترونية على مستوى المكونات.' },
+  { image: IMAGES.laptopHardware.laptopMotherboardDiagnosticBenchRepair, alt: 'لوحة أم للابتوب على طاولة الفحص', caption: 'أعمال فحص وإصلاح اللوحات الإلكترونية على مستوى المكونات.' },
   { image: IMAGES.brand.inventory, alt: 'مكونات وقطع بديلة محفوظة داخل مختبر KCROC', caption: 'نتحقق من توافق القطعة مع موديل الجهاز قبل اعتمادها للتركيب.' }
 ];
 
@@ -82,7 +82,7 @@ const MANGAF_PROBLEM_LABELS: Record<string, string> = {
 const FAHAHEEL_WORKSHOP_GALLERY = [
   { image: IMAGES.brand.shopInterior, alt: 'الجزء الداخلي من مختبر KCROC المركزي في حولي', caption: 'مختبر KCROC في حولي — هنا يتم فحص وإصلاح الأجهزة المستلمة من الفحيحيل والمناطق القريبة.' },
   { image: IMAGES.brand.technicians, alt: 'فنيون يفحصون جهاز كمبيوتر داخل مختبر KCROC', caption: 'فحص الجهاز وتحديد سبب العطل قبل اعتماد أي إصلاح مدفوع.' },
-  { image: IMAGES.brand.leadTechnician, alt: 'فني مختبر يعمل على لوحة إلكترونية لإصلاحها على مستوى المكونات', caption: 'فحص اللوحات الإلكترونية والدوائر الدقيقة على طاولة العمل.' },
+  { image: IMAGES.laptopHardware.laptopMotherboardDiagnosticBenchRepair, alt: 'لوحة أم للابتوب على طاولة الفحص', caption: 'فحص اللوحات الإلكترونية والدوائر الدقيقة على طاولة العمل.' },
   { image: IMAGES.brand.inventory, alt: 'مكونات وقطع بديلة محفوظة داخل مختبر KCROC', caption: 'نتحقق من توافق أي قطعة بديلة مع رقم موديل الجهاز قبل اعتمادها.' }
 ];
 
@@ -111,7 +111,7 @@ const FAHAHEEL_PROBLEM_LABELS: Record<string, string> = {
 const AHMADI_WORKSHOP_GALLERY = [
   { image: IMAGES.brand.shopInterior, alt: 'الجزء الداخلي من مختبر KCROC المركزي في حولي حيث يتم فحص أجهزة عملاء الأحمدي', caption: 'مختبر KCROC في حولي — هنا تتم أعمال الفحص والإصلاح للأجهزة المستلمة من الأحمدي وجنوب الكويت.' },
   { image: IMAGES.brand.technicians, alt: 'فنيون يفحصون جهاز كمبيوتر داخل مختبر KCROC', caption: 'تسجيل الجهاز وفحص الأعراض قبل تحديد مسار الإصلاح والتكلفة.' },
-  { image: IMAGES.brand.leadTechnician, alt: 'فني مختبر يفحص لوحة إلكترونية على مستوى المكونات', caption: 'فحص اللوحات ودوائر الطاقة عندما تشير الأعراض إلى عطل على مستوى المكونات.' },
+  { image: IMAGES.laptopHardware.laptopMotherboardDiagnosticBenchRepair, alt: 'لوحة أم للابتوب على طاولة الفحص', caption: 'فحص اللوحات ودوائر الطاقة عندما تشير الأعراض إلى عطل على مستوى المكونات.' },
   { image: IMAGES.brand.inventory, alt: 'مكونات وقطع بديلة محفوظة داخل مختبر KCROC', caption: 'نتحقق من توافق أي قطعة مع رقم موديل الجهاز قبل اعتمادها.' }
 ];
 
@@ -2260,21 +2260,21 @@ const AR_LOCATION_PROOF: Record<string, { title: string; text: string; images: {
     { image: IMAGES.laptopHardware.laptopOpenRepairBench, alt: "لابتوب مفتوح على طاولة الفحص في مختبر KCROC", caption: "تشخيص أعطال اللابتوب وفحص اللوحة قبل تحديد القطعة المطلوبة." },
     { image: IMAGES.brand.shopInterior, alt: "داخل مختبر KCROC المركزي في حولي", caption: "مكان الفحص والإصلاح الفعلي في حولي." },
     { image: IMAGES.brand.technicians, alt: "فنيو KCROC أثناء فحص جهاز", caption: "تشخيص العطل قبل أي إصلاح مدفوع." },
-    { image: IMAGES.brand.leadTechnician, alt: "فني يعمل على جهاز في طاولة الإصلاح", caption: "فحص المكونات على طاولة المختبر." },
+    { image: IMAGES.laptopHardware.laptopMotherboardDiagnosticBenchRepair, alt: "لوحة أم للابتوب على طاولة الفحص", caption: "فحص المكونات على طاولة المختبر." },
     { image: IMAGES.brand.inventory, alt: "قطع غيار اللابتوب في مختبر KCROC", caption: "نتأكد من توافق القطعة وتوفرها قبل الطلب." }
   ], services: [{"label":"تصليح أضرار السوائل","path":"/ar/laptop-liquid-damage-repair-kuwait"},{"label":"تصليح المذربورد","path":"/ar/motherboard-repair-kuwait"},{"label":"تصليح ماك بوك","path":"/ar/macbook-repair-kuwait"}] },
   'computer-repair-jahra': { title: "الجهراء", text: "لتوفير مشوار الجهراء إلى حولي، أرسل المنطقة والقطعة وموقع الاستلام وموديل الجهاز. إذا اللابتوب يطفي أثناء اللعب، نفحص الحرارة والمراوح والمشتت تحت الحمل، ونفصل مشاكل التبريد عن أعطال دائرة الطاقة قبل تحديد الإصلاح.", images: [
     { image: IMAGES.motherboard.thermalArctic, alt: "وضع معجون Arctic MX-6 أثناء صيانة التبريد", caption: "فحص التبريد وخدمة المعجون الحراري حسب تشخيص الجهاز." },
     { image: IMAGES.brand.shopInterior, alt: "داخل مختبر KCROC المركزي في حولي", caption: "مكان الفحص والإصلاح الفعلي في حولي." },
     { image: IMAGES.brand.technicians, alt: "فنيو KCROC أثناء فحص جهاز", caption: "تشخيص العطل قبل أي إصلاح مدفوع." },
-    { image: IMAGES.brand.leadTechnician, alt: "فني يعمل على جهاز في طاولة الإصلاح", caption: "فحص المكونات على طاولة المختبر." },
+    { image: IMAGES.laptopHardware.laptopMotherboardDiagnosticBenchRepair, alt: "لوحة أم للابتوب على طاولة الفحص", caption: "فحص المكونات على طاولة المختبر." },
     { image: IMAGES.brand.inventory, alt: "قطع غيار اللابتوب في مختبر KCROC", caption: "نتأكد من توافق القطعة وتوفرها قبل الطلب." }
   ], services: [{"label":"تنظيف لابتوب الألعاب","path":"/ar/gaming-laptop-cleaning-kuwait"},{"label":"تصليح المذربورد","path":"/ar/motherboard-repair-kuwait"},{"label":"تصليح كمبيوتر ألعاب","path":"/ar/gaming-pc-repair-kuwait"}] },
   'computer-repair-kuwait-city': { title: "مدينة الكويت", text: "إذا الجهاز من مكتب أو برج في شرق أو القبلة أو المرقاب، نسق معانا نقطة التسليم المناسبة عند الاستقبال ووقت وجود الشخص المخوّل بالتسليم. نفحص شحن اللابتوب وشاشته واللوحة الأم حسب العطل، ونوضح السعر قبل العمل المدفوع؛ كل التصليح يتم بمختبر حولي.", images: [
     { image: IMAGES.brand.shopEntrance, alt: "مدخل مختبر KCROC في حولي", caption: "مكان الفحص والإصلاح في مختبر حولي." },
     { image: IMAGES.brand.shopInterior, alt: "داخل مختبر KCROC المركزي في حولي", caption: "مكان الفحص والإصلاح الفعلي في حولي." },
     { image: IMAGES.services.laptopRepair, alt: "لابتوب أثناء الفحص في المختبر", caption: "مثال على فحص جهاز قبل تحديد الإصلاح." },
-    { image: IMAGES.brand.leadTechnician, alt: "فني يعمل على جهاز في طاولة الإصلاح", caption: "فحص المكونات على طاولة المختبر." },
+    { image: IMAGES.laptopHardware.laptopMotherboardDiagnosticBenchRepair, alt: "لوحة أم للابتوب على طاولة الفحص", caption: "فحص المكونات على طاولة المختبر." },
     { image: IMAGES.brand.inventory, alt: "قطع غيار اللابتوب في مختبر KCROC", caption: "نتأكد من توافق القطعة وتوفرها قبل الطلب." }
   ], services: [{"label":"تصليح لابتوب","path":"/ar/laptop-repair-kuwait"},{"label":"تصليح مدخل الشحن","path":"/ar/laptop-charging-port-repair-kuwait"},{"label":"تصليح شاشة لابتوب","path":"/ar/laptop-screen-repair-kuwait"}] },
 };
