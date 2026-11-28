@@ -783,7 +783,7 @@ export default function ArabicHawalliLocationPage() {
         </div>
       </section>
 
-      <div className="border-t border-slate-800/70 px-4 py-7 sm:px-6">
+      <div data-hawalli-language-links="true" className="border-t border-slate-800/70 px-4 py-7 sm:px-6">
         <div className="container mx-auto flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between">
           <Link to="/location/hawalli" className="inline-flex min-h-11 items-center gap-2 font-bold text-cyan-300 hover:text-cyan-200">English: Hawalli workshop page <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
           <Link to="/ar/pricing" className="inline-flex min-h-11 items-center gap-2 text-slate-300 hover:text-white">الأسعار والخدمات <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
