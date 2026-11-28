@@ -294,7 +294,12 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
             "@id": `${fullCanonicalUrl}#service`,
             "name": service.title,
             "description": service.description,
-            ...(PHASE_TWO_SERVICE_IDS.has(service.id) ? { "url": fullCanonicalUrl, "inLanguage": "en-KW", "serviceType": service.title } : {}),
+            ...(PHASE_TWO_SERVICE_IDS.has(service.id) ? {
+              "url": fullCanonicalUrl, "inLanguage": "en-KW", "serviceType": service.title,
+              "availableChannel": { "@type": "ServiceChannel", "serviceUrl": `${business.websiteUrl}/book`,
+                "servicePhone": { "@type": "ContactPoint", "telephone": "+" + business.telephone },
+                "serviceLocation": { "@type": "Place", "name": "KCROC repair laboratory — Hawalli", "address": baseLocalBusiness.address } }
+            } : {}),
             ...(service.id === 'srv-laptop-thermal-service' ? {
               "serviceType": "Standard Windows laptop internal dust cleaning and condition-based thermal paste replacement",
               "inLanguage": "en-KW",
@@ -368,7 +373,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
               }
             } : {}),
             "provider": { "@id": `${business.websiteUrl}/#business` },
-            "areaServed": service.id === 'srv-gaming-laptop' || service.id === 'srv-macbook-screen' || service.id === 'srv-charging-port' || service.id === 'srv-liquid-damage' || service.id === 'srv-laptop-thermal-service'
+            "areaServed": PHASE_TWO_SERVICE_IDS.has(service.id) || service.id === 'srv-gaming-laptop' || service.id === 'srv-macbook-screen' || service.id === 'srv-charging-port' || service.id === 'srv-liquid-damage' || service.id === 'srv-laptop-thermal-service'
               ? [
                   { "@type": "Country", "name": "Kuwait" },
                   ...(primaryLocation?.serviceAreas ?? []).map(area => ({ "@type": "City", "name": area }))

@@ -1,0 +1,279 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { localizedSitePath } from '../utils/locale';
+import './RepairExpansionPage.css';
+
+type Pair = [string, string];
+type Spec = { image: string; caption: Pair; heading: Pair; lead: Pair; rows: [string,string,string,string][]; included: Pair; separate: Pair; prepare: Pair; handover: Pair; links: [string,string,string][]; inbound: string[] };
+const CONTENT: Record<string, Spec> = {
+  "windows-installation-kuwait": {
+    "image": "/images/dell-laptop-windows-operating-system-installation.webp",
+    "caption": [
+      "Dell laptop during Windows operating-system installation",
+      "لابتوب Dell أثناء تثبيت نظام ويندوز"
+    ],
+    "heading": [
+      "Repair Windows or start fresh?",
+      "نصلح ويندوز أو ننزله من جديد؟"
+    ],
+    "lead": [
+      "Formatting is not the first answer to every startup problem. We distinguish a damaged operating system from a failing drive or unsupported hardware before proposing the least destructive suitable option.",
+      "الفورمات مو أول حل لكل مشكلة إقلاع. نفرق بين تلف النظام وعطل التخزين أو عدم توافق الجهاز قبل ما نقترح الحل الأقل تأثير على الملفات."
+    ],
+    "rows": [
+      [
+        "Windows starts but is unstable",
+        "Check storage, updates and system integrity; repair where appropriate.",
+        "ويندوز يشتغل بس مو ثابت",
+        "نفحص التخزين والتحديثات وسلامة النظام ونصلحه إذا أمكن."
+      ],
+      [
+        "Boot loop or automatic repair",
+        "Assess boot configuration and recovery options before formatting.",
+        "يعلق على الإصلاح التلقائي",
+        "نفحص إعدادات الإقلاع وخيارات الإصلاح قبل الفورمات."
+      ],
+      [
+        "New SSD or approved clean install",
+        "Install the eligible Windows edition from official media after confirming the target drive and licence.",
+        "SSD جديد أو تثبيت نظيف بموافقتك",
+        "نثبت إصدار ويندوز المتوافق من وسائط رسمية عقب تحديد القرص والترخيص."
+      ]
+    ],
+    "included": [
+      "Boot and storage assessment, approved Windows setup, compatible drivers and essential updates, activation-status and function checks.",
+      "فحص الإقلاع والتخزين، تثبيت ويندوز بموافقتك، تعريفات وتحديثات أساسية وفحص حالة التفعيل والوظائف."
+    ],
+    "separate": [
+      "Licence fees, replacement SSD/RAM and unrelated hardware repairs are separately quoted. No file recovery or activation bypass.",
+      "تكلفة الترخيص وقطع SSD أو RAM وأعطال الهاردوير لها عرض منفصل. بدون استرجاع ملفات أو تجاوز التفعيل."
+    ],
+    "prepare": [
+      "Back up accessible files yourself; bring the recovery key if encryption is enabled. Tell us the device model, Windows edition and exact error before collection.",
+      "احتفظ بنسخة من ملفاتك المتاحة ومفتاح الاستعادة إذا التشفير شغال. أرسل الموديل وإصدار ويندوز ورسالة الخطأ قبل الاستلام."
+    ],
+    "handover": [
+      "Confirm startup, appropriate drivers, activation status and the agreed installation scope. We explain any remaining hardware or support limitations.",
+      "نتأكد من الإقلاع والتعريفات وحالة التفعيل ونطاق التثبيت المتفق عليه. نوضح أي حدود متبقية بالتوافق أو الهاردوير."
+    ],
+    "links": [
+      [
+        "/windows-wont-boot-kuwait",
+        "Windows won't boot diagnosis",
+        "فحص ويندوز ما يقلع"
+      ],
+      [
+        "/ssd-ram-upgrade-kuwait",
+        "SSD and RAM upgrade",
+        "ترقية SSD والرام"
+      ],
+      [
+        "/desktop-pc-repair-kuwait",
+        "Desktop PC hardware repair",
+        "تصليح الكمبيوتر المكتبي"
+      ]
+    ],
+    "inbound": [
+      "/laptop-repair-kuwait",
+      "/desktop-pc-repair-kuwait",
+      "/windows-wont-boot-kuwait",
+      "/ssd-ram-upgrade-kuwait"
+    ]
+  },
+  "macbook-keyboard-trackpad-replacement-kuwait": {
+    "image": "/images/gallery/macbook-pro-aluminium-unibody-arabic-keyboard-kuwait.webp",
+    "caption": [
+      "MacBook Pro aluminium unibody with Arabic keyboard layout",
+      "ماك بوك Pro بهيكل ألمنيوم وكيبورد عربي"
+    ],
+    "heading": [
+      "Find the correct input assembly before replacing it",
+      "نحدد قطعة الإدخال الصحيحة قبل التبديل"
+    ],
+    "lead": [
+      "MacBook Air and Pro generations use different keyboard mechanisms, trackpads and top-case assemblies. The A-number is a starting point; we verify the exact generation and part compatibility before quoting.",
+      "أجيال MacBook Air وPro تختلف في نوع الكيبورد والتراك باد والتوب كيس. رقم A بداية الفحص، ونتأكد من الجيل وتوافق القطعة قبل عرض السعر."
+    ],
+    "rows": [
+      [
+        "Sticky, repeated or dead keys",
+        "Check keyboard mechanism, connector and layout; quote the compatible assembly.",
+        "أزرار تعلق أو تكرر الحروف",
+        "نفحص نوع الكيبورد والتوصيلة واللغة ونحدد التجميعة المتوافقة."
+      ],
+      [
+        "Trackpad won't click or move",
+        "Check flex cable, settings and input path before replacement.",
+        "التراك باد ما يضغط أو يتحرك",
+        "نفحص الفلاتة والإعدادات ومسار الإدخال قبل التبديل."
+      ],
+      [
+        "Raised trackpad or distorted case",
+        "Stop charging and using the device; inspect battery safety first.",
+        "التراك باد مرتفع أو الهيكل متغير",
+        "وقف الشحن والاستخدام؛ نفحص سلامة البطارية أول."
+      ]
+    ],
+    "included": [
+      "Model and layout matching, input-path diagnosis, an itemized quote and post-repair typing, clicking and gesture checks.",
+      "مطابقة الموديل واللغة وفحص مسار الإدخال وعرض سعر واضح واختبار الكتابة والضغط والحركات عقب التصليح."
+    ],
+    "separate": [
+      "Battery, liquid damage, logic-board work and model-specific top-case assemblies are quoted according to findings and availability.",
+      "البطارية وأضرار السوائل واللوجك بورد والتوب كيس لها عرض حسب نتيجة الفحص وتوفر القطعة."
+    ],
+    "prepare": [
+      "Send the A-number and exact model, preferred keyboard language, affected keys or trackpad symptoms, and any liquid exposure. Do not press a lifted trackpad.",
+      "أرسل رقم A والموديل واللغة المطلوبة والأزرار المتأثرة أو أعراض التراك باد وإذا انكب عليه سائل. لا تضغط على تراك باد مرتفع."
+    ],
+    "handover": [
+      "Verify the repaired input functions and explain the installed assembly and warranty coverage before return.",
+      "نختبر وظائف الإدخال اللي تصلحت ونوضح القطعة المركبة ونطاق الضمان قبل التسليم."
+    ],
+    "links": [
+      [
+        "/macbook-battery-replacement-kuwait",
+        "MacBook battery and swelling diagnosis",
+        "فحص وتبديل بطارية ماك بوك"
+      ],
+      [
+        "/macbook-liquid-damage-repair-kuwait",
+        "MacBook liquid damage inspection",
+        "فحص أضرار السوائل للماك بوك"
+      ],
+      [
+        "/macbook-repair-kuwait",
+        "MacBook repair and logic-board diagnosis",
+        "تصليح ماك بوك وفحص اللوجك بورد"
+      ]
+    ],
+    "inbound": [
+      "/macbook-repair-kuwait",
+      "/macbook-battery-replacement-kuwait",
+      "/macbook-liquid-damage-repair-kuwait",
+      "/laptop-keyboard-replacement-kuwait"
+    ]
+  },
+  "gaming-pc-cleaning-kuwait": {
+    "image": "/images/asus-rog-gaming-pc-fan-radiator-build.webp",
+    "caption": [
+      "ASUS ROG gaming desktop with fans and radiator visible",
+      "بي سي قيمنق ASUS ROG مع المراوح والراديتر"
+    ],
+    "heading": [
+      "Cooling maintenance matched to your tower",
+      "صيانة تبريد حسب تجهيز البي سي"
+    ],
+    "lead": [
+      "Kuwait's dusty conditions can restrict intake and radiator airflow. We check the complete desktop under a suitable workload rather than assuming that every high temperature requires new thermal paste.",
+      "الغبار بالكويت ممكن يسد مداخل الهواء والراديتر. نفحص الكمبيوتر الكامل بحمل مناسب بدل ما نفترض إن كل حرارة عالية تحتاج معجون جديد."
+    ],
+    "rows": [
+      [
+        "Dust and restricted airflow",
+        "Clean accessible filters, fan blades and radiator fins; check fan direction and clearance.",
+        "غبار وضعف تدفق الهواء",
+        "ننظف الفلاتر والمراوح وزعانف الراديتر ونفحص اتجاه الهواء والمساحة."
+      ],
+      [
+        "High CPU temperature",
+        "Check cooler contact and mounting; refresh thermal paste only when indicated.",
+        "حرارة المعالج عالية",
+        "نفحص تركيب وتلامس المبرد ونبدل المعجون إذا احتاج."
+      ],
+      [
+        "Pump noise or cooling failure",
+        "Check pump and fan behaviour; quote compatible sealed AIO replacement if needed.",
+        "صوت مضخة أو خلل بالتبريد",
+        "نفحص المضخة والمراوح ونقدم عرض لتبديل AIO مغلق متوافق إذا احتاج."
+      ]
+    ],
+    "included": [
+      "Complete-system cooling inspection, accessible dust removal, CPU cooler assessment and comparable post-service testing when safe.",
+      "فحص تبريد الجهاز الكامل وتنظيف الغبار المتاح وتقييم مبرد المعالج واختبار بحمل مشابه إذا كان آمن."
+    ],
+    "separate": [
+      "New case fans, sealed AIO units and unrelated power or board faults require a separate quote. No standalone GPU repair or new PC assembly.",
+      "المراوح الجديدة ووحدة AIO والأعطال الكهربائية أو المذربورد لها عرض منفصل. بدون تصليح كرت شاشة منفصل أو تجميع جهاز جديد."
+    ],
+    "prepare": [
+      "Tell us the CPU, cooler type, case model if known, recent temperature or fan symptoms and collection area. Stop using a system showing leaks or burning smells.",
+      "أرسل نوع المعالج والمبرد وموديل الكيس إذا تعرفه وأعراض الحرارة أو المراوح والمنطقة. وقف الاستخدام إذا فيه تسريب أو ريحة حرق."
+    ],
+    "handover": [
+      "Compare temperatures, fan/pump behaviour and system stability under a comparable safe workload; results depend on the hardware and environment.",
+      "نقارن الحرارة وسلوك المراوح والمضخة وثبات الجهاز بحمل مشابه وآمن؛ النتيجة تعتمد على الهاردوير والجو."
+    ],
+    "links": [
+      [
+        "/gaming-pc-repair-kuwait",
+        "Complete gaming PC fault diagnosis",
+        "فحص أعطال بي سي قيمنق"
+      ],
+      [
+        "/pc-power-supply-replacement-kuwait",
+        "Power supply replacement",
+        "تبديل باور سبلاي الكمبيوتر"
+      ],
+      [
+        "/gaming-laptop-cleaning-kuwait",
+        "Gaming laptop thermal service",
+        "تنظيف وتبريد لابتوب قيمنق"
+      ]
+    ],
+    "inbound": [
+      "/gaming-pc-repair-kuwait",
+      "/desktop-pc-repair-kuwait",
+      "/pc-power-supply-replacement-kuwait",
+      "/gaming-laptop-cleaning-kuwait"
+    ]
+  }
+};
+export const isPremiumExpansion = (slug: string) => Object.prototype.hasOwnProperty.call(CONTENT, slug);
+export function PremiumServiceDecision({ slug, ar }: { slug: string; ar: boolean }) {
+  const spec = CONTENT[slug];
+  if (!spec) return null;
+  const t = (en: string, arabic: string) => ar ? arabic : en;
+  const pick = (pair: Pair) => pair[ar ? 1 : 0];
+  return <section className="kcroc-repair-premium" data-expansion-premium="decision" aria-labelledby="expansion-decision-title">
+    <div className="kcroc-repair-container">
+      <p className="kcroc-repair-eyebrow">{t('YOUR REPAIR OPTIONS','خيارات التصليح')}</p>
+      <h2 id="expansion-decision-title">{pick(spec.heading)}</h2>
+      <p className="kcroc-repair-premium-lead">{pick(spec.lead)}</p>
+      <div className="kcroc-repair-premium-grid">
+        <div className="kcroc-repair-decision-list">{spec.rows.map((row) => <article key={row[0]}><h3>{ar ? row[2] : row[0]}</h3><p>{ar ? row[3] : row[1]}</p></article>)}</div>
+        <figure className="kcroc-repair-premium-figure"><img src={spec.image} alt={pick(spec.caption)} loading="lazy" decoding="async" data-kcroc-service-photo="decision" /><figcaption>{pick(spec.caption)}</figcaption></figure>
+      </div>
+    </div>
+  </section>;
+}
+export function PremiumServiceHandover({ slug, ar }: { slug: string; ar: boolean }) {
+  const spec = CONTENT[slug]; if (!spec) return null;
+  const t = (en: string, arabic: string) => ar ? arabic : en;
+  const pick = (pair: Pair) => pair[ar ? 1 : 0];
+  return <section className="kcroc-repair-premium kcroc-repair-premium-handover" data-expansion-premium="handover" aria-labelledby="expansion-handover-title">
+    <div className="kcroc-repair-container">
+      <p className="kcroc-repair-eyebrow">{t('CLEAR SCOPE · NO SURPRISES','نطاق واضح · بدون مفاجآت')}</p>
+      <h2 id="expansion-handover-title">{t('Before you approve the repair','قبل ما توافق على التصليح')}</h2>
+      <div className="kcroc-repair-handover-grid">
+        {[[t('Included in the agreed service','ضمن الخدمة المتفق عليها'),pick(spec.included)],[t('Separately quoted','بعرض سعر منفصل'),pick(spec.separate)],[t('Prepare for collection','جهز الجهاز للاستلام'),pick(spec.prepare)],[t('Checks before return','الاختبارات قبل التسليم'),pick(spec.handover)]].map(([title,copy]) => <article key={title}><h3>{title}</h3><p>{copy}</p></article>)}
+      </div>
+      <nav className="kcroc-repair-context-links" aria-label={t('Related diagnostic options','خيارات الفحص المرتبطة')}>{spec.links.map(([href,en,arabic]) => <Link key={href} to={localizedSitePath(href, ar ? 'ar' : 'en')}>{t(en,arabic)}</Link>)}</nav>
+    </div>
+  </section>;
+}
+const LABELS: Record<string,Pair> = {
+  'windows-installation-kuwait':['Windows installation, formatting and OS repair','فورمات كمبيوتر وتنزيل ويندوز'],
+  'macbook-keyboard-trackpad-replacement-kuwait':['MacBook keyboard and trackpad replacement','تبديل كيبورد وتراك باد ماك بوك'],
+  'gaming-pc-cleaning-kuwait':['Gaming PC cleaning and thermal service','تنظيف وتبريد بي سي قيمنق']
+};
+export function ExpansionContextLinks({ pathname, ar }: { pathname: string; ar: boolean }) {
+  const normalized = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const clean = normalized.startsWith('/ar/') ? normalized.slice(3) : normalized;
+  const links = Object.entries(CONTENT).filter(([,spec]) => spec.inbound.includes(clean));
+  if (!links.length) return null;
+  return <section className="kcroc-expansion-inbound" data-expansion-inbound="true" aria-labelledby="expansion-inbound-title" dir={ar ? 'rtl' : 'ltr'}>
+    <h2 id="expansion-inbound-title">{ar ? 'خدمات متخصصة مرتبطة بجهازك' : 'Related specialist repair services'}</h2>
+    <div>{links.map(([slug]) => <Link key={slug} to={localizedSitePath('/'+slug, ar ? 'ar' : 'en')}>{LABELS[slug][ar ? 1 : 0]}</Link>)}</div>
+  </section>;
+}

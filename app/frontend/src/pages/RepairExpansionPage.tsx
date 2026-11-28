@@ -10,6 +10,7 @@ import { SEOEngine } from '../core/components/SEOEngine';
 import { localizedSitePath } from '../utils/locale';
 import ServiceConversionActions from '../components/content/ServiceConversionActions';
 import './RepairExpansionPage.css';
+import { isPremiumExpansion, PremiumServiceDecision, PremiumServiceHandover } from './PremiumServiceExpansion';
 import { ThermalClimate, ThermalComparison, ThermalServiceDetails } from './ThermalDeepDive';
 import { ThermalPrecisionCare, ThermalHandover, ThermalWhatsAppBrief } from './ThermalAdditions';
 
@@ -119,6 +120,7 @@ export default function RepairExpansionPage() {
         dir={ar ? 'rtl' : 'ltr'}
         data-service-layout="service"
         data-repair-expansion={slug}
+        data-expansion-premium-layout={isPremiumExpansion(slug) ? 'true' : undefined}
       >
         <section className="kcroc-repair-hero" aria-labelledby="kcroc-repair-title">
           <div className="kcroc-repair-container">
@@ -219,6 +221,7 @@ export default function RepairExpansionPage() {
         </section>
 
         {isEverydayThermal && <ThermalComparison ar={ar} />}
+        <PremiumServiceDecision slug={slug} ar={ar} />
 
         <section className="kcroc-repair-diagnosis" aria-labelledby="kcroc-repair-diagnosis-title">
           <div className="kcroc-repair-container">
@@ -265,6 +268,7 @@ export default function RepairExpansionPage() {
 
         {isEverydayThermal && <ThermalHandover ar={ar} />}
         {isEverydayThermal && <ThermalServiceDetails ar={ar} />}
+        <PremiumServiceHandover slug={slug} ar={ar} />
 
         <section className="kcroc-repair-faq" aria-labelledby="kcroc-repair-faq-title">
           <div className="kcroc-repair-container kcroc-repair-faq-inner">

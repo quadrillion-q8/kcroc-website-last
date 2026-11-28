@@ -846,6 +846,26 @@ export const REPAIR_EXPANSION = [
 const ROOT = 'https://www.computerrepairkuwait.com';
 const stamp = '2026-11-23T00:00:00+03:00';
 export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning"]);
+const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
+  "windows-installation-kuwait": [
+    "Windows Installation & Formatting Kuwait | 10–15 KWD | KCROC",
+    "Windows won't boot or need a clean install? Official Windows media, drivers and boot repair in Hawalli. Guide 10–15 KWD. Free Kuwait-wide pickup.",
+    "فورمات كمبيوتر وتنزيل ويندوز بالكويت | 10–15 د.ك | KCROC",
+    "تبي فورمات وتنزيل ويندوز أو إصلاح الإقلاع؟ تثبيت رسمي وتعريفات بترخيص قانوني. السعر الإرشادي 10–15 د.ك واستلام مجاني بالكويت."
+  ],
+  "macbook-keyboard-trackpad-replacement-kuwait": [
+    "MacBook Keyboard & Trackpad Replacement Kuwait | KCROC",
+    "MacBook keys repeating or trackpad not clicking? Model-specific keyboard, flex and trackpad diagnosis in Hawalli. Free pickup, quote before repair.",
+    "تبديل كيبورد وتراك باد ماك بوك بالكويت | KCROC",
+    "كيبورد ماك بوك يعلق أو التراك باد ما يضغط؟ نفحص الموديل والفلاتات والبطارية ونحدد القطعة والسعر. استلام مجاني بالكويت."
+  ],
+  "gaming-pc-cleaning-kuwait": [
+    "Gaming PC Cleaning Kuwait | Thermal Service 20–30 KWD | KCROC",
+    "Hot or noisy gaming tower? Internal dust cleaning, CPU cooler and airflow checks in Hawalli. Guide 20–30 KWD. Free pickup across Kuwait.",
+    "تنظيف وتبريد بي سي قيمنق بالكويت | 20–30 د.ك | KCROC",
+    "بي سي قيمنق يسخن؟ تنظيف الغبار وفحص التبريد والمعجون حسب الحالة. السعر الإرشادي 20–30 د.ك واستلام مجاني بالكويت."
+  ]
+};
 export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEntity> =
   Object.fromEntries(REPAIR_EXPANSION.flatMap((item) => {
     const enUrl = ROOT + '/' + item.slug;
@@ -866,9 +886,9 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
         { src: item.pricingPhoto, alt: item.title + ' - complementary internal component view', placement: 'coreFeatures' },
       ],
       coreFeatures: [...item.checks], faqs: enFaqs,
-      seo: { title: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? 'Laptop Cleaning & Thermal Paste Service Kuwait (15–20 KWD) | KCROC' : item.title + ' | KCROC', description: item.slug === 'laptop-cleaning-thermal-paste-kuwait'
+      seo: { title: PREMIUM_SNIPPETS[item.slug]?.[0] ?? (item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? 'Laptop Cleaning & Thermal Paste Service Kuwait (15–20 KWD) | KCROC' : item.title + ' | KCROC'), description: PREMIUM_SNIPPETS[item.slug]?.[1] ?? (item.slug === 'laptop-cleaning-thermal-paste-kuwait'
         ? 'Loud fan or hot everyday laptop in Kuwait? Free initial diagnosis, internal dust cleaning and condition-based thermal paste at our Hawalli lab. Guide 15–20 KWD. Free pickup.'
-        : item.scope + ' Diagnosis at our Hawalli lab. Kuwait-wide pickup, quote before work and 30-day warranty on covered completed repairs.',
+        : item.scope + ' Diagnosis at our Hawalli lab. Kuwait-wide pickup, quote before work and 30-day warranty on covered completed repairs.'),
         canonicalUrl: enUrl, locale: 'en_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.title + ' - KCROC technical service image',
         schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness'],
@@ -880,7 +900,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
       entityType: 'WebPage', isActive: true, title: item.arabicTitle,
       description: item.ar.intro + ' ' + item.ar.scope,
       relatedServiceIds: [item.id],
-      seo: { title: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? item.arabicTitle + ' | السعر 15–20 د.ك | KCROC' : item.arabicTitle + ' | KCROC', description: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? 'اللابتوب يسخن أو المروحة صوتها عالي؟ فحص أولي مجاني وتنظيف داخلي ومعجون حراري حسب الحالة بمختبر حولي. السعر الإرشادي 15–20 د.ك واستلام وتوصيل مجاني بالكويت.' : item.ar.intro + ' فحص في مختبر حولي واستلام وتوصيل بالكويت، وعرض سعر قبل التصليح.',
+      seo: { title: PREMIUM_SNIPPETS[item.slug]?.[2] ?? (item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? item.arabicTitle + ' | السعر 15–20 د.ك | KCROC' : item.arabicTitle + ' | KCROC'), description: PREMIUM_SNIPPETS[item.slug]?.[3] ?? (item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? 'اللابتوب يسخن أو المروحة صوتها عالي؟ فحص أولي مجاني وتنظيف داخلي ومعجون حراري حسب الحالة بمختبر حولي. السعر الإرشادي 15–20 د.ك واستلام وتوصيل مجاني بالكويت.' : item.ar.intro + ' فحص في مختبر حولي واستلام وتوصيل بالكويت، وعرض سعر قبل التصليح.'),
         canonicalUrl: arUrl, locale: 'ar_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.arabicTitle,
         schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['WebPage', 'BreadcrumbList', 'LocalBusiness'],
