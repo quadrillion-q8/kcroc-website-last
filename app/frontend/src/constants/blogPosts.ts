@@ -1675,43 +1675,98 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     "id": "news-windows-11-26h2-iso-released",
     "slug": "windows-11-26h2-iso-released",
-    "title": "Windows 11 26H2 Rollout Status, ISO Guide & Post-Update Fixes (November 2026)",
-    "excerpt": "Six weeks into the Windows 11 26H2 rollout, this November 14 guide covers the November 10 KB5132061 security update, official ISO choices, the 10-day rollback limit, and post-update checks for drivers, storage and hardware.",
-    "description": "Windows 11 26H2 November 2026 update: KB5132061 status, ISO installation steps, 10-day rollback limits, and practical checks for NVMe, RAM, drivers and cooling.",
+    "title": "Windows 11 26H2 ISO Download: November Rollout, Updates & Installation Guide",
+    "excerpt": "Windows 11 26H2 is available for eligible PCs, with automatic delivery expanding since November 18. Download the official x64 or Arm64 ISO, understand the November security and optional preview builds, and choose a safe installation path.",
+    "description": "Download Windows 11 26H2 ISO from Microsoft, check x64 and Arm64 options, November 2026 rollout and build status, and troubleshoot installation errors.",
     "content": [
-      "Six weeks after Microsoft's September 29 announcement of Windows 11, version 26H2, the November 10, 2026 security update is KB5132061. Its 26H2 OS build is 26300.9974, while feature-update availability remains controlled and subject to device compatibility and safeguard holds.",
-      "This KCROC technician guide explains the current servicing position, official ISO and Windows Update paths, rollback limits, and how to investigate storage, driver, firmware, thermal or hardware symptoms without assuming that the Windows update caused them."
+      "Windows 11 26H2 is available for eligible PCs, with automatic delivery expanding since November 18. Download the official x64 or Arm64 ISO, understand the November security and optional preview builds, and choose a safe installation path.",
+      "For a working eligible PC, Windows Update is usually the least disruptive option. Use official installation media for a clean install, recovery or a virtual machine when appropriate."
     ],
     "richContent": [
       {
         "type": "paragraph",
-        "text": "Six weeks after Microsoft announced Windows 11, version 26H2, the November servicing position is more useful than the launch-day headline. The November 10, 2026 security cumulative update is KB5132061; for 26H2 it updates the OS to build 26300.9974. Microsoft continues to use a controlled feature rollout, so an ISO download does not mean every compatible PC has been offered the feature update through Windows Update."
+        "text": "Microsoft widened automatic delivery of Windows 11 version 26H2 on November 18, 2026. Eligible unmanaged PCs on 24H2 and 25H2 are first in this next phase. For users downloading installation media, the essential distinction is between the annual feature upgrade, the monthly security release and an optional preview."
       },
       {
         "type": "callout",
         "variant": "info",
-        "title": "November 14, 2026 rollout and servicing status",
-        "text": "KB5132061 is the November 10 security update for Windows 11 26H2 (build 26300.9974) and 25H2 (build 26200.9974), all editions. Its 24H2 applicability is limited to Enterprise and Education. Windows 11 24H2 Home and Pro reached end of updates on October 13, 2026. For 26H2, Microsoft still requires an update released on or after September 22, 2026 (such as KB5124010) before KB5132061 can install."
+        "title": "At a glance — November 30, 2026",
+        "text": "Feature update: 26H2 (released September 29). Security baseline: KB5132061, build 26300.9974, November 10. Latest listed general-availability cumulative preview: KB5132057, build 26300.10075, November 19. The preview is optional; it is not a separate feature version or proof that the ISO contains that build."
       },
       {
         "type": "list",
         "items": [
-          "26H2 and 25H2: install the latest applicable cumulative update through Windows Update or your organization's management tools; KB5132061 is the November 10 security release.",
-          "24H2: do not assume every edition is still serviced. The November KB5132061 page lists Enterprise and Education only; Home and Pro have passed their October 13, 2026 end-of-updates date.",
-          "Feature upgrade: availability remains controlled. Wait for Windows Update to offer 26H2 to the device, and check Microsoft's release-health page before using installation media if a safeguard hold may apply."
+          "For a healthy eligible PC, check Settings > Windows Update first. Automatic delivery is expanding, but timing depends on settings and compatibility.",
+          "For a fresh installation, download the appropriate official ISO for x64 or Arm64 below. Back up the target drive first.",
+          "For a production PC, prioritize security updates; install an optional preview only when its documented changes justify the additional servicing step."
         ]
+      },
+      {
+        "type": "h2",
+        "text": "Official Windows 11 26H2 ISO Download",
+        "id": "iso-download"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use Microsoft's download page, confirm that the listed release is version 26H2, then select the correct product language and architecture. For Intel and AMD PCs choose the x64 image (64-bit); for compatible Snapdragon/Arm PCs use the separate Arm64 route. Microsoft generates download links after selection; do not rely on unofficial mirrors or stale direct links."
+      },
+      {
+        "type": "paragraph",
+        "text": "Official Microsoft download page: https://www.microsoft.com/en-us/software-download/windows11"
+      },
+      {
+        "type": "paragraph",
+        "text": "For Arm-based PCs, Microsoft provides a separate Windows 11 Arm64 download page: https://www.microsoft.com/en-us/software-download/windows11arm64"
+      },
+      {
+        "type": "h3",
+        "text": "x64 vs Arm64: Check Before You Download",
+        "id": "x64-vs-arm64"
+      },
+      {
+        "type": "paragraph",
+        "text": "Microsoft's Installation Assistant and Media Creation Tool pages currently specify x64 support for those tools. Arm-based PCs use different installation media, so do not assume that an x64 installer is the correct media for a Snapdragon or other Arm device. Check Settings > System > About or the manufacturer's specifications before creating installation media."
+      },
+      {
+        "type": "h3",
+        "text": "ISO, Installation Assistant or Windows Update?",
+        "id": "iso-vs-assistant-vs-update"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Windows Update is the preferred path on eligible supported 24H2/25H2 PCs. Check the release-health status and your device's update settings.",
+          "Installation Assistant is designed for the PC you are currently using and is supported on x64 systems that meet Microsoft's upgrade requirements.",
+          "The Media Creation Tool is designed to create bootable installation media or save an ISO, with Microsoft specifying x64 media creation from that tool.",
+          "The ISO is the most flexible media choice when you need a clean-install workflow, installation media for a different PC, a virtual machine, or a controlled offline installation process."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Verify the ISO Before Trusting It",
+        "id": "verify-iso"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use Microsoft's Verify your download workflow. Calculate the SHA-256 checksum for the actual downloaded file and compare it with the official value for that exact language and architecture. A matching hash helps establish file integrity; do not use third-party repacks."
+      },
+      {
+        "type": "code",
+        "language": "powershell",
+        "title": "Verify the ISO and check the current Windows image",
+        "code": "# 1. Calculate the SHA-256 hash of the downloaded Windows 11 26H2 ISO\n$iso = Join-Path $env:USERPROFILE \"Downloads\\Win11_26H2_English_x64.iso\"\nGet-FileHash -Path $iso -Algorithm SHA256\n\n# 2. In an elevated Terminal, repair the current Windows image before an in-place update\nDISM.exe /Online /Cleanup-Image /RestoreHealth\nsfc /scannow"
+      },
+      {
+        "type": "callout",
+        "variant": "warning",
+        "title": "Do not use random Windows ISOs",
+        "text": "A Windows ISO from an unofficial mirror can introduce uncertainty about integrity, source and modifications. Start from Microsoft's official download pages whenever possible, then verify the file before using it for a clean installation."
       },
       {
         "type": "callout",
         "variant": "expert",
-        "title": "KCROC technician view",
-        "text": "Treat Windows 11 26H2 as both a software update and a hardware stress test. A healthy laptop with enough storage, stable memory, working cooling and current drivers can take a very different path from a machine that already freezes, overheats, loses Wi-Fi, reports SSD errors or has firmware problems."
-      },
-      {
-        "type": "image",
-        "src": "/images/discover/dell-laptop-windows-update-repair-stack-1200x675.webp",
-        "alt": "Windows 11 installation and update preparation on a laptop",
-        "caption": "A Windows installation should start with backup, compatibility and hardware checks — not with repeated attempts to force the same installer."
+        "title": "Technician perspective",
+        "text": "Installation failures are not automatically Windows defects. Record the first error, protect files and recovery keys, and distinguish media, drivers and firmware from storage, memory or cooling problems before repeating Setup."
       },
       {
         "type": "h2",
@@ -1720,7 +1775,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Microsoft announced Windows 11, version 26H2 on September 29, 2026. As of November 14, the latest security cumulative update is KB5132061, released November 10. For 26H2, that update produces OS build 26300.9974. It includes improvements from earlier October servicing releases, including the October 28 preview update KB5127936. The feature update itself still follows Microsoft's controlled rollout and eligibility rules."
+        "text": "The November 18 rollout milestone means eligible devices have broad access, with automatic delivery gradually expanding for unmanaged 24H2 and 25H2 systems. Microsoft still documents compatibility safeguards and settings-dependent timing. See the current release-health status: https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2"
       },
       {
         "type": "paragraph",
@@ -1728,7 +1783,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Microsoft says some features introduced under temporary commercial control in version 25H2 will be enabled by default in 26H2. For organizations, Microsoft recommends targeted deployments first so applications, devices and business-critical workflows can be validated before a broader rollout. The November 10 KB5132061 update also continues Microsoft's staged delivery of newer Secure Boot certificates to eligible devices."
+        "text": "For managed PCs, validate critical applications and drivers with a targeted rollout before wider deployment. The November servicing releases also continue the transition to updated Secure Boot certificates."
       },
       {
         "type": "h2",
@@ -1737,16 +1792,16 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "The answer depends on the device, not just the version number. Microsoft is using a controlled feature rollout and may place safeguard holds on devices where a known compatibility issue could affect the update experience. That means two otherwise similar PCs may not receive the feature update at the same time."
+        "text": "On a supported, healthy PC, take the feature update through Windows Update when offered. If a safeguard or management policy blocks it, investigate the documented reason rather than using an ISO to force a work-critical upgrade."
       },
       {
         "type": "h3",
-        "text": "What Changed Between Launch Week and November 14, 2026?",
+        "text": "What Changed Between Launch and November 30?",
         "id": "november-install-decision"
       },
       {
         "type": "paragraph",
-        "text": "In early October, waiting was sensible for production devices that did not need an immediate rebuild. By mid-November, make the decision from the Windows edition, update status, compatibility and device condition—not from the age of the announcement."
+        "text": "Since the September launch, servicing has added the November 10 security release and November 19 optional preview. A preview is not required to be on 26H2. The preview includes a redesigned Search experience delivered in stages and improvements to the Run dialog. Feature availability can vary. Microsoft release notes: https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132057-windows-11-25h2-26h2-update"
       },
       {
         "type": "list",
@@ -1809,68 +1864,48 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "h2",
-        "text": "Official Windows 11 26H2 ISO Download",
-        "id": "iso-download"
+        "id": "november-known-issues",
+        "text": "November Known Issues: Confirmed vs Resolved"
       },
       {
         "type": "paragraph",
-        "text": "Microsoft's Windows 11 download page currently identifies the Windows 11 2026 Update as version 26H2 and provides three main installation/media options: Installation Assistant, Create Windows 11 Installation Media, and a Windows 11 ISO download. The ISO is useful for creating installation media, preparing a virtual machine, or performing a manual installation workflow."
+        "text": "Microsoft's release-health record distinguishes confirmed problems from resolved ones. Do not treat every slow PC or failed install as a documented 26H2 defect."
       },
       {
-        "type": "paragraph",
-        "text": "Official Microsoft download page: https://www.microsoft.com/en-us/software-download/windows11"
-      },
-      {
-        "type": "paragraph",
-        "text": "For Arm-based PCs, Microsoft provides a separate Windows 11 Arm64 download page: https://www.microsoft.com/en-us/software-download/windows11arm64"
-      },
-      {
-        "type": "h3",
-        "text": "x64 vs Arm64: Check Before You Download",
-        "id": "x64-vs-arm64"
-      },
-      {
-        "type": "paragraph",
-        "text": "Microsoft's Installation Assistant and Media Creation Tool pages currently specify x64 support for those tools. Arm-based PCs use different installation media, so do not assume that an x64 installer is the correct media for a Snapdragon or other Arm device. Check Settings > System > About or the manufacturer's specifications before creating installation media."
-      },
-      {
-        "type": "h3",
-        "text": "ISO, Installation Assistant or Windows Update?",
-        "id": "iso-vs-assistant-vs-update"
-      },
-      {
-        "type": "list",
-        "items": [
-          "Windows Update is the native path for eligible supported PCs already running Windows 11 24H2 or 25H2. Microsoft says availability is controlled and may be delayed by safeguard holds.",
-          "Installation Assistant is designed for the PC you are currently using and is supported on x64 systems that meet Microsoft's upgrade requirements.",
-          "The Media Creation Tool is designed to create bootable installation media or save an ISO, with Microsoft specifying x64 media creation from that tool.",
-          "The ISO is the most flexible media choice when you need a clean-install workflow, installation media for a different PC, a virtual machine, or a controlled offline installation process."
+        "type": "comparisonTable",
+        "title": "Microsoft release-health snapshot — November 30",
+        "featureLabel": "Issue",
+        "columns": [
+          "Status",
+          "Practical action"
+        ],
+        "rows": [
+          {
+            "feature": "USB Audio Class 1.0 Code 10 or no sound",
+            "values": [
+              "Resolved by KB5132061",
+              "Install current applicable security updates; troubleshoot separately if symptoms persist."
+            ]
+          },
+          {
+            "feature": "SQL Server linked-server connections remain open",
+            "values": [
+              "Confirmed; November 23 update",
+              "Relevant to affected SQL Server deployments, not typical home-PC audio or gaming symptoms. Consult Microsoft support."
+            ]
+          },
+          {
+            "feature": "Remote Desktop non-admin error 0xC000000D",
+            "values": [
+              "Resolved by October 28 update",
+              "Use current supported updates and confirm the precise host configuration."
+            ]
+          }
         ]
       },
       {
-        "type": "h3",
-        "text": "Verify the ISO Before Trusting It",
-        "id": "verify-iso"
-      },
-      {
         "type": "paragraph",
-        "text": "Microsoft's download page provides a Verify your download workflow using PowerShell's Get-FileHash command. The goal is to confirm the downloaded file matches Microsoft's published hash for the selected ISO rather than assuming that any Windows image found on the internet is genuine or intact."
-      },
-      {
-        "type": "paragraph",
-        "text": "A simple verification command is: Get-FileHash C:\\Users\\YourName\\Downloads\\Windows11.iso. Compare the resulting SHA256 hash with the corresponding value published by Microsoft for the ISO you selected."
-      },
-      {
-        "type": "code",
-        "language": "powershell",
-        "title": "Verify the ISO and check the current Windows image",
-        "code": "# 1. Calculate the SHA-256 hash of the downloaded Windows 11 26H2 ISO\n$iso = Join-Path $env:USERPROFILE \"Downloads\\Win11_26H2_English_x64.iso\"\nGet-FileHash -Path $iso -Algorithm SHA256\n\n# 2. In an elevated Terminal, repair the current Windows image before an in-place update\nDISM.exe /Online /Cleanup-Image /RestoreHealth\nsfc /scannow"
-      },
-      {
-        "type": "callout",
-        "variant": "warning",
-        "title": "Do not use random Windows ISOs",
-        "text": "A Windows ISO from an unofficial mirror can introduce uncertainty about integrity, source and modifications. Start from Microsoft's official download pages whenever possible, then verify the file before using it for a clean installation."
+        "text": "Live status and mitigations: https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2"
       },
       {
         "type": "h2",
@@ -2224,38 +2259,25 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "h2",
-        "text": "The First 25 Things to Do After Windows 11 26H2 Installs",
+        "text": "Post-Installation Checklist: 12 Essential Checks",
         "id": "after-install-25"
       },
       {
         "type": "list",
         "ordered": true,
         "items": [
-          "Check Windows Update and install available updates.",
-          "Restart once updates settle instead of stacking multiple changes together.",
-          "Confirm the installed Windows edition and version.",
-          "Check Device Manager for unknown devices or warning symbols.",
-          "Install chipset drivers from the PC manufacturer when required.",
-          "Install the correct GPU driver for your hardware and workload.",
-          "Confirm Wi-Fi, Ethernet, Bluetooth and audio function normally.",
-          "Test the laptop touchpad, keyboard and hotkeys.",
-          "Test the webcam and microphone if they are important to your workflow.",
-          "Check storage capacity and free space on the system drive.",
-          "Review Windows Security and confirm protection is active.",
-          "Save the BitLocker or device-encryption recovery information.",
-          "Create a restore point or confirm the device's recovery options are available.",
-          "Review startup applications and disable only items you understand.",
-          "Confirm sleep, wake and shutdown work correctly.",
-          "Check charging and battery behavior on laptops.",
-          "Check CPU/GPU temperatures under normal use.",
-          "Verify the SSD is recognized correctly and behaves normally under file operations.",
-          "Restore important personal files from your backup.",
-          "Reinstall essential applications one group at a time.",
-          "Check printers, external drives, docks and USB devices.",
-          "Review privacy, notification and power settings to match the user's needs.",
-          "On gaming PCs, confirm GPU driver, Game Mode and game-launcher behavior.",
-          "Run a short stability test before returning the computer to heavy work.",
-          "Record the final Windows version, driver state and recovery information for future troubleshooting."
+          "Install applicable security updates, restart and confirm the version/build using winver.",
+          "Check Device Manager for warnings and install exact OEM chipset, storage, GPU and network drivers where needed.",
+          "Test Wi-Fi, Ethernet, Bluetooth and audio.",
+          "Test keyboard, touchpad, webcam, microphone and other essential peripherals.",
+          "Check free storage, SSD health and unusual disk activity.",
+          "Confirm Windows Security, activation and recovery options.",
+          "Confirm access to the BitLocker recovery key where encryption is enabled.",
+          "Verify sleep, wake, shutdown, charging and battery behavior.",
+          "Record temperatures and clock behavior under a repeatable workload.",
+          "Restore verified backups and reinstall essential apps in stages.",
+          "For gaming systems, test the same game and settings before judging changes to performance.",
+          "Record the final version, driver state and any unresolved symptoms."
         ]
       },
       {
@@ -2412,7 +2434,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Windows normally gives you 10 days after a feature upgrade to return to the previous version. The Go back option also depends on the previous-installation files remaining on the PC, including Windows.old and $windows.~bt. Storage cleanup can remove those files sooner. By November 14, many devices upgraded in early October are already beyond the standard rollback period, so Settings > System > Recovery may show Go back as unavailable."
+        "text": "Windows normally gives you 10 days after a feature upgrade to return to the previous version. The Go back option also depends on the previous-installation files remaining on the PC, including Windows.old and $windows.~bt. Storage cleanup can remove those files sooner. Devices upgraded more than ten days ago may already be beyond the standard rollback period, so Settings > System > Recovery may show Go back as unavailable."
       },
       {
         "type": "list",
@@ -2450,7 +2472,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "h3",
-        "text": "Six-Week Post-Update Diagnosis: What to Measure",
+        "text": "Post-Update Diagnosis: What to Measure",
         "id": "post-update-hardware-checks"
       },
       {
@@ -2528,7 +2550,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "items": [
           {
             "question": "Is Windows 11 26H2 officially available?",
-            "answer": "Yes. Microsoft announced Windows 11, version 26H2, the 2026 Update, on September 29, 2026. It is available for eligible devices, with a controlled feature rollout."
+            "answer": "Yes. Microsoft launched 26H2 on September 29, 2026. On November 18 it confirmed broad availability for eligible devices and expanded phased automatic delivery."
           },
           {
             "question": "Can I download a Windows 11 26H2 ISO from Microsoft?",
@@ -2536,15 +2558,11 @@ export const BLOG_POSTS: BlogPost[] = [
           },
           {
             "question": "Will every Windows 11 PC receive 26H2 at the same time?",
-            "answer": "No. Microsoft says the rollout is controlled and that safeguard holds can be used when a compatibility issue could affect a device. Availability can therefore vary by device."
+            "answer": "No. Automatic delivery is gradual and depends on update settings, management policy and compatibility safeguards."
           },
           {
             "question": "Can I upgrade from Windows 11 24H2 or 25H2 without a clean install?",
             "answer": "Yes. Microsoft says version 26H2 is delivered as an enablement package for eligible Windows 11 24H2 and 25H2 devices, so the normal Windows Update path can upgrade supported systems without a clean reinstall."
-          },
-          {
-            "question": "Do I need a clean install for Windows 11 26H2?",
-            "answer": "Not generally. A clean install is a separate workflow intended for scenarios such as a new or wiped drive, a deliberate system rebuild, or another situation where you want a fresh Windows environment. Healthy eligible 24H2/25H2 systems can use the enablement-package update path."
           },
           {
             "question": "What are the minimum Windows 11 hardware requirements?",
@@ -2555,24 +2573,12 @@ export const BLOG_POSTS: BlogPost[] = [
             "answer": "Microsoft does not recommend installing Windows 11 media on devices that do not meet the minimum requirements and warns of compatibility and support consequences. Treat unsupported installation as a separate risk decision rather than a normal upgrade path."
           },
           {
-            "question": "Why is my SSD not detected during Windows 11 setup?",
-            "answer": "Possible directions include UEFI storage configuration, controller mode, a required driver, an incompatible or failed SSD, or a physical connection issue. Check whether the drive is visible in UEFI before changing partitions or formatting anything."
-          },
-          {
             "question": "Why is Windows 11 slower immediately after 26H2 installs?",
             "answer": "A short-term slowdown can happen while updates, drivers and background tasks finish. If the slowdown remains, check Task Manager, free storage, SSD behavior, memory pressure, temperatures and drivers instead of assuming the Windows version is the only cause."
           },
           {
-            "question": "What should I do if my laptop overheats after Windows 11 26H2?",
-            "answer": "Measure CPU/GPU activity and temperatures first, then check updates, drivers, power mode and background processes. If temperatures remain abnormal under normal workloads, inspect cooling, dust, fan behavior and thermal-transfer hardware."
-          },
-          {
             "question": "How can I verify the Windows 11 ISO?",
             "answer": "Microsoft provides a verification workflow using PowerShell's Get-FileHash command. Compare the SHA256 result for your downloaded ISO with Microsoft's published hash for the selected image."
-          },
-          {
-            "question": "Where should I report or track Windows 11 26H2 problems?",
-            "answer": "Use Microsoft's Windows release-health information and the relevant support/update-history pages for current known issues, safeguards, mitigations and resolutions."
           },
           {
             "question": "What is the difference between the Windows 11 26H2 enablement package and the full ISO?",
@@ -2647,22 +2653,26 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Windows 11 release information and build history: https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
+        "text": "November 19 optional preview KB5132057: https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132057-windows-11-25h2-26h2-update"
+      },
+      {
+        "type": "paragraph",
+        "text": "Version-specific rollout and known issues: https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2"
       },
       {
         "type": "callout",
         "variant": "info",
-        "title": "Article status",
-        "text": "Originally published September 30, 2026 and technically reviewed on November 14, 2026 by Imran Natiq. Windows rollout availability, cumulative updates and safeguard holds can change; verify the current Microsoft release-health and update-history pages before a major installation."
+        "title": "Article update history",
+        "text": "September 30, 2026: original publication. November 14: November security servicing, rollback and setup guidance. November 30: updated rollout status, preview build, known issues, official ISO instructions and editorial organization. This is source-based analysis, not an independently benchmarked Windows release."
       }
     ],
     "image": "/images/dell-laptop-windows-update-repair-stack.webp",
     "discoverImage": "/images/discover/dell-laptop-windows-update-repair-stack-1200x675.webp",
     "date": "2026-09-30",
-    "technicalReviewDate": "November 14, 2026",
+    "technicalReviewDate": "November 30, 2026",
     "author": "Imran Natiq",
     "category": "Windows & Microsoft",
-    "readTime": "18–22 min read",
+    "readTime": "16–20 min read",
     "tags": [
       "Windows 11 26H2",
       "Windows 11 2026 Update",
@@ -2685,8 +2695,8 @@ export const BLOG_POSTS: BlogPost[] = [
       "SFC",
       "mbr2gpt"
     ],
-    "seoTitle": "Windows 11 26H2: November Rollout, ISO & Fixes | KCROC",
-    "seoDescription": "Windows 11 26H2 November 2026 update: KB5132061 status, ISO install steps, 10-day rollback limits, and hardware checks for NVMe, RAM and cooling.",
+    "seoTitle": "Windows 11 26H2 ISO Download & November 2026 Update",
+    "seoDescription": "Official Windows 11 26H2 ISO download for x64 and Arm64, November rollout, KB5132061 and KB5132057 builds, installation steps and setup fixes.",
     "isGlobalGuide": true,
     "contentType": "news"
   },
