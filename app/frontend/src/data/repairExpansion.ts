@@ -731,7 +731,7 @@ export const REPAIR_EXPANSION = [
 {
   "slug": "gaming-pc-cleaning-kuwait",
   "id": "srv-gaming-pc-cleaning",
-  "title": "Gaming PC Cleaning & Thermal Service Kuwait",
+  "title": "Gaming PC Cleaning & Thermal Service in Kuwait",
   "arabicTitle": "تنظيف وتبريد بي سي قيمنق بالكويت",
   "primary": "Gaming PC cleaning Kuwait",
   "photo": "/images/gallery/acer-predator-gaming-pc-cooler-master-liquid-cooler-and-z37h4-aa-motherboard-kuwait.webp",
@@ -742,100 +742,100 @@ export const REPAIR_EXPANSION = [
     "srv-desktop-pc",
     "srv-desktop-psu"
   ],
-  "scope": "Cooling maintenance for complete gaming desktop towers: internal dust cleaning, CPU thermal interface service where justified, airflow checks and compatible sealed AIO replacement.",
+  "scope": "Complete gaming desktop cooling maintenance: free initial assessment, accessible dust cleaning, airflow checks, condition-based CPU thermal interface service and safe comparable workload verification. Published guide 20–30 KWD; replacement components and optional tuning quoted separately.",
   "symptoms": [
-    "CPU temperatures rise quickly or performance drops under sustained gaming load",
-    "Case fans are noisy or intake filters are blocked with dust",
-    "The CPU cooler fan or AIO pump reports a fault",
-    "The complete gaming PC shuts down during demanding workloads"
+    "CPU temperatures rise, clocks throttle or FPS drops during sustained gaming, streaming or rendering",
+    "Loud fans at light load or dust mats on intake mesh, radiator fins and accessible PSU filters",
+    "AIO pump rattling, fan or pump warnings, or rapidly rising CPU temperatures with poor heat transfer",
+    "Sudden shutdowns under heavy load: cooling, power supply and motherboard faults need to be distinguished"
   ],
   "checks": [
-    "Record CPU temperature, fan behaviour and load; separate cooling faults from power or system instability.",
-    "Inspect and clean accessible case filters, fans, heatsinks and radiators safely with power isolated.",
-    "Assess CPU cooler mounting and thermal paste; replace paste only when justified and quote compatible case fans or sealed AIO units separately.",
-    "Retest using a comparable workload, verify fan or pump operation and discuss the measured results."
+    "Record baseline CPU temperature, fan RPM and available pump readings under a safe workload; distinguish cooling problems from power or motherboard instability.",
+    "Isolate power and clean accessible filters, fans, heatsinks, radiator fins and external PSU intakes on an ESD-safe bench. Keep fan blades stationary during cleaning; never open the PSU or a sealed AIO.",
+    "Assess cooler contact and mounting; renew CPU thermal material only when justified, matching the cooler and processor requirements. Quote compatible fans or sealed AIO replacement separately.",
+    "Secure panels and compare CPU temperatures, fan/pump behaviour and stability under a comparable safe workload. Explain measured findings and any remaining limitations before return."
   ],
   "faqs": [
     [
-      "How much does gaming PC cleaning cost in Kuwait?",
-      "The existing published Gaming PC thermal service guide is 20–30 KWD. Parts and additional faults are quoted separately."
+      "How much does gaming PC cleaning and thermal service cost in Kuwait?",
+      "The published guide is 20–30 KWD for complete desktop thermal assessment, accessible internal dust cleaning, airflow checks, condition-based CPU thermal service and safe post-service verification. Initial diagnosis is free; parts and additional work are quoted separately."
     ],
     [
-      "Do you replace AIO liquid coolers?",
-      "We assess compatible sealed AIO assemblies, socket, radiator clearance and pump connections. Replacement is quoted separately; we do not open sealed units."
+      "How long does gaming PC cleaning take?",
+      "Typical complete gaming PC service takes 24–48 hours, confirmed after inspection. If a replacement fan or sealed AIO is approved, timing depends on availability."
     ],
     [
-      "Do I need new thermal paste every time?",
-      "No. CPU thermal interface material is replaced only when inspection or cooler removal justifies it."
+      "Do you replace failing AIO liquid coolers or noisy case fans?",
+      "We check pump and fan operation, supported socket mounting and radiator clearance, then quote a compatible sealed AIO or fans separately. We do not open sealed units."
     ],
     [
-      "How do you check the improvement?",
-      "We compare CPU temperatures, fan behaviour and stability under a comparable workload when the system can be tested safely."
+      "Do I need fresh CPU thermal paste every time?",
+      "No. If cleaning restores appropriate cooling and the mount is sound, we leave it intact. Thermal material is renewed when inspection, performance or cooler removal justifies it."
     ],
     [
-      "Do you repair standalone GPUs?",
-      "No. This is maintenance for complete desktop systems, not standalone graphics-card repair."
+      "How much will my temperatures or fan noise improve?",
+      "We compare CPU temperatures and available fan and pump readings under a comparable safe workload. Results depend on initial condition, CPU power, cooler, airflow and ambient temperature; no fixed temperature drop or FPS gain is guaranteed."
     ],
     [
-      "Do you build custom PCs?",
-      "No. This service covers cooling and maintenance of existing complete systems only."
+      "How do I prepare a heavy tempered-glass gaming tower for free pickup?",
+      "Power down, disconnect peripherals and tell us about loose glass, oversized or unsupported components before collection. We confirm appropriate handling arrangements or you can arrange Hawalli drop-off."
     ],
     [
-      "How often should a gaming tower be cleaned in Kuwait?",
-      "Inspect filters regularly in dusty conditions and arrange internal service if airflow, noise or temperature worsens; there is no universal repaste interval."
+      "How often should a gaming PC be cleaned in Kuwait?",
+      "Check filters regularly. A cooling inspection every 6–12 months can be useful for dusty systems, or sooner when airflow, noise or temperatures worsen. Repasting depends on condition, not a fixed interval."
     ],
     [
-      "Is pickup available?",
-      "Yes, free pickup and delivery for eligible repair bookings across Kuwait; work is completed at the Hawalli lab."
+      "Is this service for gaming laptops or desktop towers?",
+      "This 20–30 KWD guide applies to complete gaming desktop towers. Gaming laptops have a separate specialist cooling service with model-specific thermal assembly care."
     ]
   ],
   "ar": {
-    "intro": "بي سي القيمنق يسخن أو صوت المراوح عالي؟ نفحص حرارة المعالج والهواء ونظف الغبار ونقيّم المعجون والتبريد المائي المغلق حسب حالة الجهاز.",
-    "scope": "تنظيف وتبريد كمبيوتر الألعاب المكتبي الكامل، معجون المعالج عند الحاجة وتبديل مبرد AIO مغلق متوافق بعد الفحص. بدون تصليح كرت شاشة منفصل أو تجميع كمبيوتر جديد.",
+    "intro": "بي سي القيمنق يسخن أو صوت المراوح عالي أو الفريمات تنزل وقت اللعب؟ غبار الكويت ممكن يسد الفلاتر وزعانف الراديتر. بمختبر حولي نفحص الحرارة وسرعة المراوح أول وننظف الجهاز الكامل ونبدل معجون المعالج عند الحاجة، ونعيد الاختبار قبل التوصيل المجاني للحجوزات المؤهلة.",
+    "scope": "تنظيف وتبريد بي سي قيمنق مكتبي كامل: فحص أولي مجاني وتنظيف الغبار المتاح وفحص الهواء ومعجون المعالج عند الحاجة واختبار بحمل مشابه وآمن. السعر الإرشادي 20–30 د.ك والقطع والضبط الإضافي بعرض منفصل.",
     "symptoms": [
-      "حرارة المعالج ترتفع بسرعة أو الأداء ينزل وقت اللعب",
-      "صوت مراوح الكيس عالي أو الفلاتر مسدودة بالغبار",
-      "خلل بمروحة المعالج أو مضخة AIO",
-      "البي سي يطفي وقت الضغط والألعاب"
+      "حرارة المعالج ترتفع أو سرعته والفريمات تنزل وقت اللعب أو البث أو الرندر",
+      "صوت المراوح عالي حتى بالاستخدام الخفيف أو الغبار متراكم على الشبك والراديتر وفلتر الباور",
+      "صوت مضخة AIO أو تنبيه المروحة أو المضخة أو ارتفاع سريع بحرارة المعالج مع ضعف نقل الحرارة",
+      "البي سي يطفي وقت الضغط: نفرق بين عطل التبريد والباور والمذربورد"
     ],
     "checks": [
-      "نسجل حرارة المعالج وسلوك المراوح تحت حمل مناسب ونفرق بين خلل التبريد والطاقة.",
-      "نفصل الكهرباء ونفحص وننظف الفلاتر والمراوح والمشتت والراديتر بأمان.",
-      "نقيّم تركيب مبرد المعالج والمعجون؛ نبدله عند الحاجة ونقدم عرض منفصل للمراوح أو AIO المتوافق.",
-      "نعيد الاختبار بحمل مشابه ونتأكد من عمل المراوح والمضخة ونوضح النتائج."
+      "نسجل حرارة المعالج وسرعة المراوح وقراءات المضخة المتاحة بحمل آمن ونفرق بين عطل التبريد والطاقة والمذربورد.",
+      "نفصل الكهرباء وننظف الفلاتر والمراوح والمشتت وزعانف الراديتر ومداخل الباور الخارجية على طاولة آمنة من الكهرباء الساكنة. نثبت ريش المراوح وما نفتح الباور أو AIO المغلق.",
+      "نفحص تركيب وتلامس المبرد ونبدل معجون المعالج إذا احتاج حسب مواصفات المعالج والمبرد. المراوح أو AIO المتوافق بعرض منفصل.",
+      "نثبت ألواح الكيس ونعيد الاختبار بحمل مشابه وآمن ونقارن الحرارة والمراوح والمضخة والثبات ونوضح النتائج وأي قيود قبل التسليم."
     ],
     "faqs": [
       [
         "بكم تنظيف وتبريد بي سي قيمنق بالكويت؟",
-        "السعر الإرشادي المنشور لخدمة تبريد Gaming PC هو 20–30 د.ك. القطع والأعطال الإضافية لها عرض منفصل."
+        "السعر الإرشادي 20–30 د.ك لفحص تبريد الجهاز المكتبي الكامل وتنظيف الغبار المتاح وفحص الهواء ومعجون المعالج عند الحاجة واختبار آمن. الفحص الأولي مجاني والقطع والشغل الإضافي بعرض منفصل."
       ],
       [
-        "تبدلون مبرد مائي AIO؟",
-        "نفحص توافق السوكت ومساحة الراديتر وتوصيلات المضخة ونقدم عرض للتبديل إذا احتاج. ما نفتح الوحدة المغلقة."
+        "جم ياخذ وقت تنظيف بي سي القيمنق؟",
+        "المدة المعتادة لخدمة البي سي الكامل 24–48 ساعة ونأكدها عقب الفحص. إذا احتاج مراوح أو AIO جديد تعتمد المدة على توفر القطعة."
       ],
       [
-        "لازم أبدل المعجون كل مرة؟",
-        "لا، نبدل معجون المعالج إذا الفحص أو فك المبرد يستدعيه."
+        "تبدلون مبرد AIO أو مراوح الكيس اللي صوتها عالي؟",
+        "نفحص المضخة والمراوح وتوافق سوكت المعالج ومساحة الراديتر ونعطيك عرض منفصل لقطعة متوافقة. ما نفتح الوحدات المغلقة."
       ],
       [
-        "شلون تتأكدون من تحسن التبريد؟",
-        "نقارن حرارة المعالج وسلوك المراوح والثبات بحمل مشابه إذا الجهاز يسمح بالفحص الآمن."
+        "لازم أبدل معجون المعالج كل مرة؟",
+        "لا، إذا التنظيف رجع التبريد للوضع المناسب وتركيب المبرد سليم نخليه. نبدل المعجون حسب الفحص والأداء أو إذا احتاج فك المبرد."
       ],
       [
-        "تصلحون كروت الشاشة بروحها؟",
-        "لا، الخدمة للكمبيوتر المكتبي الكامل فقط، مو تصليح كرت شاشة منفصل."
+        "جم تنزل الحرارة أو صوت المراوح عقب التنظيف؟",
+        "نقارن حرارة المعالج وقراءات المراوح والمضخة المتاحة بحمل مشابه وآمن. النتيجة تعتمد على حالة الجهاز والمعالج والمبرد والهواء وحرارة الغرفة؛ ما نضمن نزول درجات أو زيادة فريمات محددة."
       ],
       [
-        "تجمعون بي سي جديد؟",
-        "لا، هالخدمة لتبريد وصيانة الجهاز الموجود والكامل فقط."
+        "شلون أجهز كيس قيمنق ثقيل بزجاج للاستلام المجاني؟",
+        "طف الجهاز وافصل الملحقات وبلغنا قبل الاستلام إذا الزجاج مو ثابت أو فيه قطع كبيرة مو مدعومة. نأكد طريقة النقل المناسبة أو تقدر ترتب تسليم بمختبر حولي."
       ],
       [
         "كل جم أنظف بي سي القيمنق بالكويت؟",
-        "شيك على الفلاتر بشكل منتظم خصوصًا مع الغبار، وإذا زاد الصوت أو الحرارة أو ضعف الهواء رتب فحص. المعجون ما له مدة ثابتة."
+        "شيك الفلاتر بشكل منتظم. فحص التبريد كل 6–12 شهر ممكن يفيد مع الغبار أو قبل إذا ضعف الهواء أو زاد الصوت والحرارة. المعجون حسب الحالة مو موعد ثابت."
       ],
       [
-        "في استلام وتوصيل؟",
-        "إي، مجاني للحجوزات المؤهلة بكل الكويت، والشغل في مختبر حولي."
+        "هالخدمة للابتوب القيمنق أو البي سي المكتبي؟",
+        "السعر الإرشادي 20–30 د.ك للبي سي المكتبي الكامل. لابتوب القيمنق له خدمة تبريد خاصة حسب موديل الجهاز."
       ]
     ]
   }
@@ -975,10 +975,10 @@ const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
     "تبديل كيبورد ماك بوك Air وPro وتراك باد بالكويت. مطابقة اللغة عربي/إنجليزي والفلاتات، فحص أولي واستلام مجاني لمختبر حولي."
   ],
   "gaming-pc-cleaning-kuwait": [
-    "Gaming PC Cleaning Kuwait | Thermal Service 20–30 KWD | KCROC",
-    "Hot or noisy gaming tower? Internal dust cleaning, CPU cooler and airflow checks in Hawalli. Guide 20–30 KWD. Free pickup across Kuwait.",
+    "Gaming PC Cleaning & Thermal Service Kuwait | 20–30 KWD | KCROC",
+    "Gaming PC dust cleaning, AIO radiator and CPU thermal service in Kuwait. Hawalli lab, comparable load tests and free pickup. Guide 20–30 KWD.",
     "تنظيف وتبريد بي سي قيمنق بالكويت | 20–30 د.ك | KCROC",
-    "بي سي قيمنق يسخن؟ تنظيف الغبار وفحص التبريد والمعجون حسب الحالة. السعر الإرشادي 20–30 د.ك واستلام مجاني بالكويت."
+    "تنظيف بي سي قيمنق والراديتر وفحص حرارة المعالج والمعجون حسب الحالة بمختبر حولي. السعر الإرشادي 20–30 د.ك واستلام مجاني بالكويت."
   ]
 };
 export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEntity> =
