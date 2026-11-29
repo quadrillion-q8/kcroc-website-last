@@ -198,3 +198,18 @@
 /* Windows service: fourth trust commitment without changing other service layouts. */
 @media (min-width: 901px) { .kcroc-repair-confidence-inner[data-windows-trust="true"] { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 @media (min-width: 701px) and (max-width: 900px) { .kcroc-repair-confidence-inner[data-windows-trust="true"] { grid-template-columns: repeat(2,minmax(0,1fr)); } .kcroc-repair-confidence-inner[data-windows-trust="true"] > div:nth-child(3) { border-inline-start:0; } }
+
+/* Windows commercial excellence 6: route-specific, logical direction, no fixed-height cards. */
+.kcroc-windows-decision-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1.5rem 0}
+.kcroc-windows-decision-facts>div{min-width:0;border:1px solid #526670;background:#21343e;border-radius:.85rem;padding:.85rem}
+.kcroc-windows-fact-value{display:flex;gap:.55rem;align-items:flex-start;color:#fff;font-size:clamp(.96rem,1.5vw,1.12rem);line-height:1.45}
+.kcroc-windows-fact-value svg{width:1.15rem;height:1.15rem;flex:none;color:#f0b58b;margin-top:.15rem}
+.kcroc-windows-decision-facts small{display:block;color:#d1e0e5;font-size:.82rem;line-height:1.55;margin-top:.3rem}
+.kcroc-windows-review-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;background:#fff;border:1px solid #dce2e4;border-radius:1rem;padding:clamp(1rem,3vw,2rem)}
+.kcroc-windows-review-panel>div{flex:1 1 28rem;min-width:0}
+.kcroc-windows-review-panel p:not(.kcroc-repair-eyebrow){color:#44555f;margin:.65rem 0 0}
+.kcroc-windows-review-link{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;border:1px solid #284a58;border-radius:.75rem;padding:.75rem 1rem;background:#203d49;color:#fff!important;font-weight:700;text-decoration:none}
+.kcroc-windows-review-link:hover{background:#142b36}
+.kcroc-windows-review-link:focus-visible{outline:3px solid #9d552d;outline-offset:3px}
+.kcroc-windows-review-link svg{width:1rem;height:1rem;flex:none}
+@media(max-width:420px){.kcroc-windows-decision-facts{grid-template-columns:1fr}.kcroc-windows-review-link{width:100%}}
