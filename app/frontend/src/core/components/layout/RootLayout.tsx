@@ -41,9 +41,9 @@ const SIGNATURE_STANDALONE_SLUGS = new Set([
   'computer-repair-kuwait', 'macbook-battery-replacement-kuwait',
 ]);
 const signatureServiceVariant = (pathname: string): 'editorial' | 'legacy' | undefined => {
-  const normalized = pathname.replace(/\\/+$/, '') || '/';
+  const normalized = pathname.replace(/\/+$/, '') || '/';
   const english = ARABIC_TO_ENGLISH[normalized] ?? normalized;
-  if (!/^\\/[^/]+$/.test(english)) return undefined;
+  if (!/^\/[^/]+$/.test(english)) return undefined;
   const slug = english.slice(1);
   if (SIGNATURE_EDITORIAL_SLUGS.has(slug)) return 'editorial';
   if (SIGNATURE_STANDALONE_SLUGS.has(slug) || NAV_GRAPH.services.some(service => service.slug === slug)) return 'legacy';
