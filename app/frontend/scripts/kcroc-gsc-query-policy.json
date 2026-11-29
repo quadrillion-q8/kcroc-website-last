@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22",
+  "version": "2026-11-29",
   "scope": "Kuwait; web search; segmented by landing-page URL, not query language",
   "source": "Google Search Console, sc-domain:computerrepairkuwait.com",
   "segments": {
@@ -155,5 +155,54 @@
       "query": "تصليح لابتوب بالمنزل",
       "expected": "exclude"
     }
-  ]
+  ],
+  "pageSegmentation": {
+    "arabicRegex": "^(?:https?://(?:www\\.)?computerrepairkuwait\\.com)?/(?:ar|blog/ar|guides/ar)(?:[/?#]|$)",
+    "tests": [
+      {
+        "page": "https://www.computerrepairkuwait.com/ar",
+        "expected": "ar"
+      },
+      {
+        "page": "https://www.computerrepairkuwait.com/ar/",
+        "expected": "ar"
+      },
+      {
+        "page": "https://www.computerrepairkuwait.com/ar?source=x",
+        "expected": "ar"
+      },
+      {
+        "page": "https://www.computerrepairkuwait.com/ar/computer-repair-kuwait",
+        "expected": "ar"
+      },
+      {
+        "page": "https://computerrepairkuwait.com/blog/ar/laptop-buying-guide-kuwait-2026",
+        "expected": "ar"
+      },
+      {
+        "page": "/guides/ar/example",
+        "expected": "ar"
+      },
+      {
+        "page": "/ar",
+        "expected": "ar"
+      },
+      {
+        "page": "https://www.computerrepairkuwait.com/",
+        "expected": "en"
+      },
+      {
+        "page": "https://www.computerrepairkuwait.com/arabic-keyboard-repair",
+        "expected": "en"
+      },
+      {
+        "page": "https://www.computerrepairkuwait.com/blog/example?next=/ar/",
+        "expected": "en"
+      },
+      {
+        "page": "/location/hawalli",
+        "expected": "en"
+      }
+    ]
+  }
 }
