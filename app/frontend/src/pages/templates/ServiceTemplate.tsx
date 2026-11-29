@@ -136,7 +136,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
         width={image.width}
         height={image.height}
         loading="lazy"
-        className="w-full max-h-[360px] bg-slate-950/70 object-contain group-hover:opacity-90 transition-opacity"
+        className="kcroc-signature-content-photo w-full h-auto object-contain group-hover:opacity-90 transition-opacity"
       />
       {image.caption && (
         <p className="text-xs text-slate-400 px-5 py-3 border-t border-slate-800/70">

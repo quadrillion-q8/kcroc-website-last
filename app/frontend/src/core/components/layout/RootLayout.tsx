@@ -1,11 +1,12 @@
 // File: app/frontend/src/core/components/layout/RootLayout.tsx
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { isArabicPath } from '../../../utils/locale';
+import { isArabicPath, ARABIC_TO_ENGLISH } from '../../../utils/locale';
 import { Outlet, useLocation } from 'react-router-dom';
 
 import Header from './Header';
 import Footer from './Footer';
 import '../../../styles/kcroc-premium.css';
+import '../../../styles/signature-service.css';
 import { ErrorBoundary } from '../ErrorBoundary';
 import { CookieConsentBanner } from '../CookieConsentBanner';
 import { StickyMobileCTA } from '../../../components/home/StickyMobileCTA';
@@ -27,6 +28,28 @@ const AnimatedBackground = lazy(() =>
 // (including blog posts, which now render on a transparent surface too) and
 // keep utility, legal, and booking pages on their own deliberate solid
 // backgrounds.
+// Exact commercial-service scope. Avoid matching location, brand, problem,
+// guide, booking or legal pages by generic suffix or by a broad /ar prefix.
+const SIGNATURE_EDITORIAL_SLUGS = new Set([
+  'laptop-cleaning-thermal-paste-kuwait', 'laptop-fan-replacement-kuwait',
+  'macbook-charging-port-repair-kuwait', 'bios-repair-kuwait',
+  'pc-power-supply-replacement-kuwait', 'macbook-liquid-damage-repair-kuwait',
+  'windows-installation-kuwait', 'macbook-keyboard-trackpad-replacement-kuwait',
+  'gaming-pc-cleaning-kuwait', 'laptop-charger-replacement-kuwait',
+]);
+const SIGNATURE_STANDALONE_SLUGS = new Set([
+  'computer-repair-kuwait', 'macbook-battery-replacement-kuwait',
+]);
+const signatureServiceVariant = (pathname: string): 'editorial' | 'legacy' | undefined => {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  const english = ARABIC_TO_ENGLISH[normalized] ?? normalized;
+  if (!/^\/[^/]+$/.test(english)) return undefined;
+  const slug = english.slice(1);
+  if (SIGNATURE_EDITORIAL_SLUGS.has(slug)) return 'editorial';
+  if (SIGNATURE_STANDALONE_SLUGS.has(slug) || NAV_GRAPH.services.some(service => service.slug === slug)) return 'legacy';
+  return undefined;
+};
+
 const shouldShowAnimatedBackground = (pathname: string): boolean => {
   const path = pathname.replace(/\/+$/, '') || '/';
 
@@ -87,7 +110,8 @@ export const RootLayout: React.FC = () => {
   const isArabicRoute = isArabicPath(pathname);
   const visualPath = pathname.replace(/\/+$/, '') || '/';
   const premiumVisual = visualPath !== '/pricing' && visualPath !== '/ar/pricing';
-  const showAnimatedBackground = shouldShowAnimatedBackground(pathname);
+  const signatureService = signatureServiceVariant(visualPath);
+  const showAnimatedBackground = !signatureService && shouldShowAnimatedBackground(pathname);
   const [decorativeBackgroundReady, setDecorativeBackgroundReady] = useState(false);
 
   useEffect(() => {
@@ -149,6 +173,7 @@ export const RootLayout: React.FC = () => {
             id="main-content"
             data-page-type={pathname === '/' || pathname === '/ar' ? 'home' : 'inner'}
             data-site-locale={isArabicRoute ? 'ar' : 'en'}
+            data-signature-service={signatureService}
             data-kcroc-premium={premiumVisual ? 'true' : undefined}
             lang={isArabicRoute ? 'ar-KW' : undefined}
             dir={isArabicRoute ? 'rtl' : undefined}
