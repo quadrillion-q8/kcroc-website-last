@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-29",
+  "version": "2026-11-29-phase4",
   "market": "Kuwait",
   "sourceWindows": {
     "gsc": "2026-10-31 through 2026-11-27; Web; Kuwait",
@@ -452,20 +452,20 @@
     {
       "id": "loc-ar-jabriya",
       "priority": "P1",
-      "owner": "/ar/computer-repair-jabriya",
+      "owner": "/ar/computer-repair-surra",
       "aliases": [
         "فني كمبيوتر near jabriya"
       ],
-      "ownership": "candidate; verify query-page evidence before changing live SEO"
+      "ownership": "consolidated geographic subintent; preserve established hub and permanent redirects; verify query-page evidence before live SEO changes"
     },
     {
       "id": "loc-en-jabriya",
       "priority": "P1",
-      "owner": "/location/jabriya",
+      "owner": "/location/surra",
       "aliases": [
         "computer repair jabriya"
       ],
-      "ownership": "candidate; verify query-page evidence before changing live SEO"
+      "ownership": "consolidated geographic subintent; preserve established hub and permanent redirects; verify query-page evidence before live SEO changes"
     },
     {
       "id": "loc-ar-salmiya",
@@ -586,36 +586,45 @@
     {
       "id": "loc-ar-salwa",
       "priority": "P1",
-      "owner": "/ar/computer-repair-salwa",
+      "owner": "/ar/computer-repair-salmiya",
       "aliases": [
         "فني كمبيوتر near salwa"
       ],
-      "ownership": "candidate; verify query-page evidence before changing live SEO"
+      "ownership": "consolidated geographic subintent; preserve established hub and permanent redirects; verify query-page evidence before live SEO changes"
     },
     {
       "id": "loc-en-salwa",
       "priority": "P1",
-      "owner": "/location/salwa",
+      "owner": "/location/salmiya",
       "aliases": [
         "computer repair salwa"
       ],
-      "ownership": "candidate; verify query-page evidence before changing live SEO"
+      "ownership": "consolidated geographic subintent; preserve established hub and permanent redirects; verify query-page evidence before live SEO changes"
     },
     {
       "id": "loc-ar-rawda",
       "priority": "P1",
-      "owner": "/ar/computer-repair-rawda",
+      "owner": "/ar/computer-repair-adailiya",
       "aliases": [
         "فني كمبيوتر near rawda"
       ],
-      "ownership": "candidate; verify query-page evidence before changing live SEO"
+      "ownership": "consolidated geographic subintent; preserve established hub and permanent redirects; verify query-page evidence before live SEO changes"
     },
     {
       "id": "loc-en-rawda",
       "priority": "P1",
-      "owner": "/location/rawda",
+      "owner": "/location/adailiya",
       "aliases": [
         "computer repair rawda"
+      ],
+      "ownership": "consolidated geographic subintent; preserve established hub and permanent redirects; verify query-page evidence before live SEO changes"
+    },
+    {
+      "id": "loc-ar-abdullah-al-salem",
+      "priority": "P1",
+      "owner": "/ar/computer-repair-abdullah-al-salem",
+      "aliases": [
+        "فني كمبيوتر near abdullah al-salem"
       ],
       "ownership": "candidate; verify query-page evidence before changing live SEO"
     }
@@ -637,8 +646,27 @@
     "motherboard kuwait",
     "surface book battery replacement kuwait",
     "lenovo loq 15irh8 82xv motherboard — fru 5b21l28176 — i7-13620h rtx 4060 kuwait",
-    "تصليح كمبيوتر أسواق القرين",
-    "فني كمبيوتر near abdullah al-salem"
+    "تصليح كمبيوتر أسواق القرين"
   ],
-  "additionalExclusionPattern": "(?:24\\s*(?:hours?|hrs?|/7)|٢٤\\s*ساعة|24\\s*ساعة|\\bused\\s+(?:laptops?|computers?|pcs?|apple laptop)\\b|\\bsecond[ -]hand\\s+(?:laptops?|computers?|pcs?|gaming pc)\\b|\\b(?:laptop|computer)\\s+home\\s+service\\b|\\bhome\\s+sevice\\b|\\b(?:authorised|authorized)\\s+(?:service|repair)\\s+center\\b|\\bwarranty\\s+check\\b|تصليح\\s+كمبيوتر\\s+(?:بالمنزل|فس البيت)|خدمة\\s+منازل|بيع\\s+.*(?:لابتوب|اللابات)|شراء\\s+.*(?:لابتوب|كمبيوتر))"
+  "additionalExclusionPattern": "(?:24\\s*(?:hours?|hrs?|/7)|٢٤\\s*ساعة|24\\s*ساعة|\\bused\\s+(?:laptops?|computers?|pcs?|apple laptop)\\b|\\bsecond[ -]hand\\s+(?:laptops?|computers?|pcs?|gaming pc)\\b|\\b(?:laptop|computer)\\s+home\\s+service\\b|\\bhome\\s+sevice\\b|\\b(?:authorised|authorized)\\s+(?:service|repair)\\s+center\\b|\\bwarranty\\s+check\\b|تصليح\\s+كمبيوتر\\s+(?:بالمنزل|فس البيت)|خدمة\\s+منازل|بيع\\s+.*(?:لابتوب|اللابات)|شراء\\s+.*(?:لابتوب|كمبيوتر))",
+  "consolidatedAreas": [
+    {
+      "area": "jabriya",
+      "retiredEnglishPath": "/location/jabriya",
+      "englishOwner": "/location/surra",
+      "arabicOwner": "/ar/computer-repair-surra"
+    },
+    {
+      "area": "rawda",
+      "retiredEnglishPath": "/location/rawda",
+      "englishOwner": "/location/adailiya",
+      "arabicOwner": "/ar/computer-repair-adailiya"
+    },
+    {
+      "area": "salwa",
+      "retiredEnglishPath": "/location/salwa",
+      "englishOwner": "/location/salmiya",
+      "arabicOwner": "/ar/computer-repair-salmiya"
+    }
+  ]
 }
