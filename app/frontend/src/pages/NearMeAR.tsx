@@ -190,7 +190,7 @@ export default function NearMeAR() {
           <div className="mb-10 max-w-3xl">
             <p className="mb-2 text-xs font-bold uppercase tracking-widest text-cyan-400">خدمة محلية بقدرة إصلاح حقيقية</p>
             <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">استلام مريح من منطقتك وفحص حقيقي لجهازك</h2>
-            <p className="mt-4 leading-loose text-slate-400">إذا تكتب «محل تصليح كمبيوتر قريب مني» أو «محل تصليح لابتوب قريب مني»، مو لازم تختار أقرب مكان من غير ما تعرف طريقة الإصلاح. عندنا مصلح كمبيوتر يفحص العطل داخل مختبر ESD بحولي، ونرتب لك الاستلام والتوصيل مجانًا من منطقتك.</p>
+            <p className="mt-4 leading-loose text-slate-400">إذا تكتب «محل تصليح كمبيوتر قريب مني» أو «محل تصليح لابتوب قريب مني»، مو لازم تختار أقرب مكان من غير ما تعرف طريقة الإصلاح. عندنا مصلح كمبيوتر يفحص العطل داخل مختبر ESD بحولي، ونرتب لك الاستلام والتوصيل مجانًا من منطقتك. تقدر تتعرف أكثر على <Link data-authority-pilot="technician" to="/ar" className="font-bold underline underline-offset-4">فني الكمبيوتر في KCROC وطريقة خدمتنا</Link>.</p>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {[

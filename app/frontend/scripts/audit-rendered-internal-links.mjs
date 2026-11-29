@@ -61,6 +61,23 @@ for(const [from,targets] of Object.entries(required)){
     assert.ok(data.get(from).some(x=>x.dest===to),from+' missing required main-content link '+to);
   }
 }
+// Phase 4C pilot: confirm the exact contextual links on the selected pages.
+// Preserve the original required-main-link checks and keep navigation distinct.
+const pilot = {
+  '/ar/near-me':'/ar',
+  '/ar/computer-repair-hawalli':'/ar',
+  '/ar/locations':'/ar',
+  '/ar/problems':'/ar/computer-repair-kuwait',
+  '/ar/computer-repair-surra':'/ar/computer-repair-kuwait',
+  '/ar/computer-repair-adailiya':'/ar/computer-repair-kuwait',
+  '/ar/computer-repair-rumaithiya':'/ar/computer-repair-kuwait',
+};
+for (const [from,to] of Object.entries(pilot)) {
+  assert.ok(known.has(from)&&known.has(to)&&!redirectSources.has(to),'Invalid pilot canonical route: '+from+' -> '+to);
+  assert.ok(data.get(from)?.some(x=>x.dest===to&&x.placement==='body'&&x.label.trim()),'Missing pilot body link: '+from+' -> '+to);
+}
+console.log('Contextual authority pilot: '+Object.keys(pilot).length+' selected body edges verified.');
+
 const priorityRoutes=['/ar','/ar/computer-repair-kuwait','/ar/computer-repair-hawalli','/ar/laptop-repair-kuwait','/','/laptop-repair-kuwait'];
 const authorityByOwner=priorityRoutes.map(route=>{
   assert.ok(known.has(route),'Missing priority canonical route: '+route);
