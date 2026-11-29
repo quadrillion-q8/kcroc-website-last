@@ -520,6 +520,12 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
               "lowPrice": 35,
               "offerCount": 3,
               "description": "Published guide pricing: from 35 KWD for limited contamination work, 45–65 KWD for bare-board decontamination, and 60–90+ KWD for component-level repair. Initial diagnosis is free; final price is confirmed after inspection and customer approval."
+            } : service.id === 'srv-windows-installation' ? {
+              "@type": "Offer",
+              "name": "Standard Windows OS labour — published guide range",
+              "priceCurrency": "KWD",
+              "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "KWD", "minPrice": 10, "maxPrice": 15 },
+              "description": "Guide range for standard Windows OS labour. Initial diagnosis is free; licensing and hardware are quoted separately before paid work."
             } : service.id === 'srv-laptop-thermal-service' ? {
               "@type": "Offer",
               "name": "Standard laptop thermal service — published guide range",
@@ -555,6 +561,11 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
             "serviceType": item.arabicTitle, "inLanguage": "ar-KW",
             "provider": { "@id": `${business.websiteUrl}/#business` },
             "areaServed": { "@type": "Country", "name": "الكويت" },
+            ...(item.id === 'srv-windows-installation' ? { "offers": {
+              "@type": "Offer", "name": "أجرة شغل ويندوز — السعر الإرشادي المنشور",
+              "priceCurrency": "KWD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "KWD", "minPrice": 10, "maxPrice": 15 },
+              "description": "سعر إرشادي لأجرة شغل ويندوز. الفحص الأولي مجاني والترخيص والقطع بعرض منفصل قبل الشغل."
+            } } : {}),
             "availableChannel": { "@type": "ServiceChannel", "serviceUrl": `${business.websiteUrl}/ar/book`,
               "servicePhone": { "@type": "ContactPoint", "telephone": "+" + business.telephone },
               "serviceLocation": { "@type": "Place", "name": "مختبر KCROC لتصليح الكمبيوتر — حولي", "address": baseLocalBusiness.address } }
