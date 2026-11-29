@@ -21,7 +21,7 @@ type VisualCopy = { intro: string; hero: Bilingual; detail: Bilingual };
 // Never imply that an illustrative photograph is a verified customer case.
 const VISUALS: Record<string, VisualCopy> = {
   "laptop-charger-replacement-kuwait": {"intro":"A laptop that will not charge may have an adapter, cable, port, battery or board fault. We test the external charger first and quote a compatible replacement only when justified.","hero":{"en":"MacBook MagSafe charger and UK plug accessories","ar":"شاحن MagSafe للماك بوك وملحقات الفيشة البريطانية"},"detail":{"en":"Lenovo laptop USB-C power adapter","ar":"شاحن USB-C للابتوب Lenovo"}},
-  "windows-installation-kuwait": {"intro":"Need a clean Windows installation or a PC that will boot again? We diagnose storage and boot faults first, use official installation media and agree on licensing and data-erasure risks before work.","hero":{"en":"HP laptop showing the Windows installation getting-ready screen","ar":"لابتوب HP أثناء تجهيز تثبيت ويندوز"},"detail":{"en":"Dell laptop running Windows 11 after repair","ar":"لابتوب Dell يعمل بنظام ويندوز 11 بعد التصليح"}},
+  "windows-installation-kuwait": {"intro":"Stuck in a Windows boot loop, moving to Windows 11 or setting up a new SSD? Our Hawalli lab checks storage and hardware first, then repairs Windows without wiping where feasible or installs official Microsoft media with model-matched drivers. Free pickup and delivery for eligible bookings across Kuwait.","hero":{"en":"HP laptop showing the Windows installation getting-ready screen","ar":"لابتوب HP أثناء تجهيز تثبيت ويندوز"},"detail":{"en":"Dell laptop running Windows 11 after repair","ar":"لابتوب Dell يعمل بنظام ويندوز 11 بعد التصليح"}},
   "macbook-keyboard-trackpad-replacement-kuwait": {"intro":"Unresponsive keys, repeated characters or a trackpad that will not click? We check the exact MacBook generation, input assemblies, cables and battery before quoting a compatible repair.","hero":{"en":"MacBook Air with Arabic keyboard during a display test","ar":"ماك بوك Air بكيبورد عربي أثناء اختبار الشاشة"},"detail":{"en":"Opened MacBook Pro Retina on a repair bench for internal inspection","ar":"ماك بوك Pro Retina مفتوح على طاولة التصليح للفحص الداخلي"}},
   "gaming-pc-cleaning-kuwait": {"intro":"Dust and restricted airflow can make a gaming tower noisy or hot. We measure the cooling behaviour, clean the complete system and service the CPU cooler only as needed.","hero":{"en":"Acer Predator desktop with Cooler Master liquid cooler and motherboard visible","ar":"كمبيوتر Acer Predator مع مبرد مائي Cooler Master والمذربورد"},"detail":{"en":"Gaming motherboard CPU with fresh thermal paste","ar":"معالج على مذربورد قيمنق مع معجون حراري جديد"}},
   'laptop-cleaning-thermal-paste-kuwait': {
@@ -88,6 +88,7 @@ export default function RepairExpansionPage() {
   const copy = ar ? item.ar : item;
   const visual = VISUALS[item.slug];
   const title = ar ? item.arabicTitle : item.title;
+  const isWindows = slug === 'windows-installation-kuwait';
   const isEverydayThermal = slug === 'laptop-cleaning-thermal-paste-kuwait';
   const publishedGuide = slug === 'windows-installation-kuwait' ? t('Guide: 10–15 KWD', 'السعر الإرشادي: 10–15 د.ك') : slug === 'gaming-pc-cleaning-kuwait' ? t('Guide: 20–30 KWD', 'السعر الإرشادي: 20–30 د.ك') : null;
   const intro = ar ? item.ar.intro : isEverydayThermal
@@ -141,7 +142,7 @@ export default function RepairExpansionPage() {
               <div className="kcroc-repair-hero-copy">
                 <p className="kcroc-repair-eyebrow kcroc-repair-eyebrow-on-dark">
                   <Wrench className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  {t('PRECISION DIAGNOSIS · HAWALLI LAB', 'فحص دقيق في مختبر حولي')}
+                  {isWindows ? t('HAWALLI HARDWARE LAB · FREE KUWAIT PICKUP', 'مختبر حولي · استلام مجاني بالكويت') : t('PRECISION DIAGNOSIS · HAWALLI LAB', 'فحص دقيق في مختبر حولي')}
                 </p>
                 <h1 id="kcroc-repair-title">{title}</h1>
                 <p className="kcroc-repair-hero-intro">{intro}</p>
@@ -149,14 +150,16 @@ export default function RepairExpansionPage() {
                   <span><MapPin aria-hidden="true" />{t('Repair work at our Hawalli lab', 'التصليح داخل مختبر حولي')}</span>
                   <span><ShieldCheck aria-hidden="true" />{t('Quote before paid work', 'السعر واضح قبل أي عمل')}</span>
                   {publishedGuide && <span>{publishedGuide}</span>}
+                  {isWindows && <span>{t('Typical: same day / 24 hours', 'المدة المعتادة: نفس اليوم أو 24 ساعة')}</span>}
                   {isEverydayThermal && <>
                     <span data-thermal-guide-price="true">{t('Guide: 15–20 KWD', 'السعر الإرشادي: 15–20 د.ك')}</span>
                     <span>{t('Typical: same day / 24h*', 'المدة المعتادة: نفس اليوم أو 24 ساعة*')}</span>
                   </>}
                 </div>
                 <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} showPricing className="kcroc-repair-actions" />
+                {isWindows && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">+965 55301913</bdi></a>}
                 <p className="kcroc-repair-microcopy">
-                  {t(
+                  {isWindows ? t('Standard OS labour guide; exact quote and timing confirmed after diagnosis. Licence and hardware costs are separate.', 'السعر إرشادي لأجرة شغل ويندوز؛ نأكد السعر والمدة عقب الفحص. الترخيص والقطع بعرض منفصل.') : t(
                     'Exact repair scope, compatible parts and turnaround are confirmed after diagnosis of your model. No automatic replacement or unverified availability promises.',
                     'نحدد طريقة التصليح وتوافق القطعة والمدة عقب فحص موديل جهازك. ما نبدّل قطع أو نؤكد توفرها قبل التأكد.'
                   )}
@@ -185,7 +188,7 @@ export default function RepairExpansionPage() {
         </section>
 
         <section className="kcroc-repair-confidence" aria-label={t('Our customer commitments', 'التزاماتنا للعملاء')}>
-          <div className="kcroc-repair-confidence-inner">
+          <div className="kcroc-repair-confidence-inner" data-windows-trust={isWindows ? "true" : undefined}>
             <div>
               <ClipboardCheck aria-hidden="true" />
               <span><strong>{t('Free initial diagnosis', 'الفحص الأولي مجاني')}</strong><small>{t('Understand the fault first', 'نعرف سبب العطل أول')}</small></span>
@@ -198,6 +201,7 @@ export default function RepairExpansionPage() {
               <BadgeCheck aria-hidden="true" />
               <span><strong>{t('30-day repair warranty', 'ضمان تصليح 30 يوم')}</strong><small>{t('On covered completed repairs', 'على الإصلاحات المكتملة المشمولة')}</small></span>
             </div>
+            {isWindows && <div><ShieldCheck aria-hidden="true" /><span><strong>{t("No Fix, No Fee", "إذا ما صلحنا ما تدفع")}</strong><small>{t("Under our repair policy", "حسب سياسة التصليح")}</small></span></div>}
           </div>
         </section>
 
@@ -208,7 +212,7 @@ export default function RepairExpansionPage() {
           <div className="kcroc-repair-container kcroc-repair-symptoms-grid">
             <div className="kcroc-repair-section-intro">
               <p className="kcroc-repair-eyebrow">{t('RECOGNIZE THE SIGNS', 'اعرف علامات العطل')}</p>
-              <h2 id="kcroc-repair-symptoms-title">{t('When this service may help', 'متى تحتاج هالخدمة؟')}</h2>
+              <h2 id="kcroc-repair-symptoms-title">{isWindows ? t('Common Windows startup, update and formatting problems', 'مشاكل إقلاع وتحديث وفورمات ويندوز') : t('When this service may help', 'متى تحتاج هالخدمة؟')}</h2>
               <p>{t(
                 'These are useful clues, not a final diagnosis. The same symptom can have several different hardware or software causes.',
                 'هذي علامات تساعدنا نحدد مكان الفحص، لكنها مو تشخيص نهائي. نفس العَرَض ممكن يكون له أكثر من سبب.'
@@ -227,6 +231,7 @@ export default function RepairExpansionPage() {
 
         {isEverydayThermal && <ThermalComparison ar={ar} />}
         <PremiumServiceDecision slug={slug} ar={ar} />
+        {isWindows && <section className="kcroc-repair-premium" aria-labelledby="windows-lab-standard"><div className="kcroc-repair-container"><p className="kcroc-repair-eyebrow">{t("THE KCROC DIFFERENCE", "الفرق مع KCROC")}</p><h2 id="windows-lab-standard">{t("Why choose a hardware lab instead of a quick format?", "ليش تختار مختبر هاردوير بدل فورمات سريع؟")}</h2><div className="kcroc-repair-handover-grid">{[[t("Check the drive first", "نفحص التخزين أول"),t("A new installation cannot fix failing storage. We check drive health and other hardware as indicated before recommending a wipe.", "تنزيل ويندوز ما يصلح تخزين خربان. نفحص صحة التخزين والهاردوير حسب الحاجة قبل اقتراح الفورمات.")],[t("Official media and correct licence", "وسائط رسمية وترخيص صحيح"),t("We match the Windows edition to a legitimate licence and use official Microsoft installation media, not activation bypasses.", "نطابق النسخة مع الترخيص القانوني ونستخدم وسائط مايكروسوفت الرسمية بدون تجاوز التفعيل.")],[t("Model-specific drivers", "تعريفات حسب الموديل"),t("We check chipset, storage controller, Wi-Fi, sound and graphics support rather than relying only on generic drivers.", "نفحص تعريفات الشيبست والتخزين والواي فاي والصوت والشاشة بدل الاعتماد على تعريفات عامة فقط.")],[t("Privacy and accountable handover", "خصوصية وتسليم بعد الفحص"),t("Approve any partition changes first. We verify supported functions and explain the covered 30-day warranty before return.", "ما نغير الأقسام قبل موافقتك. نختبر الوظائف المدعومة ونوضح ضمان 30 يوم للشغل المشمول قبل التسليم.")]].map(([heading,description]) => <article key={heading}><h3>{heading}</h3><p>{description}</p></article>)}</div></div></section>}
 
         <section className="kcroc-repair-diagnosis" aria-labelledby="kcroc-repair-diagnosis-title">
           <div className="kcroc-repair-container">
@@ -275,6 +280,7 @@ export default function RepairExpansionPage() {
         {isEverydayThermal && <ThermalServiceDetails ar={ar} />}
         <PremiumServiceHandover slug={slug} ar={ar} />
 
+        {isWindows && <section className="kcroc-repair-premium" aria-labelledby="windows-lab-coverage"><div className="kcroc-repair-container"><h2 id="windows-lab-coverage">{t("Free pickup across Kuwait — repaired in Hawalli", "استلام مجاني بكل الكويت والتصليح بمختبر حولي")}</h2><p>{t("Eligible home and office collection across Kuwait’s six governorates, including Salmiya, Farwaniya, Jahra, Ahmadi and Mubarak Al-Kabeer. All work is performed in our Hawalli workshop, Ibn Khaldoun Street, Al Mullah Complex, basement shop 19. Daily 10 AM–10 PM.", "استلام من البيت أو المكتب للحجوزات المؤهلة بكل محافظات الكويت الست، ومنها السالمية والفروانية والجهراء والأحمدي ومبارك الكبير. كل الشغل بمختبر حولي، شارع ابن خلدون، مجمع الملا، السرداب محل 19. يوميًا من 10 الصبح إلى 10 بالليل.")}</p><Link to={localizedSitePath("/location/hawalli", locale)} className="underline">{t("Hawalli workshop details", "تفاصيل مختبر حولي")}</Link></div></section>}
         <section className="kcroc-repair-faq" aria-labelledby="kcroc-repair-faq-title">
           <div className="kcroc-repair-container kcroc-repair-faq-inner">
             <div className="kcroc-repair-section-intro">
@@ -302,11 +308,12 @@ export default function RepairExpansionPage() {
           <div className="kcroc-repair-container kcroc-repair-next-grid">
             <div className="kcroc-repair-next-primary">
               <p className="kcroc-repair-eyebrow">{t('READY FOR THE NEXT STEP?', 'تبي تعرف الخطوة التالية؟')}</p>
-              <h2 id="kcroc-repair-next-title">{t('Tell us your device model and the problem', 'أرسل موديل الجهاز واشرح العطل')}</h2>
+              <h2 id="kcroc-repair-next-title">{isWindows ? t('Get your Windows repair quote', 'اطلب سعر تصليح وتنزيل ويندوز') : t('Tell us your device model and the problem', 'أرسل موديل الجهاز واشرح العطل')}</h2>
               <p>{t(
                 'Share the exact model, symptoms and pickup area. We will explain the next diagnostic step and confirm the quote before any paid work.',
                 'أرسل الموديل والأعراض والمنطقة. نوضح طريقة الفحص ونأكد عرض السعر قبل أي تصليح مدفوع.'
               )}</p>
+              {isWindows && <ol className="list-decimal ps-5 space-y-2 my-4"><li>{t("Exact model (e.g. Dell Latitude 5420)", "موديل الجهاز (مثل Dell Latitude 5420)")}</li><li>{t("Error-screen photo or requested Windows version (hide personal details)", "صورة الخطأ أو نسخة ويندوز المطلوبة (اخفِ البيانات الشخصية)")}</li><li>{t("Kuwait pickup area", "منطقة الاستلام بالكويت")}</li></ol>}
               {isEverydayThermal && <ThermalWhatsAppBrief ar={ar} />}
               <div className="kcroc-repair-next-actions">
                 <Link to={localizedSitePath('/book', locale)} className="kcroc-repair-book">
@@ -315,6 +322,7 @@ export default function RepairExpansionPage() {
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="kcroc-repair-contact">
                   {t('Discuss on WhatsApp', 'استفسر على واتساب')}
                 </a>
+                {isWindows && <a className="kcroc-repair-contact" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">+965 55301913</bdi></a>}
               </div>
             </div>
             <div className="kcroc-repair-next-related">
