@@ -1,0 +1,644 @@
+{
+  "version": "2026-11-29",
+  "market": "Kuwait",
+  "sourceWindows": {
+    "gsc": "2026-10-31 through 2026-11-27; Web; Kuwait",
+    "gbp": "owner-supplied last six months; exact boundary dates not supplied"
+  },
+  "baseline": {
+    "gsc": {
+      "queryRows": 657,
+      "pageRows": 114,
+      "propertyClicks": 243,
+      "propertyImpressions": 8734,
+      "queryClicks": 44,
+      "queryImpressions": 3167,
+      "pageClicks": 45,
+      "pageImpressions": 4050
+    },
+    "gbp": {
+      "rows": 278,
+      "unique": 277,
+      "disclosedSum": 1405,
+      "suppressedRows": 259
+    },
+    "exactDistinctOverlap": 60,
+    "distinctUnion": 874
+  },
+  "clusters": [
+    {
+      "id": "ar-technician",
+      "priority": "P0",
+      "owner": "/ar",
+      "aliases": [
+        "فني كمبيوتر",
+        "فني كمبيوتر الكويت",
+        "فني كمبيوترات",
+        "فني حاسوب",
+        "مهندس كمبيوتر"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "ar-repair",
+      "priority": "P0",
+      "owner": "/ar/computer-repair-kuwait",
+      "aliases": [
+        "تصليح كمبيوتر",
+        "صيانة كمبيوتر",
+        "صيانه كمبيوتر",
+        "تصليح كمبيوترات",
+        "تصليح اجهزة كمبيوتر",
+        "تصليح كمبيوترات الكويت",
+        "مصلح كمبيوتر",
+        "محل صيانة كمبيوتر",
+        "صيانه حاسب الالي الكويت"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "ar-hawalli",
+      "priority": "P0",
+      "owner": "/ar/computer-repair-hawalli",
+      "aliases": [
+        "تصليح كمبيوتر حولي",
+        "فني كمبيوتر حولي",
+        "فني كمبيوتر near hawally",
+        "تصليح كمبيوترات حولي",
+        "صيانه كمبيوترات حولي",
+        "تصليح لابتوب حولي",
+        "تصليح لاب توب حولي",
+        "تصليح لابتوب ابن خلدون",
+        "تصليح لابتوبات حولي",
+        ". حولي تصليح جهاز كمبيوتر"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-national",
+      "priority": "P0",
+      "owner": "/",
+      "aliases": [
+        "computer repair kuwait",
+        "computer repair",
+        "computer service",
+        "computer services",
+        "computer maintenance",
+        "computer technician",
+        "kuwait computer repair",
+        "kuwait computer service"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-hub",
+      "priority": "P1",
+      "owner": "/computer-repair-kuwait",
+      "aliases": [
+        "computer repair services kuwait",
+        "pc and laptop repair kuwait"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-brand",
+      "priority": "P1",
+      "owner": "/",
+      "aliases": [
+        "kcroc",
+        "kuwait computer repair on call"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-near",
+      "priority": "P1",
+      "owner": "/near-me",
+      "aliases": [
+        "computer repair near me",
+        "computer repair shop near me",
+        "computer service center near me",
+        "computer technician near me",
+        "computer mechanic near me",
+        "fix computer near me",
+        "computer repair near me open now"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "ar-near",
+      "priority": "P1",
+      "owner": "/ar/near-me",
+      "aliases": [
+        "فني كمبيوتر قريب مني",
+        "تصليح كمبيوتر قريب مني",
+        "صيانة كمبيوتر قريب مني",
+        "اقرب محل تصليح كمبيوتر من موقعي"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-laptop",
+      "priority": "P0",
+      "owner": "/laptop-repair-kuwait",
+      "aliases": [
+        "laptop repair kuwait",
+        "laptop repair",
+        "laptop repair in kuwait",
+        "laptop service center kuwait",
+        "laptop service center in kuwait",
+        "laptop repair near me",
+        "laptop repair shop near me",
+        "laptop service center near me",
+        "laptop fixing service",
+        "laptop maintenance",
+        "fix laptop",
+        "laptop fix near me",
+        "laptop service in kuwait"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "ar-laptop",
+      "priority": "P0",
+      "owner": "/ar/laptop-repair-kuwait",
+      "aliases": [
+        "تصليح لابتوب",
+        "تصليح لاب توب",
+        "تصليح لابتوبات",
+        "تصليح لابتوب الكويت",
+        "فني لابتوب",
+        "صيانة لابتوب",
+        "صيانة لاب توب",
+        "صيانه لابتوب",
+        "تصليح لابتوب قريب مني",
+        "تصليح لاب توب قريب مني",
+        "صيانة لابتوب قريب مني",
+        "اصلاح اللاب توب"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-hawalli",
+      "priority": "P0",
+      "owner": "/location/hawalli",
+      "aliases": [
+        "hawalli laptop repair shop",
+        "hawally computer repair shop",
+        "laptop repair hawally",
+        "laptop repair in hawally",
+        "hawally laptop service",
+        "computer repir shop in hawally"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-thermal",
+      "priority": "P1",
+      "owner": "/laptop-cleaning-thermal-paste-kuwait",
+      "aliases": [
+        "laptop cleaning service",
+        "laptop cleaner near me",
+        "laptop thermal paste",
+        "laptop thermal paste replacement",
+        "laptop cleaning kuwait"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "ar-thermal",
+      "priority": "P1",
+      "owner": "/ar/laptop-cleaning-thermal-paste-kuwait",
+      "aliases": [
+        "تنظيف لابتوب",
+        "تغيير معجون حراري لابتوب",
+        "تنظيف لابتوب الكويت"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-windows",
+      "priority": "P1",
+      "owner": "/windows-installation-kuwait",
+      "aliases": [
+        "places where to format laptop",
+        "windows installation kuwait",
+        "laptop formatting kuwait"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "ar-windows",
+      "priority": "P1",
+      "owner": "/ar/windows-installation-kuwait",
+      "aliases": [
+        "فورمات كمبيوتر",
+        "فورمات لابتوب",
+        "تنزيل ويندوز",
+        "تثبيت ويندوز"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-desktop",
+      "priority": "P1",
+      "owner": "/desktop-pc-repair-kuwait",
+      "aliases": [
+        "pc repair",
+        "pc repair near me",
+        "desktop computer repair kuwait"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "ar-desktop",
+      "priority": "P1",
+      "owner": "/ar/desktop-pc-repair-kuwait",
+      "aliases": [
+        "تصليح بي سي",
+        "تصليح بيسي",
+        "تصليح بي سي ssd في الكويت"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-screen",
+      "priority": "P1",
+      "owner": "/laptop-screen-repair-kuwait",
+      "aliases": [
+        "ideapad 320 screen replacement kuwait",
+        "laptop screen repair cost",
+        "broken laptop screen",
+        "hp laptop screen replacement cost",
+        "laptop screen replacement"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "ar-screen",
+      "priority": "P1",
+      "owner": "/ar/laptop-screen-repair-kuwait",
+      "aliases": [
+        "تصليح شاشات لابتوب",
+        "تصليح شاشة لابتوب",
+        "سعر تغيير شاشة لاب توب hp"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-battery",
+      "priority": "P1",
+      "owner": "/battery-replacement-kuwait",
+      "aliases": [
+        "dell laptob battery replacement",
+        "laptop battery replacement",
+        "hp laptop battery price in kuwait"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-mac",
+      "priority": "P1",
+      "owner": "/macbook-repair-kuwait",
+      "aliases": [
+        "macbook repair kuwait",
+        "macbook repair",
+        "best shop macbook repair"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "ar-mac",
+      "priority": "P1",
+      "owner": "/ar/macbook-repair-kuwait",
+      "aliases": [
+        "تصليح ماك بوك"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-mac-screen",
+      "priority": "P1",
+      "owner": "/macbook-screen-replacement-kuwait",
+      "aliases": [
+        "macbook pro screen replacement",
+        "macbook air m4 screen replacement",
+        "macbook pro 16 inch screen replacement",
+        "macbook screen fixing"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "ar-mac-screen",
+      "priority": "P1",
+      "owner": "/ar/macbook-screen-replacement-kuwait",
+      "aliases": [
+        "تصليح شاشة ماك بوك"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-motherboard",
+      "priority": "P1",
+      "owner": "/motherboard-repair-kuwait",
+      "aliases": [
+        "motherboard repair kuwait",
+        "laptop motherboard repair kuwait"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-gaming",
+      "priority": "P1",
+      "owner": "/gaming-laptop-repair-kuwait",
+      "aliases": [
+        "gaming laptop repair hawally",
+        "gaming laptop repair kuwait"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-gaming-pc",
+      "priority": "P1",
+      "owner": "/gaming-pc-repair-kuwait",
+      "aliases": [
+        "gaming pc repair kuwait",
+        "gaming pc maintenance near me"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "en-charger",
+      "priority": "P1",
+      "owner": "/laptop-charger-replacement-kuwait",
+      "aliases": [
+        "laptop charger testing kuwait",
+        "laptop charger replacement kuwait"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "brand-dell",
+      "priority": "P1",
+      "owner": "/dell-laptop-repair-kuwait",
+      "aliases": [
+        "dell service center kuwait",
+        "dell laptop service center kuwait",
+        "dell laptop repair kuwait",
+        "dell laptop repair near me"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "brand-hp",
+      "priority": "P1",
+      "owner": "/hp-laptop-repair-kuwait",
+      "aliases": [
+        "hp service center kuwait",
+        "hp laptop service center kuwait",
+        "hp laptop repair kuwait",
+        "hp laptop repair near me"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "brand-lenovo",
+      "priority": "P1",
+      "owner": "/lenovo-laptop-repair-kuwait",
+      "aliases": [
+        "lenovo service center kuwait",
+        "lenovo laptop service center kuwait",
+        "lenovo laptop repair kuwait",
+        "lenovo laptop repair near me"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "brand-asus",
+      "priority": "P1",
+      "owner": "/asus-laptop-repair-kuwait",
+      "aliases": [
+        "asus service center kuwait",
+        "asus laptop service center kuwait",
+        "asus laptop repair kuwait",
+        "asus laptop repair near me"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "brand-acer",
+      "priority": "P1",
+      "owner": "/acer-laptop-repair-kuwait",
+      "aliases": [
+        "acer service center kuwait",
+        "acer laptop service center kuwait",
+        "acer laptop repair kuwait",
+        "acer laptop repair near me"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "brand-msi",
+      "priority": "P1",
+      "owner": "/msi-laptop-repair-kuwait",
+      "aliases": [
+        "msi service center kuwait",
+        "msi laptop service center kuwait",
+        "msi laptop repair kuwait",
+        "msi laptop repair near me"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-ar-jabriya",
+      "priority": "P1",
+      "owner": "/ar/computer-repair-jabriya",
+      "aliases": [
+        "فني كمبيوتر near jabriya"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-en-jabriya",
+      "priority": "P1",
+      "owner": "/location/jabriya",
+      "aliases": [
+        "computer repair jabriya"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-ar-salmiya",
+      "priority": "P1",
+      "owner": "/ar/computer-repair-salmiya",
+      "aliases": [
+        "تصليح كمبيوتر سالمية",
+        "فني كمبيوتر near salmiya"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-en-salmiya",
+      "priority": "P1",
+      "owner": "/location/salmiya",
+      "aliases": [
+        "computer repair in salmiya block 10",
+        "laptop maintenance in kuwait salmiya",
+        "laptop repair in salmiya",
+        "laptop repair salmiya",
+        "salmiya kuwait computer repair"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-ar-farwaniya",
+      "priority": "P1",
+      "owner": "/ar/computer-repair-farwaniya",
+      "aliases": [
+        "تصليح لابتوب الفروانية",
+        "افضل محل لتصليح الكمبيوتر ds في الفروانية"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-en-farwaniya",
+      "priority": "P1",
+      "owner": "/location/farwaniya",
+      "aliases": [
+        "laptop repair farwaniya",
+        "laptop repair near me in farwaniya"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-ar-jahra",
+      "priority": "P1",
+      "owner": "/ar/computer-repair-jahra",
+      "aliases": [
+        "تصليح كمبيوتر الجهراء"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-en-jahra",
+      "priority": "P1",
+      "owner": "/location/jahra",
+      "aliases": [
+        "jaharah computer repair jahra",
+        "laptop repair jahra"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-ar-kuwait-city",
+      "priority": "P1",
+      "owner": "/ar/computer-repair-kuwait-city",
+      "aliases": [
+        "تصليح كمبيوترات العاصمه الكويت"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-en-kuwait-city",
+      "priority": "P1",
+      "owner": "/location/kuwait-city",
+      "aliases": [
+        "laptop repair in kuwait city"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-ar-riggae",
+      "priority": "P1",
+      "owner": "/ar/computer-repair-riggae",
+      "aliases": [
+        "تصليح كمبيوتر الرقعي"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-en-riggae",
+      "priority": "P1",
+      "owner": "/location/riggae",
+      "aliases": [
+        "computer repair riggae"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-ar-rumaithiya",
+      "priority": "P1",
+      "owner": "/ar/computer-repair-rumaithiya",
+      "aliases": [
+        "فني كمبيوتر near rumaithiya"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-en-rumaithiya",
+      "priority": "P1",
+      "owner": "/location/rumaithiya",
+      "aliases": [
+        "computer repair rumaithiya"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-ar-salwa",
+      "priority": "P1",
+      "owner": "/ar/computer-repair-salwa",
+      "aliases": [
+        "فني كمبيوتر near salwa"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-en-salwa",
+      "priority": "P1",
+      "owner": "/location/salwa",
+      "aliases": [
+        "computer repair salwa"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-ar-rawda",
+      "priority": "P1",
+      "owner": "/ar/computer-repair-rawda",
+      "aliases": [
+        "فني كمبيوتر near rawda"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    },
+    {
+      "id": "loc-en-rawda",
+      "priority": "P1",
+      "owner": "/location/rawda",
+      "aliases": [
+        "computer repair rawda"
+      ],
+      "ownership": "candidate; verify query-page evidence before changing live SEO"
+    }
+  ],
+  "manualReview": [
+    "thermal paste",
+    "pc kuwait",
+    "pc",
+    "computer",
+    "repair",
+    "computer shop",
+    "محلات كمبيوتر حولي شارع بن خلدون",
+    "محلات كمبيوتر حولي",
+    "محل كمبيوتر حولي",
+    "تصليح شاشات كمبيوتر",
+    "تصليح شاشات كمبيوتر الكويت",
+    "تصليح شاشة كمبيوتر",
+    "hard disk",
+    "motherboard kuwait",
+    "surface book battery replacement kuwait",
+    "lenovo loq 15irh8 82xv motherboard — fru 5b21l28176 — i7-13620h rtx 4060 kuwait",
+    "تصليح كمبيوتر أسواق القرين",
+    "فني كمبيوتر near abdullah al-salem"
+  ],
+  "additionalExclusionPattern": "(?:24\\s*(?:hours?|hrs?|/7)|٢٤\\s*ساعة|24\\s*ساعة|\\bused\\s+(?:laptops?|computers?|pcs?|apple laptop)\\b|\\bsecond[ -]hand\\s+(?:laptops?|computers?|pcs?|gaming pc)\\b|\\b(?:laptop|computer)\\s+home\\s+service\\b|\\bhome\\s+sevice\\b|\\b(?:authorised|authorized)\\s+(?:service|repair)\\s+center\\b|\\bwarranty\\s+check\\b|تصليح\\s+كمبيوتر\\s+(?:بالمنزل|فس البيت)|خدمة\\s+منازل|بيع\\s+.*(?:لابتوب|اللابات)|شراء\\s+.*(?:لابتوب|كمبيوتر))"
+}

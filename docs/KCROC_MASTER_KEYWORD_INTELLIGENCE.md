@@ -1,0 +1,35 @@
+# KCROC Master Keyword Intelligence Registry 1.0
+Date: 2026-11-29. Kuwait commercial repair only. This is planning and reporting infrastructure, not an instruction to automatically rewrite or index pages.
+
+## Source evidence
+GSC Web, Kuwait, 31 Oct–27 Nov 2026: 657 distinct query rows, 114 page rows; property 243 clicks / 8,734 impressions / 2.78% CTR / position 6.27. Query row sums 44 clicks / 3,167 impressions; page row sums 45 / 4,050. Do not reconcile dimensions by inventing missing values.
+Owner-supplied six-month GBP report: 278 rows, 277 distinct strings, 259 suppressed rows (<15), 1,405 disclosed searches. Exact date endpoints not supplied. 60 distinct exact overlaps; 874 distinct strings across both sources. Duplicate GBP فني كمبيوتر occurs with 627 and <15; preserve both records without adding or guessing. GBP searches are not GSC impressions, leads or conversions. Do not add unlike metrics or compare periods as if equal.
+
+## Governance
+- Existing [Phase 8.2 ownership](../app/frontend/SEO_KEYWORD_OWNERSHIP.md) remains authoritative: /ar owns فني كمبيوتر; /ar/computer-repair-kuwait owns تصليح كمبيوتر; Hawalli owns geographic intent; / owns national EN repair; /computer-repair-kuwait is the EN repair-service hub. Do not retarget the Arabic homepage to the hub. Near-me route is a candidate for proximity intent, not in-home service.
+- [Machine-readable registry](../app/frontend/scripts/kcroc-master-keywords.json) stores proposed target routes and curated exact aliases, not verified Google-selected query landing pages. Alias proposals require route/canonical/hreflang verification against built sitemap and query+page GSC evidence before editing titles, H1s or links. No duplicate commercial page creation.
+- [Existing exclusion policy](KCROC_GSC_QUERY_FILTER_POLICY.md) applies in both languages. Keep unknown/mixed intents for human review, not as targets. Explicitly exclude data recovery, virus removal, GPU/12VHPWR repair, mobile/tablet, console, standalone monitor, printer, network/router, CCTV, enterprise IT/AMC, cloud migration, retail/used device sales, PC assembly, at-home repair and 24-hour claims. Pickup/delivery is not in-home repair. Manufacturer search phrases can indicate independent repair demand; no authorized warranty/service claims.
+- Generic thermal paste can mean retail or information; 59 GBP searches support investigating, not asserting 59 repair leads. Generic PC/store searches, competitor names and address strings are not commercial repair targets. Ambiguous screen, disk, parts/model, location and authorisation intent requires manual review. Do not create a Qurain page from a suppressed query; check existing routes and real service coverage first.
+- Preserve Signature Service design, bilingual parity, approved copy, canonical URLs, hreflang, pricing, truthful hours, and image uniqueness. Do not use query lists as keyword stuffing. Maintain core-update stabilization rules in Phase 8.2; no broad commercial rewrite during rollout.
+- Repository is public. Commit only curated non-personal keyword aliases and high-level baseline evidence; NEVER commit raw exports, generated private reports, personal/address search strings or competitor navigation details.
+
+## Repeatable private registry
+From repository root, extract Queries.csv from the GSC ZIP outside the checkout. Save the owner GBP report as CSV outside checkout (same header: rank,keyword,searches). Run:
+```sh
+node app/frontend/scripts/build-master-keyword-registry.mjs --test
+node app/frontend/scripts/build-master-keyword-registry.mjs /private/Queries.csv /private/GBP.csv /private/kcroc-keywords-2026-11-29.json
+```
+Use real local paths. The generator preserves every original source row, exact strings, duplicates, suppression labels and individual metrics. It defaults unmapped queries to review, applies both language exclusion patterns conservatively (not page-language segmentation), and assigns a candidate route only for explicit aliases. The resulting 874-record private snapshot remains outside Git. For subsequent exports record exact windows independently; do not overwrite earlier snapshots. Manual review is mandatory for all candidate routes before site edits; unknown/ambiguous entries are not claimed to be fully classified.
+
+## Prioritized action queue
+| Priority | Evidence | Next action |
+|---|---|---|
+| P0 | فني كمبيوتر: GBP 627 disclosed, GSC 1,010 impressions / 2 clicks / pos 4.17 | Fetch exact query × landing page by Kuwait for finalized equal windows; inspect /ar, Arabic Hawalli, EN home and Arabic hub. Preserve ownership pending evidence. |
+| P0 | تصليح كمبيوتر: GBP 67, GSC 114 / 0 / pos 15.43 | Examine hub rank and snippet; compare competitors only after stabilization. |
+| P0 | تصليح كمبيوتر حولي: GBP 91, GSC 52 / 0 / pos 2.94 | Examine Hawalli snippets and lab/pickup proof; no other physical lab claims. |
+| P0 | EN homepage 1,387 impressions / 16 clicks; Arabic Hawalli 949 / 5 | Inspect query/page/device overlap and SERP intent; no unsupported CTR promises. |
+| P1 | laptop repair Kuwait, Arabic laptop repair, thermal maintenance | Confirm service-specific intent, ensure commercial internal links and validate twins. |
+| P1 | Brand, desktop, Windows, battery, screen, MacBook and location demand | Improve existing routes after verification; leave parts/retail and mixed intent in review. |
+| Ongoing | Google core update and post-release metrics | Use finalized weekly Kuwait slices, same-query position/CTR, conversion actions where available. |
+
+This change does not alter production pages, titles, schema, robots, sitemap, analytics or GBP settings. No Google ranking outcome is guaranteed.
