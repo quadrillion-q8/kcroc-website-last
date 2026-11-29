@@ -194,3 +194,7 @@
 .kcroc-expansion-inbound a { display:inline-flex; align-items:center; min-height:44px; padding:.6rem .8rem; border:1px solid #728993; border-radius:.65rem; color:#e6f5f4; text-decoration:underline; text-underline-offset:3px; }
 .kcroc-expansion-inbound a:focus-visible { outline:3px solid #f3b077; outline-offset:3px; }
 @media(max-width:700px) { .kcroc-repair-premium-grid,.kcroc-repair-handover-grid { grid-template-columns:1fr; } }
+
+/* Windows service: fourth trust commitment without changing other service layouts. */
+@media (min-width: 901px) { .kcroc-repair-confidence-inner[data-windows-trust="true"] { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (min-width: 701px) and (max-width: 900px) { .kcroc-repair-confidence-inner[data-windows-trust="true"] { grid-template-columns: repeat(2,minmax(0,1fr)); } .kcroc-repair-confidence-inner[data-windows-trust="true"] > div:nth-child(3) { border-inline-start:0; } }
