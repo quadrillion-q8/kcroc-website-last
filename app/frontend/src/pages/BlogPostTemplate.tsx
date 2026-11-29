@@ -610,8 +610,12 @@ const linkTechnicalSources = (text: string) => {
 
     // Sentence punctuation often follows a URL in article prose.
     // Keep that punctuation outside the link so exact source/internal mappings still resolve.
-    const cleanUrl = part.replace(/[.,!?;:)\]]+$/g, '');
-    const trailingPunctuation = part.slice(cleanUrl.length);
+    const rawUrl = part.replace(/[.,!?;:)\]]+$/g, '');
+    const trailingPunctuation = part.slice(rawUrl.length);
+    // Historical article reference used the blog prefix; the guide is canonical.
+    const cleanUrl = rawUrl === 'https://www.computerrepairkuwait.com/blog/bitlocker-recovery-key-after-bios-update'
+      ? 'https://www.computerrepairkuwait.com/guides/bitlocker-recovery-key-after-bios-update'
+      : rawUrl;
 
     const internalPath = getInternalLinkPath(cleanUrl);
     const link = internalPath ? (

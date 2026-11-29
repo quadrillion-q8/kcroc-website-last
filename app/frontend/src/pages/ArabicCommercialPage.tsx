@@ -851,7 +851,7 @@ const CONFIG: Record<string, {
       { label: 'تصليح لابتوب', path: '/ar/laptop-repair-kuwait' },
       { label: 'تبديل البطارية', path: '/ar/laptop-battery-replacement-kuwait' },
       { label: 'تصليح Gaming Laptop', path: '/ar/gaming-laptop-repair-kuwait' },
-      { label: 'دليل اللابتوب البطيء', path: '/blog/why-is-my-laptop-so-slow-2026' },
+      { label: 'دليل اللابتوب البطيء', path: '/blog/why-is-my-laptop-so-slow' },
       { label: 'تصليح كمبيوتر حولي', path: arabicLocationPath('hawalli') }
     ],
     serviceIds: ['srv-ssd-ram', 'srv-laptop', 'srv-gaming-laptop']

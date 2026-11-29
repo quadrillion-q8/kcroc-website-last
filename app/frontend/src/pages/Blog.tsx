@@ -284,7 +284,7 @@ export default function Blog() {
             <p className="mt-2 text-sm leading-relaxed text-slate-400">Review common causes of overheating and the safe checks to try before booking a repair.</p>
             <span className="mt-4 inline-flex items-center text-sm font-bold text-cyan-400">Read overheating guide <ArrowRight size={14} className="ml-1" aria-hidden="true" /></span>
           </Link>
-          <Link to="/services/laptop-repair-kuwait" className="group rounded-2xl border border-slate-800 bg-slate-900/50 p-5 transition hover:border-cyan-500/50">
+          <Link to="/laptop-repair-kuwait" className="group rounded-2xl border border-slate-800 bg-slate-900/50 p-5 transition hover:border-cyan-500/50">
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">Repair options</span>
             <h2 className="mt-2 text-lg font-bold text-white group-hover:text-cyan-300">Need a laptop assessment?</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">See the laptop repair service page for common faults and how to arrange an assessment.</p>
