@@ -1,0 +1,177 @@
+/*
+ * KCROC Signature Service Design 1.0 — shared bilingual presentation contract.
+ * Scope is established by RootLayout from an exact service-route inventory.
+ * The editorial expansion template is the benchmark; legacy technical panels
+ * retain their authored dark/light semantics until individually reviewed.
+ */
+#main-content[data-signature-service] {
+  --signature-dark: #101b25;
+  --signature-dark-raised: #192a34;
+  --signature-paper: #f6f7f6;
+  --signature-white: #fff;
+  --signature-ink: #172832;
+  --signature-muted: #50606b;
+  --signature-line: #dce2e4;
+  --signature-copper: #814321;
+  --signature-copper-fill: #e5ad81;
+  --signature-radius: 1.1rem;
+  --premium-graphite: var(--signature-dark);
+  --premium-graphite-raised: var(--signature-dark-raised);
+  --premium-paper: var(--signature-paper);
+  --premium-white: var(--signature-white);
+  --premium-ink: var(--signature-ink);
+  --premium-muted: var(--signature-muted);
+  --premium-line: var(--signature-line);
+  --premium-copper: var(--signature-copper);
+  --premium-copper-fill: var(--signature-copper-fill);
+  --premium-radius: var(--signature-radius);
+  --kcroc-faq-paper: var(--signature-paper);
+  --kcroc-faq-surface: var(--signature-white);
+  --kcroc-faq-ink: var(--signature-ink);
+  --kcroc-faq-muted: var(--signature-muted);
+  --kcroc-faq-line: #a0abb0;
+  --kcroc-faq-copper: var(--signature-copper);
+  --kcroc-faq-open: #fffaf5;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  min-width: 0;
+}
+#main-content[data-signature-service="legacy"] {
+  background: var(--signature-dark);
+}
+#main-content[data-signature-service="editorial"] {
+  background: var(--signature-paper);
+}
+#main-content[data-signature-service][data-site-locale="ar"] {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+#main-content[data-signature-service] :is(h1,h2,h3) {
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+#main-content[data-signature-service] h1 {
+  font-size: clamp(2.35rem,4.3vw,4rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -.035em;
+}
+#main-content[data-signature-service] h2 {
+  line-height: 1.23;
+  letter-spacing: -.025em;
+}
+#main-content[data-signature-service] h3 {
+  line-height: 1.36;
+  letter-spacing: -.015em;
+}
+#main-content[data-signature-service][data-site-locale="ar"] :is(h1,h2,h3,h4) {
+  letter-spacing: normal !important;
+  line-height: 1.47 !important;
+  text-wrap: pretty;
+}
+#main-content[data-signature-service] :is(p,li,td,figcaption) {
+  overflow-wrap: break-word;
+}
+#main-content[data-signature-service][data-site-locale="ar"] :is(p,li,figcaption) {
+  line-height: 1.85;
+}
+
+/* Legacy heroes match the benchmark's navy/copper treatment. Keep the
+   intentionally red liquid-damage warning hero distinct. */
+#main-content[data-signature-service="legacy"] :is(header,section):has(h1):not(:has(header h1,section h1)):not([class*="from-rose"]) {
+  background: radial-gradient(ellipse at 78% 0%,rgba(171,117,68,.18),transparent 48%),linear-gradient(140deg,#101b25,#192a34 72%,#10202a) !important;
+  border-color: #53636c !important;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 48px rgba(0,0,0,.18);
+}
+#main-content[data-signature-service="legacy"] :is(header,section):has(h1) h1 {
+  max-width: 24ch;
+  color: #fff;
+}
+#main-content[data-signature-service="legacy"] :is(header,section):has(h1) :is(p.text-cyan-300,p.text-cyan-400,p.text-cyan-200) {
+  color: #edbd97;
+}
+#main-content[data-signature-service="legacy"] [data-service-layout]::before {
+  background: none;
+}
+
+/* Only established editorial panels are recolored; do not infer that a dark
+   Tailwind class is safe to invert. Preserve diagnostics, prices, safety
+   warnings, interactive quote selection and nested CTA semantics. */
+#main-content[data-signature-service="legacy"] [data-service-layout] section[data-service-editorial-panel]:not([aria-labelledby*="safety"]):not([aria-labelledby*="emergency"]):not([aria-labelledby*="spill-guidance"]) {
+  background: var(--signature-paper) !important;
+  border-color: var(--signature-line) !important;
+  border-radius: var(--signature-radius);
+}
+#main-content[data-signature-service="legacy"] [data-service-layout] section[data-service-editorial-panel] :is(article,details) {
+  border-radius: var(--signature-radius);
+}
+#main-content[data-signature-service="legacy"] [data-service-layout] section[data-service-editorial-panel] :is(h2,h3,h4) {
+  color: var(--signature-ink) !important;
+}
+#main-content[data-signature-service] [data-kcroc-faq-item] {
+  border-radius: var(--signature-radius) !important;
+}
+#main-content[data-signature-service] [data-kcroc-faq-item] :is(summary,button[aria-expanded]) {
+  min-height: 48px;
+}
+
+/* Contextual photos retain their intrinsic aspect ratio rather than showing
+   letterbox bands inside a fixed-height contain frame. Crop only the hero
+   where the template already declares an intentional cover composition. */
+#main-content[data-signature-service] .kcroc-signature-content-photo {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+  background: transparent !important;
+}
+#main-content[data-signature-service] :is(figure,[data-kcroc-service-photo]) {
+  min-width: 0;
+}
+#main-content[data-signature-service] .kcroc-repair-premium-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#main-content[data-signature-service] .kcroc-repair-detail-figure img {
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  flex: 0 0 auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+#main-content[data-signature-service] .kcroc-repair-detail-figure {
+  align-self: start;
+}
+#main-content[data-signature-service] :is([data-service-action],.kcroc-repair-next-actions a) {
+  min-height: 48px;
+  border-radius: .875rem !important;
+  white-space: normal;
+  line-height: 1.45;
+}
+#main-content[data-signature-service] :is(a,button,summary,input,select,textarea):focus-visible {
+  outline: 3px solid #e5ad81;
+  outline-offset: 3px;
+}
+#main-content[data-signature-service] :is([data-service-editorial-panel],[data-kcroc-faq-item]) :is(a,button,summary,input,select,textarea):focus-visible {
+  outline-color: #814321;
+}
+@media (max-width: 767px) {
+  #main-content[data-signature-service] h1 {
+    font-size: clamp(1.85rem,7.5vw,2.45rem) !important;
+  }
+  #main-content[data-signature-service] :is(header,section):has(h1) {
+    min-width: 0;
+  }
+  #main-content[data-signature-service] :is([data-service-action],.kcroc-repair-next-actions a) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main-content[data-signature-service] :is(a,button,summary) {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
