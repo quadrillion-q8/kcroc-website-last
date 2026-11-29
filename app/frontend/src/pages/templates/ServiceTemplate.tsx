@@ -274,7 +274,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
             </div>
 
             {heroImage && (
-              <div className="relative rounded-2xl overflow-hidden border border-slate-800 shadow-2xl">
+              <figure data-signature-hero-photo="true" className="relative rounded-2xl overflow-hidden border border-slate-800 shadow-2xl">
                 <img
                   src={heroImage.src}
                   alt={heroImage.alt}
@@ -283,14 +283,14 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="w-full h-64 sm:h-80 lg:h-full object-cover"
+                  className="w-full h-auto object-contain"
                 />
                 {heroImage.caption && (
-                  <p className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-brand-dark/90 to-transparent text-xs text-slate-200 px-4 py-3">
+                  <figcaption className="text-sm text-slate-200 px-4 py-3">
                     {heroImage.caption}
-                  </p>
+                  </figcaption>
                 )}
-              </div>
+              </figure>
             )}
           </div>
         </header>

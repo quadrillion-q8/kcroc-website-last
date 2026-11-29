@@ -172,3 +172,31 @@
     animation-duration: .01ms !important;
   }
 }
+
+
+/* Phase 2: keep the whole photograph visible on legacy service heroes.
+   The image owns its natural height; the caption is a separate reading surface. */
+#main-content[data-signature-service] [data-signature-hero-photo] {
+  margin: 0;
+  align-self: center;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  background: var(--signature-dark);
+}
+#main-content[data-signature-service] [data-signature-hero-photo] > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  object-fit: contain;
+}
+#main-content[data-signature-service] [data-signature-hero-photo] > figcaption {
+  padding: .875rem 1rem;
+  font-size: .875rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  background: var(--signature-dark);
+  overflow-wrap: anywhere;
+}
