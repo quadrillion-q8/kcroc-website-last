@@ -1614,6 +1614,18 @@ export default function BlogPostTemplate() {
 
               <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-8">{post.title}</h1>
 
+              {isWindows26H2Guide && (
+                <div data-kcroc-news-brief="true" className="mb-8 max-w-4xl space-y-4">
+                  <p className="text-lg md:text-xl leading-relaxed text-slate-300">{post.excerpt}</p>
+                  <nav aria-label="Windows 11 26H2 official download and release information" className="flex flex-wrap gap-3">
+                    <a href="https://www.microsoft.com/en-us/software-download/windows11" className="inline-flex min-h-11 items-center rounded-xl border border-cyan-500/50 bg-cyan-500/10 px-4 py-2 font-bold text-cyan-300 hover:bg-cyan-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">Official x64 ISO &amp; media tools</a>
+                    <a href="https://www.microsoft.com/en-us/software-download/windows11arm64" className="inline-flex min-h-11 items-center rounded-xl border border-slate-600 px-4 py-2 font-semibold text-slate-200 hover:border-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">Official Arm64 ISO</a>
+                    <a href="#november-known-issues" className="inline-flex min-h-11 items-center rounded-xl border border-slate-600 px-4 py-2 font-semibold text-slate-200 hover:border-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">Known issues</a>
+                  </nav>
+                  <p className="text-sm text-slate-400">Microsoft download pages, not third-party mirrors. Confirm your architecture and back up files before installation.</p>
+                </div>
+              )}
+
               {post.image && (
                 <figure className="mb-6">
                   <div data-kcroc-editorial-hero-image="true" className="rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl">
@@ -1651,9 +1663,11 @@ export default function BlogPostTemplate() {
             {!isGlobalEditorialArticle && <KuwaitLocalCTA topic={post.title} placement={isNews ? 'news_post' : isGuide ? 'guide_post' : 'blog_post'} />}
 
             <section className="prose prose-invert prose-lg max-w-none prose-p:text-slate-300 prose-headings:text-white prose-a:text-cyan-400 mb-16" data-kcroc-editorial-panel="article-body">
+              {!isWindows26H2Guide && (
               <p className="text-xl md:text-2xl text-slate-300 font-medium leading-relaxed border-l-4 border-cyan-500 pl-6 mb-10">
                 {post.excerpt}
               </p>
+              )}
 
               {post.author === 'Imran Natiq' && (
                 <aside data-kcroc-editorial-author="true" className="mb-10 rounded-2xl border p-5 sm:p-6" aria-label="Author and technical review">
@@ -1669,7 +1683,7 @@ export default function BlogPostTemplate() {
                     )}
                     <div className="min-w-0">
                       <p className="text-xs font-black uppercase tracking-wider text-cyan-400 mb-1">
-                        Written &amp; technically reviewed by
+                        {isWindows26H2Guide ? 'Article author' : 'Written & technically reviewed by'}
                       </p>
                       {isGlobalEditorialArticle ? (
                         <p className="text-lg font-bold text-white">Imran Natiq</p>
@@ -1688,7 +1702,7 @@ export default function BlogPostTemplate() {
                                 : 'Hardware Repair Engineer at KCROC, focused on laptop thermal troubleshooting, hardware testing and component-level repair in Kuwait.'}
                       </p>
                       <p className="text-xs text-slate-500 mt-2">
-                        Technical review: {isGlobalEditorialArticle
+                        {isWindows26H2Guide ? 'Editorial update: ' : 'Technical review: '}{isGlobalEditorialArticle
                           ? getTechnicalReviewDateLabel(post, isGlobalNewsArticle ? 'November 14, 2026' : 'November 7, 2026')
                           : `${getTechnicalReviewDateLabel(post, 'September 1, 2026')} · Hawalli, Kuwait`}
                       </p>

@@ -51,8 +51,8 @@ for (const question of addedQuestions) {
 const visibleQuestionCount = (visibleFaq.match(/<h3\b/gi) ?? []).length;
 assert.equal(
   visibleQuestionCount,
-  22,
-  'Expected 22 visible FAQ question headings in static HTML; found ' + visibleQuestionCount,
+  18,
+  'Expected 18 visible FAQ question headings in static HTML; found ' + visibleQuestionCount,
 );
 assert.ok(
   !/<details\b/i.test(visibleFaq),
@@ -62,17 +62,21 @@ assert.ok(
 const faqSchemaQuestionCount = (html.match(/"@type"\s*:\s*"Question"/g) ?? []).length;
 assert.equal(
   faqSchemaQuestionCount,
-  22,
-  'FAQPage JSON-LD should contain the same 22 FAQ questions',
+  18,
+  'FAQPage JSON-LD should contain the same 18 FAQ questions',
 );
 assert.ok(html.includes('"@type":"FAQPage"') || html.includes('"@type": "FAQPage"'), 'FAQPage JSON-LD is missing');
 assert.ok(html.includes('"TechArticle"') && html.includes('"NewsArticle"'), 'NewsArticle/TechArticle JSON-LD types are missing');
 assert.ok(html.includes('reviewedBy'), 'Technical reviewer reference is missing from JSON-LD');
 assert.ok(html.includes('KB5132061'), 'November 10 cumulative update reference is missing from prerendered HTML');
+assert.ok(html.includes('KB5132057') && html.includes('26300.10075'), 'November preview build is missing');
+assert.ok(html.includes('November 18') && html.includes('november-known-issues'), 'Rollout milestone or known-issues section missing');
+assert.ok(html.includes('windows-26h2-install-path.svg') && html.includes('windows-26h2-storage-triage.svg'), 'Original technical illustrations missing');
+assert.ok(html.indexOf('id="iso-download"') < html.indexOf('id="should-install-or-wait"'), 'Official ISO instructions must precede installation analysis');
 assert.ok(html.includes('26300.9974'), 'November 2026 26H2 build number is missing from prerendered HTML');
 assert.ok(html.includes('October 13, 2026'), '24H2 Home/Pro end-of-updates clarification is missing');
 assert.ok(html.includes('Windows.old') && html.includes('$windows.~bt'), 'Rollback-file requirements are missing');
-assert.ok(html.includes('November 14, 2026'), 'Updated technical review date is missing from prerendered HTML');
+assert.ok(html.includes('November 30, 2026'), 'Updated technical review date is missing from prerendered HTML');
 // This article is explicitly marked as global editorial news. Its canonical URL
 // remains on the existing domain, but the page must not emit local-business identity
 // or Kuwait-specific Open Graph metadata.
@@ -149,12 +153,12 @@ assert.ok(
 );
 
 assert.ok(
-  html.includes('Windows 11 26H2: November Rollout, ISO &amp; Fixes | KCROC') ||
-    html.includes('Windows 11 26H2: November Rollout, ISO & Fixes | KCROC'),
+  html.includes('Windows 11 26H2 ISO Download &amp; November 2026 Update') ||
+    html.includes('Windows 11 26H2 ISO Download & November 2026 Update'),
   'Updated November 2026 SEO title is missing from the rendered page',
 );
 assert.ok(html.includes('max-image-preview:large'), 'Discover preview robots directive is missing');
 
 console.log(
-  'Windows 11 26H2 SSG validation passed: 22 visible FAQ answers and matching FAQPage JSON-LD, seven semantic decision-tree steps, November servicing and rollback guidance, five comparison tables, setup error codes, PowerShell checks, Intel VMD guidance, canonical URL and internal links are present in prerendered HTML.',
+  'Windows 11 26H2 SSG validation passed: 18 visible FAQ answers and matching FAQPage JSON-LD, seven semantic decision-tree steps, November servicing and rollback guidance, five comparison tables, setup error codes, PowerShell checks, Intel VMD guidance, canonical URL and internal links are present in prerendered HTML.',
 );
