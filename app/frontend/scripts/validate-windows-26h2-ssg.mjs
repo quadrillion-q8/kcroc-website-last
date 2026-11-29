@@ -130,10 +130,17 @@ assert.ok(
 for (const route of [
   '/guides/windows-11-update-problems',
   '/blog/windows-11-100-disk-usage-causes-solutions',
-  '/blog/bitlocker-recovery-key-after-bios-update',
+  '/guides/bitlocker-recovery-key-after-bios-update',
 ]) {
   assert.ok(html.includes(route), 'Current contextual internal route is missing: ' + route);
 }
+// The historical blog-prefix link was corrected in PR #479. Test the actual
+// rendered href, not merely a URL mentioned in article text or serialized data.
+const bitlockerGuide = '/guides/bitlocker-recovery-key-after-bios-update';
+assert.ok(html.includes('href="' + bitlockerGuide + '"'), 'Canonical BitLocker guide link is missing');
+assert.ok(!html.includes('href="/blog/bitlocker-recovery-key-after-bios-update"'), 'Retired BitLocker blog href must not be rendered');
+const sitemap = readFileSync(path.join(process.cwd(), 'dist', 'sitemap.xml'), 'utf8');
+assert.ok(sitemap.includes('<loc>https://www.computerrepairkuwait.com' + bitlockerGuide + '</loc>'), 'BitLocker guide must be a canonical sitemap destination');
 
 // Global editorial news intentionally omits the local KCROC service-card module.
 assert.ok(
