@@ -2005,6 +2005,12 @@ export const BLOG_POSTS: BlogPost[] = [
         ]
       },
       {
+        "type": "image",
+        "src": "/images/editorial/windows-26h2-install-path.svg",
+        "alt": "Decision illustration: Windows Update for healthy eligible systems, in-place Setup for repair, bootable USB for new drive or rebuild",
+        "caption": "Original conceptual workflow — choose the least disruptive installation path and verify a backup first."
+      },
+      {
         "type": "h2",
         "text": "Backup Checklist Before Installing 26H2",
         "id": "backup-checklist"
@@ -2229,6 +2235,12 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "type": "paragraph",
         "text": "On Intel platforms that use VMD, Windows Setup may need the laptop manufacturer's extracted Intel Rapid Storage Technology (IRST/VMD) F6 driver loaded through Load driver before the NVMe disk appears. Use the package for the exact laptop model and Windows architecture. Do not casually switch VMD, RAID or AHCI mode on an existing Windows installation: the OS may stop booting, and BitLocker may request its recovery key. Confirm the current mode and secure the key before changing firmware settings."
+      },
+      {
+        "type": "image",
+        "src": "/images/editorial/windows-26h2-storage-triage.svg",
+        "alt": "SSD detection workflow: check UEFI, investigate missing hardware or load the correct OEM storage driver",
+        "caption": "Original diagnostic illustration — identify whether storage is missing in firmware or only in Windows Setup."
       },
       {
         "type": "h3",
