@@ -38,6 +38,13 @@ pairs.push(['/computer-repair-kuwait','/ar/computer-repair-kuwait']);
 assert.equal(new Set(pairs.map(([,ar])=>ar)).size,expectedCardCount+1,'Expected 27 distinct commercial repair pairs including the computer hub');
 for (const [en,ar] of pairs) {
   const e=read(en),a=read(ar);
+  // Signature service contract must survive static rendering for every
+  // commercial page and its reciprocal Arabic twin.
+  const variant = e('main [data-repair-expansion]').length ? 'editorial' : 'legacy';
+  assert.equal(e('main').attr('data-signature-service'),variant,en+' signature service scope');
+  assert.equal(a('main').attr('data-signature-service'),variant,ar+' signature service scope');
+  assert.equal(e('main').attr('data-site-locale'),'en',en+' signature locale');
+  assert.equal(a('main').attr('data-site-locale'),'ar',ar+' signature locale');
   const main=a('main');
   assert.equal(main.find('h1').length,1,ar+' one H1');
   assert.equal(main.attr('dir'),'rtl',ar+' RTL');
@@ -75,3 +82,8 @@ for (const [en,ar] of pairs) {
   }
 }
 console.log('Service page parity: '+pairs.length+' Arabic commercial routes with shared conversion, quote intent, pricing, one H1, RTL, canonical and repair images verified.');
+
+// No leakage to directory, pricing, booking, or troubleshooting pages.
+for (const url of ['/services','/ar/services','/pricing','/ar/pricing','/book','/ar/book','/laptop-wont-turn-on','/ar/laptop-wont-turn-on']) {
+  assert.equal(read(url)('main').attr('data-signature-service'),undefined,url+' excluded from signature service scope');
+}
