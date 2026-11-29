@@ -131,8 +131,8 @@ const CONTENT: Record<string, Spec> = {
       "فحص أولي مجاني للإقلاع والتخزين، تثبيت ويندوز بموافقتك وتعريفات الشركة والتحديثات الأساسية، وفحص الإقلاع والتفعيل والوظائف المدعومة. لأجهزة Dell وHP وLenovo وASUS وAcer وMSI والبي سي المكتبي."
     ],
     "separate": [
-      "Licence fees, replacement SSD/RAM and unrelated hardware repairs are separately quoted. No file recovery or activation bypass.",
-      "تكلفة الترخيص وقطع SSD أو RAM وأعطال الهاردوير لها عرض منفصل. بدون استرجاع ملفات أو تجاوز التفعيل."
+      "Licence fees, replacement SSD/RAM and unrelated hardware repairs are separately quoted. Data recovery, malware removal and activation bypasses are not offered.",
+      "تكلفة الترخيص وقطع SSD أو RAM وأعطال الهاردوير لها عرض منفصل. ما نقدم استرجاع بيانات أو إزالة فيروسات أو تجاوز التفعيل."
     ],
     "prepare": [
       "Back up accessible files yourself, locate your BitLocker recovery key if encryption is active, and share your model, edition and error screen. Do not send passwords or recovery keys over WhatsApp.",
