@@ -16,6 +16,7 @@ import { IMAGES } from '../constants/images';
 import { SEOEngine } from '../core/components/SEOEngine';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
+import { BatteryDecisionFacts, BatteryReviewLink, BatteryDiagnosticVisual } from '../components/content/MacBookBatteryExcellence';
 import './templates/ServiceTemplateLaptopLayout.css';
 
 const MODEL_CHOICES = [
@@ -67,6 +68,10 @@ const FAQS = [
   {
     question: 'Which MacBook Air and MacBook Pro A-numbers do you support?',
     answer: 'The page lists common examples including Air A1466, A1932, A2179, A2337, A2681, A2941, A3113 and A3114, plus Pro A1502, A1989, A1990, A2141, A2338, A2442, A2485, A2779, A2780 and other generations. The list is not exhaustive. We verify the exact year, model identifier and battery part number before confirming compatibility.'
+  },
+  {
+    question: 'Do you replace batteries for MacBook Air M1, M2, M3 and MacBook Pro?',
+    answer: 'We assess Intel and Apple silicon MacBook Air and Pro generations, subject to exact model and compatible battery availability. Air or Pro alone is not enough to identify the part. Send the A-number if known, or choose the unsure option and we can help identify it.'
   },
   {
     question: 'Does Service Recommended always mean the battery must be replaced?',
@@ -226,34 +231,17 @@ export default function MacBookBatteryReplacementPage() {
                 Seeing Service Recommended, losing charge quickly, shutting down early, or stuck at 1%? Before fitting a battery, KCROC checks the battery and the relevant USB-C or MagSafe charging path. We match the replacement to your MacBook, explain the available part grade and send the complete installed price before you approve paid work.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href={whatsappUrl} onClick={() => trackBatteryCta('macbook_battery_hero_whatsapp')} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-extrabold text-slate-950 hover:brightness-95">
+                <a href={isSwollen ? swollenUrl : whatsappUrl} onClick={() => trackBatteryCta('macbook_battery_hero_whatsapp')} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-extrabold text-slate-950 hover:brightness-95">
                   <MessageCircle className="h-5 w-5" aria-hidden="true" /> Get My Installed Quote
                 </a>
                 <Link to="/book" onClick={() => trackBatteryCta('macbook_battery_hero_booking', true)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-950/50 px-5 py-3 font-bold text-white hover:border-cyan-500/50">
                   <Truck className="h-5 w-5" aria-hidden="true" /> Arrange Free Kuwait Pickup
                 </Link>
               </div>
-              <div className="mt-7 grid gap-3 sm:grid-cols-4">
-                <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-4">
-                  <strong className="block text-lg text-cyan-300">Free</strong>
-                  <span className="text-xs leading-5 text-slate-400">Initial battery and charging diagnosis</span>
-                </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-4">
-                  <strong className="block text-lg text-cyan-300">Installed total</strong>
-                  <span className="text-xs leading-5 text-slate-400">Part and labour quoted together before work</span>
-                </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-4">
-                  <strong className="block text-lg text-cyan-300">30 days</strong>
-                  <span className="text-xs leading-5 text-slate-400">Warranty on covered completed repairs</span>
-                </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-4">
-                  <strong className="block text-lg text-cyan-300">No Fix, No Fee</strong>
-                  <span className="text-xs leading-5 text-slate-400">KCROC published policy, subject to its terms</span>
-                </div>
-              </div>
+              <BatteryDecisionFacts ar={false} />
             </div>
             <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-              <img src={IMAGES.macbook.service.src} alt="MacBook internal battery service and replacement at KCROC in Hawalli, Kuwait" width={IMAGES.macbook.service.width} height={IMAGES.macbook.service.height} fetchPriority="high" decoding="async" className="h-full max-h-[440px] w-full object-cover" />
+              <img src={IMAGES.macbook.service.src} alt="MacBook internal battery service and replacement at KCROC in Hawalli, Kuwait" width={IMAGES.macbook.service.width} height={IMAGES.macbook.service.height} fetchPriority="high" decoding="async" className="block h-auto w-full object-contain" />
               <figcaption className="px-4 py-3 text-sm leading-6 text-slate-400">We verify the exact model and compatible battery before confirming the installed price.</figcaption>
             </figure>
           </header>
@@ -279,7 +267,7 @@ export default function MacBookBatteryReplacementPage() {
             </article>
           </section>
 
-          <section id="quote-builder" className="mt-12 scroll-mt-24 rounded-3xl border border-cyan-900/50 bg-slate-900/55 p-6 sm:p-9" aria-labelledby="quote-builder-heading">
+          <section id="quote-builder" data-battery-quote-builder="en" className="mt-12 scroll-mt-24 rounded-3xl border border-cyan-900/50 bg-slate-900/55 p-6 sm:p-9" aria-labelledby="quote-builder-heading">
             <div className="max-w-3xl">
               <p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-400">One-tap WhatsApp quote</p>
               <h2 id="quote-builder-heading" className="mt-2 text-2xl font-black text-white sm:text-3xl">Choose your MacBook and symptom</h2>
@@ -289,7 +277,7 @@ export default function MacBookBatteryReplacementPage() {
               <h3 className="text-sm font-bold text-white">1. Which MacBook do you have?</h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {MODEL_CHOICES.map((model) => (
-                  <button key={model} type="button" onClick={() => setSelectedModel(model)} aria-pressed={selectedModel === model} className={'rounded-full border px-4 py-2.5 text-left text-sm font-semibold transition-colors ' + (selectedModel === model ? 'border-cyan-400 bg-cyan-400/15 text-cyan-200' : 'border-slate-700 bg-slate-950/50 text-slate-300 hover:border-cyan-500/60')}>
+                  <button key={model} type="button" onClick={() => setSelectedModel(model)} aria-pressed={selectedModel === model} className={'min-h-12 rounded-xl border px-4 py-2.5 text-left text-sm font-semibold transition-colors ' + (selectedModel === model ? 'border-cyan-400 bg-cyan-400/15 text-cyan-200' : 'border-slate-700 bg-slate-950/50 text-slate-300 hover:border-cyan-500/60')}>
                     {model}
                   </button>
                 ))}
@@ -299,7 +287,7 @@ export default function MacBookBatteryReplacementPage() {
               <h3 className="text-sm font-bold text-white">2. What is happening?</h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {SYMPTOM_CHOICES.map((symptom) => (
-                  <button key={symptom} type="button" onClick={() => setSelectedSymptom(symptom)} aria-pressed={selectedSymptom === symptom} className={'rounded-full border px-4 py-2.5 text-left text-sm font-semibold transition-colors ' + (selectedSymptom === symptom ? 'border-cyan-400 bg-cyan-400/15 text-cyan-200' : 'border-slate-700 bg-slate-950/50 text-slate-300 hover:border-cyan-500/60')}>
+                  <button key={symptom} type="button" onClick={() => setSelectedSymptom(symptom)} aria-pressed={selectedSymptom === symptom} className={'min-h-12 rounded-xl border px-4 py-2.5 text-left text-sm font-semibold transition-colors ' + (selectedSymptom === symptom ? 'border-cyan-400 bg-cyan-400/15 text-cyan-200' : 'border-slate-700 bg-slate-950/50 text-slate-300 hover:border-cyan-500/60')}>
                     {symptom}
                   </button>
                 ))}
@@ -314,7 +302,8 @@ export default function MacBookBatteryReplacementPage() {
                 <MessageCircle className="h-5 w-5" aria-hidden="true" /> {isSwollen ? 'Ask for Safe Swollen-Battery Pickup' : 'Send My MacBook Quote Request'}
               </a>
             </div>
-            <p className="mt-4 text-xs leading-5 text-slate-500">WhatsApp opens with your selected model and symptom pre-filled. You can edit the message before sending.</p>
+            {isSwollen && <p role="status" className="mt-4 rounded-xl border border-amber-600 bg-amber-950/40 p-3 text-amber-100">Stop using and charging the MacBook. Do not open or transport it before arranging safe handling.</p>}
+            <p className="mt-4 text-xs leading-5 text-slate-400">WhatsApp opens with your selected model and symptom pre-filled. You can edit the message before sending.</p>
           </section>
 
           <section className="mt-14" aria-labelledby="model-number-heading">
@@ -404,9 +393,10 @@ export default function MacBookBatteryReplacementPage() {
             </aside>
           </section>
 
+          <BatteryDiagnosticVisual ar={false} />
           <section className="mt-14 grid gap-8 lg:grid-cols-[0.85fr_1.15fr]" aria-labelledby="swollen-heading">
             <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-              <img src={IMAGES.macbook.swollenBattery1.src} alt="Swollen MacBook battery requiring safe professional assessment" width={IMAGES.macbook.swollenBattery1.width} height={IMAGES.macbook.swollenBattery1.height} loading="lazy" decoding="async" className="h-full max-h-[360px] w-full object-cover" />
+              <img src={IMAGES.macbook.swollenBattery1.src} alt="Swollen MacBook battery requiring safe professional assessment" width={IMAGES.macbook.swollenBattery1.width} height={IMAGES.macbook.swollenBattery1.height} loading="lazy" decoding="async" className="block h-auto w-full object-contain" />
               <figcaption className="px-5 py-3 text-sm leading-6 text-slate-400">Do not press or attempt to remove a swollen lithium-ion battery.</figcaption>
             </figure>
             <div className="rounded-2xl border border-amber-700/40 bg-amber-950/20 p-6 sm:p-8">
@@ -438,6 +428,7 @@ export default function MacBookBatteryReplacementPage() {
             </div>
           </section>
 
+          <BatteryReviewLink ar={false} />
           <section className="mt-14" aria-labelledby="macbook-battery-faqs">
             <h2 id="macbook-battery-faqs" className="text-2xl font-black text-white sm:text-3xl">MacBook battery replacement FAQs</h2>
             <div className="mt-6 grid gap-3 md:grid-cols-2">
@@ -455,7 +446,7 @@ export default function MacBookBatteryReplacementPage() {
             <h2 id="book-macbook-battery" className="mt-2 text-2xl font-black text-white sm:text-3xl">Get the correct battery and the complete price before you book</h2>
             <p className="mx-auto mt-4 max-w-3xl leading-7 text-slate-400">Choose your model and symptom above or send us a message with “I am not sure”. We will check the diagnosis and compatible part, then confirm the installed total, warranty and expected timing before paid work.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <a href={whatsappUrl} onClick={() => trackBatteryCta('macbook_battery_footer_whatsapp')} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-slate-950"><MessageCircle className="h-5 w-5" aria-hidden="true" /> WhatsApp for Installed Price</a>
+              <a href={isSwollen ? swollenUrl : whatsappUrl} onClick={() => trackBatteryCta('macbook_battery_footer_whatsapp')} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-slate-950"><MessageCircle className="h-5 w-5" aria-hidden="true" /> WhatsApp for Installed Price</a>
               <Link to="/book" onClick={() => trackBatteryCta('macbook_battery_footer_booking', true)} className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-slate-700 px-6 py-3 font-bold text-white"><Truck className="h-5 w-5" aria-hidden="true" /> Book Free Pickup</Link>
             </div>
             <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-400">

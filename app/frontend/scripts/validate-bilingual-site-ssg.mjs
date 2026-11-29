@@ -357,3 +357,29 @@ for (const route of ['/', '/ar']) {
  assert.equal($('footer[data-premium-chrome="footer"]').length,1,route+' one shared premium footer');
  assert.equal($('header [data-premium-header-booking]').attr('href'),route==='/ar'?'/ar/book':'/book',route+' localized header pickup');
 }
+
+ // Commercial Excellence 6.1: preserve MacBook battery offer and bilingual functionality.
+for (const [route,lang] of [['/macbook-battery-replacement-kuwait','en'],['/ar/macbook-battery-replacement-kuwait','ar']]) {
+ const $=read(route);
+ assert.equal($('main [data-macbook-battery-facts] > div').length,4,route+' decision facts');
+ const builder=$('main [data-battery-quote-builder="'+lang+'"]');
+ assert.equal(builder.length,1,route+' quote builder');
+ assert.ok(builder.find('a[href^="https://wa.me/"]').length,route+' quote destination');
+ if(lang==='ar'){
+  assert.equal(builder.find('select').length,2,route+' model and symptom selection');
+  assert.deepEqual(builder.find('select').map((_,el)=>$(el).find('option').length).get(),[8,5],route+' selection inventory');
+ }else{
+  assert.equal(builder.find('button[aria-pressed]').length,13,route+' selection inventory');
+ }
+ assert.equal($('main [data-macbook-battery-decision]').length,1,route+' diagnostic decision aid');
+ assert.equal($('main [data-battery-google-profile]').attr('href'),'https://www.google.com/maps/place/?q=place_id:ChIJzapykEqbzz8RZsrwoaORhjY',route+' GBP source');
+ assert.equal($('main [data-macbook-battery-review]').length,1,route+' review panel');
+ assert.ok($('main [data-kcroc-faq-item]').length>=12,route+' twelve FAQs');
+ const nodes=$('script[type="application/ld+json"]').toArray().flatMap(el=>{
+   const j=JSON.parse($(el).text());
+   return j['@graph'] || [j];
+ });
+ assert.ok(nodes.some(n=>n['@type']==='FAQPage' && n.mainEntity?.length===12),route+' twelve FAQ schema entries');
+ assert.ok(nodes.some(n=>n['@type']==='Service'),route+' Service schema');
+}
+console.log('Commercial Excellence 6.1: battery quote, trust, FAQ and schema parity checked.');
