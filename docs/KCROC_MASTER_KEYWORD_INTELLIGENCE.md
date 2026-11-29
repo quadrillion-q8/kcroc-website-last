@@ -33,3 +33,26 @@ Use real local paths. The generator preserves every original source row, exact s
 | Ongoing | Google core update and post-release metrics | Use finalized weekly Kuwait slices, same-query position/CTR, conversion actions where available. |
 
 This change does not alter production pages, titles, schema, robots, sitemap, analytics or GBP settings. No Google ranking outcome is guaranteed.
+
+## Phase 3 / 4 query-page evidence and consolidation correction (2026-11-29)
+
+Final GSC Web, Kuwait, October 31–November 26 (not the same end date as the uploaded export). Query-page rows can overlap; their impressions are not property totals.
+
+| Query | Intended owner | Owner impressions / clicks / position | Other observed pages |
+|---|---|---|---|
+| فني كمبيوتر | /ar | 3 / 0 / 17.0 | /: 574 / 0 / 2.3; Arabic Hawalli: 487 / 2 / 8.1 |
+| تصليح كمبيوتر | /ar/computer-repair-kuwait | 8 / 0 / 43.4 | Arabic Hawalli: 35 / 0 / 9.7; Arabic Kuwait City: 28 / 0 / 6.0 |
+| تصليح كمبيوتر حولي | /ar/computer-repair-hawalli | 39 / 0 / 2.8 | /: 10 / 0 / 2.4 |
+| تصليح لابتوب | /ar/laptop-repair-kuwait | 3 / 0 / 6.3 | Arabic Salmiya: 9 / 0 / 6.0 |
+| computer repair kuwait | / | 19 / 1 / 21.9 | EN repair hub: 5 / 0 / 12.4 |
+| laptop repair kuwait | /laptop-repair-kuwait | 4 / 0 / 50.0 | /: 23 / 0 / 16.9 |
+
+Eight inspected key canonical URLs were indexed and Google-selected canonicals matched declared canonicals on Nov 29. Historical English Jabriya inspection had a last crawl Aug 31; Arabic Jabriya was unknown. Do not equate old index data or a stale checked-in generated SEO projection with active routing. The source location inventory validator explicitly excludes retired Jabriya; the locale mapping and permanent Vercel redirects establish the following consolidation:
+
+- Jabriya → Surra (EN /location/surra; AR /ar/computer-repair-surra).
+- Rawda → Adailiya (EN /location/adailiya; AR /ar/computer-repair-adailiya).
+- Salwa → Salmiya (EN /location/salmiya; AR /ar/computer-repair-salmiya).
+
+Arabic Surra and Adailiya copy already explicitly covers Jabriya and Rawda, and Arabic Salmiya copy covers Salwa. Do not resurrect these three retired standalone locations, change redirects, or create Arabic-only duplicates. Map their search variants to the existing bilingual hubs. The registry now validates all owner routes against the reciprocal locale map and exact Vercel redirect sources during prebuild; the existing graph and SSG parity tests remain authoritative for actual route existence and canonicals.
+
+Next: after core-update stabilization and finalized comparable data, review owner/other-page CTR, rank and search intent by query and device. Preserve current Phase 8.2 titles and routing. Where links already exist, do not add keyword-stuffed duplicates. No production copy changes in this PR. Sources: connected OpenSEO Search Console performance and URL Inspection, GitHub source locale map, location inventory validator, Vercel redirect config and Arabic content.
