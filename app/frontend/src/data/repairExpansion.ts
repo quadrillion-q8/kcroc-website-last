@@ -620,7 +620,7 @@ export const REPAIR_EXPANSION = [
 {
   "slug": "macbook-keyboard-trackpad-replacement-kuwait",
   "id": "srv-macbook-keyboard-trackpad",
-  "title": "MacBook Keyboard & Trackpad Replacement Kuwait",
+  "title": "MacBook Keyboard & Trackpad Replacement in Kuwait",
   "arabicTitle": "تبديل كيبورد وتراك باد ماك بوك في الكويت",
   "primary": "MacBook keyboard replacement Kuwait",
   "photo": "/images/gallery/macbook-air-arabic-keyboard-display-test-kuwait.webp",
@@ -630,100 +630,100 @@ export const REPAIR_EXPANSION = [
     "srv-macbook",
     "srv-motherboard"
   ],
-  "scope": "Model-specific MacBook Air and Pro keyboard, trackpad, flex cable and top-case diagnosis and compatible replacement after inspection.",
+  "scope": "Independent MacBook Air and Pro keyboard, Force Touch trackpad, flex cable and top-case diagnosis and compatible replacement. Published keyboard installation labour reference 10–20 KWD plus matched parts; other input repairs quoted after inspection.",
   "symptoms": [
-    "Keys repeat, stick or stop responding",
-    "Keyboard backlight or selected keys fail",
-    "Trackpad does not click, respond or register gestures",
-    "Trackpad or case lifts, possibly because of battery swelling"
+    "Sticky, double-typing or dead keys and entire rows failing on Butterfly, Magic or older scissor keyboards",
+    "Uneven keyboard backlight, stuck modifier keys or function-row faults",
+    "Force Touch click or gesture failure, erratic cursor, or keyboard and trackpad failing together",
+    "Raised trackpad, warped palm rest or lid no longer closing flat: stop using and charging; do not press a raised trackpad"
   ],
   "checks": [
-    "Identify exact A-number, generation, keyboard mechanism and Arabic or English layout; check compatible parts.",
-    "Inspect keyboard and trackpad connectors, flex cables and signs of liquid damage or swelling; isolate unsafe batteries.",
-    "Distinguish Butterfly or Magic Keyboard assembly faults from logic-board or cable faults and quote the appropriate assembly or top case.",
-    "After approved replacement, verify keys, modifier combinations, backlight, gestures and clicking on supported models."
+    "Confirm A-number, model year, chip, chassis finish, keyboard mechanism and bilingual Arabic/English or US/UK English layout; verify compatible parts.",
+    "Inspect keyboard and trackpad connectors, IPD flex cable where applicable, battery swelling and signs of liquid corrosion on an ESD-safe bench; isolate unsafe batteries.",
+    "Distinguish cable or motherboard input faults from failed keyboard, trackpad or top-case assemblies; provide one itemized installed quote. Preserve the original intact Touch ID sensor where feasible and assess model-specific calibration requirements.",
+    "After approved work, test keys and modifiers, language switching, backlight, clicks, gestures and sleep/wake where supported; verify Touch ID if applicable and explain any limitations."
   ],
   "faqs": [
     [
-      "How much is MacBook keyboard or trackpad replacement?",
-      "The exact A-number, keyboard layout, assembly type and parts availability determine the quote. Initial diagnosis is free."
+      "How much does MacBook keyboard or trackpad replacement cost in Kuwait?",
+      "Published keyboard installation labour is 10–20 KWD plus the matched part. Trackpad, flex cable and complex top-case work are quoted after free initial diagnosis. We confirm the complete installed total before paid work."
     ],
     [
-      "Do you replace Butterfly and Magic keyboards?",
-      "We assess the exact generation and compatible part availability before quoting either mechanism."
+      "Can I choose Arabic/English or English-only MacBook keys?",
+      "Yes, subject to model-specific availability. We check bilingual Arabic/English, US or UK English layout and ANSI/ISO mounting and key shape before ordering."
     ],
     [
-      "Can I choose Arabic or English keys?",
-      "We check layout availability for your exact model before ordering; we do not guarantee every layout is in stock."
+      "Will Touch ID work after keyboard or top-case replacement?",
+      "We preserve the original intact paired Touch ID sensor where feasible and test it after work. Damaged sensors, motherboard faults or model-specific calibration may limit functionality; we explain this before repair."
     ],
     [
-      "Why has my trackpad lifted?",
-      "A swollen battery may push it upwards. Stop using and charging the MacBook; do not press the trackpad. Arrange safe inspection."
+      "Why has my MacBook trackpad lifted or stopped clicking?",
+      "Battery swelling may push against the trackpad. Stop using and charging the MacBook and do not press the raised surface. Arrange safe inspection before any input repair."
     ],
     [
-      "Does a faulty trackpad always need replacement?",
-      "No. A flex cable, battery, connector, settings or logic-board issue can cause similar symptoms."
+      "Does a faulty keyboard or trackpad always need replacement?",
+      "No. Flex cables, connectors, settings, battery swelling or motherboard input faults can cause similar symptoms. We isolate the fault first."
     ],
     [
-      "Does a keyboard repair require a whole top case?",
-      "It depends on the generation and damage. We explain the compatible assembly options and price before work."
+      "Does keyboard replacement require a whole top case?",
+      "Not always. The safest durable option depends on the generation, rivets, mounting points, backlight and chassis condition. We explain the options and total quote."
     ],
     [
-      "Do you test after replacement?",
-      "We verify the affected input functions, including typing, clicks and gestures where supported."
+      "Will keyboard or trackpad replacement erase my files?",
+      "These input-hardware procedures do not normally require formatting storage. Keep a personal backup of accessible files before hardware work; data integrity cannot be guaranteed."
     ],
     [
-      "What if liquid caused the fault?",
-      "Keep the MacBook switched off and disconnected. Liquid damage requires separate inspection and quotation."
+      "What if coffee, tea or water spilled on my MacBook?",
+      "Switch it off, disconnect charging if safe, avoid pressing keys or using hot air, and arrange liquid-damage inspection before installing new input parts."
     ]
   ],
   "ar": {
-    "intro": "كيبورد الماك بوك يكرر الحروف أو التراك باد ما يستجيب؟ نفحص موديل الجهاز والتوصيلات والبطارية قبل ما نحدد القطعة المناسبة والسعر.",
-    "scope": "فحص وتبديل كيبورد وتراك باد وفلاتات أو توب كيس ماك بوك Air وPro حسب الموديل وتوفر القطعة.",
+    "intro": "كيبورد الماك بوك يكرر الحروف أو التراك باد ما يضغط؟ بمختبر حولي نفحص الفلاتات والبطارية وموصلات المذربورد أول، ونحدد القطعة المتوافقة مع موديلك واللغة عربي/إنجليزي أو إنجليزي قبل عرض السعر. استلام وتوصيل مجاني للحجوزات المؤهلة بكل الكويت.",
+    "scope": "فحص وتبديل كيبورد وتراك باد Force Touch وفلاتات وتوب كيس ماك بوك Air وPro حسب الموديل. أجرة تركيب الكيبورد المنشورة 10–20 د.ك غير القطعة؛ باقي أعطال الإدخال بعرض بعد الفحص.",
     "symptoms": [
-      "الحروف تعلق أو تتكرر أو بعض الأزرار ما تشتغل",
-      "إضاءة الكيبورد أو أزرار معينة ما تشتغل",
-      "التراك باد ما يستجيب أو ما يسجل الضغط والحركات",
-      "التراك باد أو الغطاء مرتفع ويمكن السبب بطارية منتفخة"
+      "الحروف تعلق أو تتكرر أو صف كامل ما يشتغل بكيبورد Butterfly أو Magic أو النوع القديم",
+      "إضاءة الكيبورد مو متساوية أو أزرار Shift وOption وCommand أو صف الوظائف ما يشتغل",
+      "ضغط Force Touch أو الحركات ما تستجيب أو المؤشر يتحرك بشكل غريب أو الكيبورد والتراك باد يتعطلون مع بعض",
+      "تراك باد مرتفع أو الهيكل متغير أو الغطاء ما يسكر عدل: وقف الاستخدام والشحن ولا تضغط عليه"
     ],
     "checks": [
-      "نحدد رقم A-number والجيل ونوع الكيبورد واللغة عربي أو إنجليزي ونتأكد من توافق القطعة.",
-      "نفحص الفلاتات والموصلات وآثار السوائل وانتفاخ البطارية ونعزل البطارية إذا فيها خطر.",
-      "نفرق بين عطل Butterfly أو Magic Keyboard وعطل الفلاتة أو اللوجك بورد، ونوضح خيار التبديل أو التوب كيس.",
-      "عقب موافقتك والتبديل نختبر الأزرار والإضاءة والضغط والحركات حسب الموديل."
+      "نتأكد من رقم A وسنة الجهاز والمعالج ولون الهيكل ونوع الكيبورد واللغة عربي/إنجليزي أو أمريكي أو بريطاني وتوافق القطعة.",
+      "نفحص الموصلات وفلاتة IPD حسب الموديل وانتفاخ البطارية وآثار السوائل على طاولة آمنة من الكهرباء الساكنة، ونعزل البطارية الخطرة.",
+      "نفرق بين عطل الفلاتة أو المذربورد وعطل الكيبورد أو التراك باد أو التوب كيس ونعطيك عرض شامل. نحافظ على حساس Touch ID الأصلي السليم إذا أمكن ونراجع متطلبات المعايرة حسب الموديل.",
+      "عقب الموافقة نختبر الأزرار وتبديل اللغة والإضاءة والضغط والحركات والسكون والاستيقاظ حسب دعم الجهاز، ونتأكد من Touch ID إذا ينطبق ونوضح أي قيود."
     ],
     "faqs": [
       [
-        "بكم تبديل كيبورد أو تراك باد ماك بوك؟",
-        "السعر حسب رقم A-number واللغة ونوع التجميعة وتوفر القطعة. الفحص الأولي مجاني."
+        "بكم تبديل كيبورد أو تراك باد ماك بوك بالكويت؟",
+        "أجرة تركيب الكيبورد المنشورة 10–20 د.ك غير القطعة المتوافقة. التراك باد والفلاتة والتوب كيس المعقد لها عرض عقب الفحص الأولي المجاني. نأكد السعر الشامل قبل الشغل."
       ],
       [
-        "تبدلون Butterfly وMagic Keyboard؟",
-        "نفحص الجيل وتوفر القطعة المتوافقة قبل عرض السعر لأي نوع."
+        "أقدر أختار كيبورد عربي/إنجليزي أو إنجليزي فقط؟",
+        "إي حسب توفر القطعة لموديلك. نتأكد من اللغة عربي/إنجليزي أو أمريكي أو بريطاني وشكل الأزرار والتركيب ANSI أو ISO قبل الطلب."
       ],
       [
-        "أقدر أختار كيبورد عربي أو إنجليزي؟",
-        "نتأكد من توفر اللغة لموديلك قبل الطلب، وما نضمن توفر كل اللغات بالمخزون."
+        "Touch ID يشتغل عقب تبديل الكيبورد أو التوب كيس؟",
+        "نحافظ على حساس Touch ID الأصلي السليم المرتبط بالجهاز إذا أمكن ونختبره عقب الشغل. تلف الحساس أو عطل المذربورد أو متطلبات المعايرة ممكن تحد من الوظيفة ونوضح هالشي قبل التصليح."
       ],
       [
-        "ليش التراك باد مرتفع؟",
-        "ممكن البطارية منتفخة وتدفعه لفوق. وقف استخدام وشحن الجهاز ولا تضغط عليه ورتب فحص آمن."
+        "ليش التراك باد مرتفع أو ما يضغط؟",
+        "ممكن البطارية منتفخة وتضغط عليه. وقف الاستخدام والشحن ولا تضغط على التراك باد المرتفع ورتب فحص آمن قبل تصليح الإدخال."
       ],
       [
-        "كل عطل بالتراك باد يحتاج تبديل؟",
-        "لا، ممكن السبب فلاتة أو بطارية أو موصل أو إعدادات أو اللوجك بورد."
+        "كل عطل بالكيبورد أو التراك باد يحتاج تبديل؟",
+        "لا، ممكن السبب الفلاتة أو الموصلات أو الإعدادات أو البطارية أو المذربورد. نحدد العطل أول."
       ],
       [
         "لازم أبدل التوب كيس كامل؟",
-        "حسب الجيل والضرر. نشرح الخيارات المتوافقة والسعر قبل الشغل."
+        "مو دايم. يعتمد على الجيل والتثبيت والإضاءة وحالة الهيكل. نشرح لك الخيار المناسب والسعر الشامل."
       ],
       [
-        "تختبرون الكيبورد والتراك باد عقب التبديل؟",
-        "إي، نختبر الكتابة والضغط والحركات حسب دعم الموديل."
+        "تبديل الكيبورد أو التراك باد يمسح ملفاتي؟",
+        "هالشغل بالهاردوير عادة ما يحتاج فورمات للتخزين. احتفظ بنسخة من ملفاتك المتاحة قبل أي تصليح؛ ما نضمن سلامة البيانات."
       ],
       [
-        "إذا السبب انسكاب ماي؟",
-        "خل الجهاز مطفي وافصل الشاحن بأمان. أضرار السوائل تحتاج فحص وعرض سعر منفصل."
+        "إذا انكب قهوة أو شاي أو ماي على الماك بوك؟",
+        "طف الجهاز وافصل الشاحن إذا كان آمن ولا تضغط الأزرار ولا تستخدم هواء حار. رتب فحص أضرار السوائل قبل تركيب قطع جديدة."
       ]
     ]
   }
@@ -969,10 +969,10 @@ const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
     "فورمات كمبيوتر وتنزيل ويندوز 11 وإصلاح الإقلاع بالكويت. فحص أولي مجاني وتثبيت رسمي وتعريفات. السعر الإرشادي 10–15 د.ك واستلام مجاني."
   ],
   "macbook-keyboard-trackpad-replacement-kuwait": [
-    "MacBook Keyboard & Trackpad Replacement Kuwait | KCROC",
-    "MacBook keys repeating or trackpad not clicking? Model-specific keyboard, flex and trackpad diagnosis in Hawalli. Free pickup, quote before repair.",
+    "MacBook Keyboard & Trackpad Replacement Kuwait | Air & Pro | KCROC",
+    "MacBook Air & Pro keyboard, Force Touch trackpad and flex cable repair in Kuwait. Arabic/English layouts, free diagnosis and pickup to our Hawalli lab.",
     "تبديل كيبورد وتراك باد ماك بوك بالكويت | KCROC",
-    "كيبورد ماك بوك يعلق أو التراك باد ما يضغط؟ نفحص الموديل والفلاتات والبطارية ونحدد القطعة والسعر. استلام مجاني بالكويت."
+    "تبديل كيبورد ماك بوك Air وPro وتراك باد بالكويت. مطابقة اللغة عربي/إنجليزي والفلاتات، فحص أولي واستلام مجاني لمختبر حولي."
   ],
   "gaming-pc-cleaning-kuwait": [
     "Gaming PC Cleaning Kuwait | Thermal Service 20–30 KWD | KCROC",

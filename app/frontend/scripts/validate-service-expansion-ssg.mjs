@@ -40,8 +40,8 @@ for (const spec of specs) {
     assert.notEqual(main.find('[data-kcroc-service-photo="hero"]').attr('src'), main.find('[data-kcroc-service-photo="detail"]').attr('src'),url + ' no repeated photograph');
     assert.ok(main.find('.kcroc-repair-hero-figure figcaption').text().trim().length>15,url + ' meaningful hero photo caption');
     assert.ok(main.find('.kcroc-repair-detail-figure figcaption').text().trim().length>15,url + ' meaningful diagnostic photo caption');
-    assert.equal(main.find('.kcroc-repair-confidence > .kcroc-repair-confidence-inner > div').length,spec.slug==='windows-installation-kuwait'?4:3,url + ' readable trust panel');
-    assert.equal(main.find('.kcroc-repair-next-actions a').length,spec.slug==='windows-installation-kuwait'?3:2,url + ' final bilingual conversion actions');
+    assert.equal(main.find('.kcroc-repair-confidence > .kcroc-repair-confidence-inner > div').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait'].includes(spec.slug)?4:3,url + ' readable trust panel');
+    assert.equal(main.find('.kcroc-repair-next-actions a').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait'].includes(spec.slug)?3:2,url + ' final bilingual conversion actions');
     assert.ok(main.find('.kcroc-repair-related-links a').length>=1,url + ' related services are available');
     if(lang==='ar') {
       const relatedLabels=main.find('.kcroc-repair-related-links a').toArray().map(el=>$(el).text().trim());
@@ -60,7 +60,7 @@ for (const spec of specs) {
       for(const src of photos) assert.ok(existsSync(path.join(root,'dist',src.slice(1))),url+' image exists '+src);
       assert.equal(main.find('[data-expansion-premium="decision"] article').length,3,url+' three diagnostic scenarios');
       assert.equal(main.find('[data-expansion-premium="handover"] article').length,4,url+' four commercial scope and handover modules');
-      assert.equal(main.find('[data-expansion-premium="handover"] nav a').length,spec.slug==='windows-installation-kuwait'?5:3,url+' contextual links');
+      assert.equal(main.find('[data-expansion-premium="handover"] nav a').length,spec.slug==='windows-installation-kuwait'?5:spec.slug==='macbook-keyboard-trackpad-replacement-kuwait'?6:3,url+' contextual links');
       assert.equal(main.find('details[data-kcroc-faq-item]').length,8,url+' eight FAQs');
       const schema=$('script[type="application/ld+json"]').toArray().flatMap(node=>{try{return JSON.parse($(node).html()||'{}')['@graph']||[]}catch{return []}});
       const services=schema.filter(node=>node['@type']==='Service');
@@ -77,6 +77,19 @@ for (const spec of specs) {
         assert.equal(main.find('#windows-lab-standard').length,1,url+' lab differentiation');
         assert.equal(main.find('#windows-lab-coverage').length,1,url+' pickup coverage');
         assert.ok(!/malware|virus|فيروس/i.test(main.find('details[data-kcroc-faq-item]').text()),url+' excluded FAQ targeting');
+      }
+      if(spec.slug==='macbook-keyboard-trackpad-replacement-kuwait') {
+        const offer=services[0].offers;
+        assert.equal(offer?.priceSpecification?.minPrice,10,url+' keyboard labour minimum');
+        assert.equal(offer?.priceSpecification?.maxPrice,20,url+' keyboard labour maximum');
+        assert.equal(offer?.priceSpecification?.priceCurrency,'KWD',url+' keyboard labour currency');
+        assert.equal(offer?.availability,undefined,url+' no stock claim');
+        assert.equal(main.find('a[href="tel:+96555301913"]').length,2,url+' direct call CTAs');
+        assert.equal(main.find('#mac-input-safety').length,1,url+' battery safety');
+        assert.equal(main.find('[data-mac-input-models] article').length,4,url+' four model families');
+        assert.ok(main.find('[data-mac-input-models]').text().includes('A2337'),url+' model lookup examples');
+        assert.equal(main.find('#mac-input-lab').length,1,url+' lab differentiation');
+        assert.ok(!/logic[- ]board|اللوجك بورد/i.test(main.text()),url+' motherboard terminology');
       }
       const faqs=schema.find(node=>node['@type']==='FAQPage')?.mainEntity;
       assert.equal(faqs?.length,8,url+' eight schema questions');

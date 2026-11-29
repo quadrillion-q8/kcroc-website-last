@@ -520,6 +520,12 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
               "lowPrice": 35,
               "offerCount": 3,
               "description": "Published guide pricing: from 35 KWD for limited contamination work, 45–65 KWD for bare-board decontamination, and 60–90+ KWD for component-level repair. Initial diagnosis is free; final price is confirmed after inspection and customer approval."
+            } : service.id === 'srv-macbook-keyboard-trackpad' ? {
+              "@type": "Offer",
+              "name": "Keyboard installation labour — published guide range",
+              "priceCurrency": "KWD",
+              "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "KWD", "minPrice": 10, "maxPrice": 20 },
+              "description": "Keyboard installation labour only; parts and trackpad, flex cable or complex top-case work quoted separately after diagnosis."
             } : service.id === 'srv-windows-installation' ? {
               "@type": "Offer",
               "name": "Standard Windows OS labour — published guide range",
@@ -561,6 +567,11 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
             "serviceType": item.arabicTitle, "inLanguage": "ar-KW",
             "provider": { "@id": `${business.websiteUrl}/#business` },
             "areaServed": { "@type": "Country", "name": "الكويت" },
+            ...(item.id === 'srv-macbook-keyboard-trackpad' ? { "offers": {
+              "@type": "Offer", "name": "أجرة تركيب الكيبورد — السعر الإرشادي المنشور",
+              "priceCurrency": "KWD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "KWD", "minPrice": 10, "maxPrice": 20 },
+              "description": "أجرة تركيب الكيبورد فقط؛ القطع والتراك باد والفلاتة والتوب كيس المعقد بعرض منفصل بعد الفحص."
+            } } : {}),
             ...(item.id === 'srv-windows-installation' ? { "offers": {
               "@type": "Offer", "name": "أجرة شغل ويندوز — السعر الإرشادي المنشور",
               "priceCurrency": "KWD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "KWD", "minPrice": 10, "maxPrice": 15 },
