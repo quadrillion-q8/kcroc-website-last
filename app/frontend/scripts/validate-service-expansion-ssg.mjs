@@ -40,8 +40,8 @@ for (const spec of specs) {
     assert.notEqual(main.find('[data-kcroc-service-photo="hero"]').attr('src'), main.find('[data-kcroc-service-photo="detail"]').attr('src'),url + ' no repeated photograph');
     assert.ok(main.find('.kcroc-repair-hero-figure figcaption').text().trim().length>15,url + ' meaningful hero photo caption');
     assert.ok(main.find('.kcroc-repair-detail-figure figcaption').text().trim().length>15,url + ' meaningful diagnostic photo caption');
-    assert.equal(main.find('.kcroc-repair-confidence > .kcroc-repair-confidence-inner > div').length,3,url + ' readable three-point trust panel');
-    assert.equal(main.find('.kcroc-repair-next-actions a').length,2,url + ' final bilingual booking and WhatsApp actions');
+    assert.equal(main.find('.kcroc-repair-confidence > .kcroc-repair-confidence-inner > div').length,spec.slug==='windows-installation-kuwait'?4:3,url + ' readable trust panel');
+    assert.equal(main.find('.kcroc-repair-next-actions a').length,spec.slug==='windows-installation-kuwait'?3:2,url + ' final bilingual conversion actions');
     assert.ok(main.find('.kcroc-repair-related-links a').length>=1,url + ' related services are available');
     if(lang==='ar') {
       const relatedLabels=main.find('.kcroc-repair-related-links a').toArray().map(el=>$(el).text().trim());
@@ -60,13 +60,24 @@ for (const spec of specs) {
       for(const src of photos) assert.ok(existsSync(path.join(root,'dist',src.slice(1))),url+' image exists '+src);
       assert.equal(main.find('[data-expansion-premium="decision"] article').length,3,url+' three diagnostic scenarios');
       assert.equal(main.find('[data-expansion-premium="handover"] article').length,4,url+' four commercial scope and handover modules');
-      assert.equal(main.find('[data-expansion-premium="handover"] nav a').length,3,url+' contextual links');
+      assert.equal(main.find('[data-expansion-premium="handover"] nav a').length,spec.slug==='windows-installation-kuwait'?5:3,url+' contextual links');
       assert.equal(main.find('details[data-kcroc-faq-item]').length,8,url+' eight FAQs');
       const schema=$('script[type="application/ld+json"]').toArray().flatMap(node=>{try{return JSON.parse($(node).html()||'{}')['@graph']||[]}catch{return []}});
       const services=schema.filter(node=>node['@type']==='Service');
       assert.equal(services.length,1,url+' one localized Service');
       assert.equal(services[0].name,main.find('h1').text().trim(),url+' Service name');
       assert.equal(services[0].inLanguage,lang==='ar'?'ar-KW':'en-KW',url+' Service language');
+      if(spec.slug==='windows-installation-kuwait') {
+        const offer=services[0].offers;
+        assert.equal(offer?.priceSpecification?.minPrice,10,url+' OS price minimum');
+        assert.equal(offer?.priceSpecification?.maxPrice,15,url+' OS price maximum');
+        assert.equal(offer?.priceSpecification?.priceCurrency,'KWD',url+' OS currency');
+        assert.equal(offer?.availability,undefined,url+' no inventory claim');
+        assert.equal(main.find('a[href="tel:+96555301913"]').length,2,url+' direct call in hero and final CTA');
+        assert.equal(main.find('#windows-lab-standard').length,1,url+' lab differentiation');
+        assert.equal(main.find('#windows-lab-coverage').length,1,url+' pickup coverage');
+        assert.ok(!/malware|virus|فيروس/i.test(main.find('details[data-kcroc-faq-item]').text()),url+' excluded FAQ targeting');
+      }
       const faqs=schema.find(node=>node['@type']==='FAQPage')?.mainEntity;
       assert.equal(faqs?.length,8,url+' eight schema questions');
       main.find('details[data-kcroc-faq-item]').each((i,el)=>{
