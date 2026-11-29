@@ -844,8 +844,8 @@ export const REPAIR_EXPANSION = [
 {
   "slug": "laptop-charger-replacement-kuwait",
   "id": "srv-laptop-charger",
-  "title": "Laptop & MacBook Charger Testing & Replacement Kuwait",
-  "arabicTitle": "فحص وتبديل شاحن اللابتوب وماك بوك بالكويت",
+  "title": "Laptop & MacBook Charger Testing & Replacement in Kuwait",
+  "arabicTitle": "فحص وتبديل شاحن اللابتوب والماك بوك في الكويت",
   "primary": "laptop charger replacement Kuwait",
   "photo": "/images/gallery/macbook-box-magsafe-charger-uk-plug-accessories-kuwait.webp",
   "pricingPhoto": "/images/lenovo-laptop-usb-c-charger-adapter.webp",
@@ -856,100 +856,100 @@ export const REPAIR_EXPANSION = [
     "srv-motherboard",
     "srv-macbook-charging-port"
   ],
-  "scope": "External laptop and MacBook power-adapter diagnosis and compatible charger or cable replacement, subject to sourcing and approval. No opening or repair of sealed mains adapters.",
+  "scope": "Free initial external charger, cable and laptop charging-path assessment. Compatible replacement quoted after model, electrical requirements and sourcing checks. Sealed mains adapters are not opened or repaired.",
   "symptoms": [
-    "Laptop works on battery but will not charge",
-    "USB-C charging is intermittent or reports insufficient power",
-    "MagSafe light or charging behaviour is abnormal",
-    "Adapter or cable is damaged, unusually hot or not recognized"
+    "Laptop reports plugged in, not charging, or an unrecognized AC adapter; battery charge stays unchanged or performance drops",
+    "USB-C slow charger or insufficient power warnings, intermittent connections or battery drain under load",
+    "MagSafe indicator stays dark or flickers; laptop runs on battery but does not charge",
+    "Frayed insulation, damaged connector, unusual heat, buzzing or burning smell: stop using the adapter"
   ],
   "checks": [
-    "Inspect the adapter label, cable, plug and device specification; isolate unsafe equipment before electrical testing.",
-    "Check conventional DC output and manufacturer identification where applicable, or supported USB-C PD profiles and cable rating; match MagSafe generation and required power.",
-    "Compare with a known-good compatible adapter when available and distinguish adapter or cable faults from battery, port and motherboard faults.",
-    "Confirm safe model-matched replacement availability and total quotation; retest charging under suitable load after approval."
+    "Inspect the rating label, mains lead, casing, strain relief and connector; isolate damaged or unsafe equipment before electrical testing.",
+    "Check DC output stability and manufacturer adapter identification where applicable; verify supported USB-C PD profiles and cable current rating, or match MagSafe generation and wattage.",
+    "Compare the laptop with a known-good compatible reference adapter where available; distinguish external adapter or cable failure from charging port, battery and motherboard faults.",
+    "Confirm compatible replacement sourcing and total quote before approval; verify recognition and charging behaviour under suitable safe load and explain remaining limitations."
   ],
   "faqs": [
     [
-      "How much does laptop charger replacement cost in Kuwait?",
-      "Initial diagnosis is free. The replacement quote depends on model, connector, required power and availability; no fixed price or stock guarantee."
+      "How much does laptop or MacBook charger testing and replacement cost in Kuwait?",
+      "Initial charger, cable and charging-path assessment is free (0 KWD). Replacement cost depends on exact model, power rating, connector and availability. We confirm the total quote before paid work."
     ],
     [
-      "Can you test a charger without replacing it?",
-      "Yes. We assess the adapter, cable and charging behaviour to determine whether replacement is appropriate."
+      "Can you test my charger without replacing it?",
+      "Yes. We assess the laptop and existing adapter together. If the adapter is healthy and the fault is inside the laptop, we explain the appropriate diagnostic path instead of selling an unnecessary replacement."
     ],
     [
-      "Do you test USB-C Power Delivery chargers?",
-      "Yes, for compatible laptops and MacBooks. We check supported power profiles and cable rating rather than assuming every USB-C charger works."
+      "Why does my laptop say plugged in, not charging or slow charger?",
+      "Possible causes include adapter identification, insufficient power, cable limitations, charging port or battery faults, and motherboard charging circuits. Testing the laptop and charger together helps isolate the cause."
     ],
     [
-      "Can you replace a MacBook MagSafe charger?",
-      "We check the model, MagSafe generation and power requirement; compatible replacement is subject to sourcing and quotation."
+      "Can I use a higher-wattage or USB-C phone charger on my laptop?",
+      "Only if all electrical and manufacturer requirements are compatible: voltage, polarity, connector and identification for conventional adapters, or supported PD profiles and cable rating for USB-C. An underpowered adapter may fail to charge under load. Wattage alone is not enough."
     ],
     [
-      "Can I use a higher wattage charger?",
-      "Only when voltage, connector, polarity or negotiated power profiles, manufacturer requirements and cable ratings are compatible. Wattage alone does not establish compatibility."
+      "Do you test MacBook USB-C and MagSafe chargers?",
+      "Yes. We check the exact MacBook model, MagSafe 1, 2 or USB-C to MagSafe 3 generation where applicable, supported USB-C PD requirements and cable, then quote a compatible replacement subject to availability."
     ],
     [
       "What if a known-good charger still does not charge my laptop?",
-      "The port, battery or board-level charging circuit may need separate diagnosis and quotation."
+      "The charging port, battery or motherboard may need further assessment. A known-good adapter comparison helps narrow the cause; internal repairs are quoted separately after diagnosis."
     ],
     [
-      "Do you repair damaged sealed power adapters?",
-      "No. We do not open sealed mains adapters. Stop using equipment with exposed wires, burning smell or excessive heat."
+      "Can you repair or splice a sealed laptop power brick?",
+      "No. Sealed mains adapters are tested externally only. Stop using damaged or overheating equipment and disconnect it from mains power if safe; we assess compatible replacement options."
     ],
     [
-      "Can you collect my laptop and charger?",
-      "Free pickup and delivery is available for eligible repair bookings across Kuwait; testing takes place at our Hawalli lab."
+      "Should I send both laptop and charger for free pickup?",
+      "Yes, whenever available. Include the existing charger and mains lead so we can assess the complete power path. Free pickup and delivery are available for eligible bookings across Kuwait; work is performed at our Hawalli lab."
     ]
   ],
   "ar": {
-    "intro": "اللابتوب ما يشحن أو الشاحن يقطع؟ نفحص الشاحن والكيبل ومدخل الشحن ونحدد إذا تحتاج شاحن متوافق أو تصليح بالجهاز قبل عرض السعر.",
-    "scope": "فحص شواحن اللابتوب وماك بوك وتبديل الشاحن أو الكيبل المتوافق حسب التوفر والموافقة على السعر. ما نفتح ولا نصلح محولات الكهرباء المغلقة.",
+    "intro": "لا تشتري شاحن جديد قبل ما تعرف سبب العطل. اللابتوب أو الماك بوك ما يشحن أو يعطي plugged in, not charging؟ بمختبر حولي نفحص الشاحن والكيبل والجهاز مع بعض مجانًا ونفرق بين عطل الشاحن والمدخل والبطارية والمذربورد. إذا احتاج بديل نتأكد من التوافق والتوفر والسعر أول. استلام وتوصيل مجاني للحجوزات المؤهلة.",
+    "scope": "فحص أولي مجاني للشاحن والكيبل ومسار الشحن باللابتوب والماك بوك. سعر البديل عقب مطابقة الموديل والمواصفات والتوفر. ما نفتح ولا نصلح محولات الكهرباء المغلقة.",
     "symptoms": [
-      "اللابتوب يشتغل على البطارية بس ما يشحن",
-      "شحن USB-C يقطع أو يعطي تنبيه إن الطاقة مو كافية",
-      "لمبة MagSafe أو سلوك الشحن مو طبيعي",
-      "الشاحن أو الكيبل متضرر أو يسخن بشكل غير طبيعي"
+      "الجهاز يعطي plugged in, not charging أو الشاحن مو متعرف عليه والبطارية ما تزيد أو الأداء ينزل",
+      "شحن USB-C بطيء أو الطاقة مو كافية أو الشحن يقطع أو البطارية تنزل وقت الضغط",
+      "لمبة MagSafe مطفية أو تومض والجهاز يشتغل على البطارية بس ما يشحن",
+      "كيبل متشقق أو مدخل متضرر أو حرارة وصوت أو ريحة حرق غير طبيعية: وقف استخدام الشاحن"
     ],
     "checks": [
-      "نفحص بيانات الشاحن والكيبل والفيشة ومواصفات الجهاز ونعزل أي قطعة غير آمنة قبل اختبار الكهرباء.",
-      "نفحص خرج DC وتعريف الشاحن حسب الموديل أو بروفايلات USB-C PD وتصنيف الكيبل، ونطابق جيل MagSafe والطاقة المطلوبة.",
-      "نجرب شاحن متوافق سليم إذا توفر ونفرق بين عطل الشاحن والكيبل والبطارية ومدخل الشحن والمذربورد.",
-      "نتأكد من توفر البديل المتوافق ونوضح السعر الإجمالي؛ عقب الموافقة نختبر الشحن بحمل مناسب."
+      "نفحص ملصق المواصفات وكيبل الكهرباء والغلاف والموصل ونعزل القطع الخطرة قبل أي اختبار كهربائي.",
+      "نفحص استقرار خرج DC وتعريف الشاحن حسب الموديل أو بروفايلات USB-C PD وتصنيف الكيبل، أو نطابق جيل MagSafe والواط.",
+      "نجرب شاحن متوافق سليم إذا متوفر ونفرق بين عطل الشاحن والكيبل ومدخل الشحن والبطارية والمذربورد.",
+      "نتأكد من توفر البديل المتوافق ونوضح السعر الشامل قبل الموافقة، ونختبر التعرف والشحن بحمل آمن ونوضح أي قيود."
     ],
     "faqs": [
       [
-        "بكم تبديل شاحن اللابتوب بالكويت؟",
-        "الفحص الأولي مجاني. سعر البديل يعتمد على الموديل والمدخل والطاقة والتوفر، وما نضمن سعر ثابت أو مخزون."
+        "بكم فحص وتبديل شاحن اللابتوب والماك بوك بالكويت؟",
+        "الفحص الأولي للشاحن والكيبل ومسار الشحن مجاني (0 د.ك). سعر البديل حسب الموديل والطاقة والمدخل والتوفر ونأكد السعر قبل الشغل."
       ],
       [
         "تفحصون الشاحن بدون تبديل؟",
-        "إي، نفحص الشاحن والكيبل وسلوك الشحن ونحدد إذا يحتاج تبديل."
+        "إي نفحص الجهاز والشاحن الموجود مع بعض. إذا الشاحن سليم والعطل داخل الجهاز نوضح لك الفحص المناسب بدل شراء شاحن ما تحتاجه."
       ],
       [
-        "تفحصون شواحن USB-C PD؟",
-        "إي للأجهزة المتوافقة. نفحص بروفايلات الطاقة وتصنيف الكيبل، مو كل شاحن USB-C يناسب كل جهاز."
+        "ليش اللابتوب يعطي plugged in, not charging أو شحن بطيء؟",
+        "ممكن تعريف الشاحن أو الطاقة مو كافية أو الكيبل أو المدخل أو البطارية أو دائرة الشحن بالمذربورد. فحص الجهاز والشاحن مع بعض يساعدنا نحدد السبب."
       ],
       [
-        "تبدلون شاحن MagSafe للماك بوك؟",
-        "نتأكد من الموديل وجيل MagSafe والطاقة المطلوبة، والبديل حسب التوفر وعرض السعر."
+        "أقدر أستخدم شاحن واط أعلى أو شاحن USB-C للتلفون؟",
+        "لازم تتطابق المتطلبات الكهربائية وتعليمات الشركة: الفولت والقطبية والمدخل والتعريف للشاحن العادي أو بروفايلات PD وتصنيف الكيبل للـUSB-C. الشاحن الضعيف ممكن ما يشحن وقت الضغط؛ الواط بروحه مو كافي."
       ],
       [
-        "أقدر أستخدم شاحن واط أعلى؟",
-        "لازم يكون الفولت والمدخل والقطبية أو بروفايلات الطاقة ومتطلبات الشركة والكيبل متوافقة؛ الواط بروحه مو كافي."
+        "تفحصون شواحن ماك بوك USB-C وMagSafe؟",
+        "إي نتأكد من موديل الماك بوك وجيل MagSafe 1 أو 2 أو USB-C إلى MagSafe 3 حسب الجهاز ومتطلبات PD والكيبل، ونعطيك عرض لبديل متوافق حسب التوفر."
       ],
       [
-        "إذا الشاحن السليم ما شحن الجهاز؟",
-        "ممكن العطل من مدخل الشحن أو البطارية أو دائرة الشحن بالمذربورد ويحتاج فحص وعرض منفصل."
+        "إذا شاحن سليم ما شحن اللابتوب شنو السبب؟",
+        "ممكن يحتاج مدخل الشحن أو البطارية أو المذربورد فحص إضافي. تجربة شاحن سليم تساعد بتحديد السبب، وتصليح الجهاز بعرض منفصل عقب الفحص."
       ],
       [
-        "تصلحون الشاحن المغلق المتضرر؟",
-        "لا، ما نفتح محولات الكهرباء المغلقة. وقف استخدام الشاحن إذا فيه سلك مكشوف أو ريحة حرق أو حرارة غير طبيعية."
+        "تصلحون أو توصلون أسلاك الشاحن الكهربائي المغلق؟",
+        "لا، نفحص الشواحن المغلقة من الخارج فقط. وقف استخدام الشاحن المتضرر أو الحار وافصله عن الكهرباء إذا آمن، ونقيم البديل المتوافق."
       ],
       [
-        "تستلمون اللابتوب مع الشاحن؟",
-        "إي، استلام وتوصيل مجاني للحجوزات المؤهلة بكل الكويت، والفحص بمختبر حولي."
+        "أرسل اللابتوب والشاحن مع بعض للاستلام المجاني؟",
+        "إي إذا موجودين، جهز الشاحن وكيبل الكهرباء مع الجهاز عشان نفحص مسار الشحن كامل. استلام وتوصيل مجاني للحجوزات المؤهلة بكل الكويت والفحص بمختبر حولي."
       ]
     ]
   }
@@ -961,7 +961,7 @@ const ROOT = 'https://www.computerrepairkuwait.com';
 const stamp = '2026-11-23T00:00:00+03:00';
 export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning", "srv-laptop-charger"]);
 const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
-  "laptop-charger-replacement-kuwait": ["Laptop Charger Replacement Kuwait | MacBook & USB-C | KCROC","Laptop not charging? Test DC, USB-C PD and MagSafe adapters in Hawalli. Model-matched replacement quoted after diagnosis. Free eligible pickup.","فحص وتبديل شاحن لابتوب وماك بوك بالكويت | KCROC","شاحن اللابتوب أو ماك بوك ما يشحن؟ نفحص DC وUSB-C PD وMagSafe ونحدد البديل المتوافق والسعر حسب الموديل. استلام مجاني للحجوزات المؤهلة."],
+  "laptop-charger-replacement-kuwait": ["Laptop & MacBook Charger Testing & Replacement Kuwait | KCROC","Laptop or MacBook not charging in Kuwait? Free initial charger, USB-C PD and MagSafe testing in Hawalli. Matched replacement quote and free eligible pickup.","فحص وتبديل شاحن لابتوب وماك بوك بالكويت | KCROC","اللابتوب أو الماك بوك ما يشحن؟ فحص أولي مجاني لشواحن DC وUSB-C PD وMagSafe بمختبر حولي. بديل متوافق حسب الموديل واستلام مجاني."],
   "windows-installation-kuwait": [
     "Windows Installation & OS Repair Kuwait | 10–15 KWD | KCROC",
     "Windows 11 installation, formatting and boot repair in Kuwait. Free initial diagnosis, official media and OEM drivers. Guide 10–15 KWD; free pickup.",
