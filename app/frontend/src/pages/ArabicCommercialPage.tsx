@@ -12,6 +12,8 @@ import { IMAGES } from '../constants/images';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
 import { ArabicHeadTermLinks } from '@/components/content/ArabicHeadTermLinks';
 import ServiceConversionActions from '../components/content/ServiceConversionActions';
+import LaptopRepairAdditions from '../components/content/LaptopRepairAdditions';
+import { LAPTOP_EXTRA_FAQS_AR, laptopExtraOfferCatalog } from '../data/laptopRepairAdditions';
 import { localizedSitePath } from '../utils/locale';
 import { arabicLocationDestination } from '../utils/arabicLocationRoutes';
 import LocationHeroActions from '../components/content/LocationHeroActions';
@@ -191,6 +193,7 @@ const CONFIG: Record<string, {
       { q: 'كم يستغرق الإصلاح؟', a: 'تختلف المدة حسب العطل وتوفر القطع ونتائج الفحص. قد تنتهي بعض الأعمال البسيطة في وقت أقصر، لكننا نحدد التوقيت الواقعي بعد معرفة الموديل والمشكلة.' },
       { q: 'ماذا أفعل إذا انسكب ماء أو قهوة على اللابتوب؟', a: 'أوقف تشغيله وافصل الشاحن إذا كان ذلك آمنًا، ولا تحاول تشغيله أو شحنه للتجربة. لا تستخدم مجففًا ولا تضع الجهاز في الأرز؛ أخبرنا بنوع السائل ووقت الحادث عند ترتيب الاستلام.' },
       { q: 'هل يوجد ضمان وإذا تعذر الإصلاح؟', a: 'الإصلاحات المكتملة مشمولة بضمان 30 يومًا وفق شروط الخدمة. وتُطبق سياسة No Fix, No Fee عند تعذر إتمام الإصلاح حسب شروط KCROC.' }
+      , ...LAPTOP_EXTRA_FAQS_AR
     ],
     englishPath: '/laptop-repair-kuwait',
     arabicLinks: [
@@ -2828,6 +2831,7 @@ export default function ArabicCommercialPage() {
         ],
         provider: { '@id': business.websiteUrl + '/#business' },
         areaServed: { '@type': 'Country', name: 'Kuwait' },
+        hasOfferCatalog: laptopExtraOfferCatalog('ar'),
         availableChannel: {
           '@type': 'ServiceChannel',
           serviceLocation: {
@@ -4113,6 +4117,13 @@ export default function ArabicCommercialPage() {
                 <p className="mt-2 text-sm leading-7 text-slate-300">عند وجود سائل أو بطارية منتفخة أو رائحة احتراق، لا تعاود توصيل الكهرباء ولا تحاول فتح البطارية أو مزوّد الطاقة. إن أمكن، احتفظ بنسخة احتياطية قبل الإصلاح، ولا ترسل كلمات المرور أو رموز الدخول في رسالة واتساب.</p>
               </div>
             </section>
+
+            <LaptopRepairAdditions locale="ar" module="pricing" />
+            <LaptopRepairAdditions locale="ar" module="comparison" />
+            <LaptopRepairAdditions locale="ar" module="models" />
+            <LaptopRepairAdditions locale="ar" module="trust" />
+            <LaptopRepairAdditions locale="ar" module="intake" />
+            <LaptopRepairAdditions locale="ar" module="location" />
 
             <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-8" aria-labelledby="laptop-repair-process">
               <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">خطوات الخدمة</p>

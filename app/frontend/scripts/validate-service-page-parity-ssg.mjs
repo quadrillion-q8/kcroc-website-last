@@ -87,3 +87,21 @@ console.log('Service page parity: '+pairs.length+' Arabic commercial routes with
 for (const url of ['/services','/ar/services','/pricing','/ar/pricing','/book','/ar/book','/laptop-wont-turn-on','/ar/laptop-wont-turn-on']) {
   assert.equal(read(url)('main').attr('data-signature-service'),undefined,url+' excluded from signature service scope');
 }
+
+
+ // Laptop commercial pilot: additive bilingual modules and visible FAQ/schema consistency.
+ for (const route of ['/laptop-repair-kuwait','/ar/laptop-repair-kuwait']) {
+   const $ = read(route);
+   const main = $('main');
+   for (const module of ['pricing','comparison','models','trust','intake','location']) assert.equal(main.find('[data-laptop-additive="'+module+'"]').length,1,route+' '+module);
+   assert.equal(main.find('[data-laptop-extra-price]').length,6,route+' six guide ranges');
+   const schemas = $('script[type="application/ld+json"]').toArray().flatMap(el=>{const parsed=JSON.parse($(el).text());return parsed['@graph'] || [parsed];});
+   const service = schemas.find(x=>x['@type']==='Service'&&x['@id']?.endsWith(route+'#service'));
+   assert.equal(service?.hasOfferCatalog?.itemListElement?.length,6,route+' six aligned supplemental offers');
+   const visible = main.find('[data-kcroc-faq-item="true"]').toArray().map(el=>$(el).find('summary').text().trim()).filter(Boolean);
+   const faq = schemas.filter(x=>x['@type']==='FAQPage'&&x['@id']?.endsWith(route+'#faq'));
+   assert.equal(faq.length,1,route+' single FAQ schema');
+   assert.equal(visible.length,route.startsWith('/ar/')?12:13,route+' original plus additive nonduplicate FAQs');
+   assert.deepEqual(faq[0].mainEntity.map(q=>q.name).sort(),visible.sort(),route+' exact FAQ questions');
+ }
+ console.log('Laptop bilingual additive pilot: six modules, six price rows and FAQ schema parity passed.');

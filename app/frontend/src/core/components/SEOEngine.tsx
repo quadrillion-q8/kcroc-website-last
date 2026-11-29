@@ -34,6 +34,7 @@ import React from 'react';
 import { Head } from 'vite-react-ssg';
 import { SEO_GRAPH } from '../../data/seoGraph.generated';
 import { REPAIR_EXPANSION, PHASE_TWO_SERVICE_IDS } from '../../data/repairExpansion';
+import { LAPTOP_EXTRA_FAQS_EN, laptopExtraOfferCatalog } from '../../data/laptopRepairAdditions';
 import {
   ServiceEntity,
   LocationEntity,
@@ -300,6 +301,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
                 "servicePhone": { "@type": "ContactPoint", "telephone": "+" + business.telephone },
                 "serviceLocation": { "@type": "Place", "name": "KCROC repair laboratory — Hawalli", "address": baseLocalBusiness.address } }
             } : {}),
+            ...(service.id === 'srv-laptop' ? { "hasOfferCatalog": laptopExtraOfferCatalog("en") } : {}),
             ...(service.id === 'srv-laptop-thermal-service' ? {
               "serviceType": "Standard Windows laptop internal dust cleaning and condition-based thermal paste replacement",
               "inLanguage": "en-KW",
@@ -734,7 +736,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
             title: faq.title,
             answer: faq.answer
           }));
-          questions = [...commercialAnswers, ...serviceFaqs];
+          questions = [...commercialAnswers, ...serviceFaqs, ...(serviceEntity.id === 'srv-laptop' ? LAPTOP_EXTRA_FAQS_EN.map(({title,answer}) => ({title,answer})) : [])];
         } else if (entity.entityType === 'Brand') {
           const brandFaqs = (entity as BrandEntity).faqs;
           if (brandFaqs && brandFaqs.length > 0) {

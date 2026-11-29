@@ -9,6 +9,9 @@ import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 import { buildWhatsAppLink } from '../../utils/whatsappIntent';
 import CoreRepairPillars from '../../components/content/CoreRepairPillars';
 import ServiceConversionActions from '../../components/content/ServiceConversionActions';
+import LaptopRepairAdditions from '../../components/content/LaptopRepairAdditions';
+import { LAPTOP_EXTRA_FAQS_EN } from '../../data/laptopRepairAdditions';
+
 
 const ICON_MAP: Record<string, React.ElementType> = {
   'apple': Apple,
@@ -537,6 +540,8 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           </section>
         )}
 
+        {isLaptopService && <LaptopRepairAdditions locale="en" module="pricing" />}
+
         {entity.symptomLinks && entity.symptomLinks.length > 0 && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="symptom-finder">
             <div className="max-w-3xl mb-8">
@@ -583,6 +588,8 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           </section>
         )}
 
+        {isLaptopService && <LaptopRepairAdditions locale="en" module="trust" />}
+
         {entity.technicalOverview && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10">
             <div className="max-w-4xl">
@@ -595,6 +602,8 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
             </div>
           </section>
         )}
+
+        {isLaptopService && <LaptopRepairAdditions locale="en" module="comparison" />}
 
         {entity.keyboardDiagnosticMatrix && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="keyboard-diagnostic-matrix-heading">
@@ -801,6 +810,8 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           </section>
         )}
 
+        {isLaptopService && <LaptopRepairAdditions locale="en" module="models" />}
+
         {isScreenService && (
           <section className="max-w-7xl mx-auto px-6 py-10 border-t border-slate-800/50 relative z-10" aria-labelledby="laptop-display-compatibility">
             <div className="rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-6 sm:p-8">
@@ -913,6 +924,8 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           </section>
         )}
 
+        {isLaptopService && <LaptopRepairAdditions locale="en" module="intake" />}
+
         {entity.process && entity.process.length > 0 && (
           <section
             className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10"
@@ -978,7 +991,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           <section className="max-w-4xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="service-faqs-heading">
             <h2 id="service-faqs-heading" className="text-2xl font-bold mb-8 text-white text-center">Frequently Asked Questions</h2>
             <div className="space-y-3">
-              {entity.faqs.map((faq) => (
+              {[...entity.faqs, ...(isLaptopService ? LAPTOP_EXTRA_FAQS_EN : [])].map((faq) => (
                 isMacbookScreenService || entity.id === 'srv-liquid-damage' ? (
                   <article key={faq.id} data-kcroc-faq-item="true" data-service-faq={entity.id === 'srv-liquid-damage' ? 'true' : undefined} className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
                     <h3 className="text-white font-semibold">{faq.title}</h3>
@@ -1132,6 +1145,8 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
             </nav>
           </section>
         )}
+
+        {isLaptopService && <LaptopRepairAdditions locale="en" module="location" />}
 
         {KCROC_GRAPH.locations && KCROC_GRAPH.locations.length > 0 && relatedLocationIds.length === 0 && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10">
