@@ -5,6 +5,7 @@ import {
   MapPin, ShieldCheck, Truck, Wrench,
 } from 'lucide-react';
 import { KCROC_GRAPH } from '../data/graph';
+import { KCROC_POLICY, getWarrantyLabel } from '../constants/businessPolicy';
 import { REPAIR_EXPANSION } from '../data/repairExpansion';
 import { SEOEngine } from '../core/components/SEOEngine';
 import { localizedSitePath } from '../utils/locale';
@@ -83,6 +84,8 @@ export default function RepairExpansionPage() {
   const business = KCROC_GRAPH.business;
   if (!activeEntity || !business) return <Navigate to="/404" replace />;
 
+  const phone = business.telephone;
+  const phoneDisplay = phone.startsWith('965') ? `+965 ${phone.slice(3)}` : `+${phone}`;
   const locale = ar ? 'ar' : 'en';
   const t = (english: string, arabic: string) => ar ? arabic : english;
   const copy = ar ? item.ar : item;
@@ -157,7 +160,7 @@ export default function RepairExpansionPage() {
                   </>}
                 </div>
                 <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} showPricing className="kcroc-repair-actions" />
-                {isWindows && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">+965 55301913</bdi></a>}
+                {isWindows && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
                 <p className="kcroc-repair-microcopy">
                   {isWindows ? t('Standard OS labour guide; exact quote and timing confirmed after diagnosis. Licence and hardware costs are separate.', 'السعر إرشادي لأجرة شغل ويندوز؛ نأكد السعر والمدة عقب الفحص. الترخيص والقطع بعرض منفصل.') : t(
                     'Exact repair scope, compatible parts and turnaround are confirmed after diagnosis of your model. No automatic replacement or unverified availability promises.',
@@ -231,7 +234,7 @@ export default function RepairExpansionPage() {
 
         {isEverydayThermal && <ThermalComparison ar={ar} />}
         <PremiumServiceDecision slug={slug} ar={ar} />
-        {isWindows && <section className="kcroc-repair-premium" aria-labelledby="windows-lab-standard"><div className="kcroc-repair-container"><p className="kcroc-repair-eyebrow">{t("THE KCROC DIFFERENCE", "الفرق مع KCROC")}</p><h2 id="windows-lab-standard">{t("Why choose a hardware lab instead of a quick format?", "ليش تختار مختبر هاردوير بدل فورمات سريع؟")}</h2><div className="kcroc-repair-handover-grid">{[[t("Check the drive first", "نفحص التخزين أول"),t("A new installation cannot fix failing storage. We check drive health and other hardware as indicated before recommending a wipe.", "تنزيل ويندوز ما يصلح تخزين خربان. نفحص صحة التخزين والهاردوير حسب الحاجة قبل اقتراح الفورمات.")],[t("Official media and correct licence", "وسائط رسمية وترخيص صحيح"),t("We match the Windows edition to a legitimate licence and use official Microsoft installation media, not activation bypasses.", "نطابق النسخة مع الترخيص القانوني ونستخدم وسائط مايكروسوفت الرسمية بدون تجاوز التفعيل.")],[t("Model-specific drivers", "تعريفات حسب الموديل"),t("We check chipset, storage controller, Wi-Fi, sound and graphics support rather than relying only on generic drivers.", "نفحص تعريفات الشيبست والتخزين والواي فاي والصوت والشاشة بدل الاعتماد على تعريفات عامة فقط.")],[t("Privacy and accountable handover", "خصوصية وتسليم بعد الفحص"),t("Approve any partition changes first. We verify supported functions and explain the covered 30-day warranty before return.", "ما نغير الأقسام قبل موافقتك. نختبر الوظائف المدعومة ونوضح ضمان 30 يوم للشغل المشمول قبل التسليم.")]].map(([heading,description]) => <article key={heading}><h3>{heading}</h3><p>{description}</p></article>)}</div></div></section>}
+        {isWindows && <section className="kcroc-repair-premium" aria-labelledby="windows-lab-standard"><div className="kcroc-repair-container"><p className="kcroc-repair-eyebrow">{t("THE KCROC DIFFERENCE", "الفرق مع KCROC")}</p><h2 id="windows-lab-standard">{t("Why choose a hardware lab instead of a quick format?", "ليش تختار مختبر هاردوير بدل فورمات سريع؟")}</h2><div className="kcroc-repair-handover-grid">{[[t("Check the drive first", "نفحص التخزين أول"),t("A new installation cannot fix failing storage. We check drive health and other hardware as indicated before recommending a wipe.", "تنزيل ويندوز ما يصلح تخزين خربان. نفحص صحة التخزين والهاردوير حسب الحاجة قبل اقتراح الفورمات.")],[t("Official media and correct licence", "وسائط رسمية وترخيص صحيح"),t("We match the Windows edition to a legitimate licence and use official Microsoft installation media, not activation bypasses.", "نطابق النسخة مع الترخيص القانوني ونستخدم وسائط مايكروسوفت الرسمية بدون تجاوز التفعيل.")],[t("Model-specific drivers", "تعريفات حسب الموديل"),t("We check chipset, storage controller, Wi-Fi, sound and graphics support rather than relying only on generic drivers.", "نفحص تعريفات الشيبست والتخزين والواي فاي والصوت والشاشة بدل الاعتماد على تعريفات عامة فقط.")],[t("Privacy and accountable handover", "خصوصية وتسليم بعد الفحص"),t(`Approve any partition changes first. We verify supported functions and explain the covered ${getWarrantyLabel()} before return.`, `ما نغير الأقسام قبل موافقتك. نختبر الوظائف المدعومة ونوضح ضمان ${KCROC_POLICY.warranty.durationDays} يوم للشغل المشمول قبل التسليم.`)]].map(([heading,description]) => <article key={heading}><h3>{heading}</h3><p>{description}</p></article>)}</div></div></section>}
 
         <section className="kcroc-repair-diagnosis" aria-labelledby="kcroc-repair-diagnosis-title">
           <div className="kcroc-repair-container">
@@ -322,7 +325,7 @@ export default function RepairExpansionPage() {
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="kcroc-repair-contact">
                   {t('Discuss on WhatsApp', 'استفسر على واتساب')}
                 </a>
-                {isWindows && <a className="kcroc-repair-contact" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">+965 55301913</bdi></a>}
+                {isWindows && <a className="kcroc-repair-contact" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
               </div>
             </div>
             <div className="kcroc-repair-next-related">
