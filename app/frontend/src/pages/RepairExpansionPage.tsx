@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import {
-  ArrowUpRight, BadgeCheck, CheckCircle2, ChevronDown, ClipboardCheck,
+  ArrowUpRight, BadgeCheck, CheckCircle2, ChevronDown, ClipboardCheck, Clock,
   MapPin, ShieldCheck, Truck, Wrench,
 } from 'lucide-react';
 import { KCROC_GRAPH } from '../data/graph';
@@ -153,19 +153,25 @@ export default function RepairExpansionPage() {
                 </p>
                 <h1 id="kcroc-repair-title">{title}</h1>
                 <p className="kcroc-repair-hero-intro">{intro}</p>
-                <div className="kcroc-repair-hero-facts">
+                {isWindows ? <div className="kcroc-windows-decision-facts" data-windows-commercial-facts="true" aria-label={t("Price, timing and service commitments","السعر والمدة والتزامات الخدمة")}>
+                  {([
+                    [ClipboardCheck, t("10–15 KWD", "10–15 د.ك"), t("Standard OS labour guide", "أجرة الشغل الإرشادية لويندوز")],
+                    [Clock, t("Same day / within 24h", "نفس اليوم أو خلال 24 ساعة"), t("Typical; confirmed after inspection", "عادةً؛ نأكد المدة عقب الفحص")],
+                    [ShieldCheck, t("Official Windows", "ويندوز رسمي"), t("Legitimate licence · OEM drivers", "ترخيص قانوني · تعريفات الشركة")],
+                    [Truck, t("Free pickup", "استلام مجاني"), t("Eligible bookings across Kuwait", "للحجوزات المؤهلة بكل الكويت")],
+                  ] as const).map(([Icon, value, label]) => <div key={value}><span className="kcroc-windows-fact-value"><Icon aria-hidden="true" /><strong>{value}</strong></span><small>{label}</small></div>)}
+                </div> : <div className="kcroc-repair-hero-facts">
                   <span><MapPin aria-hidden="true" />{t('Repair work at our Hawalli lab', 'التصليح داخل مختبر حولي')}</span>
                   <span><ShieldCheck aria-hidden="true" />{t('Quote before paid work', 'السعر واضح قبل أي عمل')}</span>
                   {publishedGuide && <span>{publishedGuide}</span>}
                   {isCharger && <><span data-charger-free-check="true">{t('Initial charger check: Free (0 KWD)', 'فحص الشاحن الأولي: مجاني (0 د.ك)')}</span><span>{t('Matched replacement: quote after sourcing', 'البديل المتوافق: عرض عقب التأكد من التوفر')}</span></>}
                   {isGamingThermal && <span>{t('Typical: 24–48 hours', 'المدة المعتادة: 24–48 ساعة')}</span>}
                   {isMacInput && <span>{t('Standard keyboard fitting: same day / 24h if part available', 'تركيب الكيبورد العادي: نفس اليوم أو 24 ساعة إذا القطعة متوفرة')}</span>}
-                  {isWindows && <span>{t('Typical: same day / 24 hours', 'المدة المعتادة: نفس اليوم أو 24 ساعة')}</span>}
                   {isEverydayThermal && <>
                     <span data-thermal-guide-price="true">{t('Guide: 15–20 KWD', 'السعر الإرشادي: 15–20 د.ك')}</span>
                     <span>{t('Typical: same day / 24h*', 'المدة المعتادة: نفس اليوم أو 24 ساعة*')}</span>
                   </>}
-                </div>
+                </div>}
                 <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} showPricing className="kcroc-repair-actions" />
                 {hasEnhancedConversion && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
                 <p className="kcroc-repair-microcopy">
@@ -189,7 +195,7 @@ export default function RepairExpansionPage() {
                   />
                 </div>
                 <figcaption>
-                  <span className="kcroc-repair-image-tag">{t('COMPONENT DETAIL', 'تفاصيل المكوّن')}</span>
+                  <span className="kcroc-repair-image-tag">{isWindows ? t('WINDOWS SETUP', 'تثبيت ويندوز') : t('COMPONENT DETAIL', 'تفاصيل المكوّن')}</span>
                   <span>{ar ? visual.hero.ar : visual.hero.en}</span>
                 </figcaption>
               </figure>
@@ -325,6 +331,12 @@ export default function RepairExpansionPage() {
         {isGamingThermal && <section className="kcroc-repair-premium" aria-labelledby="gaming-thermal-systems"><div className="kcroc-repair-container"><h2 id="gaming-thermal-systems">{t("Supported complete gaming desktops and cooler configurations","أجهزة البي سي قيمنق الكاملة وأنواع التبريد")}</h2><p>{t("Existing ASUS ROG, Acer Predator, Lenovo Legion, HP OMEN, Dell Alienware, MSI and other complete desktop towers, including existing custom-configured systems. Air coolers and sealed AIOs are assessed for socket, mounting and case clearance; replacement availability is confirmed by model.","أجهزة ASUS ROG وAcer Predator وLenovo Legion وHP OMEN وDell Alienware وMSI وغيرها من أجهزة البي سي الكاملة الموجودة. نفحص المبرد الهوائي أو AIO المغلق حسب السوكت والتركيب ومساحة الكيس ونتأكد من توفر البديل حسب الموديل.")}</p><div className="kcroc-repair-handover-grid" data-gaming-tower-pickup="true"><article><h3>{t("Before tower collection","قبل استلام الكيس")}</h3><p>{t("Power down and disconnect cables. Send the tower only unless another item is requested for diagnosis; report loose glass panels or oversized unsupported components before collection.","طف الجهاز وافصل الكيابل. جهز الكيس بروحه إلا إذا طلبنا ملحق للفحص، وبلغنا إذا الزجاج مو ثابت أو فيه قطع كبيرة مو مدعومة قبل الاستلام.")}</p></article><article><h3>{t("Agree safe handling first","نتفق على النقل المناسب أول")}</h3><p>{t("Tell us about tempered glass, heavy components and leaks before booking so collection requirements can be confirmed. Hawalli drop-off is also available.","بلغنا عن الزجاج والقطع الثقيلة والتسريب قبل الحجز عشان نأكد طريقة الاستلام المناسبة. تقدر بعد ترتب تسليم بمختبر حولي.")}</p></article></div></div></section>}
 
         {hasEnhancedConversion && <section className="kcroc-repair-premium" aria-labelledby="windows-lab-coverage"><div className="kcroc-repair-container"><h2 id="windows-lab-coverage">{t("Free pickup across Kuwait — repaired in Hawalli", "استلام مجاني بكل الكويت والتصليح بمختبر حولي")}</h2><p>{t("Eligible home and office collection across Kuwait’s six governorates, including Salmiya, Farwaniya, Jahra, Ahmadi and Mubarak Al-Kabeer. All work is performed in our Hawalli workshop, Ibn Khaldoun Street, Al Mullah Complex, basement shop 19. Daily 10 AM–10 PM.", "استلام من البيت أو المكتب للحجوزات المؤهلة بكل محافظات الكويت الست، ومنها السالمية والفروانية والجهراء والأحمدي ومبارك الكبير. كل الشغل بمختبر حولي، شارع ابن خلدون، مجمع الملا، السرداب محل 19. يوميًا من 10 الصبح إلى 10 بالليل.")}</p><Link to={localizedSitePath("/location/hawalli", locale)} className="underline">{t("Hawalli workshop details", "تفاصيل مختبر حولي")}</Link></div></section>}
+        {isWindows && <section className="kcroc-repair-premium kcroc-windows-review-section" aria-labelledby="windows-google-reviews" data-windows-review-source="google-business-profile">
+          <div className="kcroc-repair-container"><div className="kcroc-windows-review-panel">
+            <div><p className="kcroc-repair-eyebrow">{t("CUSTOMER EXPERIENCES · GOOGLE", "تجارب العملاء · Google")}</p><h2 id="windows-google-reviews">{t("Read customer reviews on Google", "اقرأ تقييمات العملاء على Google")}</h2><p>{t("Visit our Google Business Profile to read customer feedback, see workshop photos and check our location. Reviews are about the business overall; individual experiences and turnaround vary.", "شوف ملف نشاطنا على Google واقرأ تجارب العملاء وصور المختبر وموقعنا. التقييمات عن المحل بشكل عام، والتجربة والمدة تختلف حسب الحالة.")}</p></div>
+            <a href="https://www.google.com/maps/place/?q=place_id:ChIJzapykEqbzz8RZsrwoaORhjY" target="_blank" rel="noopener noreferrer" className="kcroc-windows-review-link" data-windows-google-profile="true">{t("Read Google reviews", "شوف تقييمات Google")}<ArrowUpRight aria-hidden="true" /></a>
+          </div></div>
+        </section>}
         <section className="kcroc-repair-faq" aria-labelledby="kcroc-repair-faq-title">
           <div className="kcroc-repair-container kcroc-repair-faq-inner">
             <div className="kcroc-repair-section-intro">
