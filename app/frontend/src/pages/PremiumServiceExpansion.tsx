@@ -98,48 +98,48 @@ const CONTENT: Record<string, Spec> = {
       "ماك بوك Pro بهيكل ألمنيوم وكيبورد عربي"
     ],
     "heading": [
-      "Find the correct input assembly before replacing it",
-      "نحدد قطعة الإدخال الصحيحة قبل التبديل"
+      "Targeted input repair or full assembly replacement?",
+      "تصليح القطعة المتعطلة أو تبديل التجميعة كاملة؟"
     ],
     "lead": [
-      "MacBook Air and Pro generations use different keyboard mechanisms, trackpads and top-case assemblies. The A-number is a starting point; we verify the exact generation and part compatibility before quoting.",
-      "أجيال MacBook Air وPro تختلف في نوع الكيبورد والتراك باد والتوب كيس. رقم A بداية الفحص، ونتأكد من الجيل وتوافق القطعة قبل عرض السعر."
+      "Our free initial diagnosis distinguishes a cable, connector or battery fault from a failed input module. Published keyboard installation labour is 10–20 KWD plus the matched part. Trackpad and complex top-case work require a model-specific quote.",
+      "بالفحص الأولي المجاني نفرق بين عطل الفلاتة أو الموصل أو البطارية وعطل قطعة الإدخال. أجرة تركيب الكيبورد المنشورة 10–20 د.ك غير القطعة. التراك باد والتوب كيس المعقد له عرض حسب الموديل."
     ],
     "rows": [
       [
-        "Sticky, repeated or dead keys",
-        "Check keyboard mechanism, connector and layout; quote the compatible assembly.",
-        "أزرار تعلق أو تكرر الحروف",
-        "نفحص نوع الكيبورد والتوصيلة واللغة ونحدد التجميعة المتوافقة."
+        "IPD flex cable or connector fault",
+        "Check and isolate the input path; quote cable or connector work before replacing working assemblies.",
+        "عطل فلاتة IPD أو الموصل",
+        "نفحص مسار الإدخال ونعطيك عرض للفلاتة أو الموصل قبل تبديل قطع سليمة."
       ],
       [
-        "Trackpad won't click or move",
-        "Check flex cable, settings and input path before replacement.",
-        "التراك باد ما يضغط أو يتحرك",
-        "نفحص الفلاتة والإعدادات ومسار الإدخال قبل التبديل."
+        "Keyboard or trackpad module",
+        "Match the A-number, layout and mechanism. Published keyboard labour 10–20 KWD plus part; trackpad work quoted separately. Standard keyboard fitting may take same day to 24 hours when the part is available.",
+        "كيبورد أو تراك باد",
+        "نطابق رقم A واللغة والنوع. أجرة تركيب الكيبورد 10–20 د.ك غير القطعة؛ التراك باد بعرض منفصل. تركيب الكيبورد العادي ممكن بنفس اليوم أو خلال 24 ساعة إذا القطعة متوفرة."
       ],
       [
-        "Raised trackpad or distorted case",
-        "Stop charging and using the device; inspect battery safety first.",
-        "التراك باد مرتفع أو الهيكل متغير",
-        "وقف الشحن والاستخدام؛ نفحص سلامة البطارية أول."
+        "Top case or underlying battery / motherboard fault",
+        "Inspect chassis mounting, swelling and liquid exposure first; quote the suitable assembly or specialist repair after diagnosis.",
+        "توب كيس أو عطل البطارية أو المذربورد",
+        "نفحص تثبيت الهيكل والانتفاخ وآثار السوائل أول؛ نحدد التجميعة أو التصليح المناسب عقب الفحص."
       ]
     ],
     "included": [
-      "Model and layout matching, input-path diagnosis, an itemized quote and post-repair typing, clicking and gesture checks.",
-      "مطابقة الموديل واللغة وفحص مسار الإدخال وعرض سعر واضح واختبار الكتابة والضغط والحركات عقب التصليح."
+      "Free initial diagnosis, model and layout matching, one installed quote and post-repair typing, lighting, clicking and gesture checks where supported.",
+      "فحص أولي مجاني ومطابقة الموديل واللغة وعرض شامل واختبار الكتابة والإضاءة والضغط والحركات حسب دعم الجهاز."
     ],
     "separate": [
-      "Battery, liquid damage, logic-board work and model-specific top-case assemblies are quoted according to findings and availability.",
-      "البطارية وأضرار السوائل واللوجك بورد والتوب كيس لها عرض حسب نتيجة الفحص وتوفر القطعة."
+      "Parts, complex top-case installation, trackpad and flex work, battery, liquid damage and motherboard repair are quoted according to findings.",
+      "القطع وتركيب التوب كيس المعقد والتراك باد والفلاتة والبطارية والسوائل وتصليح المذربورد لها عرض حسب نتيجة الفحص."
     ],
     "prepare": [
-      "Send the A-number and exact model, preferred keyboard language, affected keys or trackpad symptoms, and any liquid exposure. Do not press a lifted trackpad.",
-      "أرسل رقم A والموديل واللغة المطلوبة والأزرار المتأثرة أو أعراض التراك باد وإذا انكب عليه سائل. لا تضغط على تراك باد مرتفع."
+      "Back up accessible files. Find Model AXXXX on the underside and confirm year/chip in About This Mac when possible. Send symptoms, layout preference and any spill history; hide serial numbers and do not press a lifted trackpad.",
+      "احتفظ بنسخة من ملفاتك المتاحة. شوف Model AXXXX تحت الجهاز وتأكد من السنة والمعالج من About This Mac إذا أمكن. أرسل الأعراض واللغة وإذا انكب سائل، واخفي الرقم التسلسلي ولا تضغط تراك باد مرتفع."
     ],
     "handover": [
-      "Verify the repaired input functions and explain the installed assembly and warranty coverage before return.",
-      "نختبر وظائف الإدخال اللي تصلحت ونوضح القطعة المركبة ونطاق الضمان قبل التسليم."
+      "Test repaired input functions and Touch ID where applicable, assess model-specific calibration needs and explain the installed part and covered warranty before return.",
+      "نختبر وظائف الإدخال وTouch ID إذا ينطبق ونراجع المعايرة حسب الموديل ونوضح القطعة ونطاق الضمان قبل التسليم."
     ],
     "links": [
       [
@@ -154,8 +154,23 @@ const CONTENT: Record<string, Spec> = {
       ],
       [
         "/macbook-repair-kuwait",
-        "MacBook repair and logic-board diagnosis",
-        "تصليح ماك بوك وفحص اللوجك بورد"
+        "MacBook repair and motherboard diagnosis",
+        "تصليح ماك بوك وفحص المذربورد"
+      ],
+      [
+        "/laptop-keyboard-replacement-kuwait",
+        "Windows laptop keyboard replacement",
+        "تبديل كيبورد لابتوب ويندوز"
+      ],
+      [
+        "/motherboard-repair-kuwait",
+        "Motherboard repair",
+        "تصليح المذربورد"
+      ],
+      [
+        "/macbook-charging-port-repair-kuwait",
+        "MacBook charging-port repair",
+        "تصليح مدخل شحن ماك بوك"
       ]
     ],
     "inbound": [
