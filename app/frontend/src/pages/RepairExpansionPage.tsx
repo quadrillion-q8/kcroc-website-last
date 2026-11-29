@@ -23,7 +23,7 @@ type VisualCopy = { intro: string; hero: Bilingual; detail: Bilingual };
 const VISUALS: Record<string, VisualCopy> = {
   "laptop-charger-replacement-kuwait": {"intro":"A laptop that will not charge may have an adapter, cable, port, battery or board fault. We test the external charger first and quote a compatible replacement only when justified.","hero":{"en":"MacBook MagSafe charger and UK plug accessories","ar":"شاحن MagSafe للماك بوك وملحقات الفيشة البريطانية"},"detail":{"en":"Lenovo laptop USB-C power adapter","ar":"شاحن USB-C للابتوب Lenovo"}},
   "windows-installation-kuwait": {"intro":"Stuck in a Windows boot loop, moving to Windows 11 or setting up a new SSD? Our Hawalli lab checks storage and hardware first, then repairs Windows without wiping where feasible or installs official Microsoft media with model-matched drivers. Free pickup and delivery for eligible bookings across Kuwait.","hero":{"en":"HP laptop showing the Windows installation getting-ready screen","ar":"لابتوب HP أثناء تجهيز تثبيت ويندوز"},"detail":{"en":"Dell laptop running Windows 11 after repair","ar":"لابتوب Dell يعمل بنظام ويندوز 11 بعد التصليح"}},
-  "macbook-keyboard-trackpad-replacement-kuwait": {"intro":"Unresponsive keys, repeated characters or a trackpad that will not click? We check the exact MacBook generation, input assemblies, cables and battery before quoting a compatible repair.","hero":{"en":"MacBook Air with Arabic keyboard during a display test","ar":"ماك بوك Air بكيبورد عربي أثناء اختبار الشاشة"},"detail":{"en":"Opened MacBook Pro Retina on a repair bench for internal inspection","ar":"ماك بوك Pro Retina مفتوح على طاولة التصليح للفحص الداخلي"}},
+  "macbook-keyboard-trackpad-replacement-kuwait": {"intro":"Sticky keys, dead rows or a Force Touch trackpad that will not click? Our independent Hawalli lab checks flex cables, battery safety and motherboard input connectors first, then matches the exact MacBook model and Arabic/English or English keyboard layout. Free pickup for eligible bookings across Kuwait.","hero":{"en":"MacBook Air with Arabic keyboard during a display test","ar":"ماك بوك Air بكيبورد عربي أثناء اختبار الشاشة"},"detail":{"en":"Opened MacBook Pro Retina on a repair bench for internal inspection","ar":"ماك بوك Pro Retina مفتوح على طاولة التصليح للفحص الداخلي"}},
   "gaming-pc-cleaning-kuwait": {"intro":"Dust and restricted airflow can make a gaming tower noisy or hot. We measure the cooling behaviour, clean the complete system and service the CPU cooler only as needed.","hero":{"en":"Acer Predator desktop with Cooler Master liquid cooler and motherboard visible","ar":"كمبيوتر Acer Predator مع مبرد مائي Cooler Master والمذربورد"},"detail":{"en":"Gaming motherboard CPU with fresh thermal paste","ar":"معالج على مذربورد قيمنق مع معجون حراري جديد"}},
   'laptop-cleaning-thermal-paste-kuwait': {
     intro: 'Reduce heat and fan noise with a diagnosis-led internal clean. We check airflow and temperatures before deciding whether fresh thermal material is appropriate.',
@@ -92,8 +92,10 @@ export default function RepairExpansionPage() {
   const visual = VISUALS[item.slug];
   const title = ar ? item.arabicTitle : item.title;
   const isWindows = slug === 'windows-installation-kuwait';
+  const isMacInput = slug === 'macbook-keyboard-trackpad-replacement-kuwait';
+  const hasEnhancedConversion = isWindows || isMacInput;
   const isEverydayThermal = slug === 'laptop-cleaning-thermal-paste-kuwait';
-  const publishedGuide = slug === 'windows-installation-kuwait' ? t('Guide: 10–15 KWD', 'السعر الإرشادي: 10–15 د.ك') : slug === 'gaming-pc-cleaning-kuwait' ? t('Guide: 20–30 KWD', 'السعر الإرشادي: 20–30 د.ك') : null;
+  const publishedGuide = slug === 'windows-installation-kuwait' ? t('Guide: 10–15 KWD', 'السعر الإرشادي: 10–15 د.ك') : isMacInput ? t('Keyboard labour: 10–20 KWD + part', 'أجرة تركيب الكيبورد: 10–20 د.ك غير القطعة') : slug === 'gaming-pc-cleaning-kuwait' ? t('Guide: 20–30 KWD', 'السعر الإرشادي: 20–30 د.ك') : null;
   const intro = ar ? item.ar.intro : isEverydayThermal
     ? 'Loud fan, blocked vents or a laptop that gets hot during everyday work? We check temperatures and airflow before deciding whether internal dust cleaning or condition-based thermal paste service is needed.'
     : visual.intro;
@@ -145,7 +147,7 @@ export default function RepairExpansionPage() {
               <div className="kcroc-repair-hero-copy">
                 <p className="kcroc-repair-eyebrow kcroc-repair-eyebrow-on-dark">
                   <Wrench className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  {isWindows ? t('HAWALLI HARDWARE LAB · FREE KUWAIT PICKUP', 'مختبر حولي · استلام مجاني بالكويت') : t('PRECISION DIAGNOSIS · HAWALLI LAB', 'فحص دقيق في مختبر حولي')}
+                  {isMacInput ? t('INDEPENDENT MACBOOK LAB · FREE KUWAIT PICKUP', 'مختبر ماك بوك مستقل · استلام مجاني بالكويت') : isWindows ? t('HAWALLI HARDWARE LAB · FREE KUWAIT PICKUP', 'مختبر حولي · استلام مجاني بالكويت') : t('PRECISION DIAGNOSIS · HAWALLI LAB', 'فحص دقيق في مختبر حولي')}
                 </p>
                 <h1 id="kcroc-repair-title">{title}</h1>
                 <p className="kcroc-repair-hero-intro">{intro}</p>
@@ -153,6 +155,7 @@ export default function RepairExpansionPage() {
                   <span><MapPin aria-hidden="true" />{t('Repair work at our Hawalli lab', 'التصليح داخل مختبر حولي')}</span>
                   <span><ShieldCheck aria-hidden="true" />{t('Quote before paid work', 'السعر واضح قبل أي عمل')}</span>
                   {publishedGuide && <span>{publishedGuide}</span>}
+                  {isMacInput && <span>{t('Standard keyboard fitting: same day / 24h if part available', 'تركيب الكيبورد العادي: نفس اليوم أو 24 ساعة إذا القطعة متوفرة')}</span>}
                   {isWindows && <span>{t('Typical: same day / 24 hours', 'المدة المعتادة: نفس اليوم أو 24 ساعة')}</span>}
                   {isEverydayThermal && <>
                     <span data-thermal-guide-price="true">{t('Guide: 15–20 KWD', 'السعر الإرشادي: 15–20 د.ك')}</span>
@@ -160,9 +163,9 @@ export default function RepairExpansionPage() {
                   </>}
                 </div>
                 <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} showPricing className="kcroc-repair-actions" />
-                {isWindows && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
+                {hasEnhancedConversion && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
                 <p className="kcroc-repair-microcopy">
-                  {isWindows ? t('Standard OS labour guide; exact quote and timing confirmed after diagnosis. Licence and hardware costs are separate.', 'السعر إرشادي لأجرة شغل ويندوز؛ نأكد السعر والمدة عقب الفحص. الترخيص والقطع بعرض منفصل.') : t(
+                  {isMacInput ? t('One complete installed quote after model and part checks. Trackpad and complex top-case work quoted separately; timing confirmed after inspection.', 'عرض سعر شامل عقب فحص الموديل والقطعة. التراك باد والتوب كيس المعقد بعرض منفصل والمدة عقب الفحص.') : isWindows ? t('Standard OS labour guide; exact quote and timing confirmed after diagnosis. Licence and hardware costs are separate.', 'السعر إرشادي لأجرة شغل ويندوز؛ نأكد السعر والمدة عقب الفحص. الترخيص والقطع بعرض منفصل.') : t(
                     'Exact repair scope, compatible parts and turnaround are confirmed after diagnosis of your model. No automatic replacement or unverified availability promises.',
                     'نحدد طريقة التصليح وتوافق القطعة والمدة عقب فحص موديل جهازك. ما نبدّل قطع أو نؤكد توفرها قبل التأكد.'
                   )}
@@ -191,7 +194,7 @@ export default function RepairExpansionPage() {
         </section>
 
         <section className="kcroc-repair-confidence" aria-label={t('Our customer commitments', 'التزاماتنا للعملاء')}>
-          <div className="kcroc-repair-confidence-inner" data-windows-trust={isWindows ? "true" : undefined}>
+          <div className="kcroc-repair-confidence-inner" data-windows-trust={hasEnhancedConversion ? "true" : undefined}>
             <div>
               <ClipboardCheck aria-hidden="true" />
               <span><strong>{t('Free initial diagnosis', 'الفحص الأولي مجاني')}</strong><small>{t('Understand the fault first', 'نعرف سبب العطل أول')}</small></span>
@@ -204,7 +207,7 @@ export default function RepairExpansionPage() {
               <BadgeCheck aria-hidden="true" />
               <span><strong>{t('30-day repair warranty', 'ضمان تصليح 30 يوم')}</strong><small>{t('On covered completed repairs', 'على الإصلاحات المكتملة المشمولة')}</small></span>
             </div>
-            {isWindows && <div><ShieldCheck aria-hidden="true" /><span><strong>{t("No Fix, No Fee", "إذا ما صلحنا ما تدفع")}</strong><small>{t("Under our repair policy", "حسب سياسة التصليح")}</small></span></div>}
+            {hasEnhancedConversion && KCROC_POLICY.noFixNoFee && <div><ShieldCheck aria-hidden="true" /><span><strong>{t("No Fix, No Fee", "إذا ما صلحنا ما تدفع")}</strong><small>{t("Under our repair policy", "حسب سياسة التصليح")}</small></span></div>}
           </div>
         </section>
 
@@ -215,7 +218,7 @@ export default function RepairExpansionPage() {
           <div className="kcroc-repair-container kcroc-repair-symptoms-grid">
             <div className="kcroc-repair-section-intro">
               <p className="kcroc-repair-eyebrow">{t('RECOGNIZE THE SIGNS', 'اعرف علامات العطل')}</p>
-              <h2 id="kcroc-repair-symptoms-title">{isWindows ? t('Common Windows startup, update and formatting problems', 'مشاكل إقلاع وتحديث وفورمات ويندوز') : t('When this service may help', 'متى تحتاج هالخدمة؟')}</h2>
+              <h2 id="kcroc-repair-symptoms-title">{isMacInput ? t('Common MacBook keyboard and trackpad faults', 'أعطال كيبورد وتراك باد ماك بوك الشائعة') : isWindows ? t('Common Windows startup, update and formatting problems', 'مشاكل إقلاع وتحديث وفورمات ويندوز') : t('When this service may help', 'متى تحتاج هالخدمة؟')}</h2>
               <p>{t(
                 'These are useful clues, not a final diagnosis. The same symptom can have several different hardware or software causes.',
                 'هذي علامات تساعدنا نحدد مكان الفحص، لكنها مو تشخيص نهائي. نفس العَرَض ممكن يكون له أكثر من سبب.'
@@ -233,7 +236,20 @@ export default function RepairExpansionPage() {
         </section>
 
         {isEverydayThermal && <ThermalComparison ar={ar} />}
+        {isMacInput && <section className="kcroc-repair-premium" aria-labelledby="mac-input-safety"><div className="kcroc-repair-container"><aside className="kcroc-repair-scope"><div><h2 id="mac-input-safety">{t("Raised trackpad? Stop charging and using the MacBook", "التراك باد مرتفع؟ وقف شحن واستخدام الماك بوك")}</h2><p>{t("Battery swelling can push against the trackpad. Do not force-click or press the raised area. Arrange safe inspection before fitting any input parts.", "انتفاخ البطارية ممكن يضغط على التراك باد. لا تضغط عليه بالقوة ورتب فحص آمن قبل تبديل أي قطعة.")}</p><Link className="underline" to={localizedSitePath("/macbook-battery-replacement-kuwait",locale)}>{t("MacBook battery inspection and replacement","فحص وتبديل بطارية ماك بوك")}</Link></div></aside></div></section>}
         <PremiumServiceDecision slug={slug} ar={ar} />
+        {isMacInput && <section className="kcroc-repair-premium" aria-labelledby="mac-input-models"><div className="kcroc-repair-container"><p className="kcroc-repair-eyebrow">{t("EXACT GENERATION MATCHING","مطابقة الجيل والموديل")}</p><h2 id="mac-input-models">{t("MacBook Air and Pro A-number guide","دليل أرقام موديلات ماك بوك Air وPro")}</h2><p>{t("Examples for identification, not a stock or compatibility guarantee. The same A-number can cover multiple configurations; confirm year, chip, layout and finish before ordering.","أمثلة للتعرف على الموديل مو ضمان توفر أو توافق. رقم A ممكن يشمل أكثر من مواصفات؛ نأكد السنة والمعالج واللغة واللون قبل الطلب.")}</p><div className="kcroc-repair-handover-grid" data-mac-input-models="true">{[
+          [t("MacBook Air · Apple Silicon M1–M5","ماك بوك Air · معالجات M1–M5"),"A2337 · A2681 · A2941 · A3113 · A3114 · A3240 · A3241 · A3449 · A3448"],
+          [t("MacBook Pro · Apple Silicon M1–M5","ماك بوك Pro · معالجات M1–M5"),"A2338 · A2442 · A2485 · A2779 · A2780 · A2918 · A2991 · A2992 · A3112 · A3185 · A3186 · A3434"],
+          [t("MacBook Air · Intel","ماك بوك Air · Intel"),"A1466 · A1932 · A2179"],
+          [t("MacBook Pro · Intel","ماك بوك Pro · Intel"),"A1398 · A1502 · A1706 · A1707 · A1708 · A1989 · A1990 · A2141 · A2159 · A2251 · A2289"]
+        ].map(([heading,models]) => <article key={heading}><h3>{heading}</h3><p><bdi dir="ltr">{models}</bdi></p></article>)}</div><p>{t("Find Model AXXXX in the small print on the underside. If it boots, also check About This Mac. Newer or unlisted models are assessed individually.","شوف Model AXXXX بالكتابة الصغيرة تحت الجهاز. إذا يشتغل شيك About This Mac بعد. الموديلات الأحدث أو مو بالقائمة نفحصها حسب الحالة.")}</p></div></section>}
+        {isMacInput && <section className="kcroc-repair-premium" aria-labelledby="mac-input-lab"><div className="kcroc-repair-container"><p className="kcroc-repair-eyebrow">{t("THE KCROC DIFFERENCE","الفرق مع KCROC")}</p><h2 id="mac-input-lab">{t("Why choose our independent Hawalli MacBook lab?","ليش تختار مختبر ماك بوك المستقل في حولي؟")}</h2><div className="kcroc-repair-handover-grid">{[
+          [t("Root cause before assembly replacement","نفحص السبب قبل تبديل التجميعة"),t("Check IPD flex, battery safety and motherboard input path before quoting. Where justified, component-level diagnosis can identify a smaller repair.","نفحص الفلاتة والبطارية ومسار الإدخال بالمذربورد قبل السعر؛ فحص المكونات ممكن يحدد تصليح أصغر إذا يناسب الحالة.")],
+          [t("Touch ID care","العناية بحساس Touch ID"),t("Preserve the intact original sensor where feasible and assess calibration requirements. Function is verified where supported, not guaranteed in advance.","نحافظ على الحساس الأصلي السليم إذا أمكن ونراجع المعايرة؛ نختبر الوظيفة حسب الدعم وما نضمنها مسبقًا.")],
+          [t("Correct layout and finish","مطابقة اللغة واللون"),t("Match Arabic/English, US or UK English, ANSI/ISO shape, backlight and chassis finish before ordering.","نطابق عربي/إنجليزي أو أمريكي أو بريطاني وشكل ANSI/ISO والإضاءة ولون الهيكل قبل الطلب.")],
+          [t("Accountable installed quote","عرض سعر شامل وواضح"),t("Approve the exact parts and labour before work. Covered completed repairs carry the published warranty under our policy.","توافق على القطعة وأجرة الشغل قبل التصليح. الشغل المكتمل المشمول عليه الضمان حسب سياستنا.")]
+        ].map(([heading,description]) => <article key={heading}><h3>{heading}</h3><p>{description}</p></article>)}</div><p>{t("KCROC is an independent repair laboratory, not an Apple Authorized Service Provider.","KCROC مختبر تصليح مستقل، مو مركز خدمة معتمد من Apple.")}</p></div></section>}
         {isWindows && <section className="kcroc-repair-premium" aria-labelledby="windows-lab-standard"><div className="kcroc-repair-container"><p className="kcroc-repair-eyebrow">{t("THE KCROC DIFFERENCE", "الفرق مع KCROC")}</p><h2 id="windows-lab-standard">{t("Why choose a hardware lab instead of a quick format?", "ليش تختار مختبر هاردوير بدل فورمات سريع؟")}</h2><div className="kcroc-repair-handover-grid">{[[t("Check the drive first", "نفحص التخزين أول"),t("A new installation cannot fix failing storage. We check drive health and other hardware as indicated before recommending a wipe.", "تنزيل ويندوز ما يصلح تخزين خربان. نفحص صحة التخزين والهاردوير حسب الحاجة قبل اقتراح الفورمات.")],[t("Official media and correct licence", "وسائط رسمية وترخيص صحيح"),t("We match the Windows edition to a legitimate licence and use official Microsoft installation media, not activation bypasses.", "نطابق النسخة مع الترخيص القانوني ونستخدم وسائط مايكروسوفت الرسمية بدون تجاوز التفعيل.")],[t("Model-specific drivers", "تعريفات حسب الموديل"),t("We check chipset, storage controller, Wi-Fi, sound and graphics support rather than relying only on generic drivers.", "نفحص تعريفات الشيبست والتخزين والواي فاي والصوت والشاشة بدل الاعتماد على تعريفات عامة فقط.")],[t("Privacy and accountable handover", "خصوصية وتسليم بعد الفحص"),t(`Approve any partition changes first. We verify supported functions and explain the covered ${getWarrantyLabel()} before return.`, `ما نغير الأقسام قبل موافقتك. نختبر الوظائف المدعومة ونوضح ضمان ${KCROC_POLICY.warranty.durationDays} يوم للشغل المشمول قبل التسليم.`)]].map(([heading,description]) => <article key={heading}><h3>{heading}</h3><p>{description}</p></article>)}</div></div></section>}
 
         <section className="kcroc-repair-diagnosis" aria-labelledby="kcroc-repair-diagnosis-title">
@@ -283,7 +299,7 @@ export default function RepairExpansionPage() {
         {isEverydayThermal && <ThermalServiceDetails ar={ar} />}
         <PremiumServiceHandover slug={slug} ar={ar} />
 
-        {isWindows && <section className="kcroc-repair-premium" aria-labelledby="windows-lab-coverage"><div className="kcroc-repair-container"><h2 id="windows-lab-coverage">{t("Free pickup across Kuwait — repaired in Hawalli", "استلام مجاني بكل الكويت والتصليح بمختبر حولي")}</h2><p>{t("Eligible home and office collection across Kuwait’s six governorates, including Salmiya, Farwaniya, Jahra, Ahmadi and Mubarak Al-Kabeer. All work is performed in our Hawalli workshop, Ibn Khaldoun Street, Al Mullah Complex, basement shop 19. Daily 10 AM–10 PM.", "استلام من البيت أو المكتب للحجوزات المؤهلة بكل محافظات الكويت الست، ومنها السالمية والفروانية والجهراء والأحمدي ومبارك الكبير. كل الشغل بمختبر حولي، شارع ابن خلدون، مجمع الملا، السرداب محل 19. يوميًا من 10 الصبح إلى 10 بالليل.")}</p><Link to={localizedSitePath("/location/hawalli", locale)} className="underline">{t("Hawalli workshop details", "تفاصيل مختبر حولي")}</Link></div></section>}
+        {hasEnhancedConversion && <section className="kcroc-repair-premium" aria-labelledby="windows-lab-coverage"><div className="kcroc-repair-container"><h2 id="windows-lab-coverage">{t("Free pickup across Kuwait — repaired in Hawalli", "استلام مجاني بكل الكويت والتصليح بمختبر حولي")}</h2><p>{t("Eligible home and office collection across Kuwait’s six governorates, including Salmiya, Farwaniya, Jahra, Ahmadi and Mubarak Al-Kabeer. All work is performed in our Hawalli workshop, Ibn Khaldoun Street, Al Mullah Complex, basement shop 19. Daily 10 AM–10 PM.", "استلام من البيت أو المكتب للحجوزات المؤهلة بكل محافظات الكويت الست، ومنها السالمية والفروانية والجهراء والأحمدي ومبارك الكبير. كل الشغل بمختبر حولي، شارع ابن خلدون، مجمع الملا، السرداب محل 19. يوميًا من 10 الصبح إلى 10 بالليل.")}</p><Link to={localizedSitePath("/location/hawalli", locale)} className="underline">{t("Hawalli workshop details", "تفاصيل مختبر حولي")}</Link></div></section>}
         <section className="kcroc-repair-faq" aria-labelledby="kcroc-repair-faq-title">
           <div className="kcroc-repair-container kcroc-repair-faq-inner">
             <div className="kcroc-repair-section-intro">
@@ -311,12 +327,13 @@ export default function RepairExpansionPage() {
           <div className="kcroc-repair-container kcroc-repair-next-grid">
             <div className="kcroc-repair-next-primary">
               <p className="kcroc-repair-eyebrow">{t('READY FOR THE NEXT STEP?', 'تبي تعرف الخطوة التالية؟')}</p>
-              <h2 id="kcroc-repair-next-title">{isWindows ? t('Get your Windows repair quote', 'اطلب سعر تصليح وتنزيل ويندوز') : t('Tell us your device model and the problem', 'أرسل موديل الجهاز واشرح العطل')}</h2>
+              <h2 id="kcroc-repair-next-title">{isMacInput ? t('Send your MacBook A-number for an installed quote', 'أرسل رقم موديل الماك بوك عشان السعر الشامل') : isWindows ? t('Get your Windows repair quote', 'اطلب سعر تصليح وتنزيل ويندوز') : t('Tell us your device model and the problem', 'أرسل موديل الجهاز واشرح العطل')}</h2>
               <p>{t(
                 'Share the exact model, symptoms and pickup area. We will explain the next diagnostic step and confirm the quote before any paid work.',
                 'أرسل الموديل والأعراض والمنطقة. نوضح طريقة الفحص ونأكد عرض السعر قبل أي تصليح مدفوع.'
               )}</p>
               {isWindows && <ol className="list-decimal ps-5 space-y-2 my-4"><li>{t("Exact model (e.g. Dell Latitude 5420)", "موديل الجهاز (مثل Dell Latitude 5420)")}</li><li>{t("Error-screen photo or requested Windows version (hide personal details)", "صورة الخطأ أو نسخة ويندوز المطلوبة (اخفِ البيانات الشخصية)")}</li><li>{t("Kuwait pickup area", "منطقة الاستلام بالكويت")}</li></ol>}
+              {isMacInput && <ol className="list-decimal ps-5 space-y-2 my-4"><li>{t("Model AXXXX from the underside (hide serial numbers) and year/chip if known","رقم Model AXXXX تحت الجهاز (اخفِ الرقم التسلسلي) والسنة والمعالج إذا تعرفهم")}</li><li>{t("Input symptoms, spill history and preferred keyboard layout","الأعراض وإذا انكب سائل واللغة المطلوبة")}</li><li>{t("Kuwait pickup area","منطقة الاستلام بالكويت")}</li></ol>}
               {isEverydayThermal && <ThermalWhatsAppBrief ar={ar} />}
               <div className="kcroc-repair-next-actions">
                 <Link to={localizedSitePath('/book', locale)} className="kcroc-repair-book">
@@ -325,7 +342,7 @@ export default function RepairExpansionPage() {
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="kcroc-repair-contact">
                   {t('Discuss on WhatsApp', 'استفسر على واتساب')}
                 </a>
-                {isWindows && <a className="kcroc-repair-contact" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
+                {hasEnhancedConversion && <a className="kcroc-repair-contact" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
               </div>
             </div>
             <div className="kcroc-repair-next-related">
