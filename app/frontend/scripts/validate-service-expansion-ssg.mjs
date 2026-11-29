@@ -30,6 +30,14 @@ for (const spec of specs) {
     const main = $('main [data-repair-expansion="' + spec.slug + '"]');
     assert.equal(main.length,1,url + ' main template');
     assert.equal(main.find('h1').length,1,url + ' single H1');
+    if(spec.slug==='windows-installation-kuwait'){
+      assert.equal(main.find('[data-windows-commercial-facts] > div').length,4,url+' four hero decision facts');
+      assert.ok(main.find('[data-windows-commercial-facts]').text().includes('10–15'),url+' standard labour range');
+      assert.ok(main.find('[data-windows-commercial-facts]').text().includes('24'),url+' qualified turnaround');
+      assert.equal(main.find('[data-windows-google-profile]').attr('href'),'https://www.google.com/maps/place/?q=place_id:ChIJzapykEqbzz8RZsrwoaORhjY',url+' canonical GBP review destination');
+      assert.equal(main.find('[data-windows-review-source]').next('.kcroc-repair-faq').length,1,url+' reviews before FAQ');
+    }
+
     assert.equal(main.attr('dir'),lang === 'ar'?'rtl':'ltr');
     assert.equal(main.find('[data-service-conversion="' + lang + '"]').length,1,url + ' conversion');
     assert.equal(main.find('[data-service-action="booking"]').attr('href'),lang==='ar'?'/ar/book':'/book');
