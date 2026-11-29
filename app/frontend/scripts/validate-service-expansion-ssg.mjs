@@ -40,8 +40,8 @@ for (const spec of specs) {
     assert.notEqual(main.find('[data-kcroc-service-photo="hero"]').attr('src'), main.find('[data-kcroc-service-photo="detail"]').attr('src'),url + ' no repeated photograph');
     assert.ok(main.find('.kcroc-repair-hero-figure figcaption').text().trim().length>15,url + ' meaningful hero photo caption');
     assert.ok(main.find('.kcroc-repair-detail-figure figcaption').text().trim().length>15,url + ' meaningful diagnostic photo caption');
-    assert.equal(main.find('.kcroc-repair-confidence > .kcroc-repair-confidence-inner > div').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait'].includes(spec.slug)?4:3,url + ' readable trust panel');
-    assert.equal(main.find('.kcroc-repair-next-actions a').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait'].includes(spec.slug)?3:2,url + ' final bilingual conversion actions');
+    assert.equal(main.find('.kcroc-repair-confidence > .kcroc-repair-confidence-inner > div').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait'].includes(spec.slug)?4:3,url + ' readable trust panel');
+    assert.equal(main.find('.kcroc-repair-next-actions a').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait'].includes(spec.slug)?3:2,url + ' final bilingual conversion actions');
     assert.ok(main.find('.kcroc-repair-related-links a').length>=1,url + ' related services are available');
     if(lang==='ar') {
       const relatedLabels=main.find('.kcroc-repair-related-links a').toArray().map(el=>$(el).text().trim());
@@ -60,7 +60,7 @@ for (const spec of specs) {
       for(const src of photos) assert.ok(existsSync(path.join(root,'dist',src.slice(1))),url+' image exists '+src);
       assert.equal(main.find('[data-expansion-premium="decision"] article').length,3,url+' three diagnostic scenarios');
       assert.equal(main.find('[data-expansion-premium="handover"] article').length,4,url+' four commercial scope and handover modules');
-      assert.equal(main.find('[data-expansion-premium="handover"] nav a').length,spec.slug==='windows-installation-kuwait'?5:['macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait'].includes(spec.slug)?6:3,url+' contextual links');
+      assert.equal(main.find('[data-expansion-premium="handover"] nav a').length,['windows-installation-kuwait','laptop-charger-replacement-kuwait'].includes(spec.slug)?5:['macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait'].includes(spec.slug)?6:3,url+' contextual links');
       assert.equal(main.find('details[data-kcroc-faq-item]').length,8,url+' eight FAQs');
       const schema=$('script[type="application/ld+json"]').toArray().flatMap(node=>{try{return JSON.parse($(node).html()||'{}')['@graph']||[]}catch{return []}});
       const services=schema.filter(node=>node['@type']==='Service');
@@ -102,6 +102,19 @@ for (const spec of specs) {
         assert.equal(main.find('[data-gaming-thermal-comparison] article').length,4,url+' measured lab standards');
         assert.equal(main.find('[data-gaming-tower-pickup] article').length,2,url+' tower pickup preparation');
         assert.ok(!/standalone GPUs|build custom PCs|كروت الشاشة بروحها|تجمعون بي سي/i.test(main.find('.kcroc-repair-faq-question').text()),url+' excluded service FAQ titles');
+      }
+      if(spec.slug==='laptop-charger-replacement-kuwait') {
+        const offer=services[0].offers;
+        assert.equal(offer?.price,0,url+' free initial assessment only');
+        assert.equal(offer?.priceCurrency,'KWD',url+' assessment currency');
+        assert.equal(offer?.availability,undefined,url+' no stock claim');
+        assert.ok(!schema.some(node=>node['@type']==='Product'||node['@type']?.includes('Product')),url+' no retail product schema');
+        assert.equal(main.find('[data-charger-free-check]').length,1,url+' free assessment in hero');
+        assert.equal(main.find('a[href="tel:+96555301913"]').length,2,url+' direct call CTAs');
+        assert.equal(main.find('#charger-safety').length,1,url+' electrical safety warning');
+        assert.equal(main.find('[data-charger-pathways] article').length,4,url+' four fault pathways');
+        assert.equal(main.find('[data-charger-lab] article').length,4,url+' lab matching standards');
+        assert.equal(main.find('[data-charger-quote-checklist] li').length,3,url+' label-photo quote checklist');
       }
       const faqs=schema.find(node=>node['@type']==='FAQPage')?.mainEntity;
       assert.equal(faqs?.length,8,url+' eight schema questions');

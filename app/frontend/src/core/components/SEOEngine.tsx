@@ -520,6 +520,11 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
               "lowPrice": 35,
               "offerCount": 3,
               "description": "Published guide pricing: from 35 KWD for limited contamination work, 45–65 KWD for bare-board decontamination, and 60–90+ KWD for component-level repair. Initial diagnosis is free; final price is confirmed after inspection and customer approval."
+            } : service.id === 'srv-laptop-charger' ? {
+              "@type": "Offer",
+              "name": "Free initial external charger and charging-path assessment",
+              "priceCurrency": "KWD", "price": 0,
+              "description": "Initial assessment only. Replacement adapter, cable and internal repairs quoted separately after compatibility and sourcing checks."
             } : service.id === 'srv-gaming-pc-cleaning' ? {
               "@type": "Offer",
               "name": "Complete gaming PC thermal service — published guide range",
@@ -573,6 +578,11 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
             "serviceType": item.arabicTitle, "inLanguage": "ar-KW",
             "provider": { "@id": `${business.websiteUrl}/#business` },
             "areaServed": { "@type": "Country", "name": "الكويت" },
+            ...(item.id === 'srv-laptop-charger' ? { "offers": {
+              "@type": "Offer", "name": "فحص أولي مجاني للشاحن ومسار الشحن",
+              "priceCurrency": "KWD", "price": 0,
+              "description": "الفحص الأولي فقط؛ الشاحن والكيبل البديل وتصليح الجهاز بعرض منفصل عقب التوافق والتوفر."
+            } } : {}),
             ...(item.id === 'srv-gaming-pc-cleaning' ? { "offers": {
               "@type": "Offer", "name": "تنظيف وتبريد بي سي قيمنق — السعر الإرشادي المنشور",
               "priceCurrency": "KWD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "KWD", "minPrice": 20, "maxPrice": 30 },
