@@ -104,9 +104,6 @@
 #main-content[data-signature-service="legacy"] [data-service-layout] section[data-service-editorial-panel] :is(article,details) {
   border-radius: var(--signature-radius);
 }
-#main-content[data-signature-service="legacy"] [data-service-layout] section[data-service-editorial-panel] :is(h2,h3,h4) {
-  color: var(--signature-ink) !important;
-}
 #main-content[data-signature-service] [data-kcroc-faq-item] {
   border-radius: var(--signature-radius) !important;
 }
