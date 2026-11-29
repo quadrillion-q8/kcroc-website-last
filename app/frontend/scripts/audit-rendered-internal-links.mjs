@@ -11,6 +11,14 @@ const routes=[...new Set(sitemap('url > loc').toArray().map(el=>norm(new URL(sit
 const known=new Set(routes);
 const data=new Map();
 const inbound=new Map(routes.map(r=>[r,new Set()]));
+const contextualInbound=new Map(routes.map(r=>[r,new Set()]));
+const navigationInbound=new Map(routes.map(r=>[r,new Set()]));
+// Exclude explicitly marked navigation (including breadcrumbs) from body-link evidence.
+// This is a structural heuristic, not a PageRank or ranking prediction.
+const placement=($,el)=>$(el).closest('nav,[role="navigation"],[aria-label*="breadcrumb" i],[aria-label*="مسار التنقل"],[data-breadcrumb]').length?'navigation':'body';
+const fixture=load('<main><nav aria-label="Breadcrumb"><a id="b" href="/ar">Home</a></nav><div role="navigation"><a id="n" href="/ar">Nav</a></div><p><a id="c" href="/ar">فني كمبيوتر</a></p><div aria-label="مسار التنقل"><a id="a" href="/ar">الرئيسية</a></div></main>');
+for(const id of ['b','n','a'])assert.equal(placement(fixture,fixture('#'+id)[0]),'navigation');
+assert.equal(placement(fixture,fixture('#c')[0]),'body');
 const findings=[];
 const redirectSources=new Set(JSON.parse(fs.readFileSync('vercel.json','utf8')).redirects.map(r=>r.source));
 const internal=(value,base)=>{
@@ -26,8 +34,12 @@ for(const route of routes){
     const href=$(el).attr('href');if(!href||href.startsWith('#'))return;
     const dest=internal(href,route);if(!dest||dest===route)return;
     const label=$(el).text().trim();
-    links.push({dest,label});
-    if(known.has(dest))inbound.get(dest).add(route);
+    const kind=placement($,el);
+    links.push({dest,label,placement:kind});
+    if(known.has(dest)){
+      inbound.get(dest).add(route);
+      (kind==='body'?contextualInbound:navigationInbound).get(dest).add(route);
+    }
     else if(!/\.[a-z0-9]{1,8}$/i.test(dest)&&!dest.startsWith('/api/'))findings.push({from:route,to:dest,label,status:redirectSources.has(dest)?'redirect-source':'not-in-sitemap'});
   });
   data.set(route,links);
@@ -46,9 +58,20 @@ for(const [from,targets] of Object.entries(required)){
   for(const to of targets){
     assert.ok(known.has(to),'Target not in sitemap '+to);
     assert.ok(!redirectSources.has(to),'Target redirects '+to);
-    assert.ok(data.get(from).some(x=>x.dest===to),from+' missing contextual link '+to);
+    assert.ok(data.get(from).some(x=>x.dest===to),from+' missing required main-content link '+to);
   }
 }
-const report={pages:routes.length,uniqueContextualEdges:[...inbound.values()].reduce((a,s)=>a+s.size,0),requiredEdges:Object.values(required).flat().length,zeroContextualInbound:routes.filter(r=>!inbound.get(r).size),inboundByPage:routes.map(r=>({route:r,sourcePages:inbound.get(r).size})).sort((a,b)=>a.sourcePages-b.sourcePages),nonSitemapTargets:findings};
+const priorityRoutes=['/ar','/ar/computer-repair-kuwait','/ar/computer-repair-hawalli','/ar/laptop-repair-kuwait','/','/laptop-repair-kuwait'];
+const authorityByOwner=priorityRoutes.map(route=>{
+  assert.ok(known.has(route),'Missing priority canonical route: '+route);
+  const sources=[...inbound.get(route)].sort().map(from=>{
+    const matches=data.get(from).filter(link=>link.dest===route);
+    return {from,bodyAnchors:[...new Set(matches.filter(x=>x.placement==='body').map(x=>x.label))],navigationAnchors:[...new Set(matches.filter(x=>x.placement==='navigation').map(x=>x.label))]};
+  });
+  return {route,mainSourcePages:inbound.get(route).size,bodySourcePages:contextualInbound.get(route).size,navigationSourcePages:navigationInbound.get(route).size,navigationOnlySourcePages:sources.filter(x=>!x.bodyAnchors.length).length,sources};
+});
+const edges=map=>[...map.values()].reduce((a,s)=>a+s.size,0);
+const report={version:2,pages:routes.length,uniqueMainEdges:edges(inbound),uniqueContextualEdges:edges(contextualInbound),uniqueNavigationEdges:edges(navigationInbound),requiredEdges:Object.values(required).flat().length,zeroContextualInbound:routes.filter(r=>!contextualInbound.get(r).size),inboundByPage:routes.map(r=>({route:r,sourcePages:contextualInbound.get(r).size,mainSourcePages:inbound.get(r).size,navigationSourcePages:navigationInbound.get(r).size})).sort((a,b)=>a.sourcePages-b.sourcePages),authorityByOwner,nonSitemapTargets:findings};
 fs.writeFileSync('internal-link-audit.json',JSON.stringify(report,null,2)+'\n');
-console.log('Phase 8.4 link audit: '+report.pages+' sitemap pages, '+report.uniqueContextualEdges+' unique contextual edges, '+report.requiredEdges+' required edges passed, '+report.zeroContextualInbound.length+' zero contextual inbound routes, '+findings.length+' non-sitemap link placements (report-only).');
+console.log('Phase 4B link audit: '+report.pages+' sitemap pages; '+report.uniqueMainEdges+' main edges; '+report.uniqueContextualEdges+' non-navigation body edges; '+report.uniqueNavigationEdges+' navigation edges; '+report.requiredEdges+' required main links passed; '+findings.length+' non-sitemap placements (report-only).');
+for(const owner of authorityByOwner)console.log(owner.route+': '+owner.bodySourcePages+' body source pages; '+owner.navigationOnlySourcePages+' navigation-only source pages.');
