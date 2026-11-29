@@ -15,6 +15,9 @@ const arg = (key) => {
 };
 const flag = (key) => args.includes(key);
 const compile = (pattern) => new RegExp(pattern.replace(/^\(\?i\)/, ''), 'i');
+function pageSegment(page) {
+  return new RegExp(policy.pageSegmentation.arabicRegex).test(String(page ?? '').trim()) ? 'ar' : 'en';
+}
 function classify(segment, query) {
   const p = policy.segments[segment];
   if (!p) throw new Error('Use --segment en or ar');
@@ -51,11 +54,14 @@ function toCsv(rows) {
 }
 function main() {
   const segment = arg('--segment') || arg('--print');
+  if (flag('--print-page-regex')) { console.log(policy.pageSegmentation.arabicRegex); return; }
   if (flag('--test')) {
     const failures = policy.tests.filter(t => classify(t.segment, t.query)[0] !== t.expected);
     for (const t of failures) console.error('FAIL', t.segment, t.query, 'expected', t.expected, 'got', classify(t.segment, t.query)[0]);
-    if (failures.length) process.exitCode = 1;
-    else console.log('PASS: ' + policy.tests.length + ' bilingual GSC query classification fixtures');
+    const pageFailures = policy.pageSegmentation.tests.filter(t => pageSegment(t.page) !== t.expected);
+    for (const t of pageFailures) console.error('FAIL page segment', t.page, 'expected', t.expected, 'got', pageSegment(t.page));
+    if (failures.length || pageFailures.length) process.exitCode = 1;
+    else console.log('PASS: ' + policy.tests.length + ' bilingual GSC query classification fixtures; ' + policy.pageSegmentation.tests.length + ' page segmentation fixtures');
     return;
   }
   if (args.includes('--print') || args.some(x => x.startsWith('--print='))) {
@@ -81,7 +87,7 @@ function main() {
   for (const row of rows.slice(1)) {
     const query = (row[qCol] || '').trim();
     if (!query) continue;
-    if (pCol >= 0 && String(row[pCol]).includes('/ar/') !== (segment === 'ar')) continue;
+    if (pCol >= 0 && pageSegment(row[pCol]) !== segment) continue;
     const [status, reason] = classify(segment, query);
     const clicks = cCol >= 0 ? numeric(row[cCol]) : 0;
     const impressions = iCol >= 0 ? numeric(row[iCol]) : 0;

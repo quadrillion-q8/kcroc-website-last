@@ -1,12 +1,12 @@
 # KCROC — GSC EN/AR Query Exclusion Policy
 
-**Status:** Audited draft for repeatable reporting (22 November 2026). **Scope:** Search Console performance reporting only; NOT live website copy, redirects, robots.txt, schema, or indexing rules.
+**Status:** Audited reporting policy (updated 29 November 2026). **Scope:** Search Console performance reporting only; NOT live website copy, redirects, robots.txt, schema, or indexing rules.
 
 ## Source and segmentation
 
 - Property: `sc-domain:computerrepairkuwait.com` (connected to KCROC OpenSEO project).
 - Web search; **Country: Kuwait** (`kwt` in the API); 19 August–19 November 2026, finalized data.
-- English segment = **landing-page URL does not contain `/ar/`**. Arabic segment = **landing-page URL contains `/ar/`**. Queries can appear in either language in either segment.
+- Arabic segment = canonical Arabic route families `/ar`, `/ar/...`, `/blog/ar/...`, and `/guides/ar/...`, as defined by the site's locale helper. English segment = does not match the Arabic route regex. Queries can appear in either language in either segment.
 - Do not apply these service-demand exclusions to international guides, blogs, or informational keyword research. Restrict your commercial reporting further to relevant repair/location/brand pages when needed.
 
 ## Three-way classification
@@ -20,7 +20,7 @@ Never discard `mobile laptop pickup`, `repair pickup from home`, `استلام �
 ## Use in Search Console (copy-safe workflow)
 
 1. Performance → Search results → Country = **Kuwait** → Search type = **Web** → date range.
-2. Apply a **Page** filter: use `Contains /ar/` for Arabic landing pages; `Doesn't contain /ar/` for English landing pages.
+2. Apply a **Page → Custom (regex)** filter: **Matches regex** for Arabic landing pages; **Doesn't match regex** for English landing pages. Copy the same expression for both segments using `node app/frontend/scripts/audit-gsc-query-filters.mjs --print-page-regex`. The exact `/ar` homepage is included; query-string text does not determine language.
 3. Before excluding queries, export the full **Queries** table from the selected page segment. Audit the export first.
 4. Run `node app/frontend/scripts/audit-gsc-query-filters.mjs --print en` or `--print ar` to print the current RE2-compatible exclusion expression for **Query → Custom (regex) → Doesn't match regex**. Google Search Console uses partial RE2 matching.
 5. **Important:** GSC's single negative regex cannot protect composite queries containing both offered and unsupported services because RE2 lacks lookaheads. The command-line audit flags such queries for manual review. For highest-accuracy reporting, use the classified CSV output rather than assuming the GSC UI filter has zero false positives.
@@ -31,6 +31,7 @@ From the repository root:
 
 ```sh
 node app/frontend/scripts/audit-gsc-query-filters.mjs --test
+node app/frontend/scripts/audit-gsc-query-filters.mjs --print-page-regex
 node app/frontend/scripts/audit-gsc-query-filters.mjs --print en
 node app/frontend/scripts/audit-gsc-query-filters.mjs --print ar
 node app/frontend/scripts/audit-gsc-query-filters.mjs --segment en --input ./Queries-en.csv --presegmented --output ./audit-en.csv
@@ -39,7 +40,9 @@ node app/frontend/scripts/audit-gsc-query-filters.mjs --segment ar --input ./Que
 
 The `--presegmented` flag is required for ordinary query-only exports; use it **only after** manually setting the Page filter. With exports containing both Page and Query columns, the tool auto-segments rows by landing-page URL. Do not sum query-table metrics and claim they equal property totals: anonymized queries and Search Console limits can differ.
 
-## Live baseline from OpenSEO / Google Search Console
+## Historical baseline from OpenSEO / Google Search Console (old segmentation)
+
+The November 22 baseline below used the old `/ar/` substring rule and is retained as historical evidence only. It excluded the exact `/ar` homepage from Arabic reporting. Do not compare those language-segment totals directly with the corrected segmentation without re-exporting the original window. A separate finalized Kuwait page-level check for October 31–November 27 showed 60 impressions and zero clicks on `/ar`; these are page totals, not a sum of disclosed query rows.
 
 - Property and date window as above. **English:** 1,339 rows returned across two API pages. **Arabic:** 129 rows returned.
 - Classified query rows: **EN** — Keep 1,250 (8,206 impressions, 135 clicks), Review 17 (208 impressions, 3 clicks), Exclude 72 (343 impressions, 6 clicks). **AR** — Keep 115 (1,500 impressions, 13 clicks), Review 6 (39 impressions, 0 clicks), Exclude 8 (33 impressions, 0 clicks). These are per-query returned-row sums, not property-level totals.
