@@ -219,8 +219,8 @@ const CONTENT: Record<string, Spec> = {
       "فحص تبريد أولي مجاني وتنظيف الغبار المتاح وفحص مبرد المعالج والهواء والمعجون حسب الحالة واختبار آمن بحمل مشابه."
     ],
     "separate": [
-      "Replacement fans, sealed AIO units, PSUs, optional tuning and unrelated motherboard or OS faults require separate approval and quotation. This service is for existing complete gaming desktop towers only.",
-      "المراوح وAIO المغلق والباور والضبط الإضافي وأعطال المذربورد أو النظام لها موافقة وعرض منفصل. هالخدمة للبي سي المكتبي الكامل الموجود فقط."
+      "Replacement fans, sealed AIO units, PSUs, optional tuning and unrelated motherboard or OS faults require separate approval and quotation. This service is for existing complete gaming desktop towers only; standalone graphics-card repair and new PC assembly are outside its scope.",
+      "المراوح وAIO المغلق والباور والضبط الإضافي وأعطال المذربورد أو النظام لها موافقة وعرض منفصل. هالخدمة للبي سي المكتبي الكامل الموجود فقط؛ ما تشمل تصليح كرت شاشة منفصل أو تجميع جهاز جديد."
     ],
     "prepare": [
       "Shut down and disconnect peripherals. Tell us the CPU, cooler, case, peak temperatures or noise and collection area. Before pickup, disclose loose glass panels, oversized unsupported components or leaks so handling can be agreed. Do not power on a leaking or burning-smelling system.",
