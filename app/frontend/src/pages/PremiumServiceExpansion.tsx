@@ -14,44 +14,44 @@ const CONTENT: Record<string, Spec> = {
       "لابتوب Dell أثناء تثبيت نظام ويندوز"
     ],
     "heading": [
-      "Repair Windows or start fresh?",
-      "نصلح ويندوز أو ننزله من جديد؟"
+      "Repair without wiping — or start clean",
+      "إصلاح ويندوز بدون مسح أو تثبيت نظيف"
     ],
     "lead": [
-      "Formatting is not the first answer to every startup problem. We distinguish a damaged operating system from a failing drive or unsupported hardware before proposing the least destructive suitable option.",
-      "الفورمات مو أول حل لكل مشكلة إقلاع. نفرق بين تلف النظام وعطل التخزين أو عدم توافق الجهاز قبل ما نقترح الحل الأقل تأثير على الملفات."
+      "A format is not the first answer. Our Hawalli lab checks the drive and boot path before recommending the right option. Standard OS labour is 10–15 KWD; typical timing is same day or within 24 hours, confirmed after diagnosis.",
+      "الفورمات مو أول حل. نفحص التخزين والإقلاع بمختبر حولي قبل ما نحدد الحل المناسب. أجرة شغل ويندوز العادية 10–15 د.ك والمدة المعتادة نفس اليوم أو خلال 24 ساعة، ونأكدها عقب الفحص."
     ],
     "rows": [
       [
-        "Windows starts but is unstable",
-        "Check storage, updates and system integrity; repair where appropriate.",
-        "ويندوز يشتغل بس مو ثابت",
-        "نفحص التخزين والتحديثات وسلامة النظام ونصلحه إذا أمكن."
+        "Non-destructive boot and OS repair · 10–15 KWD guide",
+        "For automatic repair loops, failed updates or corrupted boot files on a healthy drive. Assess repair without wiping first.",
+        "إصلاح الإقلاع والنظام بدون مسح · 10–15 د.ك إرشادي",
+        "للإصلاح التلقائي المتكرر أو التحديث الفاشل أو تلف ملفات الإقلاع على تخزين سليم. نقيّم الإصلاح بدون مسح أول."
       ],
       [
-        "Boot loop or automatic repair",
-        "Assess boot configuration and recovery options before formatting.",
-        "يعلق على الإصلاح التلقائي",
-        "نفحص إعدادات الإقلاع وخيارات الإصلاح قبل الفورمات."
+        "Clean Windows 11 installation · 10–15 KWD guide",
+        "Check compatibility, use official media and the correct licensed edition, install OEM drivers and verify activation.",
+        "تثبيت ويندوز 11 نظيف · 10–15 د.ك إرشادي",
+        "نتأكد من التوافق ونثبت النسخة المطابقة للترخيص من وسائط رسمية مع تعريفات الشركة ونفحص التفعيل."
       ],
       [
-        "New SSD or approved clean install",
-        "Install the eligible Windows edition from official media after confirming the target drive and licence.",
-        "SSD جديد أو تثبيت نظيف بموافقتك",
-        "نثبت إصدار ويندوز المتوافق من وسائط رسمية عقب تحديد القرص والترخيص."
+        "New SSD + Windows setup · separate quote",
+        "If storage is failing or too slow, quote compatible hardware and OS labour together before approval.",
+        "SSD جديد مع تنزيل ويندوز · عرض منفصل",
+        "إذا التخزين خربان أو بطيء، نعطيك عرض للقطعة المتوافقة وأجرة الشغل قبل الموافقة."
       ]
     ],
     "included": [
-      "Boot and storage assessment, approved Windows setup, compatible drivers and essential updates, activation-status and function checks.",
-      "فحص الإقلاع والتخزين، تثبيت ويندوز بموافقتك، تعريفات وتحديثات أساسية وفحص حالة التفعيل والوظائف."
+      "Free initial boot and storage assessment, approved Windows setup, compatible OEM drivers and essential updates; startup, activation-status and supported function checks. Dell, HP, Lenovo, ASUS, Acer, MSI and standard Windows desktops.",
+      "فحص أولي مجاني للإقلاع والتخزين، تثبيت ويندوز بموافقتك وتعريفات الشركة والتحديثات الأساسية، وفحص الإقلاع والتفعيل والوظائف المدعومة. لأجهزة Dell وHP وLenovo وASUS وAcer وMSI والبي سي المكتبي."
     ],
     "separate": [
       "Licence fees, replacement SSD/RAM and unrelated hardware repairs are separately quoted. No file recovery or activation bypass.",
       "تكلفة الترخيص وقطع SSD أو RAM وأعطال الهاردوير لها عرض منفصل. بدون استرجاع ملفات أو تجاوز التفعيل."
     ],
     "prepare": [
-      "Back up accessible files yourself; bring the recovery key if encryption is enabled. Tell us the device model, Windows edition and exact error before collection.",
-      "احتفظ بنسخة من ملفاتك المتاحة ومفتاح الاستعادة إذا التشفير شغال. أرسل الموديل وإصدار ويندوز ورسالة الخطأ قبل الاستلام."
+      "Back up accessible files yourself, locate your BitLocker recovery key if encryption is active, and share your model, edition and error screen. Do not send passwords or recovery keys over WhatsApp.",
+      "احتفظ بنسخة من ملفاتك المتاحة وجهز مفتاح BitLocker إذا التشفير شغال. أرسل الموديل والنسخة وصورة الخطأ، ولا ترسل كلمات المرور أو مفاتيح الاستعادة على واتساب."
     ],
     "handover": [
       "Confirm startup, appropriate drivers, activation status and the agreed installation scope. We explain any remaining hardware or support limitations.",
@@ -72,6 +72,16 @@ const CONTENT: Record<string, Spec> = {
         "/desktop-pc-repair-kuwait",
         "Desktop PC hardware repair",
         "تصليح الكمبيوتر المكتبي"
+      ],
+      [
+        "/bios-repair-kuwait",
+        "BIOS and UEFI firmware repair",
+        "تصليح BIOS وUEFI"
+      ],
+      [
+        "/macbook-repair-kuwait",
+        "MacBook repair",
+        "تصليح ماك بوك"
       ]
     ],
     "inbound": [

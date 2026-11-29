@@ -508,7 +508,7 @@ export const REPAIR_EXPANSION = [
 {
   "slug": "windows-installation-kuwait",
   "id": "srv-windows-installation",
-  "title": "Windows Installation, Formatting & OS Repair Kuwait",
+  "title": "Windows Installation, Formatting & OS Repair in Kuwait",
   "arabicTitle": "فورمات كمبيوتر وتنزيل ويندوز في الكويت",
   "primary": "Windows installation Kuwait",
   "photo": "/images/gallery/hp-laptop-windows-installation-getting-ready-screen-kuwait.webp",
@@ -519,100 +519,100 @@ export const REPAIR_EXPANSION = [
     "srv-desktop-pc",
     "srv-ssd-ram"
   ],
-  "scope": "Clean Windows installation, formatting and boot repair on laptops and desktop PCs in Kuwait using official installation media and legitimate licensing.",
+  "scope": "Official Windows installation, approved formatting and software boot repair for laptops and desktop PCs. Free initial diagnosis; standard labour guide 10–15 KWD, with licensing and hardware quoted separately.",
   "symptoms": [
-    "Windows fails to start or loops into automatic repair",
-    "You need a fresh Windows installation on an existing or new SSD",
-    "System files or a failed update prevent normal startup",
-    "A fresh installation needs model-specific drivers and updates"
+    "Windows stuck on Preparing Automatic Repair, Diagnosing your PC, Inaccessible Boot Device or repeated blue-screen (BSOD) crashes",
+    "Windows 10 to Windows 11 upgrade or clean installation on eligible hardware",
+    "New NVMe or SATA SSD, or Windows Setup cannot detect the drive (Intel VMD/RST where applicable)",
+    "Failed updates, corrupted system files, missing Wi-Fi, audio, touchpad or graphics drivers after formatting"
   ],
   "checks": [
-    "Check storage health and hardware compatibility before recommending reinstalling Windows; check Windows 11 CPU, TPM and Secure Boot requirements.",
-    "Discuss accessible-file backup, BitLocker recovery keys, Windows edition and licence; obtain approval before any formatting or partition deletion.",
-    "Attempt appropriate non-destructive boot repair where feasible; otherwise install from official Microsoft media using the customer's legitimate licence.",
-    "Install compatible OEM drivers and essential updates, then verify activation status, startup, audio, display and device functionality."
+    "Free initial storage and boot assessment: check SSD/HDD health, memory and hardware as indicated; verify Windows 11 CPU, RAM, TPM 2.0 and Secure Boot compatibility.",
+    "Confirm the 10–15 KWD labour guide and exact quote, Windows edition, legitimate licence, accessible-file backup and BitLocker requirements. Obtain approval before deleting partitions or formatting.",
+    "Attempt suitable non-destructive boot repair first; if a clean installation is approved, use official Microsoft media and the matching licensed edition.",
+    "Install compatible OEM chipset, storage (VMD/RST if required), network, audio and display drivers and essential updates; verify startup, activation status and device functions before handover."
   ],
   "faqs": [
     [
-      "How much does Windows installation cost in Kuwait?",
-      "The existing published Windows restoration guide is 10–15 KWD. Any licence, hardware or additional repair is quoted separately before work."
+      "How much does Windows installation or formatting cost in Kuwait?",
+      "Standard Windows OS labour is typically 10–15 KWD, including approved setup, compatible drivers and essential updates. Initial diagnosis is free; the final quote is confirmed before paid work. Licences and hardware are separate."
     ],
     [
-      "Will formatting delete my files?",
-      "Yes, a clean installation can erase files and applications. Keep your own backup of accessible files and confirm the target drive before approval."
+      "How long does Windows installation take?",
+      "Typical turnaround is same day or within 24 hours, depending on the system condition, update requirements and lab queue. Timing is confirmed after inspection."
     ],
     [
-      "Can you install Windows 10?",
-      "Windows 11 is preferred on eligible PCs. Standard Windows 10 support ended on 14 October 2025; remaining security coverage depends on eligibility for an applicable extended support programme or edition. We discuss the risks before installation."
+      "Will formatting delete my files, and can you repair Windows without formatting?",
+      "A clean format can erase files and apps on the target partition. We check storage and non-destructive boot repair options first and obtain your approval before erasing anything. Back up accessible files yourself."
     ],
     [
-      "Can you fix Windows without formatting?",
-      "Sometimes. We check storage health and assess boot configuration and system repair options first."
+      "Should I install Windows 11 or Windows 10?",
+      "Windows 11 is preferred on eligible PCs. Standard Windows 10 support ended on 14 October 2025; remaining security coverage depends on edition or Extended Security Updates eligibility. We check compatibility before recommending a supported installation."
     ],
     [
-      "Do you provide Windows activation keys?",
-      "Only legitimate customer licensing is accepted. We do not use cracks or bypass activation. Licence costs are separate if required."
+      "How does Windows activation work after reinstalling?",
+      "An existing valid digital licence may reactivate the matching Windows edition automatically. If a new licence is required, legitimate options and costs are discussed separately. No unauthorized activation bypasses."
     ],
     [
-      "What if the SSD is failing?",
-      "We explain the hardware diagnosis and can quote a compatible SSD replacement separately. We do not offer data recovery."
+      "What if my SSD is failing or too slow?",
+      "We assess storage health before installation. If replacement or an upgrade is appropriate, we explain the finding and quote compatible hardware separately."
     ],
     [
-      "Can you remove malware?",
-      "No. This service is limited to installation, drivers and operating-system or boot repair; virus and malware removal are not offered."
+      "Will Wi-Fi, sound and touchpad work after formatting?",
+      "We install compatible model-specific drivers and verify supported functions before handover. Any hardware or driver support limitations are explained."
     ],
     [
       "Do you collect computers across Kuwait?",
-      "Yes, free pickup and delivery are available across Kuwait for eligible bookings. Work takes place at our Hawalli lab."
+      "Free pickup and delivery are available across Kuwait for eligible bookings. All work takes place at our Hawalli lab."
     ]
   ],
   "ar": {
-    "intro": "تبي تسوي فورمات للكمبيوتر أو تنزّل ويندوز 11؟ نفحص الهاردوير والإقلاع أول، ونوضح إذا يحتاج إصلاح النظام أو تثبيت نظيف قبل أي مسح للملفات.",
-    "scope": "تنزيل ويندوز من وسائط رسمية، فورمات بموافقة العميل، تعريفات وإصلاح الإقلاع والنظام بترخيص قانوني فقط. بدون إزالة فيروسات أو استرجاع بيانات.",
+    "intro": "ويندوز يعلق على الإصلاح التلقائي؟ تبي فورمات أو تنزيل ويندوز 11 على SSD جديد؟ نفحص التخزين والهاردوير أول بمختبر حولي ونصلح الإقلاع بدون مسح إذا أمكن، أو نثبت ويندوز من مايكروسوفت رسمي مع التعريفات المناسبة. استلام وتوصيل مجاني للحجوزات المؤهلة بكل الكويت.",
+    "scope": "تنزيل ويندوز رسمي وفورمات بموافقتك وإصلاح إقلاع النظام للابتوب والبي سي. الفحص الأولي مجاني والسعر الإرشادي لأجرة الشغل 10–15 د.ك؛ الترخيص والقطع بعرض منفصل.",
     "symptoms": [
-      "ويندوز ما يقلع أو يعلق على الإصلاح التلقائي",
-      "تبي تثبيت ويندوز من جديد على SSD",
-      "تحديث فاشل أو ملفات نظام تالفة تمنع التشغيل",
-      "النظام يحتاج تعريفات متوافقة عقب التثبيت"
+      "ويندوز يعلق على Preparing Automatic Repair أو Diagnosing your PC أو خطأ Inaccessible Boot Device أو شاشة زرقاء متكررة (BSOD)",
+      "تبي ترقي من ويندوز 10 إلى ويندوز 11 على جهاز متوافق أو تثبيت نظيف",
+      "SSD جديد NVMe أو SATA أو برنامج تثبيت ويندوز ما يتعرف على التخزين (Intel VMD/RST حسب الجهاز)",
+      "تحديث فاشل أو ملفات نظام تالفة أو تعريفات الواي فاي والصوت والتراك باد والشاشة ناقصة عقب الفورمات"
     ],
     "checks": [
-      "نفحص صحة التخزين وتوافق الجهاز مع ويندوز 11 ومتطلبات المعالج وTPM وSecure Boot.",
-      "نتفق على النسخة والترخيص والنسخة الاحتياطية ومفتاح BitLocker؛ ما نمسح أي قسم قبل موافقتك.",
-      "نجرب إصلاح الإقلاع بدون مسح إذا أمكن، وإلا نثبت من وسائط مايكروسوفت الرسمية بترخيصك القانوني.",
-      "نثبت التعريفات المتوافقة والتحديثات ونختبر التشغيل والصوت والشاشة وحالة التفعيل."
+      "نفحص التخزين والإقلاع مجانًا بالبداية، والرام والهاردوير حسب الحاجة، ونتأكد من توافق المعالج والرام وTPM 2.0 وSecure Boot مع ويندوز 11.",
+      "نوضح السعر الإرشادي 10–15 د.ك والعرض النهائي والنسخة والترخيص والنسخة الاحتياطية ومتطلبات BitLocker. ما نمسح أي قسم قبل موافقتك.",
+      "نجرب إصلاح الإقلاع بدون مسح إذا أمكن؛ وإذا وافقت على تثبيت نظيف نستخدم وسائط مايكروسوفت الرسمية والنسخة المطابقة لترخيصك.",
+      "نثبت تعريفات الشركة المتوافقة للتخزين والشبكة والصوت والشاشة والتحديثات الأساسية ونفحص الإقلاع والتفعيل ووظائف الجهاز قبل التسليم."
     ],
     "faqs": [
       [
         "بكم فورمات وتنزيل ويندوز بالكويت؟",
-        "السعر الإرشادي المنشور لإعادة تثبيت ويندوز 10–15 د.ك. الترخيص أو القطع أو أي إصلاح إضافي له عرض منفصل قبل الشغل."
+        "أجرة شغل ويندوز العادية عادة 10–15 د.ك وتشمل التثبيت المتفق عليه والتعريفات المتوافقة والتحديثات الأساسية. الفحص الأولي مجاني والسعر النهائي قبل الشغل؛ الترخيص والقطع بعرض منفصل."
       ],
       [
-        "الفورمات يمسح ملفاتي؟",
-        "إي، التثبيت النظيف ممكن يمسح الملفات والبرامج. احتفظ بنسخة من ملفاتك المتاحة وحدد القرص قبل الموافقة."
+        "جم ياخذ وقت تنزيل ويندوز؟",
+        "المدة المعتادة نفس اليوم أو خلال 24 ساعة حسب حالة الجهاز والتحديثات ودور المختبر. نأكد المدة عقب الفحص."
       ],
       [
-        "تنزلون ويندوز 10؟",
-        "نفضل ويندوز 11 للأجهزة المتوافقة. الدعم العادي لويندوز 10 انتهى 14 أكتوبر 2025؛ التحديثات الأمنية المتبقية تعتمد على أهلية برنامج الدعم الممتد أو الإصدار. نوضح المخاطر قبل التثبيت."
+        "الفورمات يمسح ملفاتي؟ وتصلحون ويندوز بدون فورمات؟",
+        "الفورمات ممكن يمسح الملفات والبرامج بالقسم المحدد. نفحص التخزين وخيارات الإصلاح بدون مسح أول، وما نمسح شي قبل موافقتك. احتفظ بنسخة من ملفاتك المتاحة."
       ],
       [
-        "تصلحون ويندوز بدون فورمات؟",
-        "أحيانًا، نفحص التخزين وخيارات إصلاح الإقلاع والنظام قبل ما نقترح المسح."
+        "أنزل ويندوز 11 أو ويندوز 10؟",
+        "نفضل ويندوز 11 للأجهزة المتوافقة. الدعم العادي لويندوز 10 انتهى 14 أكتوبر 2025؛ التحديثات الأمنية المتبقية تعتمد على الإصدار أو أهلية الدعم الأمني الممتد. نفحص التوافق أول."
       ],
       [
-        "توفرون مفاتيح تفعيل؟",
-        "نقبل الترخيص القانوني للعميل فقط، بدون كراكات أو تجاوز التفعيل. إذا احتجت ترخيص له تكلفة منفصلة."
+        "شلون يتم تفعيل ويندوز عقب التثبيت؟",
+        "إذا عندك ترخيص رقمي صالح ممكن تتفعل النسخة المطابقة تلقائيًا. إذا احتجت ترخيص جديد نوضح الخيارات القانونية والتكلفة بشكل منفصل. بدون تجاوز التفعيل."
       ],
       [
-        "إذا الـSSD خربان شنو الحل؟",
-        "نوضح نتيجة الفحص ونعطيك عرض لتبديل SSD متوافق إذا احتاج. ما نقدم استرجاع بيانات."
+        "إذا الـSSD خربان أو بطيء شنو الحل؟",
+        "نفحص صحة التخزين أول. إذا يحتاج تبديل أو ترقية نوضح نتيجة الفحص ونعطيك عرض منفصل لقطعة متوافقة."
       ],
       [
-        "تزيلون الفيروسات؟",
-        "لا، الخدمة للتثبيت والتعريفات وإصلاح الإقلاع والنظام فقط، وما نقدم إزالة فيروسات."
+        "الواي فاي والصوت والتراك باد يشتغلون عقب الفورمات؟",
+        "نثبت تعريفات الشركة المتوافقة مع الموديل ونختبر الوظائف المدعومة قبل التسليم. نوضح لك أي مشكلة هاردوير أو قيود بالتعريفات."
       ],
       [
-        "الاستلام بكل الكويت؟",
-        "إي، الاستلام والتوصيل مجاني للحجوزات المؤهلة بكل الكويت والشغل في مختبر حولي."
+        "تستلمون الأجهزة بكل الكويت؟",
+        "إي، استلام وتوصيل مجاني للحجوزات المؤهلة بكل الكويت. كل الشغل داخل مختبر حولي."
       ]
     ]
   }
@@ -963,10 +963,10 @@ export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-windows-installation"
 const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
   "laptop-charger-replacement-kuwait": ["Laptop Charger Replacement Kuwait | MacBook & USB-C | KCROC","Laptop not charging? Test DC, USB-C PD and MagSafe adapters in Hawalli. Model-matched replacement quoted after diagnosis. Free eligible pickup.","فحص وتبديل شاحن لابتوب وماك بوك بالكويت | KCROC","شاحن اللابتوب أو ماك بوك ما يشحن؟ نفحص DC وUSB-C PD وMagSafe ونحدد البديل المتوافق والسعر حسب الموديل. استلام مجاني للحجوزات المؤهلة."],
   "windows-installation-kuwait": [
-    "Windows Installation & Formatting Kuwait | 10–15 KWD | KCROC",
-    "Windows won't boot or need a clean install? Official Windows media, drivers and boot repair in Hawalli. Guide 10–15 KWD. Free Kuwait-wide pickup.",
+    "Windows Installation & OS Repair Kuwait | 10–15 KWD | KCROC",
+    "Windows 11 installation, formatting and boot repair in Kuwait. Free initial diagnosis, official media and OEM drivers. Guide 10–15 KWD; free pickup.",
     "فورمات كمبيوتر وتنزيل ويندوز بالكويت | 10–15 د.ك | KCROC",
-    "تبي فورمات وتنزيل ويندوز أو إصلاح الإقلاع؟ تثبيت رسمي وتعريفات بترخيص قانوني. السعر الإرشادي 10–15 د.ك واستلام مجاني بالكويت."
+    "فورمات كمبيوتر وتنزيل ويندوز 11 وإصلاح الإقلاع بالكويت. فحص أولي مجاني وتثبيت رسمي وتعريفات. السعر الإرشادي 10–15 د.ك واستلام مجاني."
   ],
   "macbook-keyboard-trackpad-replacement-kuwait": [
     "MacBook Keyboard & Trackpad Replacement Kuwait | KCROC",
