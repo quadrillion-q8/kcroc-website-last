@@ -64,3 +64,25 @@ assert.ok(slow('[data-kcroc-editorial-table]').length > 0, 'Editorial table surf
 assert.equal(slow('[data-kcroc-contextual-pair="true"]').length, 10, 'Ten curated slow-laptop placements');
 
 assert.equal($('[data-kcroc-contextual-pair="true"]').length, 10, 'Ten curated temperature-guide placements');
+
+ 
+// International editorial excellence 5.2: the archive path is not a format.
+const newsFormats = {
+  'windows-11-26h2-iso-released': 'technical-guide',
+  'nvidia-dlss-5-neural-rendering-explained': 'engineering-analysis',
+  'ibm-quantum-system-two-nighthawk-r2-chicago': 'engineering-analysis',
+  'microsoft-windows-surface-event-october-7-2026': 'engineering-analysis',
+};
+for (const [slug, format] of Object.entries(newsFormats)) {
+  const route = 'news/' + slug;
+  const doc = load(readFileSync('dist/' + route + '.html', 'utf8'));
+  assert.equal(doc('[data-kcroc-editorial-format]').attr('data-kcroc-editorial-format'), format, route + ' honest format');
+  assert.equal(doc('[data-kcroc-editorial-audience]').attr('data-kcroc-editorial-audience'), 'international', route + ' international audience');
+  assert.equal(doc('[data-kcroc-format-label]').length, 1, route + ' visible format label');
+  assert.equal(doc('[data-kcroc-editorial-disclosure]').length, 1, route + ' transparent publisher disclosure');
+  assert.equal(doc('link[rel="canonical"]').attr('href'), 'https://www.computerrepairkuwait.com/' + route, route + ' canonical');
+  assert.equal(doc('#graph-related-services').length, 0, route + ' no local service module');
+}
+assert.equal($('[data-kcroc-editorial-audience]').attr('data-kcroc-editorial-audience'), 'local', 'Preserve explicit local editorial exception');
+assert.equal($('[data-kcroc-editorial-disclosure]').length, 0, 'International disclosure must not change local article');
+console.log('International editorial 5.2: format, publisher disclosure, preserved canonical and audience separation passed.');
