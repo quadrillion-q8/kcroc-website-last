@@ -8,6 +8,7 @@ import { Calendar, ChevronRight, Cpu, Shield, Gamepad2, Apple, Bot, Newspaper } 
 import { SEOEngine } from '../core/components/SEOEngine';
 import { KCROC_GRAPH } from '../data/graph';
 import { BLOG_POSTS } from '../constants/blogPosts';
+import { editorialFormat, EDITORIAL_FORMAT_LABEL } from '../utils/editorialPolicy';
 import { getNewsRoute, ROUTES } from '../constants/routes';
 
 const CATEGORY_META = [
@@ -28,7 +29,7 @@ export default function News() {
 
   const newsPosts = useMemo(
     () => BLOG_POSTS
-      .filter((post) => post.contentType === 'news')
+      .filter((post) => post.contentType === 'news' && !post.redirectTo)
       .filter((post) => !categoryParam || normalize(post.category).includes(normalize(categoryParam)) || normalize(categoryParam).includes(normalize(post.category)))
       .sort((a, b) => +new Date(b.date) - +new Date(a.date)),
     [categoryParam],
@@ -59,8 +60,7 @@ export default function News() {
               Computer, Windows &amp; Hardware <span className="text-cyan-400">News</span>
             </h1>
             <p className="mt-6 text-lg leading-8 text-slate-400">
-              Current technology news explained with practical technician context — what changed, why it matters,
-              what to check on your own device, and when a news story turns into a real repair or upgrade issue.
+              Technology news, engineering analysis and technical guides: what changed, why it matters and what readers can verify. Published by KCROC with a practical engineering perspective.
             </p>
           </header>
 
@@ -101,7 +101,7 @@ export default function News() {
             <div className="mb-6 flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">{activeCategory ? activeCategory.label : 'Latest'}</p>
-                <h2 id="latest-news" className="mt-1 text-3xl font-black text-white">Latest News &amp; Analysis</h2>
+                <h2 id="latest-news" className="mt-1 text-3xl font-black text-white">News, Analysis &amp; Guides</h2>
               </div>
               {newsPosts.length ? <span className="text-xs font-bold text-slate-500">{newsPosts.length} {newsPosts.length === 1 ? 'story' : 'stories'}</span> : null}
             </div>
@@ -118,9 +118,10 @@ export default function News() {
                         <span className="text-cyan-400">{post.category}</span>
                         <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" aria-hidden="true" />{new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                       </div>
-                      <h3 className="mt-3 text-xl font-black leading-snug text-white">{post.title}</h3>
+                      <p data-kcroc-format-label="true" className="mt-3 text-xs font-semibold text-slate-300">{EDITORIAL_FORMAT_LABEL[editorialFormat(post)]}</p>
+                      <h3 className="mt-2 text-xl font-black leading-snug text-white"><Link to={getNewsRoute(post.slug)} className="hover:text-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">{post.title}</Link></h3>
                       <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-400">{post.excerpt}</p>
-                      <div className="mt-5 inline-flex items-center gap-1 text-sm font-black text-cyan-400">Read analysis <ChevronRight className="h-4 w-4" aria-hidden="true" /></div>
+                      <Link to={getNewsRoute(post.slug)} aria-label={`Read ${post.title}`} className="mt-5 inline-flex items-center gap-1 text-sm font-black text-cyan-400 hover:text-cyan-300">Read {editorialFormat(post) === "technical-guide" ? "guide" : editorialFormat(post) === "news" ? "story" : "analysis"} <ChevronRight className="h-4 w-4" aria-hidden="true" /></Link>
                     </div>
                   </article>
                 ))}
@@ -131,7 +132,7 @@ export default function News() {
                 <h3 className="mt-4 text-2xl font-black text-white">The KCROC News desk is ready.</h3>
                 <p className="mx-auto mt-3 max-w-2xl text-slate-400 leading-7">
                   No published news stories are assigned to {activeCategory ? activeCategory.label : 'News'} yet.
-                  New stories can use the News → Analysis → Guide → Service flow without changing the site's routing architecture.
+                  New coverage will appear here when published.
                 </p>
               </div>
             )}

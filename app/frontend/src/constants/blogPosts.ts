@@ -166,6 +166,8 @@ export interface BlogPost {
   arabicSlug?: string;
   /** Public IA route for this content. Defaults to the Blog. */
   contentType?: 'blog' | 'guide' | 'news';
+  /** Editorial format can differ from the immutable published route. */
+  editorialFormat?: 'news' | 'technical-guide' | 'engineering-analysis';
   /** Retired post: its URL permanently redirects here. Excluded from the sitemap, SSG and listings. */
   redirectTo?: string;
 }

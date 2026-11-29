@@ -2,6 +2,7 @@
 import { Head } from 'vite-react-ssg';
 import './KCROCEditorialRollout.css';
 import './ContextualEditorialLayout.css';
+import { editorialFormat, EDITORIAL_FORMAT_LABEL } from '../utils/editorialPolicy';
 import { contextualSections } from '../utils/contextualEditorial';
 import React, { useMemo, useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, Navigate, Link, useLocation } from 'react-router-dom';
@@ -1524,11 +1525,12 @@ export default function BlogPostTemplate() {
   const isGamingNoDisplayGuide = post.slug === 'gaming-pc-black-screen-no-display-kuwait';
   const isWindows26H2Guide = post.slug === 'windows-11-26h2-iso-released';
   const isMicrosoftSurfaceEventNews = post.slug === 'microsoft-windows-surface-event-october-7-2026';
+  const format = editorialFormat(post, isGuide);
   const socialImage = toAbsoluteAssetUrl(post.discoverImage || post.image);
   const discoverReady = Boolean(post.discoverImage);
 
   return (
-    <div className="w-full min-h-screen bg-transparent text-slate-200 pt-8 sm:pt-16 lg:pt-32 pb-8 sm:pb-16 lg:pb-24" data-kcroc-rollout="article">
+    <div className="w-full min-h-screen bg-transparent text-slate-200 pt-8 sm:pt-16 lg:pt-32 pb-8 sm:pb-16 lg:pb-24" data-kcroc-rollout="article" data-kcroc-editorial-format={format} data-kcroc-editorial-audience={isGlobalEditorialArticle ? "international" : "local"}>
 
       <Head htmlAttributes={isGuide || isGlobalEditorialArticle ? { lang: 'en' } : undefined}>
         <title>{post.seoTitle || `${post.title.length > 57 ? `${post.title.slice(0, 57)}…` : post.title}${isGlobalNewsArticle ? "" : " | KCROC"}`}</title>
@@ -1590,13 +1592,14 @@ export default function BlogPostTemplate() {
 
               <div className="flex flex-wrap gap-4 text-xs font-bold text-slate-400 mb-6 uppercase tracking-wider">
                 <span className="text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">{post.category}</span>
+                {isGlobalEditorialArticle && <span data-kcroc-format-label="true" className="rounded-full border border-slate-600 px-3 py-1 text-slate-200">{EDITORIAL_FORMAT_LABEL[format]}</span>}
                 {post.isPillar && (
                   <span className="text-purple-400 bg-purple-500/10 border border-purple-500/20 px-3 py-1 rounded-full flex items-center gap-1">
                     <Network size={12} aria-hidden="true" /> Pillar Guide
                   </span>
                 )}
                 <span className="flex items-center gap-1.5 mt-1"><Calendar size={14} aria-hidden="true" /> {isWindows26H2Guide ? 'Published: ' : ''}{new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</span>
-                {(isWindows26H2Guide || isMicrosoftSurfaceEventNews) && post.technicalReviewDate && (
+                {(isGlobalEditorialArticle || isWindows26H2Guide || isMicrosoftSurfaceEventNews) && post.technicalReviewDate && (
                   <span className="flex items-center gap-1.5 mt-1"><Calendar size={14} aria-hidden="true" /> Updated: {getTechnicalReviewDateLabel(post, 'November 14, 2026')}</span>
                 )}
                 <span className="flex items-center gap-1.5 mt-1"><Clock size={14} aria-hidden="true" /> {post.readTime}</span>
@@ -1683,7 +1686,7 @@ export default function BlogPostTemplate() {
                     )}
                     <div className="min-w-0">
                       <p className="text-xs font-black uppercase tracking-wider text-cyan-400 mb-1">
-                        {isWindows26H2Guide ? 'Article author' : 'Written & technically reviewed by'}
+                        {isWindows26H2Guide || (isGlobalEditorialArticle && !post.technicalReviewDate) ? 'Article author' : 'Written & technically reviewed by'}
                       </p>
                       {isGlobalEditorialArticle ? (
                         <p className="text-lg font-bold text-white">Imran Natiq</p>
@@ -1701,14 +1704,18 @@ export default function BlogPostTemplate() {
                                 ? 'Hardware Repair Engineer and technical reviewer focused on computer hardware, software troubleshooting, performance, firmware and diagnostics.'
                                 : 'Hardware Repair Engineer at KCROC, focused on laptop thermal troubleshooting, hardware testing and component-level repair in Kuwait.'}
                       </p>
-                      <p className="text-xs text-slate-500 mt-2">
+                      {(!isGlobalEditorialArticle || post.technicalReviewDate) && <p className="text-xs text-slate-400 mt-2">
                         {isWindows26H2Guide ? 'Editorial update: ' : 'Technical review: '}{isGlobalEditorialArticle
                           ? getTechnicalReviewDateLabel(post, isGlobalNewsArticle ? 'November 14, 2026' : 'November 7, 2026')
                           : `${getTechnicalReviewDateLabel(post, 'September 1, 2026')} · Hawalli, Kuwait`}
-                      </p>
+                      </p>}
                     </div>
                   </div>
                 </aside>
+              )}
+
+              {isGlobalEditorialArticle && (
+                <p data-kcroc-editorial-disclosure="true" className="mb-6 text-sm leading-relaxed text-slate-400">Published by KCROC, a computer repair business. This article is intended as informational technology coverage, not a repair-service offer. Source-based analysis and practical advice are distinguished from original testing where applicable.</p>
               )}
 
               {isMicrosoftSurfaceEventNews && (
@@ -1845,7 +1852,7 @@ export default function BlogPostTemplate() {
             </section>
           </article>
 
-          {post.slug === 'pc-gaming-graphics-settings-better-visuals-fps' && (
+          {!isGlobalEditorialArticle && post.slug === 'pc-gaming-graphics-settings-better-visuals-fps' && (
             <KuwaitLocalCTA
               topic={post.title}
               placement="pc_graphics_settings_diagnostic"
