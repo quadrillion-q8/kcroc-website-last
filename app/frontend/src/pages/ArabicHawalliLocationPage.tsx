@@ -631,7 +631,7 @@ export default function ArabicHawalliLocationPage() {
 
       <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="border-t border-slate-800/70 bg-slate-900/20 px-4 py-10 sm:px-6 sm:py-14">
         <div className="container mx-auto max-w-6xl">
-          <div className="mb-7"><p className="text-sm font-black text-cyan-300">تعرف على مكان الإصلاح</p><h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">صور من مختبر KCROC في حولي</h2><p className="mt-2 max-w-3xl text-sm leading-7 text-slate-400">صور فعلية للمختبر ومساحة العمل والأدوات. عنواننا واحد في حولي؛ أما الاستلام والتوصيل فيغطي المناطق التي نخدمها.</p></div>
+          <div className="mb-7"><p className="text-sm font-black text-cyan-300">تعرف على مكان الإصلاح</p><h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">صور من مختبر KCROC في حولي</h2><p className="mt-2 max-w-3xl text-sm leading-7 text-slate-400">صور فعلية للمختبر ومساحة العمل والأدوات. عنواننا واحد في حولي؛ أما الاستلام والتوصيل فيغطي المناطق التي نخدمها. للمزيد عن الفريق ونطاق الخدمة، شوف <Link data-authority-pilot="technician" to="/ar" className="font-bold underline underline-offset-4">خدمات فني الكمبيوتر في الكويت</Link>.</p></div>
           <div data-hawalli-gallery="true" className="grid grid-cols-1 gap-4">
             {GALLERY.map((image) => (
               <figure key={image.src} className="overflow-hidden rounded-xl border border-slate-800">
