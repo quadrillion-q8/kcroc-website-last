@@ -1,3 +1,7 @@
+# Historical report — superseded by zero API key policy
+
+This report describes a retired implementation, not current setup instructions. Do not configure these integrations.
+
 # KCROC Chatbot Reactivation Update
 
 ## Changed files

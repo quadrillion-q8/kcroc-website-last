@@ -50,14 +50,11 @@ pnpm run audit:seo
 
 Run generators through the documented scripts. Do not edit generated sitemap/SEO output by hand when the source graph is responsible for it.
 
-## Environment variables and secrets
+## Zero API key policy
 
-See `app/frontend/.env.example` for supported variable names. Depending on enabled functionality, the application may use server-side credentials for AI features, WhatsApp/Meta webhooks, or optional Upstash rate limiting/idempotency.
+The public website, production build and English/Arabic WhatsApp booking require no third-party API credentials. Maintain ratings manually from the verified Google Business Profile. The legacy database booking and automated messaging endpoints return HTTP 410 without processing requests. No AI chatbot, Meta webhook, Redis service or SerpApi job is required. Credential-free CSP reporting remains available. Google Analytics measurement IDs and public map/WhatsApp links are public identifiers, not secret credentials.
 
-- Keep real credentials in local environment files or the deployment provider's secret settings.
-- Never commit API keys, access tokens, webhook secrets, or customer information.
-- A blank value in `.env.example` is a placeholder, not a working credential.
-- Verify the applicable environment variables in a safe preview before enabling integrations in production.
+Do not add credential-dependent integrations or reactivate retired endpoints. The prebuild guard checks known integration patterns. Deployment-provider credentials and historical deployments are managed separately; remove unused project variables and revoke unused provider credentials after the credential-free release is certified.
 
 ## Image policy
 
