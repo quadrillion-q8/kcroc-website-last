@@ -7,6 +7,7 @@ import { arabicLocationPath } from '../utils/arabicLocationRoutes';
 import { SEOEngine } from '../core/components/SEOEngine';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
+import { BatteryDecisionFacts, BatteryReviewLink, BatteryDiagnosticVisual, ArabicBatteryQuoteBuilder } from '../components/content/MacBookBatteryExcellence';
 import './templates/ServiceTemplateLaptopLayout.css';
 import { IMAGES } from '../constants/images';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
@@ -3421,6 +3422,7 @@ export default function ArabicCommercialPage() {
             <div className={heroPageImage ? "max-w-none" : "max-w-4xl"}>
               <h1 className="text-3xl font-black leading-tight text-white sm:text-5xl">{cfg.h1}</h1>
               <p className="mt-6 text-base leading-8 text-slate-300 sm:text-lg">{cfg.intro}</p>
+              {slug === 'macbook-battery-replacement-kuwait' && <BatteryDecisionFacts ar />}
               {locationEntity && (
                 <>
                   <LocationHeroActions locale="ar" locationSlug={locationEntity.slug} whatsappHref={wa} onBook={() => trackLocationCta('book_pickup_click', 'hero')} onWhatsApp={() => trackLocationCta('whatsapp_click', 'hero')} showPricing />
@@ -5240,6 +5242,7 @@ export default function ArabicCommercialPage() {
 
         {slug === 'macbook-battery-replacement-kuwait' && (
           <>
+            <ArabicBatteryQuoteBuilder phone={business.telephone} onQuote={() => trackMacbookBatteryCta('macbook_battery_ar_quote_builder')} />
             <section id="macbook-battery-model-guide" className="mt-12 rounded-3xl border border-slate-800 bg-slate-900/45 p-6 sm:p-8" aria-labelledby="macbook-models-heading">
               <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">دليل الموديلات والأسعار</p>
               <h2 id="macbook-models-heading" className="mt-2 text-2xl font-black text-white sm:text-3xl">أرقام موديلات MacBook الشائعة لتحديد سعر البطارية</h2>
@@ -5351,9 +5354,10 @@ export default function ArabicCommercialPage() {
               </div>
             </section>
 
+            <BatteryDiagnosticVisual ar />
             <section className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" aria-labelledby="macbook-swollen-battery">
               <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-                <img src={IMAGES.macbook.swollenBattery2.src} alt="بطارية MacBook منتفخة تحتاج إلى تعامل آمن" width={IMAGES.macbook.swollenBattery2.width} height={IMAGES.macbook.swollenBattery2.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+                <img src={IMAGES.macbook.swollenBattery2.src} alt="بطارية MacBook منتفخة تحتاج إلى تعامل آمن" width={IMAGES.macbook.swollenBattery2.width} height={IMAGES.macbook.swollenBattery2.height} loading="lazy" decoding="async" className="block h-auto w-full object-contain" />
                 <figcaption className="border-t border-slate-800 px-4 py-3 text-sm leading-6 text-slate-300">لا تضغط على البطارية المنتفخة أو تحاول فكها بنفسك.</figcaption>
               </figure>
               <div className="rounded-2xl border border-amber-700/40 bg-amber-950/20 p-6 sm:p-8">
@@ -5572,6 +5576,7 @@ export default function ArabicCommercialPage() {
         </section>
         )}
 
+        {slug === 'macbook-battery-replacement-kuwait' && <BatteryReviewLink ar />}
         <section className="mt-12" aria-labelledby="arabic-faq" data-kcroc-editorial-panel={locationEntity ? "location-content" : undefined}>
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">الأسئلة الشائعة</p>
           <h2 id="arabic-faq" className="mt-2 text-2xl font-black text-white sm:text-3xl">قبل لا ترسل جهازك</h2>
