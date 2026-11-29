@@ -6,7 +6,92 @@ import './RepairExpansionPage.css';
 type Pair = [string, string];
 type Spec = { image: string; caption: Pair; heading: Pair; lead: Pair; rows: [string,string,string,string][]; included: Pair; separate: Pair; prepare: Pair; handover: Pair; links: [string,string,string][]; inbound: string[] };
 const CONTENT: Record<string, Spec> = {
-  "laptop-charger-replacement-kuwait": {"image":"/images/dell-65w-laptop-charger-adapter.webp","caption":["Dell 65W laptop power adapter for model and power-rating comparison","شاحن Dell بقدرة 65 واط لمقارنة الموديل والطاقة"],"heading":["Match the charger to the device, not just the plug","نطابق الشاحن مع الجهاز مو بس شكل المدخل"],"lead":["A matching connector alone is not enough. We assess electrical requirements, manufacturer identification, power negotiation and cable ratings, then isolate the external charger from the device's charging circuit.","تشابه المدخل بروحه مو كافي. نفحص متطلبات الكهرباء وتعريف الشركة والتفاوض على الطاقة وتصنيف الكيبل ونفرق بين الشاحن ودائرة الشحن بالجهاز."],"rows":[["Conventional DC barrel or proprietary plug","Verify voltage, polarity, connector dimensions, required current and manufacturer identification where relevant.","شاحن DC بمدخل دائري أو خاص","نتأكد من الفولت والقطبية ومقاس المدخل والتيار المطلوب وتعريف الشركة حسب الجهاز."],["USB-C Power Delivery","Check the device's required PD profiles, wattage and cable rating, including higher-power cable requirements where applicable.","شاحن USB-C Power Delivery","نفحص بروفايلات PD المطلوبة والواط وتصنيف الكيبل خصوصًا مع القدرات العالية."],["Apple MagSafe","Confirm MacBook generation, MagSafe connector generation and supported adapter power before sourcing.","شاحن Apple MagSafe","نتأكد من جيل الماك بوك والمدخل والطاقة المدعومة قبل توفير البديل."]],"included":["Initial diagnosis of adapter, cable and device charging behaviour; compatibility assessment and a clear quote before work.","فحص أولي للشاحن والكيبل وسلوك الشحن بالجهاز، ومطابقة التوافق وعرض سعر واضح قبل الشغل."],"separate":["Replacement adapter or cable and any port, battery or motherboard work are quoted separately. No guaranteed stock and no opening of sealed mains adapters.","سعر الشاحن أو الكيبل وأي تصليح بالمدخل أو البطارية أو المذربورد بعرض منفصل. ما نضمن المخزون وما نفتح الشواحن المغلقة."],"prepare":["Bring the laptop and existing adapter together. Send the model and a photo of the adapter rating label if safe; do not reconnect a damaged charger.","جهز اللابتوب والشاحن مع بعض. أرسل الموديل وصورة بيانات الشاحن إذا كان آمن، ولا ترجع توصل شاحن متضرر."],"handover":["Verify charging, recognition where supported and behaviour under suitable load; explain the approved replacement and applicable warranty terms.","نتأكد من الشحن والتعرف على الشاحن إذا الجهاز يدعم هالميزة وسلوكه تحت حمل مناسب، ونوضح البديل المعتمد وشروط الضمان."],"links":[["/laptop-charging-port-repair-kuwait","Laptop charging-port diagnosis","فحص وتصليح مدخل شحن اللابتوب"],["/macbook-charging-port-repair-kuwait","MacBook charging-port diagnosis","فحص مدخل شحن ماك بوك"],["/battery-replacement-kuwait","Laptop battery diagnosis and replacement","فحص وتبديل بطارية اللابتوب"]],"inbound":["/laptop-repair-kuwait","/macbook-repair-kuwait","/laptop-charging-port-repair-kuwait","/macbook-charging-port-repair-kuwait","/battery-replacement-kuwait","/motherboard-repair-kuwait"]},
+  "laptop-charger-replacement-kuwait": {
+    "image": "/images/dell-65w-laptop-charger-adapter.webp",
+    "caption": [
+      "Dell 65W laptop power adapter for model and power-rating comparison",
+      "شاحن Dell بقدرة 65 واط لمقارنة الموديل والطاقة"
+    ],
+    "heading": [
+      "Match electrical requirements, not just plug shape",
+      "نطابق المواصفات الكهربائية مو بس شكل المدخل"
+    ],
+    "lead": [
+      "A plug that fits can still be incompatible. We check the laptop's exact power requirements and adapter recognition before quoting a replacement. Wattages below are examples, not universal compatibility ratings.",
+      "الفيشة اللي تركب مو شرط تكون متوافقة. نفحص متطلبات الطاقة وتعريف الشاحن حسب الموديل قبل عرض البديل. الأرقام أمثلة مو ضمان توافق لكل جهاز."
+    ],
+    "rows": [
+      [
+        "DC barrel and proprietary connectors",
+        "Dell/HP smart-pin, Lenovo Slim Tip and model-specific ASUS, Acer or MSI adapters: check exact voltage, polarity, dimensions, current capacity and adapter ID where applicable. Examples range from 45 W to 330 W.",
+        "شاحن DC دائري أو خاص",
+        "Dell وHP مع تعريف الشاحن وLenovo Slim Tip وشواحن ASUS وAcer وMSI حسب الموديل: نفحص الفولت والقطبية والمقاس والتيار والتعريف حسب الجهاز. أمثلة من 45 إلى 330 واط."
+      ],
+      [
+        "USB-C Power Delivery (PD)",
+        "Verify supported voltage/current profiles, laptop requirements and cable rating. Examples include 45/65/100 W and 140 W EPR where supported; above 3 A requires a suitable electronically marked cable and EPR requires an EPR-rated cable.",
+        "شاحن USB-C Power Delivery",
+        "نفحص بروفايلات الفولت والتيار ومتطلبات الجهاز والكيبل. أمثلة 45 و65 و100 و140 واط EPR حسب الدعم؛ فوق 3 أمبير يحتاج كيبل بتعريف إلكتروني مناسب وEPR يحتاج كيبل مصنف له."
+      ],
+      [
+        "Apple MagSafe and USB-C",
+        "Match MacBook model and generation, MagSafe 1 or 2, USB-C or USB-C to MagSafe 3, and required adapter wattage. Physical fit or LED behaviour alone does not establish compatibility.",
+        "شواحن Apple MagSafe وUSB-C",
+        "نطابق موديل الماك بوك وجيل MagSafe 1 أو 2 أو USB-C أو USB-C إلى MagSafe 3 والواط المطلوب. شكل المدخل أو اللمبة بروحها ما تثبت التوافق."
+      ]
+    ],
+    "included": [
+      "Free initial external adapter and cable safety assessment, power-path checks and compatible reference-adapter comparison where available; clear quote before paid work.",
+      "فحص أولي مجاني لسلامة الشاحن والكيبل ومسار الطاقة وتجربة شاحن متوافق سليم إذا توفر، وعرض واضح قبل الشغل المدفوع."
+    ],
+    "separate": [
+      "Replacement adapter or cable, port, battery and motherboard repairs require separate quotation. Laptop and MacBook service only, not general retail sales. We never open or splice sealed mains adapters or guarantee stock.",
+      "الشاحن أو الكيبل البديل وتصليح المدخل والبطارية والمذربورد بعرض منفصل. الخدمة للابتوب والماك بوك مو بيع عام. ما نفتح ولا نوصل أسلاك الشواحن المغلقة ولا نضمن المخزون."
+    ],
+    "prepare": [
+      "Send the laptop and existing charger with its mains lead if available. Share a photo of the OUTPUT rating and connector if safe, or the exact device model if the charger is missing. Do not reconnect damaged equipment.",
+      "جهز اللابتوب والشاحن الموجود وكيبل الكهرباء إذا متوفر. أرسل صورة OUTPUT والمدخل إذا آمن، أو موديل الجهاز إذا الشاحن مفقود. لا ترجع توصل شاحن متضرر."
+    ],
+    "handover": [
+      "Verify adapter recognition where supported, charging behaviour and connector condition under a suitable safe load. Explain the replacement specification and applicable warranty terms.",
+      "نتأكد من تعرف الجهاز على الشاحن حسب الدعم وسلوك الشحن وحالة المدخل بحمل آمن مناسب، ونوضح مواصفات البديل وشروط الضمان."
+    ],
+    "links": [
+      [
+        "/laptop-charging-port-repair-kuwait",
+        "Laptop charging-port diagnosis",
+        "فحص وتصليح مدخل شحن اللابتوب"
+      ],
+      [
+        "/macbook-charging-port-repair-kuwait",
+        "MacBook charging-port diagnosis",
+        "فحص مدخل شحن ماك بوك"
+      ],
+      [
+        "/battery-replacement-kuwait",
+        "Laptop battery diagnosis and replacement",
+        "فحص وتبديل بطارية اللابتوب"
+      ],
+      [
+        "/macbook-battery-replacement-kuwait",
+        "MacBook battery diagnosis and replacement",
+        "فحص وتبديل بطارية ماك بوك"
+      ],
+      [
+        "/motherboard-repair-kuwait",
+        "Motherboard charging circuit repair",
+        "تصليح دائرة الشحن بالمذربورد"
+      ]
+    ],
+    "inbound": [
+      "/laptop-repair-kuwait",
+      "/macbook-repair-kuwait",
+      "/laptop-charging-port-repair-kuwait",
+      "/macbook-charging-port-repair-kuwait",
+      "/battery-replacement-kuwait",
+      "/motherboard-repair-kuwait"
+    ]
+  },
   "windows-installation-kuwait": {
     "image": "/images/dell-laptop-windows-operating-system-installation.webp",
     "caption": [
