@@ -187,48 +187,48 @@ const CONTENT: Record<string, Spec> = {
       "بي سي قيمنق ASUS ROG مع المراوح والراديتر"
     ],
     "heading": [
-      "Cooling maintenance matched to your tower",
-      "صيانة تبريد حسب تجهيز البي سي"
+      "Cooling service, cooler replacement or optional tuning?",
+      "تنظيف وتبريد أو تبديل مبرد أو ضبط إضافي؟"
     ],
     "lead": [
-      "Kuwait's dusty conditions can restrict intake and radiator airflow. We check the complete desktop under a suitable workload rather than assuming that every high temperature requires new thermal paste.",
-      "الغبار بالكويت ممكن يسد مداخل الهواء والراديتر. نفحص الكمبيوتر الكامل بحمل مناسب بدل ما نفترض إن كل حرارة عالية تحتاج معجون جديد."
+      "We measure the tower under a suitable workload before quoting. The published 20–30 KWD thermal service is distinct from optional 20–40 KWD gaming PC tuning; neither includes replacement parts.",
+      "نفحص الجهاز بحمل مناسب قبل السعر. خدمة التبريد المنشورة 20–30 د.ك غير خدمة ضبط القيمنق الاختيارية 20–40 د.ك؛ القطع بعرض منفصل."
     ],
     "rows": [
       [
-        "Dust and restricted airflow",
-        "Clean accessible filters, fan blades and radiator fins; check fan direction and clearance.",
-        "غبار وضعف تدفق الهواء",
-        "ننظف الفلاتر والمراوح وزعانف الراديتر ونفحص اتجاه الهواء والمساحة."
+        "Complete gaming PC thermal service · 20–30 KWD",
+        "For dust, clogged filters and radiators, loud fans or rising CPU temperature. Accessible deep cleaning, airflow checks, condition-based CPU thermal service and comparable retest. Typically 24–48 hours, confirmed after inspection.",
+        "تنظيف وتبريد البي سي الكامل · 20–30 د.ك",
+        "للغبار وانسداد الفلاتر والراديتر والصوت والحرارة. تنظيف داخلي وفحص الهواء والمعجون حسب الحالة واختبار مشابه. عادة 24–48 ساعة عقب تأكيد الفحص."
       ],
       [
-        "High CPU temperature",
-        "Check cooler contact and mounting; refresh thermal paste only when indicated.",
-        "حرارة المعالج عالية",
-        "نفحص تركيب وتلامس المبرد ونبدل المعجون إذا احتاج."
+        "Sealed AIO or case fan replacement · separate quote",
+        "For verified pump or fan faults. Check socket, mounting, radiator size (120/240/280/360 mm where compatible), clearance and connections. Part and installation quoted before work; timing subject to stock.",
+        "تبديل AIO مغلق أو مروحة · عرض منفصل",
+        "لخلل المضخة أو المروحة بعد التأكد. نفحص السوكت والتركيب وحجم الراديتر 120/240/280/360 مم حسب التوافق والمساحة والتوصيلات. السعر والمدة حسب القطعة."
       ],
       [
-        "Pump noise or cooling failure",
-        "Check pump and fan behaviour; quote compatible sealed AIO replacement if needed.",
-        "صوت مضخة أو خلل بالتبريد",
-        "نفحص المضخة والمراوح ونقدم عرض لتبديل AIO مغلق متوافق إذا احتاج."
+        "Optional gaming PC tuning · 20–40 KWD",
+        "Separate service for otherwise stable hardware: fan curves, supported BIOS/XMP/EXPO configuration and stability verification. No guaranteed FPS gain; typically 24–48 hours after inspection.",
+        "ضبط بي سي قيمنق اختياري · 20–40 د.ك",
+        "خدمة منفصلة للهاردوير السليم: ضبط منحنى المراوح وإعدادات BIOS وXMP وEXPO المدعومة واختبار الثبات. ما نضمن زيادة فريمات؛ عادة 24–48 ساعة عقب الفحص."
       ]
     ],
     "included": [
-      "Complete-system cooling inspection, accessible dust removal, CPU cooler assessment and comparable post-service testing when safe.",
-      "فحص تبريد الجهاز الكامل وتنظيف الغبار المتاح وتقييم مبرد المعالج واختبار بحمل مشابه إذا كان آمن."
+      "Free initial cooling assessment, accessible dust removal, CPU cooler and airflow assessment, condition-based CPU thermal interface service and comparable safe post-service testing.",
+      "فحص تبريد أولي مجاني وتنظيف الغبار المتاح وفحص مبرد المعالج والهواء والمعجون حسب الحالة واختبار آمن بحمل مشابه."
     ],
     "separate": [
-      "New case fans, sealed AIO units and unrelated power or board faults require a separate quote. No standalone GPU repair or new PC assembly.",
-      "المراوح الجديدة ووحدة AIO والأعطال الكهربائية أو المذربورد لها عرض منفصل. بدون تصليح كرت شاشة منفصل أو تجميع جهاز جديد."
+      "Replacement fans, sealed AIO units, PSUs, optional tuning and unrelated motherboard or OS faults require separate approval and quotation. This service is for existing complete gaming desktop towers only; standalone graphics-card repair and new PC assembly are outside its scope.",
+      "المراوح وAIO المغلق والباور والضبط الإضافي وأعطال المذربورد أو النظام لها موافقة وعرض منفصل. هالخدمة للبي سي المكتبي الكامل الموجود فقط؛ ما تشمل تصليح كرت شاشة منفصل أو تجميع جهاز جديد."
     ],
     "prepare": [
-      "Tell us the CPU, cooler type, case model if known, recent temperature or fan symptoms and collection area. Stop using a system showing leaks or burning smells.",
-      "أرسل نوع المعالج والمبرد وموديل الكيس إذا تعرفه وأعراض الحرارة أو المراوح والمنطقة. وقف الاستخدام إذا فيه تسريب أو ريحة حرق."
+      "Shut down and disconnect peripherals. Tell us the CPU, cooler, case, peak temperatures or noise and collection area. Before pickup, disclose loose glass panels, oversized unsupported components or leaks so handling can be agreed. Do not power on a leaking or burning-smelling system.",
+      "طف الجهاز وافصل الملحقات. أرسل المعالج والمبرد والكيس والحرارة أو الصوت والمنطقة. بلغنا قبل الاستلام إذا الزجاج مو ثابت أو فيه قطع كبيرة مو مدعومة أو تسريب عشان نتفق على النقل. لا تشغل الجهاز إذا فيه تسريب أو ريحة حرق."
     ],
     "handover": [
-      "Compare temperatures, fan/pump behaviour and system stability under a comparable safe workload; results depend on the hardware and environment.",
-      "نقارن الحرارة وسلوك المراوح والمضخة وثبات الجهاز بحمل مشابه وآمن؛ النتيجة تعتمد على الهاردوير والجو."
+      "Compare temperatures, fan RPM and available pump telemetry under a comparable safe workload. Explain findings, limitations and the covered service warranty. No fixed temperature, noise or FPS improvement is promised.",
+      "نقارن الحرارة وسرعة المراوح وقراءات المضخة المتاحة بحمل مشابه وآمن ونوضح النتيجة والقيود والضمان المشمول. ما نضمن فرق حرارة أو صوت أو فريمات محدد."
     ],
     "links": [
       [
@@ -245,6 +245,21 @@ const CONTENT: Record<string, Spec> = {
         "/gaming-laptop-cleaning-kuwait",
         "Gaming laptop thermal service",
         "تنظيف وتبريد لابتوب قيمنق"
+      ],
+      [
+        "/desktop-pc-repair-kuwait",
+        "Desktop hardware diagnosis",
+        "فحص وتصليح البي سي المكتبي"
+      ],
+      [
+        "/ssd-ram-upgrade-kuwait",
+        "SSD and RAM upgrades",
+        "ترقية SSD والرام"
+      ],
+      [
+        "/laptop-cleaning-thermal-paste-kuwait",
+        "Everyday laptop cooling service",
+        "تنظيف وتبريد اللابتوب العادي"
       ]
     ],
     "inbound": [

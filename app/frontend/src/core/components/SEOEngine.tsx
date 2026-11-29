@@ -520,6 +520,12 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
               "lowPrice": 35,
               "offerCount": 3,
               "description": "Published guide pricing: from 35 KWD for limited contamination work, 45–65 KWD for bare-board decontamination, and 60–90+ KWD for component-level repair. Initial diagnosis is free; final price is confirmed after inspection and customer approval."
+            } : service.id === 'srv-gaming-pc-cleaning' ? {
+              "@type": "Offer",
+              "name": "Complete gaming PC thermal service — published guide range",
+              "priceCurrency": "KWD",
+              "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "KWD", "minPrice": 20, "maxPrice": 30 },
+              "description": "Published guide for complete desktop thermal maintenance; replacement components and optional tuning quoted separately."
             } : service.id === 'srv-macbook-keyboard-trackpad' ? {
               "@type": "Offer",
               "name": "Keyboard installation labour — published guide range",
@@ -567,6 +573,11 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
             "serviceType": item.arabicTitle, "inLanguage": "ar-KW",
             "provider": { "@id": `${business.websiteUrl}/#business` },
             "areaServed": { "@type": "Country", "name": "الكويت" },
+            ...(item.id === 'srv-gaming-pc-cleaning' ? { "offers": {
+              "@type": "Offer", "name": "تنظيف وتبريد بي سي قيمنق — السعر الإرشادي المنشور",
+              "priceCurrency": "KWD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "KWD", "minPrice": 20, "maxPrice": 30 },
+              "description": "السعر الإرشادي لصيانة تبريد البي سي الكامل؛ القطع والضبط الاختياري بعرض منفصل."
+            } } : {}),
             ...(item.id === 'srv-macbook-keyboard-trackpad' ? { "offers": {
               "@type": "Offer", "name": "أجرة تركيب الكيبورد — السعر الإرشادي المنشور",
               "priceCurrency": "KWD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "KWD", "minPrice": 10, "maxPrice": 20 },
