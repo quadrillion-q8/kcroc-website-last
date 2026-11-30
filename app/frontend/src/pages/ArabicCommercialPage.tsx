@@ -9,6 +9,8 @@ import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { BatteryDecisionFacts, BatteryReviewLink, BatteryDiagnosticVisual, ArabicBatteryQuoteBuilder } from '../components/content/MacBookBatteryExcellence';
 import './templates/ServiceTemplateLaptopLayout.css';
+import { DESKTOP_FAQS, DESKTOP_HEADING, DESKTOP_INTRO } from '../data/desktopServiceContent';
+import { DesktopCommercialSections, DesktopFAQ } from '../components/content/DesktopCommercialSections';
 import { IMAGES } from '../constants/images';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
 import { ArabicHeadTermLinks } from '@/components/content/ArabicHeadTermLinks';
@@ -276,9 +278,9 @@ const CONFIG: Record<string, {
     serviceIds: ['srv-screen', 'srv-laptop', 'srv-battery', 'srv-hinge']
   },
     'desktop-pc-repair-kuwait': {
-    h1: 'تصليح الكمبيوتر المكتبي (Desktop & PC) في الكويت',
+    h1: DESKTOP_HEADING.ar,
     eyebrow: 'استلام وتوصيل مجاني لصندوق الكمبيوتر في مناطق الكويت • الفحص والإصلاح في مختبر حولي',
-    intro: 'إذا كان الكمبيوتر المكتبي لا يعمل، أو تدور المراوح من دون ظهور صورة، أو تظهر شاشة زرقاء أو ينطفئ الجهاز تحت الضغط، فلا تبدأ بتبديل القطع بالتخمين. في مختبر KCROC بحولي نفحص الكمبيوتر المكتبي الكامل ونحدد ما إذا كان السبب من مزود الطاقة (PSU)، أو مسار الطاقة في المذربورد، أو الذاكرة RAM، أو التخزين، أو التبريد، أو مسار العرض. يشمل نطاق الفحص أبراج الكمبيوتر (Tower)، وأجهزة المكاتب، ومحطات العمل، والتجميعات المكتبية، وأجهزة All-in-One. نوضح نتيجة الفحص والتكلفة قبل أي عمل مدفوع، ثم نرتب الاستلام والتوصيل مجانًا داخل الكويت.',
+    intro: DESKTOP_INTRO.ar,
     bullets: [
       'فحص عدم التشغيل ومصدر الطاقة (PSU) ومسارات الطاقة قبل اقتراح تبديل القطع',
       'تشخيص المراوح التي تعمل مع شاشة سوداء ومشاكل الإقلاع (POST) والرام ومسار العرض',
@@ -286,13 +288,7 @@ const CONFIG: Record<string, {
       'فحص المذربورد والتخزين ومشاكل إقلاع Windows وخيارات ترقية SSD وRAM',
       'بعض الإصلاحات تبدأ من 15 د.ك • فحص أولي مجاني • استلام وتوصيل مجاني • ضمان 30 يومًا'
     ],
-    faq: [
-      { q: 'هل تستلمون كمبيوتر مكتبي كامل من البيت أو المكتب؟', a: 'نعم. نرتب استلامًا وتوصيلًا مجانيين للكمبيوتر المكتبي الكامل من مناطق الكويت. نستلم صندوق Tower كجهاز واحد، أما أجهزة All-in-One فتُنقل كوحدة كاملة. يتم الفحص والإصلاح في مختبر KCROC بحولي.' },
-      { q: 'هل تفحصون كرت الشاشة إذا كان داخل Gaming PC؟', a: 'نعم، نفحص كرت الشاشة ومسار العرض والطاقة والتبريد عندما يكون الكرت مركبًا داخل الكمبيوتر المكتبي الكامل. لا نستقبل كروت الشاشة المفكوكة كطلبات إصلاح مستقلة.' },
-      { q: 'كم سعر تصليح الكمبيوتر المكتبي في الكويت؟', a: 'تبدأ بعض أعمال تصليح الكمبيوتر المكتبي من 15 د.ك. السعر النهائي يعتمد على العطل والقطع المطلوبة، ونوضح التكلفة بعد الفحص وقبل أي عمل مدفوع. الفحص الأولي مجاني.' },
-      { q: 'كم تستغرق عملية الفحص والإصلاح؟', a: 'تُنجز كثير من الإصلاحات خلال 24 إلى 48 ساعة، وقد تختلف المدة حسب تعقيد العطل وتوفر القطع ونتائج الاختبار.' },
-      { q: 'هل تصلحون المذربورد بدل استبدالها بالكامل؟', a: 'عندما تسمح حالة اللوحة بذلك، نفحص المكونات ومسارات الطاقة ونقيّم إمكانية الإصلاح على مستوى المكونات قبل اقتراح استبدال المذربورد بالكامل. القرار النهائي يعتمد على نتيجة القياس وحالة اللوحة.' }
-    ],
+    faq: DESKTOP_FAQS.ar.map(({title, answer}) => ({q:title,a:answer})),
     englishPath: '/desktop-pc-repair-kuwait',
     arabicLinks: [
       { label: 'تصليح Gaming PC وصيانة التبريد', path: '/ar/gaming-pc-repair-kuwait' },
@@ -3306,7 +3302,7 @@ export default function ArabicCommercialPage() {
     '@graph': [{
       '@type': 'Service',
       '@id': `${page.seo.canonicalUrl}#service`,
-      name: 'تصليح الكمبيوتر المكتبي (Desktop & PC) في الكويت',
+      name: DESKTOP_HEADING.ar,
       alternateName: 'Desktop & PC Repair Kuwait',
       serviceType: 'تشخيص وإصلاح الكمبيوتر المكتبي وأعطال الطاقة والشاشة والحرارة والتخزين والذاكرة والمذربورد',
       description: cfg.intro,
@@ -3416,7 +3412,7 @@ export default function ArabicCommercialPage() {
         <nav aria-label="مسار التنقل" className="mb-8 text-sm text-slate-500">
           <Link to="/ar" className="hover:text-cyan-300">الرئيسية</Link>
           <span className="mx-2">/</span>
-          <span className="text-slate-300">{cfg.h1}</span>
+          {slug === "desktop-pc-repair-kuwait" && <><Link to="/ar/services" className="hover:text-cyan-300">الخدمات</Link><span className="mx-2">/</span></>}<span className="text-slate-300">{cfg.h1}</span>
         </nav>
 
         <section data-location-hero={locationEntity ? "true" : undefined} className="rounded-3xl border border-cyan-900/50 bg-slate-900/45 p-6 shadow-2xl backdrop-blur-md sm:p-10">
@@ -3693,7 +3689,7 @@ export default function ArabicCommercialPage() {
                 <div className="mt-6 grid gap-4 md:grid-cols-3">
                   <article className="rounded-2xl border border-slate-800 bg-slate-900/45 p-5"><h3 className="font-bold text-white">أبراج الكمبيوتر والتجميعات المكتبية</h3><p className="mt-2 text-sm leading-7 text-slate-400">أجهزة Tower الجاهزة والتجميعات المخصصة وأجهزة Gaming PC، مع فحص الطاقة والحرارة والاستقرار ومسار العرض.</p></article>
                   <article className="rounded-2xl border border-slate-800 bg-slate-900/45 p-5"><h3 className="font-bold text-white">محطات العمل والتصميم</h3><p className="mt-2 text-sm leading-7 text-slate-400">محطات العمل المكتبية المستخدمة في التصميم والمونتاج والمهام الثقيلة، مع تشخيص الأعطال التي تؤثر في الثبات والأداء.</p></article>
-                  <article className="rounded-2xl border border-slate-800 bg-slate-900/45 p-5"><h3 className="font-bold text-white">أجهزة المكاتب وAll-in-One</h3><p className="mt-2 text-sm leading-7 text-slate-400">أجهزة مكتبية من Dell وHP وLenovo وASUS وAcer وMSI، بما فيها أجهزة All-in-One، بحسب الموديل وحالة الجهاز.</p></article>
+                  <article className="rounded-2xl border border-slate-800 bg-slate-900/45 p-5"><h3 className="font-bold text-white">أجهزة المكاتب وAll-in-One</h3><p className="mt-2 text-sm leading-7 text-slate-400">أجهزة Dell OptiPlex وHP ProDesk وEliteDesk وLenovo ThinkCentre وIdeaCentre وأجهزة ASUS وAcer، بما فيها SFF وAll-in-One من HP وDell وLenovo، حسب الموديل وتوافق القطع.</p></article>
                 </div>
               </section>
 
@@ -5394,7 +5390,7 @@ export default function ArabicCommercialPage() {
           </section>
         )}
 
-        <section className="mt-12" aria-labelledby="arabic-services" data-kcroc-editorial-panel={locationEntity ? "location-content" : undefined}>
+        {slug === "desktop-pc-repair-kuwait" ? <DesktopCommercialSections locale="ar" systems={false} /> : <section className="mt-12" aria-labelledby="arabic-services" data-kcroc-editorial-panel={locationEntity ? "location-content" : undefined}>
           <div className="mb-7">
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">الخدمات المرتبطة</p>
             <h2 id="arabic-services" className="mt-2 text-2xl font-black text-white sm:text-3xl">الخدمة تبدأ من العطل الذي عندك</h2>
@@ -5413,7 +5409,7 @@ export default function ArabicCommercialPage() {
               </Link>
             ))}
           </div>
-        </section>
+        </section>}
 
         {slug === 'computer-repair-farwaniya' && (
           <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-8" aria-labelledby="farwaniya-brands-technical">
@@ -5567,7 +5563,7 @@ export default function ArabicCommercialPage() {
           </div>
         </section>
 
-        {slug !== 'computer-repair-fahaheel' && slug !== 'computer-repair-ahmadi' && (
+        {slug !== 'desktop-pc-repair-kuwait' && slug !== 'computer-repair-fahaheel' && slug !== 'computer-repair-ahmadi' && (
         <section className="mt-12" aria-labelledby="arabic-guides" data-kcroc-editorial-panel={locationEntity ? "location-content" : undefined}>
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">{slug === 'laptop-keyboard-replacement-kuwait' ? 'خدمات ومراجع مرتبطة بالكيبورد' : slug === 'laptop-charging-port-repair-kuwait' ? 'مراجع وخدمات مرتبطة بمشكلة الشحن' : 'أدلة عربية مرتبطة'}</p>
           <h2 id="arabic-guides" className="mt-2 text-2xl font-black text-white sm:text-3xl">{slug === 'laptop-keyboard-replacement-kuwait' ? 'الخطوة التالية حسب العطل' : slug === 'laptop-charging-port-repair-kuwait' ? 'معلومات إضافية لتحديد سبب عدم الشحن' : 'معلومات تساعدك قبل قرار الإصلاح'}</h2>
@@ -5580,7 +5576,7 @@ export default function ArabicCommercialPage() {
         )}
 
         {slug === 'macbook-battery-replacement-kuwait' && <BatteryReviewLink ar />}
-        <section className="mt-12" aria-labelledby="arabic-faq" data-kcroc-editorial-panel={locationEntity ? "location-content" : undefined}>
+        {slug === "desktop-pc-repair-kuwait" ? <DesktopFAQ locale="ar" /> : <section className="mt-12" aria-labelledby="arabic-faq" data-kcroc-editorial-panel={locationEntity ? "location-content" : undefined}>
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">الأسئلة الشائعة</p>
           <h2 id="arabic-faq" className="mt-2 text-2xl font-black text-white sm:text-3xl">قبل لا ترسل جهازك</h2>
           <div data-kcroc-faq-list="true" className="mt-6 divide-y divide-slate-800 overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/45">
@@ -5598,7 +5594,7 @@ export default function ArabicCommercialPage() {
               )
             ))}
           </div>
-        </section>
+        </section>}
 
         {slug !== 'desktop-pc-repair-kuwait' && (
           <section className="mt-12" aria-labelledby="arabic-cluster" data-kcroc-editorial-panel={locationEntity ? "location-content" : undefined}>

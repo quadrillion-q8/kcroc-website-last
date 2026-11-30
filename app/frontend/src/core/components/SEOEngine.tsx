@@ -34,6 +34,7 @@ import React from 'react';
 import { Head } from 'vite-react-ssg';
 import { SEO_GRAPH } from '../../data/seoGraph.generated';
 import { REPAIR_EXPANSION, PHASE_TWO_SERVICE_IDS } from '../../data/repairExpansion';
+import { DESKTOP_FAQS, DESKTOP_META, DESKTOP_HEADING, DESKTOP_PATH } from '../../data/desktopServiceContent';
 import { LAPTOP_EXTRA_FAQS_EN, laptopExtraOfferCatalog } from '../../data/laptopRepairAdditions';
 import {
   ServiceEntity,
@@ -129,11 +130,16 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
     robots,
     alternates,
     breadcrumbs,
-    schemaTypes
+    schemaTypes: originalSchemaTypes
   } = entity.seo;
 
-  const title = collection?.title ?? entityTitle;
-  const description = collection?.description ?? entityDescription;
+  const desktopPath = canonicalUrl.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '');
+  const desktopEn = desktopPath === DESKTOP_PATH;
+  const desktopAr = desktopPath === '/ar' + DESKTOP_PATH;
+  const desktopMeta = desktopEn ? DESKTOP_META.en : desktopAr ? DESKTOP_META.ar : undefined;
+  const schemaTypes = desktopEn ? [...new Set([...(originalSchemaTypes ?? []), 'FAQPage', 'BreadcrumbList'])] : desktopAr ? [...new Set([...(originalSchemaTypes ?? []).filter(type => type !== 'FAQPage'), 'BreadcrumbList'])] : originalSchemaTypes;
+  const title = desktopMeta?.title ?? collection?.title ?? entityTitle;
+  const description = desktopMeta?.description ?? collection?.description ?? entityDescription;
 
   // Ensure canonical URL is absolute
   const fullCanonicalUrl = canonicalUrl.startsWith('http')
@@ -236,7 +242,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
     });
   }
 
-  const resolvedBreadcrumbs = breadcrumbs?.length ? breadcrumbs : getDefaultBreadcrumbs(entity);
+  const resolvedBreadcrumbs = desktopEn ? [{name:'Home',url:'/'},{name:'Services',url:'/services'},{name:DESKTOP_HEADING.en,url:DESKTOP_PATH}] : desktopAr ? [{name:'الرئيسية',url:'/ar'},{name:'الخدمات',url:'/ar/services'},{name:DESKTOP_HEADING.ar,url:'/ar'+DESKTOP_PATH}] : breadcrumbs?.length ? breadcrumbs : getDefaultBreadcrumbs(entity);
   if (schemaTypes?.includes('BreadcrumbList') || ['Service', 'Brand', 'Problem', 'Location', 'CaseStudy'].includes(entity.entityType)) {
     schemaGraph.push({
       "@type": "BreadcrumbList",
@@ -743,7 +749,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
             title: faq.title,
             answer: faq.answer
           }));
-          questions = [...commercialAnswers, ...serviceFaqs, ...(serviceEntity.id === 'srv-laptop' ? LAPTOP_EXTRA_FAQS_EN.map(({title,answer}) => ({title,answer})) : [])];
+          questions = desktopEn ? DESKTOP_FAQS.en : [...commercialAnswers, ...serviceFaqs, ...(serviceEntity.id === 'srv-laptop' ? LAPTOP_EXTRA_FAQS_EN.map(({title,answer}) => ({title,answer})) : [])];
         } else if (entity.entityType === 'Brand') {
           const brandFaqs = (entity as BrandEntity).faqs;
           if (brandFaqs && brandFaqs.length > 0) {

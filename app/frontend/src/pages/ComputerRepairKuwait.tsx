@@ -33,11 +33,11 @@ const SERVICES = [
     description: 'Diagnosis for startup faults, overheating, charging, hinges, keyboards and hardware failures.',
   },
   {
-    label: 'Desktop & PC Repair Kuwait',
+    label: 'Desktop & PC Tower Repair Kuwait',
     path: '/desktop-pc-repair-kuwait',
     icon: MonitorCog,
     image: IMAGES.motherboard.allInOneDesktopInternalsMotherboard,
-    description: 'Desktop towers, home PCs and office computers with power, display, stability or component issues.',
+    description: 'Office desktops, home towers, workstations and supported all-in-one PCs with power, display, boot or stability faults.',
   },
   {
     label: 'Gaming PC Repair Kuwait',
