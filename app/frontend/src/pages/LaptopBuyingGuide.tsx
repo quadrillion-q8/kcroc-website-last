@@ -28,6 +28,10 @@ const PAGE_URL = `${business.websiteUrl}/blog/laptop-buying-guide-kuwait-2026`;
 const AR_PAGE_URL = `${business.websiteUrl}/blog/ar/laptop-buying-guide-kuwait-2026`;
 const HERO_IMAGE_URL = `${business.websiteUrl}/images/blog/laptop-buying-guide-kuwait-2026.webp`;
 const PUBLISHED_DATE = '2026-08-07T09:00:00+03:00';
+// Editorial revision date, visible only when this version is published.
+const MODIFIED_DATE = '2026-11-30T14:00:00+03:00';
+const PHONE_DISPLAY = '+' + business.telephone.replace(/^\+?965/, '965 ');
+const META_DESCRIPTION = 'Laptop buying guide Kuwait 2026: KWD budget tiers, MacBook vs Windows, CPU, RAM, SSD, gaming GPU power, hinges, local warranty and a pre-purchase checklist from a Hawalli repair engineer.';
 
 const WA_LINK = `https://wa.me/${business.telephone}?text=${encodeURIComponent(
   'Hi KCROC, I read your Laptop Buying Guide and would like some advice before I buy. Can you help?'
@@ -40,9 +44,9 @@ const WA_DIAGNOSIS_LINK = `https://wa.me/${business.telephone}?text=${encodeURIC
 // PILLAR_SCHEMA: Article, FAQPage, BreadcrumbList, Person
 const PILLAR_SCHEMA = [
   {
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: "Laptop Buying Guide Kuwait (2026): What the Spec Sheet Won't Tell You",
-    description: 'Confused by Intel, Ryzen and RTX naming in 2026? A Kuwait repair engineer explains which laptop specs actually matter — and which don\'t.',
+    description: META_DESCRIPTION,
     image: [HERO_IMAGE_URL],
     author: {
       '@type': 'Person',
@@ -62,7 +66,7 @@ const PILLAR_SCHEMA = [
       logo: { '@type': 'ImageObject', url: business.logoUrl },
     },
     datePublished: PUBLISHED_DATE,
-    dateModified: PUBLISHED_DATE,
+    dateModified: MODIFIED_DATE,
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
     articleSection: 'Laptop Hardware Guide',
     keywords: [
@@ -81,28 +85,15 @@ const PILLAR_SCHEMA = [
   {
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is a Core i7 always faster than a Core i5?', acceptedAnswer: { '@type': 'Answer', text: 'Not necessarily. A Core i5-H can outperform a Core i7-U under sustained load, because the suffix — not the tier number — determines how much power the chip is allowed to draw.' } },
-      { '@type': 'Question', name: 'How much RAM do I actually need in 2026?', acceptedAnswer: { '@type': 'Answer', text: '16GB is a reasonable baseline for general use. 32GB is recommended for developers and anyone running virtual machines or multiple demanding applications at once. 64GB+ suits video editing, 3D work, and local AI tasks.' } },
-      { '@type': 'Question', name: "What's the real difference between TLC and QLC SSDs?", acceptedAnswer: { '@type': 'Answer', text: 'TLC NAND is faster and more durable, and holds its speed when nearly full. QLC is cheaper but can slow down sharply once its cache is exhausted during large transfers, and generally has lower write endurance.' } },
-      { '@type': 'Question', name: 'Why does my "gaming laptop" with an RTX GPU still run games poorly?', acceptedAnswer: { '@type': 'Answer', text: 'The GPU may be power-limited (low TGP) to fit a thin chassis, or the cooling system may not be sufficient to sustain its rated performance without throttling.' } },
-      { '@type': 'Question', name: 'Is DDR5 worth paying extra for over DDR4?', acceptedAnswer: { '@type': 'Answer', text: 'For a new purchase in 2026, yes in most cases — DDR5 offers higher bandwidth, and DDR4 is increasingly a legacy standard being phased out of new laptops.' } },
-      { '@type': 'Question', name: 'What is LPCAMM2 and why does it matter?', acceptedAnswer: { '@type': 'Answer', text: "It's a memory module standard that offers LPDDR5X-class speed and efficiency while remaining removable and upgradeable — solving a tradeoff that previously forced a choice between fast-but-soldered and upgradeable-but-slower memory." } },
-      { '@type': 'Question', name: "Do I need a dedicated GPU if I don't game?", acceptedAnswer: { '@type': 'Answer', text: 'Usually not. Modern integrated graphics handle office work, coding, video playback, and light creative work well. A dedicated GPU is worth it for 3D rendering, heavier gaming, or GPU-accelerated professional software.' } },
-      { '@type': 'Question', name: 'What does thermal throttling actually feel like?', acceptedAnswer: { '@type': 'Answer', text: 'Sudden slowdowns, stutter, or frame drops during sustained heavy use — even though the laptop was fast when the workload started — as the system deliberately reduces power to avoid overheating.' } },
-      { '@type': 'Question', name: "Does Kuwait's climate actually affect laptop performance?", acceptedAnswer: { '@type': 'Answer', text: 'Yes, for sustained heavy workloads. Ambient heat reduces the thermal headroom available before throttling kicks in, particularly for higher-wattage H and HX-series machines during long rendering, compiling, or gaming sessions.' } },
-      { '@type': 'Question', name: 'Is liquid metal cooling worth seeking out?', acceptedAnswer: { '@type': 'Answer', text: "It offers better thermal conductivity than standard paste and doesn't degrade the way paste does over years, but it requires precise factory application. It's a genuine advantage in premium machines, not a marketing gimmick." } },
-      { '@type': 'Question', name: "What's the minimum battery capacity I should look for?", acceptedAnswer: { '@type': 'Answer', text: 'It depends on use, but 70Wh+ is a reasonable target for all-day mobile use; smaller batteries (under 50Wh) will require frequent charging under real workloads.' } },
-      { '@type': 'Question', name: 'Should I buy 8GB RAM if the laptop is cheap?', acceptedAnswer: { '@type': 'Answer', text: "Generally not recommended for 2026 — 8GB is consumed quickly by the OS and browser alone, and most 8GB configurations can't be upgraded later if soldered." } },
-      { '@type': 'Question', name: "What's the difference between PCIe Gen4 and Gen5 SSDs in daily use?", acceptedAnswer: { '@type': 'Answer', text: "For most everyday tasks the difference is minor; Gen5's advantage shows up mainly in large sequential transfers and specialized workstation workloads, and Gen5 drives also tend to run hotter." } },
-      { '@type': 'Question', name: "Can a laptop's GPU model number be misleading?", acceptedAnswer: { '@type': 'Answer', text: 'Yes — the same GPU model can ship with very different power limits (TGP) across laptops, which has a bigger effect on real performance than the model name alone.' } },
-      { '@type': 'Question', name: 'Should I buy a laptop with soldered RAM?', acceptedAnswer: { '@type': 'Answer', text: "It depends on how long you plan to keep the machine and whether your workload is likely to grow. Soldered RAM is a reasonable tradeoff if you're buying for a fixed, well-defined use case and a shorter ownership period, or if it comes with a genuinely lower price for otherwise equivalent specs — it's a disadvantage if your needs are likely to grow, or if you plan to keep the laptop long enough that a mid-life RAM upgrade would otherwise make sense. Before buying, check the exact model's memory configuration (a teardown will usually confirm it) rather than assuming from the RAM generation alone, and factor in your expected ownership period." } },
-      { '@type': 'Question', name: 'What causes a laptop to stop charging or shut down randomly?', acceptedAnswer: { '@type': 'Answer', text: 'Often a failure at the component level on the motherboard — a damaged charging IC, a failed capacitor, or a cracked solder joint from repeated heating and cooling — rather than a fault with the battery or charger itself.' } },
-      { '@type': 'Question', name: 'Is it better to repair or replace a laptop with a dead motherboard?', acceptedAnswer: { '@type': 'Answer', text: 'It depends on the specific fault. Many motherboard failures are isolated to a single component and can be repaired at the board level, which is often significantly cheaper than a full replacement and preserves data stored on a soldered SSD.' } },
-      { '@type': 'Question', name: 'How often should I clean the inside of my laptop?', acceptedAnswer: { '@type': 'Answer', text: "There's no fixed interval, but if fan noise increases or temperatures rise noticeably during normal use, dust buildup on the cooling system is a common and preventable cause." } },
-      { '@type': 'Question', name: 'Is buying a gaming laptop in Kuwait riskier because of the heat?', acceptedAnswer: { '@type': 'Answer', text: "Not riskier, but heat-sensitive. A gaming laptop's cooling design (heat pipes vs. vapor chamber) and your usage environment (a well-ventilated, air-conditioned space) matter more here than in cooler climates. Regular internal cleaning also becomes more important given local dust conditions." } },
-      { '@type': 'Question', name: 'Which laptop brands are easiest to repair?', acceptedAnswer: { '@type': 'Answer', text: 'This varies by model as much as by brand — some manufacturers use standardized, socketed components across a line, while others solder heavily even in higher-end models. A pre-purchase teardown search for the specific model is more reliable than a brand-wide assumption.' } },
-      { '@type': 'Question', name: 'How long should a good laptop realistically last?', acceptedAnswer: { '@type': 'Answer', text: 'With reasonable care — clean airflow, avoiding sustained heat exposure, and moderate charging habits — a well-specified laptop can remain useful for 4–6 years before its performance or battery life becomes a genuine limitation for its original purpose.' } },
-      { '@type': 'Question', name: 'Can motherboard damage actually be repaired, or does it always mean replacement?', acceptedAnswer: { '@type': 'Answer', text: 'Many motherboard faults are isolated to a single failed component — a capacitor, MOSFET, or charging IC — and can be repaired at the board level rather than requiring a full replacement. Whether repair is possible depends on the specific fault, which is why diagnosis should come before a replace-or-repair decision, not after.' } },
+      { '@type': 'Question', name: "Is a Core i7 always faster than a Core i5?", acceptedAnswer: { '@type': 'Answer', text: "No. A higher-power Core i5 H-series laptop can outperform a low-power Core i7 U-series laptop under sustained load. Compare exact CPU model, cooling and independent laptop-level tests." } },
+      { '@type': 'Question', name: "How much RAM and SSD storage do I need in Kuwait in 2026?", acceptedAnswer: { '@type': 'Answer', text: "Aim for 16GB RAM and a 512GB SSD for everyday study or office work; 32GB RAM and 1TB storage are useful for development, gaming and creative workloads. Heavy CAD, video or virtual machines may need more. Check which parts are upgradeable." } },
+      { '@type': 'Question', name: "Should I buy a MacBook or a Windows laptop for university or work in Kuwait?", acceptedAnswer: { '@type': 'Answer', text: "Choose the OS that supports your required course and work applications. MacBook Air is quiet and portable; MacBook Pro offers active cooling for sustained workloads. Windows offers wider game and hardware choice. For Apple silicon, choose unified memory and storage at purchase; 16GB is a practical starting point for most buyers." } },
+      { '@type': 'Question', name: "Why do two laptops with the same RTX GPU perform differently?", acceptedAnswer: { '@type': 'Answer', text: "GPU power limits, cooling, CPU power sharing, memory and firmware differ by laptop. Compare the exact configuration and sustained benchmarks, not just the RTX name." } },
+      { '@type': 'Question', name: "Does Kuwait's summer heat and dust affect my laptop choice?", acceptedAnswer: { '@type': 'Answer', text: "Yes. Warm rooms reduce cooling headroom and dust can restrict airflow. Choose cooling appropriate to your workload, use a hard ventilated surface in a cooled room and inspect the cooling system if fan noise or temperatures rise." } },
+      { '@type': 'Question', name: "What should I check before buying an imported laptop in Kuwait?", acceptedAnswer: { '@type': 'Answer', text: "Confirm the exact sub-model, serial-based warranty eligibility in Kuwait, regional keyboard, return policy and charger input rating. Ask the seller and manufacturer to confirm local coverage in writing before purchase." } },
+      { '@type': 'Question', name: "Is soldered RAM or a sealed chassis a dealbreaker?", acceptedAnswer: { '@type': 'Answer', text: "Not necessarily. Buy enough memory for your expected ownership period and check service documentation for battery, SSD, hinge and charging-port access. Soldered memory cannot normally be upgraded." } },
+      { '@type': 'Question', name: "Can a slow or overheating laptop be serviced instead of replaced?", acceptedAnswer: { '@type': 'Answer', text: "Sometimes. Diagnosis can identify memory pressure, storage problems, dust, fan faults or degraded thermal material. A compatible SSD or RAM upgrade or condition-based thermal service may restore useful performance; compare the quote against replacement cost." } },
+      { '@type': 'Question', name: "Does KCROC sell laptops?", acceptedAnswer: { '@type': 'Answer', text: "No. KCROC is an independent repair lab in Hawalli, not a laptop retailer. We diagnose and repair supported computers and offer free initial diagnosis and pickup across Kuwait." } },
     ],
   },
   {
@@ -145,8 +136,10 @@ const faq = (PILLAR_SCHEMA.find((s) => s['@type'] === 'FAQPage') as any).mainEnt
 const toc = [
   { id: 'understanding-hardware', label: 'Understanding Modern Laptop Hardware' },
   { id: 'buying-in-kuwait', label: 'Buying a Laptop in Kuwait: What Changes?' },
+  { id: 'kwd-budget', label: 'Kuwait KWD Budget & Specification Targets' },
   { id: 'brands-in-kuwait', label: 'Laptop Brands in Kuwait' },
   { id: 'where-to-buy', label: 'Where to Buy a Laptop in Kuwait' },
+  { id: 'macbook-vs-windows', label: 'MacBook vs Windows in Kuwait' },
   { id: 'cpu-guide', label: 'CPU Guide' },
   { id: 'ram-guide', label: 'RAM Guide' },
   { id: 'storage-guide', label: 'Storage Guide' },
@@ -154,10 +147,12 @@ const toc = [
   { id: 'cooling', label: 'Cooling' },
   { id: 'display', label: 'Display' },
   { id: 'ports', label: 'Ports' },
+  { id: 'build-quality', label: 'Build Quality, Hinges & Charging Ports' },
   { id: 'battery', label: 'Battery' },
   { id: 'wireless', label: 'Wireless Connectivity' },
   { id: 'repairability', label: 'Repairability' },
   { id: 'spec-targets', label: 'Specification Targets by User Type' },
+  { id: 'kuwait-unboxing', label: 'Kuwait Pre-Purchase & Unboxing Check' },
   { id: 'checklist', label: 'Buying Checklist' },
   { id: 'mistakes', label: 'Common Buying Mistakes' },
   { id: 'faq', label: 'Frequently Asked Questions' },
@@ -306,13 +301,13 @@ export default function LaptopBuyingGuide() {
         <title>Laptop Buying Guide Kuwait (2026): What the Spec Sheet Won't Tell You</title>
         <meta
           name="description"
-          content="Confused by Intel, Ryzen and RTX naming in 2026? A Kuwait repair engineer explains which laptop specs actually matter — and which don't."
+          content={META_DESCRIPTION}
         />
         <link rel="canonical" href={PAGE_URL} />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta property="og:type" content="article" />
         <meta property="og:title" content="Laptop Buying Guide Kuwait (2026): What the Spec Sheet Won't Tell You" />
-        <meta property="og:description" content="Confused by Intel, Ryzen and RTX naming in 2026? A Kuwait repair engineer explains which laptop specs actually matter — and which don't." />
+        <meta property="og:description" content={META_DESCRIPTION} />
         <meta property="og:url" content={PAGE_URL} />
         <meta property="og:image" content={HERO_IMAGE_URL} />
         <meta property="og:image:width" content="1200" />
@@ -362,8 +357,9 @@ export default function LaptopBuyingGuide() {
               actually matter — and which are just marketing.
             </p>
             <p className="text-xs sm:text-sm text-slate-500">
-              ~23 min read · By Imran, Hardware Repair Engineer · Updated August 2026
+              By Imran, Hardware Repair Engineer · Updated November 2026
             </p>
+<p data-buying-neutrality="true" className="mt-4 text-sm leading-relaxed text-slate-300">KCROC is an independent Hawalli repair lab — we do not sell laptops.</p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center pt-4 sm:pt-6">
               <Button
                 size="lg"
@@ -383,7 +379,7 @@ export default function LaptopBuyingGuide() {
               >
                 <a href={`tel:+${business.telephone}`}>
                   <Phone className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-                  Call: +{business.telephone}
+                  Call: {PHONE_DISPLAY}
                 </a>
               </Button>
             </div>
@@ -499,6 +495,8 @@ export default function LaptopBuyingGuide() {
         </div>
       </section>
 
+      <section className="py-8 sm:py-16 px-4 sm:px-6"><div className="container mx-auto max-w-4xl"><SectionHeading id="kwd-budget" kicker="Kuwait buying decisions" title="Kuwait KWD Budget vs. Specification Traps" icon={ListChecks} /><Prose><p>Use these dinar brackets to plan a shortlist, not as guaranteed shop prices or live inventory. Promotions, generation, import channel and warranty can move models between tiers. Compare exact sub-models and independent tests before paying.</p></Prose><div data-buying-budget="true" className="mt-6 overflow-hidden rounded-2xl border border-[#e4dbd0] bg-[#fffdf9] text-[#172022]"><div className="hidden gap-4 bg-[#f4efe7] p-4 text-sm font-bold sm:grid sm:grid-cols-[.7fr_1.3fr_1.3fr]"><span>Budget</span><span>What to target</span><span>Traps to avoid</span></div><article className="grid gap-3 border-t border-[#e4dbd0] p-4 sm:grid-cols-[.7fr_1.3fr_1.3fr]"><h3 className="font-black text-[#8f4f2c]">Under 200 KWD</h3><p className="text-sm leading-7 text-[#39484a]"><strong className="sm:hidden">Target: </strong>Entry efficiency-oriented Intel or AMD CPU, 8–16GB RAM, basic FHD display; prioritize 16GB or upgradeable memory.</p><p className="text-sm leading-7 text-[#39484a]"><strong className="sm:hidden">Avoid: </strong>Fixed 8GB RAM, dim panels and weak chassis construction.</p></article><article className="grid gap-3 border-t border-[#e4dbd0] p-4 sm:grid-cols-[.7fr_1.3fr_1.3fr]"><h3 className="font-black text-[#8f4f2c]">200–350 KWD</h3><p className="text-sm leading-7 text-[#39484a]"><strong className="sm:hidden">Target: </strong>Target a recent efficient Core/Ryzen configuration, 16GB RAM, 512GB NVMe SSD and IPS display where available.</p><p className="text-sm leading-7 text-[#39484a]"><strong className="sm:hidden">Avoid: </strong>Paying for an i7 label while compromising on memory, SSD or display.</p></article><article className="grid gap-3 border-t border-[#e4dbd0] p-4 sm:grid-cols-[.7fr_1.3fr_1.3fr]"><h3 className="font-black text-[#8f4f2c]">350–550 KWD</h3><p className="text-sm leading-7 text-[#39484a]"><strong className="sm:hidden">Target: </strong>Compare H/HS gaming or creator models with 16–32GB RAM, suitable RTX graphics, or a higher-quality portable laptop.</p><p className="text-sm leading-7 text-[#39484a]"><strong className="sm:hidden">Avoid: </strong>Low GPU power limits and inadequate cooling; check Windows licence and exact configuration.</p></article><article className="grid gap-3 border-t border-[#e4dbd0] p-4 sm:grid-cols-[.7fr_1.3fr_1.3fr]"><h3 className="font-black text-[#8f4f2c]">550+ KWD</h3><p className="text-sm leading-7 text-[#39484a]"><strong className="sm:hidden">Target: </strong>Prioritize measured sustained performance, cooling, appropriate GPU power, 32GB+ where needed and better display quality.</p><p className="text-sm leading-7 text-[#39484a]"><strong className="sm:hidden">Avoid: </strong>Paying for a flagship chip or 4K panel that does not match cooling, workload or battery needs.</p></article></div><Prose><p className="mt-4">Already have a laptop? Compare a <Link to="/ssd-ram-upgrade-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">compatible SSD or RAM upgrade</Link> with the cost of a new machine before spending hundreds of dinars.</p></Prose></div></section>
+
       {/* Brands in Kuwait */}
       <section className="py-8 sm:py-16 px-4 sm:px-6 bg-slate-900/30 border-y border-slate-800">
         <div className="container mx-auto max-w-4xl">
@@ -556,6 +554,8 @@ export default function LaptopBuyingGuide() {
           </Prose>
         </div>
       </section>
+
+      <section className="py-8 sm:py-16 px-4 sm:px-6"><div className="container mx-auto max-w-4xl"><SectionHeading id="macbook-vs-windows" kicker="Platform choice" title="MacBook vs. Windows in Kuwait (2026)" icon={Laptop} /><Prose><h3>MacBook Air or Pro?</h3><p>Apple silicon MacBook Air uses fanless cooling: silent for browsing, study and office work, but sustained exports can slow when passive cooling reaches its limit, particularly in warm rooms. MacBook Pro has active cooling and is better suited to prolonged demanding work. Compare the exact model, workload, ports and battery life rather than buying the Pro name alone.</p><h3>Memory and storage are purchase-time decisions</h3><p>Apple silicon unified memory is integrated into the chip package and cannot be upgraded later. For most new buyers, 16GB is a practical starting point; heavier creative or development work may warrant more. Internal storage is also not a routine user upgrade. Budget for enough capacity and keep independent backups.</p><h3>Software, ownership and repair</h3><p>Check your university or employer’s required CAD, engineering, accounting and Windows-only apps before choosing macOS. Windows machines offer wider gaming and model choice. Liquid damage and charging faults may make board-level diagnosis worthwhile on a MacBook; repairability depends on the specific fault. Existing owners can review <Link to="/macbook-repair-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">MacBook repair</Link>, <Link to="/motherboard-repair-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">component-level motherboard repair</Link> or <Link to="/macbook-battery-replacement-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">MacBook battery replacement</Link> before replacing the whole device.</p></Prose></div></section>
 
       {/* CPU Guide */}
       <section className="py-8 sm:py-16 px-4 sm:px-6 bg-slate-900/30 border-y border-slate-800">
@@ -663,7 +663,7 @@ export default function LaptopBuyingGuide() {
             </p>
 
             <h3 className="text-white font-semibold text-base sm:text-lg pt-2">Capacity</h3>
-          </Prose></div><figure data-signature-visual="true"><img src="/images/laptop-ram-sticks-comparison-upgrade.webp" alt="Laptop RAM modules" loading="lazy" decoding="async" /><figcaption>Check memory capacity, channels and upgradeability.</figcaption></figure></div>
+          <p>For an existing slow laptop, check <Link to="/ssd-ram-upgrade-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">SSD and RAM upgrade options</Link> before buying a replacement.</p></Prose></div><figure data-signature-visual="true"><img src="/images/laptop-ram-sticks-comparison-upgrade.webp" alt="Laptop RAM modules" loading="lazy" decoding="async" /><figcaption>Check memory capacity, channels and upgradeability.</figcaption></figure></div>
           <BulletList
             items={[
               '<strong class="text-white">8GB</strong> — Windows and a modern browser alone can consume most of this before any other application opens. Fine for very light, single-task use; not recommended for general purpose use in 2026.',
@@ -885,7 +885,7 @@ export default function LaptopBuyingGuide() {
               one.
             </p>
             <h3 className="text-white font-semibold text-base sm:text-lg pt-2">Cooling Technologies</h3>
-          </Prose></div><figure data-signature-visual="true"><img src="/images/laptop-dual-copper-heatpipes-ram-sticks.webp" alt="Laptop heatpipes and memory" loading="lazy" decoding="async" /><figcaption>Cooling design influences sustained performance.</figcaption></figure></div>
+          </Prose></div><figure data-signature-visual="true"><img src="/images/gallery/clogged-laptop-heatsink-fins-dust-removal.webp" alt="Dust blocking laptop heatsink fins" loading="lazy" decoding="async" /><figcaption>Dust trapped in heatsink fins reduces airflow and cooling headroom.</figcaption></figure></div>
           <BulletList
             items={[
               '<strong class="text-white">Heat pipes</strong> — copper tubes that carry heat away from the chip to the fans; the standard cooling method across most laptops.',
@@ -920,8 +920,8 @@ export default function LaptopBuyingGuide() {
               degraded thermal paste, a failing fan, or a deeper motherboard-level problem — each has a
               different fix and a different cost.{' '}
               <Link to="/laptop-repair-kuwait" className="text-cyan-400 underline hover:text-cyan-300">
-                Request a free laptop diagnosis →
-              </Link>
+                Request a free laptop diagnosis
+              </Link>. Compare <Link to="/laptop-cleaning-thermal-paste-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">standard laptop cleaning and thermal service</Link> or <Link to="/gaming-laptop-cleaning-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">gaming laptop cooling maintenance</Link> if diagnosis shows it is needed.
             </Callout>
           </div>
         </div>
@@ -961,6 +961,8 @@ export default function LaptopBuyingGuide() {
           />
         </div>
       </section>
+
+      <section className="py-8 sm:py-16 px-4 sm:px-6"><div className="container mx-auto max-w-4xl"><SectionHeading id="build-quality" kicker="Repairability in practice" title="Build Quality, Hinges & Charging Ports" icon={Hammer} /><div data-signature-pair="build-quality"><div data-signature-copy="true"><Prose><h3>Hinges and chassis</h3><p>Some laptop designs anchor metal hinges to brass inserts in plastic mounting points. Repeated stiff hinge torque can crack the mounts, distort the bezel and strain the display cable. There is no universal failure timeline. With the seller’s permission, open the lid gently from its center; look for smooth motion, uneven gaps or creaking. Never force the hinge or deliberately flex a display. Metal outer covers do not guarantee strong internal mounts.</p><p>If the lid already separates or creaks, stop forcing it and arrange <Link to="/laptop-hinge-repair-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">hinge and chassis diagnosis</Link>.</p><h3>USB-C versus DC barrel charging</h3><p>Board-mounted USB-C ports can be stressed by sideways cable loads; some DC jacks use replaceable harnesses, while others are soldered. Check the port construction, supported USB-C Power Delivery wattage, charger quality and cable strain relief. Charging intermittently does not prove that the jack is the fault; the controller or charger may be involved. See <Link to="/laptop-charging-port-repair-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">charging-port diagnosis</Link>.</p></Prose></div><figure data-signature-visual="true"><img src="/images/broken-laptop-hinge-plastic-chassis-damage.webp" alt="Broken laptop hinge and damaged plastic mounting area" loading="lazy" decoding="async"/><figcaption>A damaged hinge mounting area illustrates why internal construction matters more than cosmetic finish.</figcaption></figure></div></div></section>
 
       {/* Battery */}
       <section className="py-8 sm:py-16 px-4 sm:px-6">
@@ -1080,6 +1082,8 @@ export default function LaptopBuyingGuide() {
         </div>
       </section>
 
+      <section className="py-8 sm:py-16 px-4 sm:px-6"><div className="container mx-auto max-w-4xl"><SectionHeading id="kuwait-unboxing" kicker="Five-minute check" title="Kuwait Pre-Purchase & Unboxing Check" icon={ListChecks} /><ol data-buying-unboxing="true" className="mt-5 space-y-3"><li className="rounded-xl border border-[#e4dbd0] bg-[#fffdf9] p-4 text-[#172022]"><h3 className="font-bold">1. Exact sub-model</h3><p className="mt-2 text-sm leading-7 text-[#39484a]">Match the box label and serial to the manufacturer’s official specification page; confirm CPU suffix, RAM, SSD, display and GPU configuration.</p></li><li className="rounded-xl border border-[#e4dbd0] bg-[#fffdf9] p-4 text-[#172022]"><h3 className="font-bold">2. Kuwait electrical supply</h3><p className="mt-2 text-sm leading-7 text-[#39484a]">Confirm a compatible Type G three-pin plug and charger label supporting the local 240V / 50Hz supply (many adapters accept 100–240V, 50/60Hz). Use an appropriately rated grounded cord or adapter if required; avoid loose travel adapters on high-power bricks.</p></li><li className="rounded-xl border border-[#e4dbd0] bg-[#fffdf9] p-4 text-[#172022]"><h3 className="font-bold">3. Keyboard layout</h3><p className="mt-2 text-sm leading-7 text-[#39484a]">Inspect factory Arabic/English legends, backlighting and key layout rather than relying on a shelf label.</p></li><li className="rounded-xl border border-[#e4dbd0] bg-[#fffdf9] p-4 text-[#172022]"><h3 className="font-bold">4. Local warranty and returns</h3><p className="mt-2 text-sm leading-7 text-[#39484a]">Ask the seller for written Kuwait/GCC warranty and return conditions; verify serial eligibility with the manufacturer before finalizing the purchase or opening the box where possible.</p></li><li className="rounded-xl border border-[#e4dbd0] bg-[#fffdf9] p-4 text-[#172022]"><h3 className="font-bold">5. First boot</h3><p className="mt-2 text-sm leading-7 text-[#39484a]">Within the return window, check Windows Task Manager CPU and memory, storage model in Device Manager or manufacturer utility and NVIDIA Control Panel System Information for maximum graphics power if reported. Firmware and soldered RAM can make slot counts inaccurate; verify against manufacturer documentation. On Mac, check About This Mac and System Information.</p></li></ol></div></section>
+
       {/* Checklist Section */}
       <section id="checklist" className="scroll-mt-24 py-8 sm:py-24 px-4 sm:px-6">
         <div className="container mx-auto max-w-4xl">
@@ -1142,19 +1146,12 @@ export default function LaptopBuyingGuide() {
             </p>
           </div>
 
-          <div className="space-y-3 sm:space-y-4">
-            {faq.map((item, index) => (
-              <Card key={index} data-kcroc-faq-item="true" className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border-slate-700 backdrop-blur-sm">
-                <CardContent className="p-4 sm:p-8">
-                  <h3 className="text-sm sm:text-lg font-bold text-white mb-2 sm:mb-3 flex items-start gap-2 sm:gap-3">
-                    <span className="text-cyan-400 flex-shrink-0">Q:</span>
-                    {item.q}
-                  </h3>
-                  <p className="text-slate-300 text-xs sm:text-base leading-relaxed pl-5 sm:pl-7">
-                    <span className="text-emerald-400 font-semibold">A:</span> {item.a}
-                  </p>
-                </CardContent>
-              </Card>
+          <div data-kcroc-faq-list="true" className="overflow-hidden rounded-2xl border border-[#e4dbd0] bg-[#fffdf9] text-[#172022] divide-y divide-[#e4dbd0]">
+            {faq.map((item: {q:string;a:string}) => (
+              <details key={item.q} data-kcroc-faq-item="true" className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8f4f2c] [&::-webkit-details-marker]:hidden">{item.q}<ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-[#8f4f2c] group-open:rotate-90" /></summary>
+                <p className="px-5 pb-5 leading-7 text-[#39484a]">{item.a}</p>
+              </details>
             ))}
           </div>
         </div>
@@ -1209,7 +1206,7 @@ export default function LaptopBuyingGuide() {
                 swollen battery
               </Link>{' '}
               — it's worth having it assessed before assuming it's beyond repair. We offer free pick & drop
-              across all governorates in Kuwait, and you can reach us by phone or WhatsApp at {business.telephone}.
+              across all governorates in Kuwait, and you can reach us by phone or WhatsApp at {PHONE_DISPLAY}.
             </p>
           </Prose>
           <div className="mt-6">
@@ -1265,7 +1262,7 @@ export default function LaptopBuyingGuide() {
                   <MapPin className="w-3.5 h-3.5" /> Based in Hawalli, Kuwait
                 </p>
                 <p className="text-slate-600 text-[11px] sm:text-xs mt-3">
-                  Technical Review: KCROC Hardware Diagnostics Team · Last Updated: August 2026
+                  Technical Review: KCROC Hardware Diagnostics Team · Last Updated: November 2026
                 </p>
               </div>
             </CardContent>
@@ -1285,13 +1282,14 @@ export default function LaptopBuyingGuide() {
                 Overheating, throttling, or a laptop that just won't turn on? We diagnose and repair every major
                 brand — free pickup and delivery across all Kuwait governorates.
               </p>
+<p data-buying-neutrality="true" className="mt-4 text-sm leading-relaxed text-slate-300">KCROC is an independent Hawalli repair lab — we do not sell laptops.</p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
                 <Button
                   size="lg"
                   className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-sm sm:text-lg px-6 sm:px-8 py-5 sm:py-6 shadow-lg shadow-cyan-500/30 w-full sm:w-auto"
                   asChild
                 >
-                  <a href={WA_LINK} target="_blank" rel="noopener noreferrer">
+                  <a href={WA_DIAGNOSIS_LINK} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                     Book Free Pickup
                   </a>
@@ -1304,7 +1302,7 @@ export default function LaptopBuyingGuide() {
                 >
                   <a href={`tel:+${business.telephone}`}>
                     <Phone className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-                    Call: +{business.telephone}
+                    Call: {PHONE_DISPLAY}
                   </a>
                 </Button>
               </div>
