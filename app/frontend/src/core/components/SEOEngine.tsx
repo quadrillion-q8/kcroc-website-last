@@ -34,7 +34,7 @@ import React from 'react';
 import { Head } from 'vite-react-ssg';
 import { SEO_GRAPH } from '../../data/seoGraph.generated';
 import { REPAIR_EXPANSION, PHASE_TWO_SERVICE_IDS } from '../../data/repairExpansion';
-import { NEAR_ME_FAQS } from '../../data/nearMeContent';
+import { getNearMeFaqs } from '../../data/nearMeContent';
 import { DESKTOP_FAQS, DESKTOP_META, DESKTOP_HEADING, DESKTOP_PATH } from '../../data/desktopServiceContent';
 import { LAPTOP_EXTRA_FAQS_EN, laptopExtraOfferCatalog } from '../../data/laptopRepairAdditions';
 import {
@@ -777,7 +777,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
           const thermalService = REPAIR_EXPANSION.find(service => 'page-ar-' + service.id === webPage.id);
           questions = thermalService && (thermalService.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(thermalService.id))
             ? thermalService.ar.faqs.map(([title, answer]) => ({ title, answer }))
-            : webPage.id === 'page-near-me' ? NEAR_ME_FAQS.map(({title,answer}) => ({title,answer})) : sourceFaqs.map(faq => ({ title: faq.title, answer: faq.answer }));
+            : webPage.id === 'page-near-me' ? getNearMeFaqs(business.telephone).map(({title,answer}) => ({title,answer})) : sourceFaqs.map(faq => ({ title: faq.title, answer: faq.answer }));
         }
 
         if (questions.length > 0) {

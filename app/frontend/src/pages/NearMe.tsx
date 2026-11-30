@@ -15,7 +15,7 @@ import { SEOEngine } from '../core/components/SEOEngine';
 import { KCROC_GRAPH } from '../data/graph';
 import { IMAGES } from '../constants/images';
 import HawalliMapPanel from '../components/content/HawalliMapPanel';
-import { NEAR_ME_FAQS } from '../data/nearMeContent';
+import { getNearMeFaqs } from '../data/nearMeContent';
 
 // Every active service belongs to exactly one group; the full technical copy lives on its own route.
 const GROUPS = [
@@ -41,9 +41,9 @@ export default function NearMe() {
     .sort((a, b) => (b.navigationPriority ?? 0) - (a.navigationPriority ?? 0));
   const services = KCROC_GRAPH.services.filter((service) => service.isActive);
   const usps = KCROC_GRAPH.usps.filter((usp) => ['usp-logistics', 'usp-component', 'usp-nofix', 'usp-privacy'].includes(usp.id));
-  const faqs = NEAR_ME_FAQS;
-
   if (!business || !page) return null;
+
+  const faqs = getNearMeFaqs(business.telephone);
 
   const phone = business.telephone;
   const waLink = `https://wa.me/${phone}?text=${encodeURIComponent('Hi KCROC, I am looking for computer repair near me in Kuwait. I would like to arrange a pickup.')}`;
