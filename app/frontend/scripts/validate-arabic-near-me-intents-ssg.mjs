@@ -80,18 +80,22 @@ for (const question of [
   assert.ok(answer && mainText.includes(question) && mainText.includes(answer),
     'FAQ schema must match visible answer: ' + question);
 }
+assert.equal($('main [data-near-me-area-finder="ar"] input[type="search"]').length,1);assert.ok($('main [data-near-me-area-link]').length>=20);assert.equal($('main [data-near-me-more-areas]:not([open])').length,1);
 console.log('Arabic near-me proximity SEO, local business truth, service exclusions and FAQ schema passed.');
 
 // English proximity hub: concise service categories, real workshop and matching English-only FAQ schema.
 {
  const target=['near-me.html','near-me/index.html'].map(file=>path.join('dist',file)).find(file=>fs.existsSync(file));assert.ok(target,'English near-me static page missing');
  const $=load(fs.readFileSync(target,'utf8'));const main=$('main');
- const groups=main.find('[data-near-me-service-group]');assert.equal(groups.length,5);
+ const groups=main.find('[data-near-me-service-group]');assert.equal(groups.length,5);assert.equal(groups.filter('details:not([open])').length,5,'Service groups must begin compact');
  const links=main.find('[data-near-me-service-link]').map((_,el)=>$(el).attr('href')).get();assert.ok(links.length>=20);assert.equal(new Set(links).size,links.length);
  for(const dest of ['/laptop-repair-kuwait','/macbook-repair-kuwait','/desktop-pc-repair-kuwait','/gaming-pc-repair-kuwait','/motherboard-repair-kuwait','/ssd-ram-upgrade-kuwait','/windows-installation-kuwait','/pc-power-supply-replacement-kuwait'])assert.ok(links.includes(dest),dest);
  assert.ok(main.find('[data-hawalli-map-panel]').length===1);assert.ok(main.find('[data-near-me-reviews]').length===1);
  assert.equal(main.find('[data-kcroc-editorial-panel="near-me-arabic"] h2').length,0);assert.equal(main.find('[data-kcroc-editorial-panel="near-me-arabic"] a[href="/ar/near-me"]').length,1);
  assert.ok(main.find('[data-kcroc-editorial-panel="near-me-locations"]').text().includes('Free initial diagnosis and transparent quotes before paid work'));
+ assert.equal(main.find('[data-near-me-area-finder="en"] input[type="search"]').length,1);
+ const areas=main.find('[data-near-me-area-link]').map((_,el)=>$(el).attr('href')).get();assert.ok(areas.length>=26);assert.equal(new Set(areas).size,areas.length);assert.equal(main.find('[data-near-me-more-areas]:not([open])').length,1);assert.equal(main.find('[data-near-me-area-item][hidden]').length,0,'All area links must be present at initial render');
+ assert.equal(main.find('.nm-workshop-visual figure img[loading="lazy"]').length,1);
  const items=main.find('#near-me-faq details[data-kcroc-faq-item]').toArray();assert.equal(items.length,8);assert.ok(items.every(el=>!$(el).is('[open]')));
  const nodes=$('script[type="application/ld+json"]').toArray().flatMap(el=>{const x=JSON.parse($(el).text());return x['@graph']??[x]});
  const schema=nodes.filter(x=>x['@type']==='FAQPage'&&x['@id']?.endsWith('/near-me#faq'));assert.equal(schema.length,1);
