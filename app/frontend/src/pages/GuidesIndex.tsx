@@ -140,6 +140,21 @@ const featured = [
   const guide = GUIDES.find(item => item.slug === slug);
   return guide ? [{ guide, label, intro }] : [];
 });
+// Aliases belong to individual symptoms, not every guide in a track.
+const SYMPTOM_ALIASES: Record<string,string> = {
+  'guides/laptop-wont-turn-on': 'dead laptop no power not turning on wont turn on no charging light',
+  'guides/gaming-pc-not-turning-on-kuwait': 'dead pc no power not turning on wont turn on no post',
+  'guides/gaming-pc-random-shutdown-kuwait': 'randomly turns off crashes while gaming',
+  'guides/gaming-pc-black-screen-no-display-kuwait': 'black screen blank screen no signal no post',
+  'guides/laptop-battery-warning-signs': 'swollen battery drains fast battery health charging',
+  'guides/why-is-my-laptop-so-hot': 'overheat hot fan noise cooling thermal paste',
+  'guides/dell-laptop-overheating': 'dell hot fan noise 2000 0511 0512',
+  'guides/windows-troubleshooting-complete-guide': 'bsod blue screen stop code 0x0000 boot error',
+  'guides/windows-11-update-problems': 'failed update error code 0x0000 restart loop',
+  'guides/windows-gaming-frame-time-stutter': 'hitch lag microstutter frame time',
+  'guides/windows-gaming-performance-stutter-fix': 'hitch lag microstutter fps drops',
+  'guides/bios-uefi-recovery-kuwait': 'bios black screen firmware recovery failed update',
+};
 const normalizeSearch = (value: string) => value.toLowerCase().replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 export default function GuidesIndex() {
@@ -148,7 +163,7 @@ export default function GuidesIndex() {
   const words = normalizeSearch(query).split(' ').filter(Boolean);
   const matches = (guide: GuideLink, track: typeof groups[number]) =>
     (active === 'all' || active === track.id) &&
-    words.every(word => normalizeSearch([guide.title, guide.description, guide.slug, track.terms].join(' ')).includes(word));
+    words.every(word => normalizeSearch([guide.title, guide.description, guide.slug, SYMPTOM_ALIASES[guide.slug] ?? ''].join(' ')).includes(word));
   const count = groups.reduce((sum, track) => sum + track.guides.filter(guide => matches(guide, track)).length, 0);
   const isFiltered = active !== 'all' || words.length > 0;
   const clear = () => { setQuery(''); setActive('all'); };
@@ -216,7 +231,7 @@ export default function GuidesIndex() {
                 </div></header>
                 <div className="gh-card-grid">
                   {track.guides.map(guide => <article key={guide.slug} data-guide-card={guide.slug} className="gh-card" hidden={!matches(guide,track)}>
-                    <div className="gh-card-meta"><span>{track.label}</span>{guide.readTime && <span>{guide.readTime}</span>}</div>
+                    <div className="gh-card-meta"><span>{arabic ? 'دليل تشخيص' : track.label}</span>{guide.readTime && <span>{guide.readTime}</span>}</div>
                     <h3><Link to={'/' + guide.slug}>{guide.title}</Link></h3>
                     <p>{guide.description}</p>
                     <span className="gh-card-arrow" aria-hidden="true"><ArrowRight size={20} /></span>
