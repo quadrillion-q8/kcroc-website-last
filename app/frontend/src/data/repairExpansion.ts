@@ -364,8 +364,8 @@ export const REPAIR_EXPANSION = [
   {
     "slug": "pc-power-supply-replacement-kuwait",
     "id": "srv-desktop-psu",
-    "title": "Desktop PC Power Supply Replacement Kuwait",
-    "arabicTitle": "تبديل باور سبلاي الكمبيوتر المكتبي بالكويت",
+    "title": "Desktop & Gaming PC Power Supply (PSU) Replacement in Kuwait",
+    "arabicTitle": "فحص وتبديل باور سبلاي الكمبيوتر المكتبي والبي سي قيمنق بالكويت",
     "primary": "PC power supply replacement Kuwait",
     "photo": "/images/gallery/hp-desktop-pc-opened-motherboard-psu-ssd-and-hard-drive-kuwait.webp",
     "pricingPhoto": "/images/gallery/dell-small-form-factor-desktop-interior-seagate-hdd-psu-kuwait.webp",
@@ -385,7 +385,7 @@ export const REPAIR_EXPANSION = [
       "Inspect external AC power, front-panel switch and board power path",
       "Test using appropriate controlled diagnostic equipment and a known-good PSU",
       "Confirm required wattage, connector compatibility, form factor and system limits",
-      "Replace the sealed PSU with a compatible unit when the fault is established; test the complete PC"
+      "Replace the sealed PSU with a compatible unit when the fault is established; verify the correct cable set and test the complete PC under appropriate load"
     ],
     "faqs": [
       [
@@ -399,11 +399,16 @@ export const REPAIR_EXPANSION = [
       [
         "Can I bring a custom gaming PC?",
         "Yes, for full-system diagnosis and compatible PSU replacement. Standalone graphics-card repair is not part of this service."
-      ]
+      ],
+      ["How much does PC power supply replacement cost in Kuwait?","Initial diagnosis is free. The total quote includes the compatible sealed PSU and installation work, with pricing confirmed before paid work. No Fix, No Fee applies under our repair policy; covered completed repairs have a 30-day warranty."],
+      ["Can you replace a PSU in Dell OptiPlex, HP or Lenovo office desktops?","We assess complete desktops and verify the exact model, proprietary power connectors, dimensions and electrical requirements before quoting a compatible unit. Availability is confirmed after sourcing."],
+      ["What if the PSU is fine and the motherboard is faulty?","We explain the diagnosis and can quote component-level motherboard repair at our Hawalli lab rather than replacing a working power supply."],
+      ["Can I reuse old modular PSU cables?","Do not assume modular cables are interchangeable. PSU-side pinouts may differ between brands and series. We verify compatibility and use the cable set specified for the replacement unit."],
+      ["Do I need to carry my desktop tower to Hawalli?","Free pickup and delivery are available across Kuwait. Tell us about the tower's weight, glass panels or loose parts before collection. Repairs take place at Al Mullah Complex, basement shop 19, Ibn Khaldoun Street, Hawalli."]
     ],
     "scope": "Full desktop and gaming PC PSU diagnosis and compatible sealed-unit replacement, not internal PSU repair.",
     "ar": {
-      "intro": "الكمبيوتر المكتبي ما يشتغل أو يطفي فجأة؟ نفحص مسار الكهرباء ونبدّل وحدة PSU كاملة إذا ثبت عطلها.",
+      "intro": "الكمبيوتر المكتبي أو بي سي القيمنق ما يشتغل أو يطفي وقت اللعب؟ بمختبر حولي نفحص الباور سبلاي ونفرّق بين عطله وعطل المذربورد أو التبريد. الفحص الأولي مجاني، ونبدّل الوحدة المغلقة المتوافقة عقب موافقتك على السعر ونختبر الجهاز كامل. الاستلام والتوصيل مجاني بكل الكويت.",
       "symptoms": [
         "الكمبيوتر ما يستجيب رغم سلامة الكهرباء",
         "يطفي فجأة وقت الضغط أو اللعب",
@@ -414,7 +419,7 @@ export const REPAIR_EXPANSION = [
         "نفحص الكهرباء الخارجية وزر التشغيل ومسار طاقة اللوحة",
         "نجرب فحص آمن باستخدام باور معروف سلامته",
         "نطابق الواط والتوصيلات وحجم PSU مع الجهاز",
-        "نبدّل الوحدة المغلقة المتوافقة عند ثبوت العطل ونختبر الجهاز كامل"
+        "نبدّل الوحدة المغلقة المتوافقة عند ثبوت العطل ونتأكد من طقم الكيابل ونختبر الجهاز كامل تحت ضغط مناسب"
       ],
       "faqs": [
         [
@@ -428,7 +433,12 @@ export const REPAIR_EXPANSION = [
         [
           "تقبلون كمبيوتر قيمنق كامل؟",
           "نعم لفحص جهاز كامل وتبديل PSU المتوافق. ما نقدم تصليح كرت شاشة منفصل."
-        ]
+        ],
+        ["بكم تبديل باور سبلاي الكمبيوتر بالكويت؟","الفحص الأولي مجاني. نعطيك عرض سعر شامل الباور المتوافق وشغل التركيب قبل أي عمل مدفوع. إذا ما صلحنا ما تدفع حسب سياسة التصليح، وضمان 30 يوم على الإصلاحات المكتملة المشمولة."],
+        ["تبدلون باور سبلاي لأجهزة Dell OptiPlex وHP وLenovo المكتبية؟","إي نفحص الجهاز كامل ونتأكد من الموديل والتوصيلات الخاصة والمقاسات والمواصفات الكهربائية قبل عرض بديل متوافق. نأكد التوفر عقب البحث عن القطعة."],
+        ["إذا الباور سليم والعطل من المذربورد شتسوون؟","نوضح لك نتيجة الفحص ونقدر نعطيك عرض لتصليح المذربورد على مستوى المكونات بمختبر حولي بدل تبديل باور سليم."],
+        ["أقدر أستخدم كيابل الباور المودولار القديم؟","لا تفترض إن الكيابل تتوافق مع كل باور. ترتيب أطراف التوصيل من جهة الباور ممكن يختلف بين الشركات والسلاسل. نتأكد من التوافق ونستخدم طقم الكيابل المحدد للوحدة البديلة."],
+        ["لازم أشيل كيس الكمبيوتر وأوديه حولي؟","الاستلام والتوصيل مجاني بكل الكويت. بلغنا عن وزن الكيس والزجاج وأي قطع مو ثابتة قبل الاستلام. التصليح بمختبرنا في مجمع الملا، السرداب محل 19، شارع ابن خلدون، حولي."]
       ],
       "scope": "فحص وتبديل وحدة PSU مغلقة للكمبيوتر المكتبي والقيمنق، بدون إصلاح داخلي لها."
     }
@@ -959,8 +969,9 @@ export const REPAIR_EXPANSION = [
 
 const ROOT = 'https://www.computerrepairkuwait.com';
 const stamp = '2026-11-23T00:00:00+03:00';
-export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning", "srv-laptop-charger"]);
+export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning", "srv-laptop-charger", "srv-desktop-psu"]);
 const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
+  "pc-power-supply-replacement-kuwait": ["PC Power Supply (PSU) Replacement Kuwait | Desktop & Gaming | KCROC","Desktop or gaming PC not powering on? Free initial PSU diagnosis in Hawalli, compatible replacement quote, free Kuwait pickup and covered 30-day warranty.","فحص وتبديل باور سبلاي كمبيوتر وبي سي قيمنق بالكويت | KCROC","الكمبيوتر أو بي سي القيمنق ما يشتغل أو يطفي فجأة؟ فحص أولي مجاني للباور سبلاي بمختبر حولي، بديل متوافق، استلام وتوصيل مجاني وضمان 30 يوم للإصلاح المشمول."],
   "laptop-charger-replacement-kuwait": ["Laptop & MacBook Charger Testing & Replacement Kuwait | KCROC","Laptop or MacBook not charging in Kuwait? Free initial charger, USB-C PD and MagSafe testing in Hawalli. Matched replacement quote and free eligible pickup.","فحص وتبديل شاحن لابتوب وماك بوك بالكويت | KCROC","اللابتوب أو الماك بوك ما يشحن؟ فحص أولي مجاني لشواحن DC وUSB-C PD وMagSafe بمختبر حولي. بديل متوافق حسب الموديل واستلام مجاني."],
   "windows-installation-kuwait": [
     "Windows Installation & OS Repair Kuwait | 10–15 KWD | KCROC",
@@ -1007,7 +1018,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
         canonicalUrl: enUrl, locale: 'en_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.title + ' - KCROC technical service image',
         schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness'],
-        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
+        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }, { name: item.title, url: '/' + item.slug }] }
     } as ServiceEntity;
     const arPage = {
@@ -1019,7 +1030,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
         canonicalUrl: arUrl, locale: 'ar_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.arabicTitle,
         schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['WebPage', 'BreadcrumbList', 'LocalBusiness'],
-        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
+        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الخدمات', url: '/ar/services' }, { name: item.arabicTitle, url: '/ar/' + item.slug }] }
     } as WebPageEntity;
     return [[service.id, service], [arPage.id, arPage]];

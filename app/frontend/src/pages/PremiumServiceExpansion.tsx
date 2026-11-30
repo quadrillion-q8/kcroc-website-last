@@ -6,6 +6,80 @@ import './RepairExpansionPage.css';
 type Pair = [string, string];
 type Spec = { image: string; caption: Pair; heading: Pair; lead: Pair; rows: [string,string,string,string][]; included: Pair; separate: Pair; prepare: Pair; handover: Pair; links: [string,string,string][]; inbound: string[] };
 const CONTENT: Record<string, Spec> = {
+  "pc-power-supply-replacement-kuwait": {
+  "image": "/images/breadboarding-motherboard-with-corsair-power-supply.webp",
+  "caption": [
+    "Motherboard bench setup with a Corsair power supply for component isolation",
+    "لوحة أم مع باور سبلاي Corsair على طاولة الفحص لعزل سبب العطل"
+  ],
+  "heading": [
+    "Match the PSU to your complete PC",
+    "نطابق الباور سبلاي مع جهازك كامل"
+  ],
+  "lead": [
+    "A replacement must match more than wattage. We check physical fit, connector requirements, system power demand and cable compatibility before quoting a sealed unit.",
+    "التوافق مو بس بالواط. نفحص مساحة الكيس والتوصيلات واستهلاك الجهاز وتوافق الكيابل قبل عرض وحدة مغلقة بديلة."
+  ],
+  "rows": [
+    [
+      "ATX gaming towers",
+      "For existing custom or pre-built PCs, assess ATX dimensions, power headroom and ATX 3.0/3.1 requirements where applicable; verify modular cables and load stability.",
+      "بي سي قيمنق ATX",
+      "للأجهزة الكاملة الموجودة نفحص مقاس ATX والطاقة المطلوبة ودعم ATX 3.0 أو 3.1 حسب الجهاز، ونتأكد من الكيابل والثبات تحت الضغط."
+    ],
+    [
+      "Compact SFX and SFX-L systems",
+      "Check PSU depth, cable length, airflow clearance and case compatibility rather than assuming a standard ATX unit will fit.",
+      "أجهزة صغيرة SFX وSFX-L",
+      "نفحص عمق الباور وطول الكيابل ومساحة التهوية وتوافق الكيس بدل افتراض إن ATX العادي يركب."
+    ],
+    [
+      "OEM desktops and proprietary power supplies",
+      "Dell, HP, Lenovo and other branded office desktops may use TFX or proprietary sizes and connectors. Verify exact model and electrical pinout before sourcing.",
+      "أجهزة مكتبية بباور خاص",
+      "بعض أجهزة Dell وHP وLenovo تستخدم TFX أو مقاسات وتوصيلات خاصة. نتأكد من الموديل وترتيب أطراف التوصيل قبل البحث عن البديل."
+    ]
+  ],
+  "included": [
+    "Initial diagnosis, model matching and an agreed replacement quote; installation and full-system checks after approval.",
+    "فحص أولي ومطابقة الموديل وعرض سعر للتبديل؛ التركيب واختبار الجهاز كامل عقب الموافقة."
+  ],
+  "separate": [
+    "If cooling, cables or motherboard faults are found, explain and quote the appropriate repair separately. No internal PSU circuit repair.",
+    "إذا طلع العطل من التبريد أو الكيابل أو المذربورد نوضح السبب ونعطي عرض منفصل. ما نصلح دوائر الباور الداخلية."
+  ],
+  "prepare": [
+    "Power off and disconnect mains if safe. Report burning smells, heavy components or glass panels before pickup; do not restart damaged equipment.",
+    "طف الجهاز وافصل الكهرباء إذا آمن. بلغنا عن ريحة الحرق أو القطع الثقيلة والزجاج قبل الاستلام، ولا تعيد تشغيل جهاز متضرر."
+  ],
+  "handover": [
+    "Verify matching cables, secure connections, boot and appropriate sustained load stability before return.",
+    "نتأكد من الكيابل المتوافقة وثبات التوصيلات والإقلاع واستقرار الجهاز تحت ضغط مناسب قبل التسليم."
+  ],
+  "links": [
+    [
+      "/desktop-pc-repair-kuwait",
+      "Desktop PC repair",
+      "تصليح الكمبيوتر المكتبي"
+    ],
+    [
+      "/gaming-pc-repair-kuwait",
+      "Gaming PC diagnosis",
+      "فحص وتصليح بي سي قيمنق"
+    ],
+    [
+      "/motherboard-repair-kuwait",
+      "Component-level motherboard repair",
+      "تصليح المذربورد على مستوى المكونات"
+    ]
+  ],
+  "inbound": [
+    "/desktop-pc-repair-kuwait",
+    "/gaming-pc-repair-kuwait",
+    "/guides/gaming-pc-not-turning-on-kuwait",
+    "/location/hawalli"
+  ]
+},
   "laptop-charger-replacement-kuwait": {
     "image": "/images/dell-65w-laptop-charger-adapter.webp",
     "caption": [
@@ -391,6 +465,7 @@ export function PremiumServiceHandover({ slug, ar }: { slug: string; ar: boolean
 }
 const INTENT_COPY: Record<string, {heading:Pair; description:Pair}> = {"laptop-charger-replacement-kuwait":{"heading":["External charger vs device charging fault","عطل الشاحن أو عطل الشحن داخل الجهاز"],"description":["This page is for external laptop and MacBook adapter testing and model-matched replacement. A loose charging port, failed battery or charging circuit has its own diagnosis. Replacement is quoted after compatibility and sourcing checks, not a general accessory sales offer.","هالصفحة لفحص شاحن اللابتوب وماك بوك الخارجي وتبديله ببديل متوافق. مدخل الشحن أو البطارية أو دائرة الشحن لها فحص منفصل. السعر بعد التأكد من التوافق والتوفر، مو بيع إكسسوارات عام."]},"windows-installation-kuwait":{"heading":["Choose the right Windows repair service","اختار خدمة ويندوز المناسبة"],"description":["This service is for Windows installation, formatting and operating-system repair. For a PC that cannot reach BIOS or has no power, start with hardware fault diagnosis. If you only need a faster or larger drive, use the SSD upgrade service.","هالخدمة لتنزيل ويندوز والفورمات وإصلاح النظام. إذا الجهاز ما يوصل للـBIOS أو ما فيه باور، ابدأ بفحص الهاردوير. وإذا تبي تخزين أسرع أو أكبر، شوف خدمة ترقية SSD."]},"macbook-keyboard-trackpad-replacement-kuwait":{"heading":["MacBook input repair, not general laptop keyboard replacement","تصليح إدخال ماك بوك مو تبديل كيبورد لابتوب عادي"],"description":["Choose this page for MacBook Air and Pro keyboard, trackpad, flex and top-case faults. Standard Windows laptop keyboards have their own replacement service; swollen MacBook batteries and liquid exposure require separate diagnosis.","هالصفحة لأعطال كيبورد وتراك باد وفلاتة وتوب كيس ماك بوك Air وPro. كيبورد لابتوبات ويندوز له خدمة منفصلة؛ انتفاخ بطارية الماك أو السوائل يحتاج فحص منفصل."]},"gaming-pc-cleaning-kuwait":{"heading":["Desktop gaming cooling, not laptop cleaning","تبريد بي سي مكتبي مو تنظيف لابتوب"],"description":["Choose this service for an existing complete desktop tower with restricted airflow, dust or CPU cooling concerns. Gaming laptops use a separate thermal service. No-power or display faults need full-system diagnosis, not a cleaning promise.","اختار هالخدمة للبي سي المكتبي الكامل إذا فيه غبار أو ضعف هواء أو مشكلة تبريد المعالج. لابتوب القيمنق له خدمة تبريد منفصلة. أعطال عدم التشغيل أو الصورة تحتاج فحص كامل مو وعد إن التنظيف يحلها."]}};
 const LABELS: Record<string,Pair> = {
+  "pc-power-supply-replacement-kuwait": ["Desktop & gaming PC power supply testing and replacement","فحص وتبديل باور سبلاي الكمبيوتر المكتبي والبي سي قيمنق"],
   "laptop-charger-replacement-kuwait": ["Laptop & MacBook charger testing","فحص وتبديل شاحن لابتوب وماك بوك"],
   'windows-installation-kuwait':['Windows installation, formatting and OS repair','فورمات كمبيوتر وتنزيل ويندوز'],
   'macbook-keyboard-trackpad-replacement-kuwait':['MacBook keyboard and trackpad replacement','تبديل كيبورد وتراك باد ماك بوك'],
