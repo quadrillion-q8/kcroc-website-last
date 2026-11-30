@@ -57,7 +57,7 @@ const ServiceCard = React.memo(({ service, idx }: { service: ServiceEntity, idx:
           </div>
 
           <h3 className="min-h-[2.3rem] text-sm font-semibold leading-snug text-[#172022] line-clamp-2 sm:min-h-[2.5rem] sm:text-base">
-            {serviceCopy(service)?.title ?? service.title}
+            {service.id === 'srv-desktop-pc' ? t('Desktop & PC Tower Repair Kuwait','تصليح الكمبيوتر المكتبي والبي سي') : serviceCopy(service)?.title ?? service.title}
           </h3>
 
           <p className="min-h-[3.75rem] text-xs leading-5 text-[#566467] line-clamp-3 sm:min-h-[4rem] sm:text-sm">
@@ -80,7 +80,8 @@ export default function ServicesGrid() {
   const { t, path, serviceCopy } = useHomeLocale();
   const services = KCROC_GRAPH.services;
   const [showAllServices, setShowAllServices] = useState(false);
-  const visibleServices = showAllServices ? services : services.slice(0, 6);
+  const desktop = services.find(service => service.id === 'srv-desktop-pc');
+  const visibleServices = showAllServices ? services : desktop ? [...services.filter(service => service.id !== desktop.id).slice(0,5),desktop] : services.slice(0, 6);
   const featuredServiceIds = ['srv-laptop', 'srv-screen', 'srv-battery'];
   const everydayThermalService = KCROC_GRAPH.routableEntities.find((entity) => entity.id === 'srv-laptop-thermal-service' && entity.isActive);
   const featuredServices = featuredServiceIds

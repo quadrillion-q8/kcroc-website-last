@@ -11,6 +11,8 @@ import CoreRepairPillars from '../../components/content/CoreRepairPillars';
 import ServiceConversionActions from '../../components/content/ServiceConversionActions';
 import LaptopRepairAdditions from '../../components/content/LaptopRepairAdditions';
 import BatteryDiagnosticExcellence from '../../components/content/BatteryDiagnosticExcellence';
+import { DesktopBreadcrumb, DesktopCommercialSections, DesktopFAQ } from '../../components/content/DesktopCommercialSections';
+import { DESKTOP_HEADING, DESKTOP_INTRO } from '../../data/desktopServiceContent';
 import { LAPTOP_EXTRA_FAQS_EN } from '../../data/laptopRepairAdditions';
 
 
@@ -66,6 +68,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
     return <Navigate to="/404" replace />;
   }
 
+  const isDesktop = entity.id === 'srv-desktop-pc';
   const ServiceIcon = ICON_MAP[entity.iconKey] || Wrench;
   const business = KCROC_GRAPH.business;
 
@@ -154,7 +157,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
   const isMotherboardService = entity.id === 'srv-motherboard';
   // Keep the established motherboard heading expression separate from the
   // gaming-PC-specific H1 so service headings remain independently testable.
-  const defaultServiceHeading = isMotherboardService ? 'Laptop & Desktop Motherboard Repair in Kuwait' : entity.title;
+  const defaultServiceHeading = isDesktop ? DESKTOP_HEADING.en : isMotherboardService ? 'Laptop & Desktop Motherboard Repair in Kuwait' : entity.title;
   const isScreenService = entity.id === 'srv-screen';
   const isMacbookScreenService = entity.id === 'srv-macbook-screen';
   const isKeyboardService = entity.id === 'srv-keyboard';
@@ -187,6 +190,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
 
       <div data-service-layout={isLaptopService ? 'laptop-repair' : 'service'} className="min-h-screen bg-transparent text-white pt-8 sm:pt-16 lg:pt-32 pb-8 sm:pb-16">
         
+        {isDesktop && <DesktopBreadcrumb locale="en" />}
         <header className="max-w-7xl mx-auto px-6 bg-slate-900/30 backdrop-blur-md border border-slate-800/50 rounded-3xl p-8 mb-12 shadow-2xl">
           <div className={`grid gap-10 items-center ${heroImage ? 'lg:grid-cols-[1.15fr_1fr]' : ''}`}>
             <div>
@@ -203,10 +207,10 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
               </div>
 
               <div className="max-w-3xl mb-8 space-y-3">
-                {entity.shortDescription && (
+                {!isDesktop && entity.shortDescription && (
                   <p className="text-lg sm:text-xl font-bold text-white leading-relaxed">{entity.shortDescription}</p>
                 )}
-                <p className="text-base sm:text-lg text-slate-300 leading-relaxed">{entity.description}</p>
+                <p className="text-base sm:text-lg text-slate-300 leading-relaxed">{isDesktop ? DESKTOP_INTRO.en : entity.description}</p>
               </div>
 
               {entity.idealCustomer && (
@@ -486,7 +490,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           </section>
         )}
 
-        {entity.commercialAnswers && entity.commercialAnswers.length > 0 && (
+        {!isDesktop && entity.commercialAnswers && entity.commercialAnswers.length > 0 && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="commercial-answers">
             <div className="max-w-3xl mb-8">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-cyan-400 mb-2">Before you book</p>
@@ -506,7 +510,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           </section>
         )}
 
-        {entity.pricingGuide && entity.pricingGuide.rows.length > 0 && (
+        {!isDesktop && entity.pricingGuide && entity.pricingGuide.rows.length > 0 && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="laptop-repair-pricing-heading">
             <div className="mb-7 max-w-4xl">
               <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-cyan-400">Transparent guide prices</p>
@@ -544,7 +548,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
 
         {isLaptopService && <LaptopRepairAdditions locale="en" module="pricing" />}
 
-        {entity.symptomLinks && entity.symptomLinks.length > 0 && (
+        {!isDesktop && entity.symptomLinks && entity.symptomLinks.length > 0 && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="symptom-finder">
             <div className="max-w-3xl mb-8">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-cyan-400 mb-2">Start with your symptom</p>
@@ -638,7 +642,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           </section>
         )}
 
-        {entity.repairDecision && entity.repairDecision.items.length > 0 && (
+        {!isDesktop && entity.repairDecision && entity.repairDecision.items.length > 0 && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10">
             <h2 className="text-2xl font-bold mb-4 text-white">{entity.repairDecision.heading}</h2>
             {entity.id === 'srv-liquid-damage' && (
@@ -732,7 +736,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           </section>
         )}
 
-        {((entity.deviceTypes && entity.deviceTypes.length > 0) || (entity.brands && entity.brands.length > 0)) && (
+        {!isDesktop && ((entity.deviceTypes && entity.deviceTypes.length > 0) || (entity.brands && entity.brands.length > 0)) && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-label="Supported device types and brands">
             {entity.deviceTypes && entity.deviceTypes.length > 0 && (
               <div className="mb-8">
@@ -989,7 +993,8 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           <section className="max-w-7xl mx-auto px-6 pb-8 relative z-10" aria-labelledby="keyboard-thermal-option-heading"><div className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/55 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"><div className="max-w-3xl"><p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-300">Optional maintenance — separate service</p><h2 id="keyboard-thermal-option-heading" className="mt-2 text-lg font-black text-white">The laptop is already open. Does its cooling system also need attention?</h2><p className="mt-2 text-sm leading-6 text-slate-400">Where inspection shows that cooling maintenance is needed, ask about KCROC’s published Laptop Thermal Service price of 15–20 KWD. It is not automatically added to a keyboard repair and is only carried out after a separate quote and your approval.</p></div><Link to="/pricing#thermal" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-cyan-500/30 px-5 py-2.5 text-sm font-bold text-cyan-300 transition hover:bg-cyan-500/10">View thermal service pricing <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link></div></section>
         )}
 
-        {entity.faqs && entity.faqs.length > 0 && (
+        {isDesktop && <><DesktopCommercialSections locale="en" /><DesktopFAQ locale="en" /></>}
+        {!isDesktop && entity.faqs && entity.faqs.length > 0 && (
           <section className="max-w-4xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="service-faqs-heading">
             <h2 id="service-faqs-heading" className="text-2xl font-bold mb-8 text-white text-center">Frequently Asked Questions</h2>
             <div className="space-y-3">
@@ -1029,7 +1034,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           </section>
         )}
 
-        {(relatedServiceIds.length > 0 || relatedProblemIds.length > 0 || relatedBrandIds.length > 0 || relatedResourcePaths.length > 0 || arabicEquivalent) && (
+        {!isDesktop && (relatedServiceIds.length > 0 || relatedProblemIds.length > 0 || relatedBrandIds.length > 0 || relatedResourcePaths.length > 0 || arabicEquivalent) && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10">
             <h2 className="text-2xl font-bold mb-3 text-white">Related Repair Resources</h2>
             <p className="text-sm text-slate-400 mb-8 max-w-3xl">Explore the closest repair services, troubleshooting pages, brand specialists and practical guides for this type of fault.</p>
@@ -1108,7 +1113,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           </section>
         )}
 
-        <CoreRepairPillars
+        {!isDesktop && <CoreRepairPillars
           context={entity.id === 'srv-laptop'
             ? 'Start with the broader computer-repair hub or explore motherboard-level repair for a focused board-fault diagnosis.'
             : entity.id === 'srv-gaming'
@@ -1116,7 +1121,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
               : 'Use the main computer repair hub for broader PC and device faults, or the focused laptop repair hub when the device is a laptop.'}
           excludeLaptopService={entity.id === 'srv-laptop' || entity.id === 'srv-gaming'}
           windowsLaptopContext={entity.id === 'srv-battery'}
-        />
+        />}
 
         {relatedLocationIds.length > 0 && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="repair-service-areas-heading">
