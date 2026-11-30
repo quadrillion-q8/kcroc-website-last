@@ -11,6 +11,7 @@ import { KCROC_GRAPH } from '../data/graph';
 import { BLOG_POSTS } from '../constants/blogPosts';
 import { getContentRoute } from '../constants/routes';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
+import { getWarrantyLabel } from '../constants/businessPolicy';
 
 interface GuideLink {
   slug: string;
@@ -108,6 +109,10 @@ const GUIDES: GuideLink[] = [
 ];
 
 
+
+const business = KCROC_GRAPH.business!;
+const phoneDigits = business.telephone.replace(/\D/g, '').replace(/^965/, '');
+const displayPhone = `+965 ${phoneDigits}`;
 
 const TITLE = 'Technical Troubleshooting Guides: Laptop, Windows 11, BIOS & Gaming PC | KCROC';
 const DESCRIPTION = 'Technician-written hardware and Windows troubleshooting guides from KCROC Hardware Engineering Lab. Diagnose no-power laptops, overheating, BIOS failures, SSD detection, and gaming frame-time stutter.';
@@ -252,8 +257,8 @@ export default function GuidesIndex() {
           <section className="gh-conversion" aria-labelledby="guide-repair-title">
             <p className="gh-kicker">For customers in Kuwait</p>
             <h2 id="guide-repair-title">Confirmed a motherboard, charging, thermal or BIOS fault?</h2>
-            <p>If your checks suggest a hardware failure, our Hawalli lab can inspect the device and confirm the repair scope before paid work. Free initial diagnosis and pickup &amp; delivery across Kuwait, No Fix, No Fee, and a 30-day repair warranty.</p>
-            <div className="gh-actions"><a href={buildWhatsAppLink('Hi KCROC, I read your troubleshooting guides and would like to arrange a hardware diagnosis.')} className="gh-primary">WhatsApp Diagnosis (+965 55301913)</a><Link to="/book" className="gh-secondary">Book Free Pickup</Link></div>
+            <p>If your checks suggest a hardware failure, our Hawalli lab can inspect the device and confirm the repair scope before paid work. Free initial diagnosis and pickup &amp; delivery across Kuwait, No Fix, No Fee, and a {getWarrantyLabel()} on covered completed repairs.</p>
+            <div className="gh-actions"><a href={buildWhatsAppLink('Hi KCROC, I read your troubleshooting guides and would like to arrange a hardware diagnosis.')} className="gh-primary">WhatsApp Diagnosis ({displayPhone})</a><Link to="/book" className="gh-secondary">Book Free Pickup</Link></div>
             <div className="gh-service-links"><Link to="/laptop-repair-kuwait">Laptop Repair</Link><Link to="/motherboard-repair-kuwait">Motherboard Repair</Link><Link to="/macbook-repair-kuwait">MacBook Repair</Link><Link to="/gaming-pc-repair-kuwait">Gaming PC Repair</Link></div>
           </section>
         </div>
