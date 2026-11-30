@@ -39,7 +39,7 @@ assert.equal((html.match(/data-local-pricing-anchor="true"/g) ?? []).length, 6, 
 const serviceGridPosition = html.indexOf('data-location-service-group="Board-Level &amp; Micro-Soldering"');
 const pricingPosition = html.indexOf('Transparent Repair Pricing for Mishref Customers');
 assert.ok(serviceGridPosition >= 0 && pricingPosition > serviceGridPosition, 'Mishref pricing section must follow the service grid');
-for (const price of ['FREE', 'From 8 KWD', 'From 10 KWD', 'From 15 KWD', 'From 25 KWD', 'From 30 KWD', '45–100+ KWD']) {
+for (const price of ['FREE', 'External removable from 15 KD; internal from 25 KD (installation included)', 'From 10 KWD', 'From 15 KWD', 'From 25 KWD', 'From 30 KWD', '45–100+ KWD']) {
   assert.ok(html.includes(price), 'Missing visible Mishref price anchor: ' + price);
 }
 

@@ -13,6 +13,7 @@ export const KCROC_POLICY = {
     label: 'Free pickup & delivery across Kuwait',
   },
   noFixNoFee: true,
+  windowsLaptopBattery: { externalRemovableFrom: 15, internalFrom: 25, installation: 0, currency: 'KWD' },
 } as const;
 
 export const getWarrantyLabel = () =>

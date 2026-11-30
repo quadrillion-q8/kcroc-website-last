@@ -627,10 +627,10 @@ export const rawGraphData: RawGraphData = {
     'page-ar-battery-replacement': {
       id: 'page-ar-battery-replacement', slug: 'ar/laptop-battery-replacement-kuwait', entityType: 'WebPage', isActive: true,
       title: 'تبديل بطارية لابتوبات Windows في الكويت — HP وDell وLenovo',
-      description: 'فحص وتبديل بطارية لابتوبات Windows في الكويت لموديلات HP وDell وLenovo وASUS وAcer وغيرها، مع فحص دائرة الشحن ومطابقة رقم القطعة. أجرة العمل من 8 د.ك + البطارية، واستلام مجاني وضمان 30 يومًا.',
+      description: 'فحص وتبديل بطارية لابتوبات Windows في الكويت لموديلات HP وDell وLenovo وASUS وAcer وغيرها، مع فحص دائرة الشحن ومطابقة رقم القطعة. الخارجية القابلة للإزالة من 15 د.ك، والداخلية من 25 د.ك، والتركيب مجاني، واستلام مجاني وضمان 30 يومًا.',
       seo: {
         title: 'تبديل بطارية لابتوب Windows في الكويت | HP وDell وLenovo | KCROC',
-        description: 'تبديل بطارية لابتوبات Windows من HP وDell وLenovo وASUS وAcer وغيرها في الكويت. نفحص صحة البطارية ودائرة الشحن ونطابق رقم القطعة؛ أجرة العمل من 8 د.ك + سعر البطارية، مع استلام مجاني وضمان 30 يومًا.',
+        description: 'تبديل بطارية لابتوبات Windows من HP وDell وLenovo وASUS وAcer وغيرها في الكويت. نفحص صحة البطارية ودائرة الشحن ونطابق رقم القطعة؛ الخارجية القابلة للإزالة من 15 د.ك، والداخلية من 25 د.ك، والتركيب مجاني، مع استلام مجاني وضمان 30 يومًا.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/laptop-battery-replacement-kuwait', locale: 'ar_KW',
         ogImage: 'https://www.computerrepairkuwait.com/images/laptop-bottom-chassis-battery-ram-open.webp', ogImageAlt: 'فحص داخلي لبطارية لابتوب Windows ومطابقة رقم القطعة في مختبر KCROC بحولي', ogImageWidth: 800, ogImageHeight: 600,
         alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/laptop-battery-replacement-kuwait', 'en-KW': 'https://www.computerrepairkuwait.com/battery-replacement-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/battery-replacement-kuwait' },
@@ -896,7 +896,7 @@ export const rawGraphData: RawGraphData = {
     'page-faq': { id: 'page-faq', slug: 'faq', entityType: 'WebPage', isActive: true, title: 'FAQ', description: 'Frequently asked questions.', seo: { title: 'Frequently Asked Questions | KCROC Kuwait', description: 'Answers to common questions about our laptop repair services, pricing, warranty, and data privacy.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/faq', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/faq', 'x-default': 'https://www.computerrepairkuwait.com/faq' }, ogType: 'website', schemaTypes: ['FAQPage'] } } as WebPageEntity,
     'page-ar-gallery': { id: 'page-ar-gallery', slug: 'ar/gallery', entityType: 'WebPage', isActive: true, title: "معرض صور التصليح", description: "صور فعلية من مختبر KCROC وأعمال تشخيص وتصليح المكونات.", seo: { title: "معرض صور التصليح | KCROC", description: "صور فعلية من مختبر KCROC وأعمال تشخيص وتصليح المكونات.", canonicalUrl: 'https://www.computerrepairkuwait.com/ar/gallery', locale: 'ar_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/gallery', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/gallery', 'x-default': 'https://www.computerrepairkuwait.com/gallery' }, ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-11-18T00:00:00+03:00', breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: "معرض صور التصليح", url: '/ar/gallery' }] } } as WebPageEntity,
     'page-gallery': { id: 'page-gallery', slug: 'gallery', entityType: 'WebPage', isActive: true, title: 'Gallery', description: 'Lab and repair gallery.', seo: { title: 'Repair Gallery | KCROC Hawalli Lab', description: 'View our ESD-safe repair lab in Hawalli and real examples of our component-level micro-soldering.', canonicalUrl: 'https://www.computerrepairkuwait.com/gallery', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/gallery', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/gallery', 'x-default': 'https://www.computerrepairkuwait.com/gallery' }, ogType: 'website', schemaTypes: ['CollectionPage'] } } as WebPageEntity,
-    'page-pricing': { id: 'page-pricing', slug: 'pricing', entityType: 'WebPage', isActive: true, title: 'Computer Repair Prices in Kuwait', description: 'Compare laptop, MacBook and gaming PC repair prices in Kuwait, including labour and parts, typical turnaround guidance, free initial diagnosis and a quote before paid work.', seo: { title: 'Computer Repair Prices in Kuwait | Laptop, MacBook & Board Repair | KCROC', description: 'Laptop screen labor from 30 KWD + panel; battery labor from 8 KWD + battery. Free initial diagnosis and a quote before repair in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/pricing', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/pricing', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/pricing', 'x-default': 'https://www.computerrepairkuwait.com/pricing' }, ogType: 'website', schemaTypes: ['WebPage'], lastModified: '2026-11-09T01:45:00+03:00', breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Pricing', url: '/pricing' }] } } as WebPageEntity,
+    'page-pricing': { id: 'page-pricing', slug: 'pricing', entityType: 'WebPage', isActive: true, title: 'Computer Repair Prices in Kuwait', description: 'Compare laptop, MacBook and gaming PC repair prices in Kuwait, including labour and parts, typical turnaround guidance, free initial diagnosis and a quote before paid work.', seo: { title: 'Computer Repair Prices in Kuwait | Laptop, MacBook & Board Repair | KCROC', description: 'Laptop screen labor from 30 KWD + panel; laptop batteries from 15 KD external and 25 KD internal, installation included. Free initial diagnosis and a quote before repair in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/pricing', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/pricing', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/pricing', 'x-default': 'https://www.computerrepairkuwait.com/pricing' }, ogType: 'website', schemaTypes: ['WebPage'], lastModified: '2026-11-09T01:45:00+03:00', breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Pricing', url: '/pricing' }] } } as WebPageEntity,
     'page-ar-pricing': {
       id: 'page-ar-pricing',
       slug: 'ar/pricing',
@@ -906,7 +906,7 @@ export const rawGraphData: RawGraphData = {
       description: 'قائمة أسعار تصليح الكمبيوتر واللابتوب في الكويت لدى KCROC: فحص أولي مجاني، أجور عمل مبدئية للشاشة والبطارية والكيبورد وSSD وRAM، وأسعار إرشادية لإصلاح اللوحة الأم مع توضيح تكلفة القطع قبل الموافقة.',
       seo: {
         title: 'أسعار تصليح الكمبيوتر واللابتوب في الكويت | KCROC',
-        description: 'تعرف على أسعار تصليح الكمبيوتر واللابتوب في الكويت لدى KCROC. أجور عمل الشاشة تبدأ من 30 د.ك دون سعر الشاشة، والبطارية من 8 د.ك دون سعر البطارية، والكيبورد من 10 د.ك مع تحديد تكلفة القطعة حسب الموديل. فحص أولي مجاني واستلام وتوصيل مجاني وعرض سعر قبل الإصلاح.',
+        description: 'تعرف على أسعار تصليح الكمبيوتر واللابتوب في الكويت لدى KCROC. أجور عمل الشاشة تبدأ من 30 د.ك دون سعر الشاشة، وبطارية اللابتوب الخارجية من 15 د.ك والداخلية من 25 د.ك مع تركيب مجاني، والكيبورد من 10 د.ك مع تحديد تكلفة القطعة حسب الموديل. فحص أولي مجاني واستلام وتوصيل مجاني وعرض سعر قبل الإصلاح.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/pricing',
         locale: 'ar_KW',
         alternates: {
@@ -4210,9 +4210,9 @@ export const rawGraphData: RawGraphData = {
       ],
       repairLevel: 'basic', 
       estimatedTurnaround: 'After model and battery availability confirmation', 
-      pricing: { startingFrom: 8, currency: 'KWD', quoteRequired: true, displayLabel: 'Labor from 8 KWD + battery' }, 
+      pricing: { startingFrom: 15, currency: 'KWD', quoteRequired: true, displayLabel: 'External removable from 15 KD; internal from 25 KD (installation included)' }, 
       relatedServiceIds: ['srv-laptop', 'srv-charging-port', 'srv-motherboard'],
-      relatedProblemIds: ['problem-not-charging', 'problem-no-power', 'problem-slow'],
+      relatedProblemIds: ['problem-not-charging', 'problem-no-power'],
       relatedBrandIds: ['brand-dell', 'brand-hp', 'brand-lenovo', 'brand-asus', 'brand-acer', 'brand-msi'],
       relatedResourcePaths: [
         { label: 'Laptop Battery Warning Signs', path: '/guides/laptop-battery-warning-signs' },
@@ -4224,12 +4224,12 @@ export const rawGraphData: RawGraphData = {
         'Cycle Count Verification',
         'Charging Circuit & Power Delivery Diagnostics',
         'USB-C Power Verification',
-        'OEM Battery Replacement',
-        'Premium Compatible Battery Installation',
+        'OEM Battery Options Subject to Availability',
+        'Compatible Battery Options Subject to Availability',
         'Dell, HP, Lenovo, ASUS, Acer, MSI & Microsoft Surface Battery Replacement',
         'Swollen Battery Safe Removal & Disposal',
         'BIOS Battery Verification',
-        'Battery Calibration',
+        'Manufacturer-supported gauge calibration when appropriate',
         'Thermal Inspection Under Load',
         'Post-Replacement Stress Testing',
         'Free Pick & Drop'
@@ -4238,11 +4238,11 @@ export const rawGraphData: RawGraphData = {
 
       whyChooseUs: [
         { title: 'Charging Circuit Diagnosis First', description: 'Before replacing anything, we test whether the fault is actually the battery cell or the charging IC/power delivery circuit — replacing a battery doesn\'t fix a bad charging chip, and we\'d rather tell you that upfront than sell you a battery you don\'t need.' },
-        { title: 'Transparent Battery Grade Options', description: 'We offer OEM manufacturer cells and premium compatible alternatives, and explain the real difference — protection circuitry, cycle life, and reporting accuracy — before you choose. We don\'t install uncertified low-cost cells that lack proper protection ICs, regardless of price pressure.' },
-        { title: 'Battery Health Reporting', description: 'You receive an actual cycle count and health percentage reading before we quote, not a guess based on the laptop\'s age.' },
+        { title: 'Transparent Battery Grade Options', description: 'Where available, we offer OEM and compatible alternatives, and explain the real difference — protection circuitry, cycle life, and reporting accuracy — before you choose. We don\'t install uncertified low-cost cells that lack proper protection ICs, regardless of price pressure.' },
+        { title: 'Battery Health Reporting', description: 'Where supported, we review reported cycle count and battery health before we quote, not a guess based on the laptop\'s age.' },
         { title: 'Swollen Battery Safety Protocol', description: 'A swollen lithium-ion cell is a genuine safety issue, not a cosmetic one. Removal follows a controlled, ESD-safe procedure — never a bare workbench.' },
-        { title: 'Calibration & Verification, Not Just a Swap', description: 'Every replacement is followed by a calibration cycle, a full charge/discharge verification, and a thermal check under load — so you know the new battery is actually reporting and charging correctly before it leaves our lab.' },
-        { title: 'Free Pickup & Delivery, Kuwait-Wide', description: 'Same-day battery replacement collected from and returned to your home or office anywhere in Kuwait.' },
+        { title: 'Charging & Battery Verification, Not Just a Swap', description: 'After installation we verify recognition, charging stability, reported capacity where available, discharge behaviour and temperatures. Gauge calibration is performed only when supported by the manufacturer and appropriate for the exact model; routine deep discharge is not required.' },
+        { title: 'Free Pickup & Delivery, Kuwait-Wide', description: 'Free pickup and delivery across Kuwait; timing is confirmed after diagnosis, model matching and availability.' },
         { title: 'No Fix, No Fee', description: 'If diagnosis shows the fault isn\'t the battery and we can\'t resolve it, you pay nothing for the diagnostic.' }
       ],
 
@@ -4251,19 +4251,19 @@ export const rawGraphData: RawGraphData = {
           id: 'fast-drain', 
           title: 'Battery Drains in Under an Hour', 
           severity: 'medium', 
-          description: 'Usually straightforward capacity loss from normal lithium-ion aging, accelerated by Kuwait\'s heat. We measure actual remaining capacity against factory spec before recommending replacement — a battery reporting 90%+ health draining this fast points to a software/background-process issue instead, which we\'ll flag rather than replace a healthy battery.' 
+          description: 'Usually straightforward capacity loss from normal lithium-ion aging, accelerated by Kuwait\'s heat. We measure actual remaining capacity against factory spec before recommending replacement — a battery reporting healthy capacity may still have another fault or high background power demand, which we\'ll flag rather than replace a healthy battery.' 
         },
         { 
           id: 'percentage-jump', 
           title: 'Battery Percentage Jumps or Skips Unexpectedly', 
           severity: 'medium', 
-          description: 'A reported charge that suddenly jumps from, say, 60% to 30% is typically the battery\'s internal fuel gauge losing sync with the cell\'s real voltage curve as it ages — common once health drops meaningfully below new-battery baseline. A full recalibration sometimes resolves it; if it recurs, the cell itself needs replacing.' 
+          description: 'A reported charge that suddenly jumps from, say, 60% to 30% is typically the battery\'s internal fuel gauge losing sync with the cell\'s real voltage curve as it ages — common once health drops meaningfully below new-battery baseline. Manufacturer-supported gauge calibration may help in some cases; persistent symptoms need further testing before a replacement is recommended.' 
         },
         { 
           id: 'sudden-drop', 
           title: 'Battery Drops From 40% to 5% Almost Instantly', 
           severity: 'high', 
-          description: 'A near-instant drop under load points to a cell that can no longer sustain voltage once demand increases — the reported percentage was accurate at idle but the battery physically can\'t deliver power at that "remaining" level anymore. This is a genuine replacement case, not a calibration issue.' 
+          description: 'A near-instant drop under load points to a cell that can no longer sustain voltage once demand increases — the reported percentage was accurate at idle but the battery physically can\'t deliver power at that "remaining" level anymore. This may indicate degraded cells or another power fault; confirm with diagnosis.' 
         },
         { 
           id: 'sudden-shutdown', 
@@ -4293,7 +4293,7 @@ export const rawGraphData: RawGraphData = {
           id: 'swollen-battery', 
           title: 'Swollen Battery / Lifting Trackpad, Keyboard, or Chassis', 
           severity: 'critical', 
-          description: 'Lithium-ion cells swell from internal gas buildup as they degrade, and the resulting pressure can lift the trackpad, distort the keyboard deck, push against the display, or stress the motherboard directly above it. This is a genuine fire/chemical risk, not a cosmetic issue — never puncture or press on a swollen cell, and stop using the device until it\'s removed. We handle removal under controlled, ESD-safe conditions with proper containment, same-day where possible.' 
+          description: 'Lithium-ion cells swell from internal gas buildup as they degrade, and the resulting pressure can lift the trackpad, distort the keyboard deck, push against the display, or stress the motherboard directly above it. This is a genuine fire/chemical risk, not a cosmetic issue — never puncture or press on a swollen cell, and stop using and charging the device, disconnect the charger if safe, and contact us before arranging transport. We handle removal under controlled, ESD-safe conditions with proper containment, same-day where possible.' 
         },
         { 
           id: 'overheat-charging', 
@@ -4317,7 +4317,7 @@ export const rawGraphData: RawGraphData = {
           id: 'short-runtime-full-charge',
           title: 'Short Runtime Even Right After a Full Charge',
           severity: 'medium',
-          description: 'Direct evidence of capacity loss — the battery is genuinely holding less energy than its rated capacity, not a reporting error. We confirm the actual capacity reading against factory spec before quoting.'
+          description: 'Short runtime may reflect capacity loss or unusually high power demand; the battery report alone is not conclusive. We confirm the actual capacity reading against factory spec before quoting.'
         },
         {
           id: 'slow-charging',
@@ -4332,17 +4332,17 @@ export const rawGraphData: RawGraphData = {
         { step: 2, title: 'Battery, Circuit & Thermal Diagnostic', description: 'We measure actual battery capacity and cycle count against factory spec, test the charging IC and power delivery circuit, and check thermal behavior under load — to confirm the battery, not the circuit, is the actual fault.' },
         { step: 3, title: 'Confirm the Fault & Quote', description: 'You get a written explanation of what\'s actually wrong and an itemized quote before any work starts — including whether an OEM or premium compatible battery is the right fit for your situation.' },
         { step: 4, title: 'Safe Removal & Replacement', description: 'For swollen cells, removal follows a controlled safety protocol. Connectors, dust, and internal cleanliness are checked while the device is open, then the new battery is fitted.' },
-        { step: 5, title: 'Calibration', description: 'The new battery is calibrated so the system\'s reported charge percentage accurately matches its real capacity from day one.' },
-        { step: 6, title: 'Charge-Cycle & Stress Verification', description: 'A full charge/discharge cycle and a thermal check under load confirm the battery holds and reports capacity correctly before the device is returned to you.' }
+        { step: 5, title: 'Recognition & Charging Checks', description: 'Verify battery recognition, charging stability and reported capacity where supported; calibrate the gauge only when manufacturer guidance and the fault justify it.' },
+        { step: 6, title: 'Safe Post-Installation Verification', description: 'Check discharge behaviour and temperatures under appropriate operating conditions without forcing a deep discharge.' }
       ],
 
       performanceOutcomes: {
-        disclaimer: 'The figures below are representative outcomes for this repair category based on typical before/after results, not a specific customer\'s guaranteed result — every repair is quoted after its own diagnostic.',
+        disclaimer: 'Verification targets, not guaranteed outcomes. Actual runtime and capacity depend on the battery, device, power settings and workload.',
         items: [
-          { metric: 'Reported Battery Health', outcome: 'Devices arriving at 40-60% health typically return to 95-100% of rated capacity after OEM replacement.' },
-          { metric: 'Unplugged Runtime', outcome: 'Laptops previously lasting 1-2 hours unplugged commonly return to 4-8+ hours depending on model and usage.' },
-          { metric: 'Sudden Shutdowns', outcome: 'Eliminated in the large majority of cases where the root cause was a genuinely degraded cell rather than a charging circuit fault.' },
-          { metric: 'Percentage Reporting Accuracy', outcome: 'Erratic or jumping percentage readings typically resolve after calibration, provided the fuel-gauge desync wasn\'t caused by a failing cell underneath it.' }
+          { metric: 'Battery Recognition', outcome: 'Check that the laptop recognises the installed pack and reports capacity where supported.' },
+          { metric: 'Unplugged Operation', outcome: 'Verify normal operation on battery power under suitable conditions; no fixed runtime is promised.' },
+          { metric: 'Charging Stability', outcome: 'Check that charging behaves as expected for the model and its charge-limit settings.' },
+          { metric: 'Temperature and Reporting', outcome: 'Inspect for abnormal heating and check gauge behaviour without routine deep discharge.' }
         ]
       },
 
@@ -4384,11 +4384,12 @@ export const rawGraphData: RawGraphData = {
         'USB-C power delivery verification (where applicable)',
         'Internal battery connector and cable integrity',
         'Thermal behavior under charging load',
-        'Charge/discharge cycle verification after replacement',
-        'Fuel-gauge calibration accuracy'
+        'Charging and discharge behaviour after replacement',
+        'Fuel-gauge reporting where supported'
       ],
 
       faqs: [
+        { id: 'faq-battery-installed-price', title: 'How much does laptop battery replacement cost in Kuwait?', answer: 'External removable laptop batteries start from 15 KD and internal batteries start from 25 KD. Installation is free; there is no separate battery replacement charge. The exact compatible battery price depends on model and availability and is confirmed before work.' },
         {
           id: 'faq-battery-replacement-time',
           title: 'How long does battery replacement take?',
@@ -4397,7 +4398,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-battery-vs-performance',
           title: 'Will replacing my battery also improve my laptop\'s overall performance?',
-          answer: 'It resolves anything caused by power delivery instability — random shutdowns, throttling from an unstable power state, or the system limiting performance because it can\'t trust the battery\'s reported charge. It won\'t speed up a laptop that\'s slow for unrelated reasons like an aging hard drive or insufficient RAM.'
+          answer: 'It may help if diagnosis confirms battery-related power instability — random shutdowns, throttling from an unstable power state, or the system limiting performance because it can\'t trust the battery\'s reported charge. It won\'t speed up a laptop that\'s slow for unrelated reasons like an aging hard drive or insufficient RAM.'
         },
         {
           id: 'faq-replace-vs-new-laptop',
@@ -4407,12 +4408,12 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-data-loss-battery',
           title: 'Can I lose data during battery replacement?',
-          answer: 'No. Battery replacement is a hardware-only procedure that doesn\'t touch your storage drive, operating system, or files.'
+          answer: 'Battery replacement normally does not involve the storage drive or operating system. No repair can guarantee data preservation; back up important files when safe to do so and tell us about any concerns before work.'
         },
         {
           id: 'faq-battery-swelling-safety',
           title: 'Is battery swelling dangerous?',
-          answer: 'Yes, treat it as a genuine safety issue. A swollen cell has built up internal gas pressure and carries a real fire/chemical risk if punctured or damaged further. Stop using the device, don\'t press on the swollen area, and don\'t leave it charging unattended — arrange removal as soon as possible.'
+          answer: 'Yes, treat it as a genuine safety issue. A swollen cell has built up internal gas pressure and carries a real fire/chemical risk if punctured or damaged further. Stop using the device, don\'t press on the swollen area, and stop charging it, disconnect the charger if safe and contact us for safe handling and transport instructions. Do not attempt removal yourself.'
         },
         {
           id: 'faq-how-to-know-battery-failing',
@@ -4437,7 +4438,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-battery-lifespan',
           title: 'How long do replacement batteries last?',
-          answer: 'Typically 2-4 years or several hundred charge cycles under normal use, similar to the original battery\'s expected lifespan — Kuwait\'s heat is the main factor that shortens this, the same as it did for the original cell.'
+          answer: 'Service life varies with battery quality, model, temperature, charge management and usage. We do not promise a fixed lifespan or runtime.'
         },
         {
           id: 'faq-oem-vs-compatible-vs-cheap',
@@ -4463,13 +4464,13 @@ export const rawGraphData: RawGraphData = {
         { src: IMAGES.laptopHardware.laptopBatteryMotherboardOpenRepair.src, alt: IMAGES.laptopHardware.laptopBatteryMotherboardOpenRepair.alt, width: IMAGES.laptopHardware.laptopBatteryMotherboardOpenRepair.width, height: IMAGES.laptopHardware.laptopBatteryMotherboardOpenRepair.height, placement: 'process', caption: 'Battery connection and surrounding motherboard area inspected before the completed repair is tested.' }
       ],
       seo: { 
-        title: 'Laptop Battery Replacement Kuwait | Free Pickup | KCROC', 
-        description: 'Windows laptop battery replacement in Kuwait. Labour from 8 KWD + compatible battery. Free charging-path diagnosis and pickup; quote before paid work.', 
+        title: 'Laptop Battery Replacement Kuwait | From 15 KD | KCROC', 
+        description: 'Laptop battery replacement in Kuwait: external removable batteries from 15 KD, internal from 25 KD. Free installation, diagnosis, pickup and delivery.', 
         canonicalUrl: 'https://www.computerrepairkuwait.com/battery-replacement-kuwait', 
         locale: 'en_KW',
         alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/battery-replacement-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/laptop-battery-replacement-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/battery-replacement-kuwait' },
         ogType: 'article', 
-        schemaTypes: ['Service', 'FAQPage'] 
+        schemaTypes: ['Service', 'FAQPage', 'BreadcrumbList'], lastModified: '2026-11-30T00:00:00+03:00' 
       },
       navigationPriority: 50, 
       isFeatured: false, 
@@ -4967,7 +4968,7 @@ export const rawGraphData: RawGraphData = {
           },
           {
             service: 'Laptop battery replacement',
-            startingPrice: '8–15 KWD labour + battery',
+            startingPrice: 'External removable from 15 KD; internal from 25 KD (installation included)',
             typicalTurnaround: 'Confirmed after exact model and battery availability checks.',
             includes: 'Battery condition and charging-path checks, compatible part verification and installation.'
           },
@@ -5045,7 +5046,7 @@ export const rawGraphData: RawGraphData = {
           summary: 'Windows laptop battery testing and model-matched replacement after the charging path is checked.',
           problem: 'Fast battery drain, unexpected shutdowns or a laptop that dies when unplugged can involve worn cells or a charging-circuit fault.',
           expertise: 'We check battery condition and charging behaviour, then confirm the exact battery part number, fit and availability before quoting.',
-          solution: 'Published installation labour is 8–15 KWD plus the battery. Stop using or charging a visibly swollen battery and arrange safe inspection.',
+          solution: 'External removable laptop batteries start from 15 KD; internal batteries from 25 KD, including installation. Stop using or charging a visibly swollen battery and arrange safe inspection.',
           serviceIds: ['srv-battery']
         },
         {
@@ -5101,7 +5102,7 @@ export const rawGraphData: RawGraphData = {
           symptom: 'Laptop is plugged in but not charging',
           likelyCause: 'Possible adapter-output fault, worn DC jack / USB-C connector, damaged solder joint, degraded battery or charging-circuit fault.',
           labCheck: 'We test adapter output, inspect the port under magnification and measure the relevant input and charging path before recommending connector, battery or board work.',
-          startingRate: 'Charging port repair 20–35 KWD; battery labour 8–15 KWD plus battery.'
+          startingRate: 'Charging port repair 20–35 KWD; laptop battery external from 15 KD and internal from 25 KD, installation included.'
         },
         {
           problemId: 'problem-black-screen',
@@ -5136,7 +5137,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-farwaniya-cost',
           question: 'How much does laptop repair cost for Farwaniya customers?',
-          answer: 'The initial hardware diagnostic and pickup / return delivery are free. Laptop repair starts from 15 KWD; thermal service is 15–20 KWD; battery installation labour is 8–15 KWD plus the battery; keyboard labour is 10–20 KWD plus the keyboard or assembly; charging-port repair is 20–35 KWD; component-level motherboard repair is 25–60 KWD; screen labour starts from 30 KWD plus the panel; liquid-damage repair is 35–90+ KWD; and MacBook board-level repair is 45–100+ KWD. The exact quote depends on the model, fault, part and repair scope, and is approved before paid work.'
+          answer: 'The initial hardware diagnostic and pickup / return delivery are free. Laptop repair starts from 15 KWD; thermal service is 15–20 KWD; external laptop batteries start from 15 KD and internal from 25 KD, installation included; keyboard labour is 10–20 KWD plus the keyboard or assembly; charging-port repair is 20–35 KWD; component-level motherboard repair is 25–60 KWD; screen labour starts from 30 KWD plus the panel; liquid-damage repair is 35–90+ KWD; and MacBook board-level repair is 45–100+ KWD. The exact quote depends on the model, fault, part and repair scope, and is approved before paid work.'
         },
         {
           id: 'faq-farwaniya-turnaround',
@@ -6365,7 +6366,7 @@ export const rawGraphData: RawGraphData = {
         { label: 'Liquid-damage repair', price: '35–90+ KWD', note: 'Depends on corrosion, affected assemblies and the work required.' },
         { label: 'MacBook board-level repair', price: '45–100+ KWD', note: 'Model and fault dependent; complex work and parts are quoted after diagnosis.' },
         { label: 'Laptop screen replacement labour', price: 'From 30 KWD + panel', note: 'The compatible display panel is priced separately after exact-model verification.' },
-        { label: 'Battery replacement labour', price: '8–15 KWD + battery', note: 'Labour only; the compatible battery is priced separately.' },
+        { label: 'Laptop battery replacement', price: 'External removable from 15 KD; internal from 25 KD (installation included)', note: 'Installation is free; exact model and availability determine the final price.' },
         { label: 'Keyboard replacement labour', price: '10–20 KWD + keyboard', note: 'Labour only; the compatible keyboard or top-case assembly is priced separately.' }
       ],
       localFaqs: [
@@ -6407,7 +6408,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-mahboula-local-8',
           question: 'How much does laptop, gaming PC or MacBook repair cost for Mahboula customers?',
-          answer: 'Pickup, return delivery and the initial hardware diagnostic are free. Published guide prices include gaming-laptop thermal service at 15–20 KWD, charging-port repair at 20–35 KWD, motherboard component repair at 25–60 KWD, liquid-damage repair at 35–90+ KWD, MacBook board-level repair at 45–100+ KWD, and screen-replacement labour from 30 KWD plus the panel. Battery labour is 8–15 KWD plus the battery; keyboard labour is 10–20 KWD plus the keyboard. The exact total depends on the model, fault and parts, and is confirmed before paid work.'
+          answer: 'Pickup, return delivery and the initial hardware diagnostic are free. Published guide prices include gaming-laptop thermal service at 15–20 KWD, charging-port repair at 20–35 KWD, motherboard component repair at 25–60 KWD, liquid-damage repair at 35–90+ KWD, MacBook board-level repair at 45–100+ KWD, and screen-replacement labour from 30 KWD plus the panel. Laptop batteries start from 15 KD external and 25 KD internal, with free installation; keyboard labour is 10–20 KWD plus the keyboard. The exact total depends on the model, fault and parts, and is confirmed before paid work.'
         },
         {
           id: 'faq-mahboula-local-9',
@@ -7456,7 +7457,7 @@ export const rawGraphData: RawGraphData = {
     localFaqs: [
       { id: 'faq-qortuba-1', question: 'Do you have a walk-in repair shop in Qortuba, or how does pickup work?', answer: 'KCROC does not operate a walk-in storefront inside Qortuba. Qortuba (Qurtuba) is a free pickup-and-delivery area covering Blocks 1–5. Our courier collects from your home or office, and diagnostics and repairs are completed at our central Hawalli workshop: Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19. You can also hand over the device at that Hawalli lab.' },
       { id: 'faq-qortuba-2', question: 'How do I arrange free laptop or PC pickup from Qortuba?', answer: 'WhatsApp your block number or location pin, device model and fault to +965 55301913, or use Book Free Pickup. We confirm the handover point and collection window, log the device for workshop intake and return it after the approved repair and testing.' },
-      { id: 'faq-qortuba-3', question: 'How much does laptop, MacBook or computer repair cost for Qortuba customers?', answer: 'Initial hardware diagnosis and pickup/return delivery are free. Published guide rates include SSD/RAM installation labour from 5 KWD, battery labour from 8 KWD plus the battery, keyboard labour from 10 KWD plus the part, selected laptop and desktop repairs from 15 KWD, laptop thermal service at 15–20 KWD, hinge/chassis repair at 15–30 KWD, charging-port repair at 20–35 KWD, component-level motherboard repair at 25–60 KWD, liquid-damage repair at 35–90+ KWD, screen labour from 30 KWD plus the panel, and MacBook logic-board repair at 45–100+ KWD. Parts are separate where stated; we confirm the complete quote before paid work.' },
+      { id: 'faq-qortuba-3', question: 'How much does laptop, MacBook or computer repair cost for Qortuba customers?', answer: 'Initial hardware diagnosis and pickup/return delivery are free. Published guide rates include SSD/RAM installation labour from 5 KWD, external laptop batteries from 15 KD and internal from 25 KD with free installation, keyboard labour from 10 KWD plus the part, selected laptop and desktop repairs from 15 KWD, laptop thermal service at 15–20 KWD, hinge/chassis repair at 15–30 KWD, charging-port repair at 20–35 KWD, component-level motherboard repair at 25–60 KWD, liquid-damage repair at 35–90+ KWD, screen labour from 30 KWD plus the panel, and MacBook logic-board repair at 45–100+ KWD. Parts are separate where stated; we confirm the complete quote before paid work.' },
       { id: 'faq-qortuba-4', question: 'How long does a repair take after collection from Qortuba?', answer: 'Timing starts after the device reaches the Hawalli lab and the fault is assessed. Many standard replacements and thermal services take around 24–48 hours when a compatible part is available. Component-level motherboard and liquid-damage work commonly needs 24–72 hours or longer for diagnosis, repair and stability testing. We confirm a realistic estimate after inspection.' },
       { id: 'faq-qortuba-5', question: 'Can you repair MacBooks with liquid spills, USB-C charging faults or board problems?', answer: 'Yes. We assess supported MacBook Air and MacBook Pro models for liquid exposure, USB-C charging, no-power, display, battery and logic-board faults. Where the original board is technically repairable, we consider targeted component-level work before recommending a full assembly replacement. MacBook logic-board repair has its own published price range, and data access or preservation is not guaranteed.' },
       { id: 'faq-qortuba-6', question: 'Can you fix a gaming PC or gaming laptop that overheats, restarts or shows a black screen?', answer: 'Yes. We diagnose complete gaming PCs and gaming laptops for cooling, fan, power-delivery, memory, storage, display and stability faults, then test the system under a suitable workload. Desktop collection and diagnosis are for the complete PC; KCROC does not accept standalone graphics cards or offer custom gaming-PC builds.' },
@@ -7471,7 +7472,7 @@ export const rawGraphData: RawGraphData = {
     localPricingAnchorsPlacement: 'after-services',
     localPricingAnchors: [
       { label: 'Pickup, return delivery & initial diagnostic', price: 'FREE', note: 'Free collection across Qortuba Blocks 1–5 and a no-obligation initial hardware diagnostic at the Hawalli lab.' },
-      { label: 'Laptop battery replacement labour', price: 'From 8 KWD', note: 'Published labour range is 8–15 KWD. The compatible battery is priced separately after the exact model is checked.' },
+      { label: 'Laptop battery replacement', price: 'External removable from 15 KD; internal from 25 KD (installation included)', note: 'Exact battery and availability confirmed before work.' },
       { label: 'Laptop keyboard replacement labour', price: 'From 10 KWD', note: 'Published labour range is 10–20 KWD. The compatible keyboard or larger assembly is priced separately.' },
       { label: 'Selected laptop, desktop, hinge & thermal services', price: 'From 15 KWD', note: 'Selected laptop and desktop repairs start from 15 KWD; hinge/chassis work is 15–30 KWD and laptop thermal service is 15–20 KWD.' },
       { label: 'Component-level motherboard repair', price: 'From 25 KWD', note: 'The published component-repair range is 25–60 KWD. Advanced board work, liquid damage and MacBook logic-board repairs have separate ranges.' },
@@ -7489,7 +7490,7 @@ export const rawGraphData: RawGraphData = {
       { category: 'MacBook & Gaming Systems', title: 'Gaming Laptop Cleaning & Thermal Service', summary: 'Internal dust cleaning and model-appropriate thermal maintenance.', problem: 'A gaming laptop runs hot, has loud fans or throttles under sustained load.', expertise: 'We inspect airflow, fans, heatsink contact and thermal-interface condition.', solution: 'We perform suitable cleaning and thermal service, then check temperatures and fan behaviour.', serviceIds: ['srv-gaming-laptop-cleaning'] },
       { category: 'Screens, Batteries & Upgrades', title: 'General Laptop Hardware Repair', summary: 'Everyday laptop fault diagnosis across supported brands.', problem: 'A laptop will not start, freezes or develops display, charging, keyboard or cooling faults.', expertise: 'We distinguish software, replaceable-part and board-level causes before recommending work.', solution: 'You receive the findings and quote before paid repair; approved work is tested at the Hawalli lab.', serviceIds: ['srv-laptop'] },
       { category: 'Screens, Batteries & Upgrades', title: 'Laptop Screen Replacement', summary: 'Panel, cable and display diagnosis.', problem: 'A laptop screen is cracked, flickers, shows lines or stays black.', expertise: 'We inspect the panel, display cable, connector and backlight path.', solution: 'Labour starts from 30 KWD plus the compatible panel; we confirm part availability first.', serviceIds: ['srv-screen'] },
-      { category: 'Screens, Batteries & Upgrades', title: 'Laptop Battery Testing & Replacement', summary: 'Battery and charging-path checks.', problem: 'A laptop battery drains quickly, shuts down unexpectedly or will not hold charge.', expertise: 'We assess battery health and the charging path, then match the replacement to the exact model.', solution: 'Installation labour starts from 8 KWD plus the battery; the installed total is confirmed before work.', serviceIds: ['srv-battery'] },
+      { category: 'Screens, Batteries & Upgrades', title: 'Laptop Battery Testing & Replacement', summary: 'Battery and charging-path checks.', problem: 'A laptop battery drains quickly, shuts down unexpectedly or will not hold charge.', expertise: 'We assess battery health and the charging path, then match the replacement to the exact model.', solution: 'External removable batteries start from 15 KD and internal batteries from 25 KD, with free installation; the installed total is confirmed before work.', serviceIds: ['srv-battery'] },
       { category: 'Screens, Batteries & Upgrades', title: 'SSD & RAM Upgrade', summary: 'Compatibility-led storage and memory upgrades.', problem: 'A laptop or desktop is slow, short of memory or still uses ageing storage.', expertise: 'We check supported SSD interface, memory generation, slots and storage health.', solution: 'Installation labour starts from 5 KWD; compatible parts are separate and tested before return.', serviceIds: ['srv-ssd-ram'] },
       { category: 'Screens, Batteries & Upgrades', title: 'Laptop Keyboard Replacement', summary: 'Keyboard and input-fault assessment.', problem: 'Keys stop responding, repeat, stick or fail after a spill.', expertise: 'We test the keyboard connection and verify the compatible layout and assembly.', solution: 'Labour starts from 10 KWD; the keyboard or larger assembly is quoted separately.', serviceIds: ['srv-keyboard'] },
       { category: 'Screens, Batteries & Upgrades', title: 'Laptop Hinge & Chassis Repair', summary: 'Structural repair of damaged hinges and mounting points.', problem: 'A hinge is stiff, detached or pulls the bezel or chassis apart.', expertise: 'We inspect hinge tension, mounting points, bezel and cable routing.', solution: 'We confirm whether reconstruction or replacement is practical and quote before repair.', serviceIds: ['srv-hinge'] }
@@ -7563,7 +7564,7 @@ export const rawGraphData: RawGraphData = {
       localPricingAnchorsPlacement: 'after-services',
       localPricingAnchors: [
         { label: 'Pickup, return delivery & initial diagnostic', price: 'FREE', note: 'Free collection across Mishref, West Mishref and Mubarak Al-Abdullah, plus a no-obligation initial hardware diagnostic at the Hawalli lab.' },
-        { label: 'Laptop battery replacement labour', price: 'From 8 KWD', note: 'Installation labour only. The compatible battery is priced separately after the exact model is checked.' },
+        { label: 'Laptop battery replacement', price: 'External removable from 15 KD; internal from 25 KD (installation included)', note: 'Exact battery and availability confirmed before work.' },
         { label: 'Laptop keyboard replacement labour', price: 'From 10 KWD', note: 'Labour only. The correct keyboard, palmrest or top-case assembly is priced separately where required.' },
         { label: 'Selected laptop & desktop repairs', price: 'From 15 KWD', note: 'Published starting guide for selected common repairs. The actual fault, model, parts and total are confirmed after diagnosis.' },
         { label: 'Motherboard repair & selected MacBook work', price: 'From 25 KWD', note: 'Component-level motherboard repair guide: 25–60 KWD. Selected MacBook work starts from 25 KWD; MacBook logic-board repair is a separate 45–100+ KWD range.' },
@@ -7581,7 +7582,7 @@ export const rawGraphData: RawGraphData = {
         { category: 'MacBook & Gaming Systems', title: 'Gaming Laptop Cleaning & Thermal Service', summary: 'Internal dust cleaning and model-appropriate thermal maintenance.', problem: 'A gaming laptop runs hot, has loud fans or throttles during sustained workloads.', expertise: 'We inspect airflow, fans, heatsink contact and thermal-interface condition before selecting suitable service materials for the model.', solution: 'Cleaning and thermal service are performed where appropriate, followed by temperature and fan checks. Any additional hardware fault is quoted separately.', serviceIds: ['srv-gaming-laptop-cleaning'] },
         { category: 'Screens, Batteries & Upgrades', title: 'General Laptop Hardware Repair', summary: 'Diagnosis for everyday laptop faults across supported brands.', problem: 'A laptop will not start, freezes, has unstable charging or develops a display, keyboard or cooling fault.', expertise: 'We check the symptom path and distinguish software, replaceable-part and board-level causes before recommending work.', solution: 'You receive the findings and a clear quote before paid repair. The approved repair is tested at the Hawalli lab before return delivery.', serviceIds: ['srv-laptop'] },
         { category: 'Screens, Batteries & Upgrades', title: 'Laptop Screen Replacement', summary: 'Panel, cable and display diagnosis for supported laptop models.', problem: 'A laptop screen is cracked, flickers, shows lines or remains black even though the device powers on.', expertise: 'We inspect the panel, display cable, connector and backlight path so a cable or board fault is not mistaken for a broken screen.', solution: 'Screen replacement labour starts from 30 KWD plus the compatible panel. We confirm the total and part availability before work begins.', serviceIds: ['srv-screen'] },
-        { category: 'Screens, Batteries & Upgrades', title: 'Laptop Battery Testing & Replacement', summary: 'Battery and charging-path checks before fitting a compatible replacement.', problem: 'A laptop battery drains quickly, shuts down unexpectedly or no longer holds charge.', expertise: 'We assess battery condition and the relevant charging path, then match the replacement to the exact laptop model.', solution: 'Installation labour starts from 8 KWD plus the battery. The installed total is confirmed before paid work.', serviceIds: ['srv-battery'] },
+        { category: 'Screens, Batteries & Upgrades', title: 'Laptop Battery Testing & Replacement', summary: 'Battery and charging-path checks before fitting a compatible replacement.', problem: 'A laptop battery drains quickly, shuts down unexpectedly or no longer holds charge.', expertise: 'We assess battery condition and the relevant charging path, then match the replacement to the exact laptop model.', solution: 'External removable batteries start from 15 KD and internal batteries from 25 KD, with free installation. The installed total is confirmed before paid work.', serviceIds: ['srv-battery'] },
         { category: 'Screens, Batteries & Upgrades', title: 'SSD & RAM Upgrade', summary: 'Compatibility-led storage and memory upgrades for laptops and PCs.', problem: 'A compatible laptop or desktop feels slow, runs short of memory or still uses an ageing storage drive.', expertise: 'We check the model’s supported SSD interface, memory generation, available slots and storage health before recommending parts.', solution: 'The compatible part and installation price are confirmed first. We boot-test and verify the upgrade before arranging return.', serviceIds: ['srv-ssd-ram'] },
         { category: 'Screens, Batteries & Upgrades', title: 'Laptop Keyboard Replacement', summary: 'Keyboard, input and model-matched assembly assessment.', problem: 'Keys stop responding, repeat, become damaged or fail after a liquid spill.', expertise: 'We test the keyboard and related input connection, then verify the compatible layout and mounting assembly for the exact model.', solution: 'Labour starts from 10 KWD, with the keyboard or larger assembly quoted separately before fitting.', serviceIds: ['srv-keyboard'] },
         { category: 'Screens, Batteries & Upgrades', title: 'Laptop Hinge & Chassis Repair', summary: 'Mechanical repair of damaged hinges and mounting points.', problem: 'A hinge is stiff, detached or pulling the laptop bezel or chassis apart.', expertise: 'We inspect hinge tension, mounting points, bezel and display-cable routing to identify the extent of the damage.', solution: 'We explain whether hinge replacement or suitable mount reconstruction is practical and confirm the quote before repair.', serviceIds: ['srv-hinge'] }
@@ -7809,7 +7810,7 @@ export const rawGraphData: RawGraphData = {
     'faq-warranty': { id: 'faq-warranty', slug: 'warranty', entityType: 'FAQ', isActive: true, title: 'What warranty do you provide on repairs?', description: '30-day warranty coverage details.', answer: 'All successful hardware repairs at KCROC carry a 30-day warranty covering both parts and labor. Screen replacements, battery replacements, and board-level repairs all carry this same 30-day coverage.', seo: { title: 'FAQ: Repair Warranty', description: '30-day warranty on all hardware repairs.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#warranty', schemaTypes: ['FAQPage'] } } as FAQEntity,
     'faq-data-safe': { id: 'faq-data-safe', slug: 'data-safety', entityType: 'FAQ', isActive: true, title: 'Is my personal data safe during repair?', description: 'Our strict data privacy protocol.', answer: 'Yes. We operate a strict hardware-only, no-snooping policy. For motherboard and motherboard repairs, you are welcome to remove your storage drive before handing the device over.', seo: { title: 'FAQ: Data Safety During Repair', description: 'How we protect your data during computer repair.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#data-safety', schemaTypes: ['FAQPage'] } } as FAQEntity,
     'faq-same-day': { id: 'faq-same-day', slug: 'same-day-repair', entityType: 'FAQ', isActive: true, title: 'Do you offer same-day computer repair in Kuwait?', description: 'Same-day service availability and cutoff times.', answer: 'Yes, same-day repair is available for eligible jobs booked before 11:00 AM. Services typically completed same day include: screen replacements, battery replacements, keyboard repairs, SSD upgrades, and Windows installation.', seo: { title: 'FAQ: Same-Day Repair Service', description: 'Same-day computer repair availability in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#same-day', schemaTypes: ['FAQPage'] } } as FAQEntity,
-    'faq-cost': { id: 'faq-cost', slug: 'repair-cost', entityType: 'FAQ', isActive: true, title: 'How much does computer repair cost in Kuwait?', description: 'Base pricing for common repair services.', answer: 'Diagnostics are free. Laptop screen-replacement labor starts from 30 KWD, plus the panel; battery-replacement labor starts from 8 KWD (typically 8–15 KWD), plus the battery; and keyboard-replacement labor starts from 10 KWD, with the part cost confirmed for the exact model. Common laptop repairs start from 15 KWD, MacBook repair from 25 KWD, and component-level motherboard repair from 25 KWD. The complete price depends on the model, fault and parts, and is confirmed before paid work begins.', seo: { title: 'FAQ: Repair Costs Kuwait', description: 'Computer repair pricing in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#cost', schemaTypes: ['FAQPage'] } } as FAQEntity,
+    'faq-cost': { id: 'faq-cost', slug: 'repair-cost', entityType: 'FAQ', isActive: true, title: 'How much does computer repair cost in Kuwait?', description: 'Base pricing for common repair services.', answer: 'Diagnostics are free. Laptop screen-replacement labor starts from 30 KWD, plus the panel; external removable laptop batteries start from 15 KD and internal laptop batteries from 25 KD, with free installation; and keyboard-replacement labor starts from 10 KWD, with the part cost confirmed for the exact model. Common laptop repairs start from 15 KWD, MacBook repair from 25 KWD, and component-level motherboard repair from 25 KWD. The complete price depends on the model, fault and parts, and is confirmed before paid work begins.', seo: { title: 'FAQ: Repair Costs Kuwait', description: 'Computer repair pricing in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#cost', schemaTypes: ['FAQPage'] } } as FAQEntity,
     
     'faq-macbook-brands': { id: 'faq-macbook-brands', slug: 'macbook-models', entityType: 'FAQ', isActive: true, title: 'Which MacBook models do you repair?', description: 'List of supported Apple MacBook models for repair.', answer: 'We repair all MacBook models including MacBook Air (M1, M2, M3), MacBook Pro 13", 14", and 16" (M1, M2, M3, M3 Pro, M3 Max), and all Intel MacBook models from 2015 onward. This includes motherboard micro-soldering, USB-C power IC replacement, screen replacement, battery replacement, and liquid damage recovery for all these models.', seo: { title: 'Which MacBook models do you repair?', description: 'We repair all MacBook Air and Pro models including M1, M2, M3, and Intel variations.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#macbook-models', schemaTypes: ['FAQPage'] } } as FAQEntity,
     'faq-data-loss': { id: 'faq-data-loss', slug: 'data-loss', entityType: 'FAQ', isActive: true, title: 'Will I lose my data during repair?', description: 'Information regarding data preservation during component repairs.', answer: 'Routine hardware repairs such as screen, battery, keyboard and charging-port work do not normally require access to personal files. For motherboard work, repairing the original board where technically possible may help retain data access, but data survival or recovery cannot be guaranteed. Back up important files when possible. KCROC does not provide standalone data recovery.', seo: { title: 'Will I lose my data during repair?', description: 'How KCROC handles customer files during hardware repairs and why original-board repair does not guarantee data recovery.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#data-loss', schemaTypes: ['FAQPage'] } } as FAQEntity,
@@ -7958,7 +7959,7 @@ export const rawGraphData: RawGraphData = {
         { service: 'Hinge & chassis reconstruction', price: '15–30 KWD', note: 'Depends on the mounting and chassis damage found during inspection.' },
         { service: 'DC jack / charging-port repair', price: '20–35 KWD', note: 'The final option depends on the connector, charging path and board condition.' },
         { service: 'Motherboard component repair', price: '25–60 KWD', note: 'Typical component-level range; more advanced board work can be higher and is quoted separately.' },
-        { service: 'Battery replacement', price: '8–15 KWD labour + battery', note: 'Installation labour only; the compatible battery cost is additional and depends on model and availability.' },
+        { service: 'Battery replacement', price: 'External removable from 15 KD; internal from 25 KD (installation included)', note: 'Installation included; exact battery and availability determine the final price.' },
         { service: 'Laptop screen replacement', price: 'Labour from 30 KWD + panel', note: 'Panel cost is additional; compatibility and availability are confirmed before approval.' },
         { service: 'Keyboard replacement', price: '10–20 KWD labour + keyboard / assembly', note: 'Part or top-case cost is additional and depends on the exact HP model.' },
         { service: 'Liquid-damage repair', price: '35–90+ KWD', note: 'A broad published range; the corrosion and repair scope determine the quote after inspection.' }

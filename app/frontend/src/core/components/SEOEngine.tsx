@@ -560,7 +560,10 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
                 "maxPrice": 20
               },
               "description": "Model-dependent guide range. Free initial diagnosis; final quote before paid work, with additional parts priced separately."
-            } : service.pricing ? {
+            } : service.id === 'srv-battery' ? [
+              { "@type": "Offer", "name": "External removable laptop battery with free installation", "priceCurrency": "KWD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "KWD", "minPrice": 15 }, "description": "Starting battery price; exact compatible pack and availability confirmed before work." },
+              { "@type": "Offer", "name": "Internal laptop battery with free installation", "priceCurrency": "KWD", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "KWD", "minPrice": 25 }, "description": "Starting battery price; no separate installation charge." }
+            ] : service.pricing ? {
               "@type": "Offer",
               "name": service.pricing.displayLabel ?? `From ${service.pricing.startingFrom} ${service.pricing.currency}`,
               "description": service.slug === 'laptop-screen-repair-kuwait'

@@ -47,7 +47,7 @@ for (const marker of [
   '25–60 KWD',
   'Selected MacBook work',
   '45–100+ KWD',
-  '8 KWD',
+  'External from 15 KD / internal from 25 KD',
   '10 KWD',
   '30 KWD',
 ]) assert.ok(html.includes(marker), 'Missing Hawalli pricing marker: ' + marker);
