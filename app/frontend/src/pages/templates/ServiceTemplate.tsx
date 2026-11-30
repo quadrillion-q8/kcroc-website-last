@@ -10,6 +10,7 @@ import { buildWhatsAppLink } from '../../utils/whatsappIntent';
 import CoreRepairPillars from '../../components/content/CoreRepairPillars';
 import ServiceConversionActions from '../../components/content/ServiceConversionActions';
 import LaptopRepairAdditions from '../../components/content/LaptopRepairAdditions';
+import BatteryDiagnosticExcellence from '../../components/content/BatteryDiagnosticExcellence';
 import { LAPTOP_EXTRA_FAQS_EN } from '../../data/laptopRepairAdditions';
 
 
@@ -297,6 +298,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
             )}
           </div>
         </header>
+        {entity.id === 'srv-battery' && <BatteryDiagnosticExcellence />}
 
         {isScreenService && (
           <section
