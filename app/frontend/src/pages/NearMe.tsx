@@ -4,10 +4,12 @@
 // Kuwait service-intent variations. This is intentionally one strong hub —
 // not a collection of doorway pages for every keyword variation.
 import './KCROCEditorialRollout.css';
+import './NearMePremium.css';
+import NearMeAreaFinder from '../components/content/NearMeAreaFinder';
 import { Link } from 'react-router-dom';
 import {
   MapPin, Truck, ShieldCheck, Wrench, Laptop, Cpu, Apple,
-  Gamepad2, CheckCircle2, ArrowRight, MessageCircle, Star, Home as HomeIcon,
+  Gamepad2, CheckCircle2, ArrowRight, ChevronDown, MessageCircle, Star, Home as HomeIcon,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -49,7 +51,7 @@ export default function NearMe() {
   const waLink = `https://wa.me/${phone}?text=${encodeURIComponent('Hi KCROC, I am looking for computer repair near me in Kuwait. I would like to arrange a pickup.')}`;
 
   return (
-    <div className="w-full min-h-screen bg-transparent text-slate-200" data-kcroc-rollout="near-me">
+    <div className="w-full min-h-screen bg-transparent text-slate-200" data-kcroc-rollout="near-me" data-near-me-premium="en">
       <SEOEngine entityId="page-near-me" />
 
       {/* Hero */}
@@ -62,6 +64,7 @@ export default function NearMe() {
               <li><Link to="/" className="hover:text-cyan-400">Home</Link></li>
               <li className="text-slate-600">/</li>
               <li aria-current="page" className="text-cyan-400">Computer Repair Near Me</li>
+              <li data-kcroc-editorial-panel="near-me-arabic" className="nm-language"><Link to="/ar/near-me" lang="ar-KW" aria-label="Read this page in Arabic">العربية</Link></li>
             </ol>
           </nav>
 
@@ -90,7 +93,7 @@ export default function NearMe() {
                 <span>Free pickup & delivery</span>
               </div>
               <p className="mt-4 text-sm leading-6 text-slate-300">Send your area and device to confirm the earliest available pickup window. Lab open daily 10 AM–10 PM.</p>
-              <nav aria-label="Quick links" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-cyan-300"><a href="#near-me-collection" className="underline">How pickup works</a><a href="#near-me-areas" className="underline">Find your area</a><a href="#near-me-repair-services" className="underline">Repair services</a><a href="#near-me-faq" className="underline">FAQs</a></nav>
+              <nav aria-label="Quick links" className="nm-quicklinks mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-cyan-300"><a href="#near-me-collection" className="underline">How pickup works</a><a href="#near-me-areas" className="underline">Find your area</a><a href="#near-me-repair-services" className="underline">Repair services</a><a href="#near-me-faq" className="underline">FAQs</a></nav>
             </div>
 
             <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl">
@@ -150,9 +153,9 @@ export default function NearMe() {
 
       {/* Real workshop and review source, no fabricated testimonials */}
       <section data-kcroc-editorial-panel="near-me-workshop" className="border-b border-slate-800/60 px-4 py-10 sm:px-6 sm:py-14">
-        <div className="mx-auto max-w-6xl grid gap-5 lg:grid-cols-2">
-          <div><h2 className="text-2xl font-black text-white">One real repair lab in Hawalli</h2><p className="mt-3 leading-7 text-slate-400">Ibn Khaldoun Street, Al Mullah Complex, Basement Shop 19. Visit during opening hours or arrange free pickup from any Kuwait governorate. Service-area pages describe collection coverage, not additional branches.</p><Link to="/location/hawalli" className="mt-4 inline-block font-bold text-cyan-400 underline">Hawalli workshop details</Link><p className="mt-4 text-sm text-slate-400">Read genuine customer feedback directly on Google.</p>{business.socialLinks?.googleMaps && <a data-near-me-reviews="true" href={business.socialLinks.googleMaps} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-cyan-400 underline"><Star className="h-4 w-4" aria-hidden="true"/> Read current Google reviews</a>}</div>
-          <HawalliMapPanel locale="en" />
+        <div className="mx-auto max-w-6xl nm-workshop-grid">
+          <div className="nm-workshop-copy"><h2 className="text-2xl font-black text-white">One real repair lab in Hawalli</h2><p className="mt-3 leading-7 text-slate-400">Ibn Khaldoun Street, Al Mullah Complex, Basement Shop 19. Visit during opening hours or arrange free pickup from any Kuwait governorate. Service-area pages describe collection coverage, not additional branches.</p><Link to="/location/hawalli" className="mt-4 inline-block font-bold text-cyan-400 underline">Hawalli workshop details</Link><p className="mt-4 text-sm text-slate-400">Read genuine customer feedback directly on Google.</p>{business.socialLinks?.googleMaps && <a data-near-me-reviews="true" href={business.socialLinks.googleMaps} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-cyan-400 underline"><Star className="h-4 w-4" aria-hidden="true"/> Read current Google reviews</a>}</div>
+          <div className="nm-workshop-visual"><figure><img src={IMAGES.brand.shopExteriorDay.src} alt="Al Mullah Complex workshop exterior on Ibn Khaldoun Street, Hawalli" width={IMAGES.brand.shopExteriorDay.width} height={IMAGES.brand.shopExteriorDay.height} loading="lazy" decoding="async"/><figcaption>Al Mullah Complex · Basement Shop 19 · Daily 10 AM–10 PM</figcaption></figure><HawalliMapPanel locale="en" /></div>
         </div>
       </section>
 
@@ -164,23 +167,7 @@ export default function NearMe() {
             <h2 className="text-3xl font-black text-white sm:text-4xl">Computer Repair Near You</h2>
             <p className="mx-auto mt-3 max-w-2xl text-slate-400">Choose your area to see the local service details, nearby districts, available repairs and pickup information.</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {locations.map((location) => (
-              <Link key={location.id} to={`/location/${location.slug}`} className="group rounded-2xl border border-slate-800 bg-brand-dark/70 p-5 transition hover:border-cyan-500/50 hover:bg-slate-900">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2 text-cyan-400"><MapPin className="h-4 w-4" aria-hidden="true" /><span className="text-xs font-bold uppercase tracking-wider">{location.isPhysicalLocation ? "Physical repair lab" : "Pickup service area"}</span></div>
-                    <h3 className="mt-2 text-xl font-black text-white">Computer Repair {location.title}</h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-400">{location.slug === "farwaniya" ? "Free initial diagnosis and transparent quotes before paid work. Free pickup and delivery from Farwaniya to our Hawalli lab." : location.description}</p>
-                  </div>
-                  <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-slate-600 transition group-hover:translate-x-1 group-hover:text-cyan-400" aria-hidden="true" />
-                </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {location.serviceAreas.slice(0, 4).map((area) => <span key={area} className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300">{area}</span>)}
-                </div>
-              </Link>
-            ))}
-          </div>
+          <NearMeAreaFinder locale="en" areas={locations.map(location=>({path:`/location/${location.slug}`, title:location.title, physical:location.isPhysicalLocation === true, districts:location.serviceAreas, description:location.slug==='farwaniya'?'Free initial diagnosis and transparent quotes before paid work.':undefined}))}/>
         </div>
       </section>
 
@@ -194,15 +181,14 @@ export default function NearMe() {
             </div>
             <Link to="/services" className="inline-flex items-center text-sm font-bold text-cyan-400 hover:text-cyan-300">View all services <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" /></Link>
           </div>
-          <div data-near-me-service-groups="true" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-near-me-service-groups="true" className="nm-service-grid">
             {GROUPS.map(group => {
               const items = services.filter(service => serviceGroup(service.slug) === group.id);
               if (!items.length) return null;
-              return <article key={group.id} data-near-me-service-group={group.id} className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
-                <div className="flex items-center gap-3"><group.icon className="h-6 w-6 shrink-0 text-cyan-400" aria-hidden="true" /><h3 className="font-black text-white">{group.title}</h3></div>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{group.summary}</p>
-                <ul className="mt-4 space-y-1">{items.map(service => <li key={service.id}><Link data-near-me-service-link="true" to={`/${service.slug}`} className="flex min-h-10 items-center justify-between gap-3 border-t border-slate-800/60 py-2 text-sm font-semibold text-cyan-400 hover:underline"><span>{service.title}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true"/></Link></li>)}</ul>
-              </article>;
+              return <details key={group.id} data-near-me-service-group={group.id} className="nm-service-group">
+                <summary><group.icon className="nm-service-icon" aria-hidden="true"/><span className="nm-service-heading"><span className="nm-service-title">{group.title}</span><span className="nm-service-description">{group.summary}</span><span className="nm-service-count">{items.length} services</span></span><ChevronDown size={20} aria-hidden="true"/></summary>
+                <ul className="nm-service-links">{items.map(service => <li key={service.id}><Link data-near-me-service-link="true" to={`/${service.slug}`} className="flex min-h-10 items-center justify-between gap-3 border-t border-slate-800/60 py-2 text-sm font-semibold text-cyan-400 hover:underline"><span>{service.title}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true"/></Link></li>)}</ul>
+              </details>;
             })}
           </div>
         </div>
@@ -225,16 +211,11 @@ export default function NearMe() {
         </div>
       </section>
 
-      {/* Compact language switch, not a second Arabic landing page */}
-      <section data-kcroc-editorial-panel="near-me-arabic" className="px-4 py-4 sm:px-6">
-        <div className="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 p-4"><p className="text-sm text-slate-400">Prefer Arabic? Read the dedicated Arabic computer repair near-me page.</p><Link to="/ar/near-me" lang="ar-KW" className="inline-flex min-h-11 items-center font-bold text-cyan-400 underline">العربية</Link></div>
-      </section>
-
       {/* FAQs */}
       <section id="near-me-faq" className="scroll-mt-28 border-t border-slate-800/60 bg-slate-900/30 px-4 py-10 sm:px-6 sm:py-14" data-kcroc-editorial-panel="near-me-faq">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center"><p className="mb-2 text-xs font-bold uppercase tracking-widest text-cyan-400">Near-me questions</p><h2 className="text-3xl font-black text-white sm:text-4xl">Computer Repair Near Me — FAQs</h2></div>
-          <div data-kcroc-faq-list="true" className="space-y-3">
+          <div data-kcroc-faq-list="true" className="nm-faq-list">
             {faqs.map((faq) => faq && <details key={faq.id} data-kcroc-faq-item="true" className="group rounded-2xl border border-slate-800 bg-brand-dark/70 p-5"><summary className="cursor-pointer list-none pr-8 font-bold text-white marker:hidden">{faq.title}<span aria-hidden="true" className="float-right text-cyan-400 group-open:rotate-45"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></span></summary><p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-400">{faq.answer}</p></details>)}
           </div>
         </div>

@@ -9,6 +9,8 @@
 // alternates with the English `/near-me` page. SEOEngine emits the language
 // metadata from that source; validate the generated projection during build.
 import React from 'react';
+import './NearMePremium.css';
+import NearMeAreaFinder from '../components/content/NearMeAreaFinder';
 import { Link } from 'react-router-dom';
 import {
   MapPin, Truck, ShieldCheck, Laptop, Monitor, Cpu, Apple,
@@ -122,7 +124,7 @@ export default function NearMeAR() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-transparent text-slate-200" dir="rtl" lang="ar-KW">
+    <div className="w-full min-h-screen bg-transparent text-slate-200" dir="rtl" lang="ar-KW" data-near-me-premium="ar">
       <SEOEngine entityId="page-near-me-ar" />
       <SchemaMarkup schema={nearMeServiceSchema} />
 
@@ -258,20 +260,7 @@ export default function NearMeAR() {
             <h2 className="text-3xl font-black text-white sm:text-4xl">تصليح كمبيوتر قريب منك في جميع مناطق الكويت</h2>
             <p className="mx-auto mt-3 max-w-2xl text-slate-400">اختر منطقتك لتطّلع على تفاصيل الخدمة المحلية، أو تواصل معنا مباشرة لترتيب استلام جهازك.</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {AREAS_AR.map((area) => (
-              <Link key={area.slug} to={area.path} className="group rounded-2xl border border-slate-800 bg-brand-dark/70 p-5 transition hover:border-cyan-500/50 hover:bg-slate-900">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2 text-cyan-400"><MapPin className="h-4 w-4" aria-hidden="true" /><span className="text-xs font-bold uppercase tracking-wider">{area.isPhysicalLocation ? 'المختبر الفعلي' : 'منطقة خدمة'}</span></div>
-                    <h3 className="mt-2 text-xl font-black text-white">تصليح كمبيوتر {area.title}</h3>
-                    {!area.hasArabic && <span className="mt-1 block text-xs text-slate-400" lang="ar-KW">تفاصيل الخدمة بالإنجليزي</span>}
-                  </div>
-                  <ArrowRight className="mt-1 h-5 w-5 shrink-0 rotate-180 text-slate-600 transition group-hover:-translate-x-1 group-hover:text-cyan-400" aria-hidden="true" />
-                </div>
-              </Link>
-            ))}
-          </div>
+          <NearMeAreaFinder locale="ar" areas={AREAS_AR.map(area=>({path:area.path,title:area.title,physical:area.isPhysicalLocation === true,englishOnly:!area.hasArabic,districts:[area.slug]}))}/>
         </div>
       </section>
 
