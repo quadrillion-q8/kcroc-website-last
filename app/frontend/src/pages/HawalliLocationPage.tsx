@@ -216,7 +216,7 @@ export default function HawalliLocationPage() {
     {
       id: 'faq-hawalli-cost',
       question: 'How much does laptop repair cost in Hawalli?',
-      answer: `The initial diagnostic is free. Common laptop repairs start from 15 KWD. Component-level motherboard repair is published from 25 KWD, with a 25–60 KWD guide range. Selected MacBook work starts from 25 KWD, while MacBook logic-board repair is separately listed at 45–100+ KWD. Battery labour starts from 8 KWD, keyboard labour from 10 KWD and screen labour from 30 KWD; compatible parts and panels are extra. The final quote depends on the model and fault, and you approve it before paid work begins. See /pricing for the full guide.`,
+      answer: `The initial diagnostic is free. Common laptop repairs start from 15 KWD. Component-level motherboard repair is published from 25 KWD, with a 25–60 KWD guide range. Selected MacBook work starts from 25 KWD, while MacBook logic-board repair is separately listed at 45–100+ KWD. Laptop batteries start from 15 KD external and 25 KD internal with free installation. Keyboard labour starts from 10 KWD and screen labour from 30 KWD; their parts and panels are extra. The final quote depends on the model and fault, and you approve it before paid work begins. See /pricing for the full guide.`,
     },
     {
       id: 'faq-hawalli-turnaround',
@@ -606,9 +606,9 @@ export default function HawalliLocationPage() {
                 <p className="mt-1 text-xs leading-relaxed text-slate-500">MacBook logic-board repair is 45–100+ KWD</p>
               </div>
               <div data-hawalli-pricing-card="true" data-hawalli-price="battery" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
-                <p className="text-xs font-semibold text-slate-400">Battery labor</p>
-                <p className="mt-1 text-xl font-black text-white">From 8 KWD</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">Battery cost is separate</p>
+                <p className="text-xs font-semibold text-slate-400">Laptop battery replacement</p>
+                <p className="mt-1 text-xl font-black text-white">External from 15 KD / internal from 25 KD</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">Installation included</p>
               </div>
               <div data-hawalli-pricing-card="true" data-hawalli-price="keyboard" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
                 <p className="text-xs font-semibold text-slate-400">Keyboard labor</p>

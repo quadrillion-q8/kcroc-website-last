@@ -26,7 +26,7 @@ assert.equal((pricingHtml.match(/data-farwaniya-pricing-row="true"/g) ?? []).len
 for (const marker of [
   'FREE',
   'From 15 KWD',
-  '8–15 KWD labour + battery',
+  'External removable from 15 KD; internal from 25 KD (installation included)',
   '10–20 KWD labour',
   '15–20 KWD',
   '20–35 KWD',

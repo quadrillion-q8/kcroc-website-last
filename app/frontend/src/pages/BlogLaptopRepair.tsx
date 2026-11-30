@@ -43,7 +43,7 @@ const WHATSAPP_URL =
 const faq = [
   {
     q: 'How much does laptop repair cost in Kuwait?',
-    a: 'Published guide prices include laptop thermal service at 15–20 KWD; battery replacement labour at 8–15 KWD plus the compatible battery; screen replacement labour from 30 KWD plus the panel or display assembly; hinge reconstruction at 15–30 KWD; charging-port repair at 20–35 KWD; common motherboard component repair at 25–60 KWD; advanced motherboard work at 50–90+ KWD; and liquid-damage repair at 35–90+ KWD. MacBook board-level repair is listed at 45–100+ KWD. The exact total is confirmed after model and fault checks, before paid work begins.',
+    a: 'Published guide prices include laptop thermal service at 15–20 KWD; external laptop batteries from 15 KD and internal from 25 KD with free installation; screen replacement labour from 30 KWD plus the panel or display assembly; hinge reconstruction at 15–30 KWD; charging-port repair at 20–35 KWD; common motherboard component repair at 25–60 KWD; advanced motherboard work at 50–90+ KWD; and liquid-damage repair at 35–90+ KWD. MacBook board-level repair is listed at 45–100+ KWD. The exact total is confirmed after model and fault checks, before paid work begins.',
   },
   {
     q: 'Is the initial laptop diagnostic free?',
@@ -90,8 +90,8 @@ const priceRows = [
   },
   {
     service: 'Laptop battery replacement',
-    price: '8–15 KWD labour + battery',
-    scope: 'Battery and charging-path checks, safe removal and installation. The compatible battery is priced separately.',
+    price: 'External removable from 15 KD; internal from 25 KD (installation included)',
+    scope: 'Battery and charging-path checks, safe removal and installation. Installation included; exact battery price confirmed before work.',
     timing: 'Confirmed after the exact model and battery availability are checked.',
     href: '/battery-replacement-kuwait',
     label: 'Battery service',

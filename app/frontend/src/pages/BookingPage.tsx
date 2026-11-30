@@ -299,7 +299,7 @@ export default function BookingPage() {
             <p className="mt-3 leading-relaxed text-slate-400">The initial diagnostic and pickup are free. We explain the recommended repair and quote before any paid work begins.</p>
             <ul className="mt-5 space-y-2 text-sm text-slate-300">
               <li>Screen replacement labor from <strong className="text-white">30 KWD</strong>, plus the panel.</li>
-              <li>Battery replacement labor from <strong className="text-white">8 KWD</strong>, plus the battery.</li>
+              <li>Laptop battery replacement: <strong className="text-white">external from 15 KD / internal from 25 KD</strong>, with free installation.</li>
               <li>Keyboard replacement labor from <strong className="text-white">10 KWD</strong>, plus the part.</li>
             </ul>
             <a href="/pricing" className="mt-5 inline-flex min-h-11 items-center font-bold text-cyan-300 underline-offset-4 hover:text-cyan-200 hover:underline">View full repair pricing and parts notes <span className="ml-2" aria-hidden="true">→</span></a>

@@ -233,7 +233,7 @@ export default function ArabicBookingPage() {
               <p className="mt-3 text-sm leading-loose text-slate-400">الفحص الأولي والاستلام مجانًا. نوضح التكلفة قبل بدء أي إصلاح مدفوع.</p>
               <ul className="mt-4 space-y-2 text-sm leading-loose text-slate-300">
                 <li>أجرة تركيب الشاشة تبدأ من 30 د.ك، بالإضافة إلى سعر الشاشة.</li>
-                <li>أجرة تركيب البطارية تبدأ من 8 د.ك، بالإضافة إلى سعر البطارية.</li>
+                <li>الخارجية القابلة للإزالة من 15 د.ك، والداخلية من 25 د.ك، والتركيب مجاني.</li>
                 <li>أجرة تركيب لوحة المفاتيح تبدأ من 10 د.ك، بالإضافة إلى سعر القطعة.</li>
               </ul>
               <a href="/ar/pricing" className="mt-4 inline-flex min-h-11 items-center font-bold text-cyan-300 underline-offset-4 hover:text-cyan-200 hover:underline">عرض تفاصيل الأسعار <span className="mr-2" aria-hidden="true">←</span></a>
