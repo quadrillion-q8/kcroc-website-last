@@ -46,7 +46,7 @@ const VISUALS: Record<string, VisualCopy> = {
     detail: { en: 'Motherboard repair tools used for board-level fault investigation', ar: 'أدوات فحص وإصلاح اللوحة الأم للأعطال على مستوى المكونات' },
   },
   'pc-power-supply-replacement-kuwait': {
-    intro: 'No power, unexpected shutdowns or instability can point to the desktop power supply or another component. We test the complete PC before quoting a compatible PSU replacement.',
+    intro: 'Desktop or gaming PC will not turn on, or switches off during gaming? Our Hawalli lab checks the power supply against motherboard and cooling faults before quoting a compatible sealed PSU. Free initial diagnosis, full-system testing and free pickup across Kuwait.',
     hero: { en: 'Desktop computer with power supply and internal connections visible', ar: 'الكمبيوتر المكتبي من الداخل مع مزود الطاقة وتوصيلاته' },
     detail: { en: 'Power supply inside a compact desktop computer', ar: 'مزود طاقة داخل كمبيوتر مكتبي صغير الحجم' },
   },
@@ -95,7 +95,8 @@ export default function RepairExpansionPage() {
   const isMacInput = slug === 'macbook-keyboard-trackpad-replacement-kuwait';
   const isGamingThermal = slug === 'gaming-pc-cleaning-kuwait';
   const isCharger = slug === 'laptop-charger-replacement-kuwait';
-  const hasEnhancedConversion = isWindows || isMacInput || isGamingThermal || isCharger;
+  const isPsu = slug === 'pc-power-supply-replacement-kuwait';
+  const hasEnhancedConversion = isWindows || isMacInput || isGamingThermal || isCharger || isPsu;
   const isEverydayThermal = slug === 'laptop-cleaning-thermal-paste-kuwait';
   const publishedGuide = slug === 'windows-installation-kuwait' ? t('Guide: 10–15 KWD', 'السعر الإرشادي: 10–15 د.ك') : isMacInput ? t('Keyboard labour: 10–20 KWD + part', 'أجرة تركيب الكيبورد: 10–20 د.ك غير القطعة') : slug === 'gaming-pc-cleaning-kuwait' ? t('Guide: 20–30 KWD', 'السعر الإرشادي: 20–30 د.ك') : null;
   const intro = ar ? item.ar.intro : isEverydayThermal
@@ -175,7 +176,7 @@ export default function RepairExpansionPage() {
                 <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} showPricing className="kcroc-repair-actions" />
                 {hasEnhancedConversion && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
                 <p className="kcroc-repair-microcopy">
-                  {isCharger ? t('Send the laptop and charger together. Replacement cost and timing are confirmed after compatibility and sourcing checks; no stock guarantee.', 'جهز الجهاز والشاحن مع بعض. نأكد سعر البديل والمدة عقب التوافق والتوفر؛ ما نضمن المخزون.') : isGamingThermal ? t('20–30 KWD service guide; exact quote and timing confirmed after inspection. Replacement fans, sealed AIOs and optional tuning quoted separately.', 'السعر الإرشادي 20–30 د.ك ونأكد السعر والمدة عقب الفحص. المراوح وAIO المغلق والضبط الاختياري بعرض منفصل.') : isMacInput ? t('One complete installed quote after model and part checks. Trackpad and complex top-case work quoted separately; timing confirmed after inspection.', 'عرض سعر شامل عقب فحص الموديل والقطعة. التراك باد والتوب كيس المعقد بعرض منفصل والمدة عقب الفحص.') : isWindows ? t('Standard OS labour guide; exact quote and timing confirmed after diagnosis. Licence and hardware costs are separate.', 'السعر إرشادي لأجرة شغل ويندوز؛ نأكد السعر والمدة عقب الفحص. الترخيص والقطع بعرض منفصل.') : t(
+                  {isPsu ? t('Free initial diagnosis. We confirm compatible parts, total price and timing before paid work.', 'الفحص الأولي مجاني. نأكد توافق القطعة والسعر الكامل والمدة قبل أي شغل مدفوع.') : isCharger ? t('Send the laptop and charger together. Replacement cost and timing are confirmed after compatibility and sourcing checks; no stock guarantee.', 'جهز الجهاز والشاحن مع بعض. نأكد سعر البديل والمدة عقب التوافق والتوفر؛ ما نضمن المخزون.') : isGamingThermal ? t('20–30 KWD service guide; exact quote and timing confirmed after inspection. Replacement fans, sealed AIOs and optional tuning quoted separately.', 'السعر الإرشادي 20–30 د.ك ونأكد السعر والمدة عقب الفحص. المراوح وAIO المغلق والضبط الاختياري بعرض منفصل.') : isMacInput ? t('One complete installed quote after model and part checks. Trackpad and complex top-case work quoted separately; timing confirmed after inspection.', 'عرض سعر شامل عقب فحص الموديل والقطعة. التراك باد والتوب كيس المعقد بعرض منفصل والمدة عقب الفحص.') : isWindows ? t('Standard OS labour guide; exact quote and timing confirmed after diagnosis. Licence and hardware costs are separate.', 'السعر إرشادي لأجرة شغل ويندوز؛ نأكد السعر والمدة عقب الفحص. الترخيص والقطع بعرض منفصل.') : t(
                     'Exact repair scope, compatible parts and turnaround are confirmed after diagnosis of your model. No automatic replacement or unverified availability promises.',
                     'نحدد طريقة التصليح وتوافق القطعة والمدة عقب فحص موديل جهازك. ما نبدّل قطع أو نؤكد توفرها قبل التأكد.'
                   )}
@@ -222,6 +223,12 @@ export default function RepairExpansionPage() {
         </section>
 
         {isEverydayThermal && <ThermalClimate ar={ar} />}
+        {isPsu && <section className="kcroc-repair-premium" aria-labelledby="psu-fault-matrix"><div className="kcroc-repair-container"><h2 id="psu-fault-matrix">{t('Power supply failure or motherboard fault?', 'العطل من الباور أو المذربورد؟')}</h2><p>{t('Similar symptoms need different repairs. Our lab isolates the likely source before replacing a part.', 'نفس الأعراض ممكن تحتاج تصليح مختلف. بمختبرنا نعزل السبب المحتمل قبل تبديل أي قطعة.')}</p><div className="kcroc-repair-handover-grid" data-psu-fault-matrix="true">{[
+["No power or LEDs","Failed standby supply, front-panel switch or shorted motherboard rail. Check the power path and test with a known-good compatible PSU.","ما فيه باور أو إضاءة","ممكن طاقة الاستعداد أو زر التشغيل أو شورت بالمذربورد. نفحص مسار الطاقة ونجرب باور متوافق معروف سلامته."],
+["Fans twitch and stop","Protection may be tripping due to a PSU fault or a board short. Isolate the system safely before quoting.","المراوح تشتغل لحظة وتوقف","ممكن حماية الباور تشتغل بسبب عطل فيه أو شورت باللوحة. نعزل السبب بأمان قبل عرض السعر."],
+["Shutdown during gaming","Insufficient power, transient protection trips, overheating or unstable board power delivery. Reproduce the fault under suitable controlled load.","يطفي وقت اللعب","ممكن نقص طاقة أو تفعيل الحماية أو حرارة أو عدم ثبات طاقة اللوحة. نعيد اختبار العطل تحت ضغط مناسب ومراقب."],
+["Burning smell, sparks or pop","Stop using the PC. Disconnect mains only if safe; never open the PSU. We inspect connected cables and components before a controlled boot.","ريحة حرق أو شرر أو طقة","وقف استخدام الجهاز وافصل الكهرباء إذا آمن، ولا تفتح الباور. نفحص الكيابل والمكونات المتصلة قبل تشغيل مراقب."]
+        ].map(([en,copy,arabic,translated]) => <article key={en}><h3>{t(en,arabic)}</h3><p>{t(copy,translated)}</p></article>)}</div><Link className="underline" to={localizedSitePath('/motherboard-repair-kuwait',locale)}>{t('Component-level motherboard repair','تصليح المذربورد على مستوى المكونات')}</Link></div></section>}
         {isEverydayThermal && <ThermalPrecisionCare ar={ar} />}
 
         <section className="kcroc-repair-symptoms" aria-labelledby="kcroc-repair-symptoms-title">

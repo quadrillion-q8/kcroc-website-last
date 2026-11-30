@@ -48,8 +48,8 @@ for (const spec of specs) {
     assert.notEqual(main.find('[data-kcroc-service-photo="hero"]').attr('src'), main.find('[data-kcroc-service-photo="detail"]').attr('src'),url + ' no repeated photograph');
     assert.ok(main.find('.kcroc-repair-hero-figure figcaption').text().trim().length>15,url + ' meaningful hero photo caption');
     assert.ok(main.find('.kcroc-repair-detail-figure figcaption').text().trim().length>15,url + ' meaningful diagnostic photo caption');
-    assert.equal(main.find('.kcroc-repair-confidence > .kcroc-repair-confidence-inner > div').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait'].includes(spec.slug)?4:3,url + ' readable trust panel');
-    assert.equal(main.find('.kcroc-repair-next-actions a').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait'].includes(spec.slug)?3:2,url + ' final bilingual conversion actions');
+    assert.equal(main.find('.kcroc-repair-confidence > .kcroc-repair-confidence-inner > div').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait','pc-power-supply-replacement-kuwait'].includes(spec.slug)?4:3,url + ' readable trust panel');
+    assert.equal(main.find('.kcroc-repair-next-actions a').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait','pc-power-supply-replacement-kuwait'].includes(spec.slug)?3:2,url + ' final bilingual conversion actions');
     assert.ok(main.find('.kcroc-repair-related-links a').length>=1,url + ' related services are available');
     if(lang==='ar') {
       const relatedLabels=main.find('.kcroc-repair-related-links a').toArray().map(el=>$(el).text().trim());
@@ -61,7 +61,7 @@ for (const spec of specs) {
     assert.ok(alts.toArray().some(e=>$(e).attr('hreflang')==='ar-KW'&&$(e).attr('href')==='https://www.computerrepairkuwait.com'+ar),url+' Arabic hreflang');
     assert.ok(alts.toArray().some(e=>$(e).attr('hreflang')==='en-KW'&&$(e).attr('href')==='https://www.computerrepairkuwait.com'+en),url+' English hreflang');
     assert.ok(main.find('details[data-kcroc-faq-item]').length >= 3,url+' questions');
-    if (['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait'].includes(spec.slug)) {
+    if (['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait','pc-power-supply-replacement-kuwait'].includes(spec.slug)) {
       const photos=main.find('[data-kcroc-service-photo]').toArray().map(el=>$(el).attr('src'));
       assert.equal(photos.length,3,url+' three contextual photos');
       assert.equal(new Set(photos).size,3,url+' unique photos');
@@ -124,6 +124,7 @@ for (const spec of specs) {
         assert.equal(main.find('[data-charger-lab] article').length,4,url+' lab matching standards');
         assert.equal(main.find('[data-charger-quote-checklist] li').length,3,url+' label-photo quote checklist');
       }
+      if(spec.slug==='pc-power-supply-replacement-kuwait') { assert.equal(main.find('[data-psu-fault-matrix] article').length,4,url+' four diagnostic paths'); assert.equal(services[0].offers?.availability,undefined,url+' no stock promise'); }
       const faqs=schema.find(node=>node['@type']==='FAQPage')?.mainEntity;
       assert.equal(faqs?.length,8,url+' eight schema questions');
       main.find('details[data-kcroc-faq-item]').each((i,el)=>{
@@ -239,7 +240,9 @@ for (const [slug, parents] of Object.entries({"laptop-charger-replacement-kuwait
     assert.equal($('main [data-expansion-inbound] a[href="'+destination+'"]').length,1,source+' contextual inbound '+destination);
   }
 }
-console.log('Expansion 2.0 Phase 1B: eight premium pages, three unique photos per page, FAQ/Service parity and contextual inbound links.');
+for(const source of ['/desktop-pc-repair-kuwait','/gaming-pc-repair-kuwait','/location/hawalli']) for(const prefix of ['', '/ar']) { const route=localized(source,prefix); const $=read(route); assert.equal($('main [data-expansion-inbound] a[href="'+localized('/pc-power-supply-replacement-kuwait',prefix)+'"]').length,1,route+' PSU inbound'); }
+const psuGuide=read('/guides/gaming-pc-not-turning-on-kuwait'); assert.equal(psuGuide('main [data-expansion-inbound] a[href="/pc-power-supply-replacement-kuwait"]').length,1,'PSU guide inbound');
+console.log('Expansion 2.0 Phase 1B: ten premium pages, three unique photos per page, FAQ/Service parity and contextual inbound links.');
 
 // Phase 1C: discovery links exist in static markup without expanding the homepage grid.
 for (const [home,prefix] of [['/',''],['/ar','/ar']]) {
