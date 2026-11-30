@@ -1,0 +1,65 @@
+
+/* Local to the diagnostic hub; no global theme overrides. */
+.kcroc-guide-hub{background:#f4efe7;color:#0f2a44;line-height:1.65}
+.kcroc-guide-hub *{box-sizing:border-box}
+.kcroc-guide-hub [hidden]{display:none!important}
+.kcroc-guide-hub .gh-container{max-width:80rem;margin-inline:auto;padding-inline:clamp(1rem,3vw,2rem)}
+.kcroc-guide-hub h1,.kcroc-guide-hub h2,.kcroc-guide-hub h3{color:#0f2a44;line-height:1.22;letter-spacing:-.015em;font-weight:750;overflow-wrap:anywhere}
+.kcroc-guide-hub h1{font-size:clamp(2.1rem,4.4vw,3.65rem);margin:.55rem 0 1rem;max-width:17ch}
+.kcroc-guide-hub h2{font-size:clamp(1.45rem,2.6vw,2rem);margin:0 0 .6rem}
+.kcroc-guide-hub h3{font-size:1.18rem;margin:.6rem 0}
+.kcroc-guide-hub p{color:#465967;margin:0 0 .75rem}
+.kcroc-guide-hub a{color:#0f2a44;text-underline-offset:.22em}
+.kcroc-guide-hub a:hover{text-decoration:underline;color:#8f4f2c}
+.kcroc-guide-hub :is(a,button,input):focus-visible{outline:3px solid #8f4f2c;outline-offset:3px}
+.kcroc-guide-hub .gh-breadcrumb{display:flex;gap:.5rem;align-items:center;font-size:.875rem;margin:0 0 1.2rem;color:#465967}
+.kcroc-guide-hub .gh-breadcrumb a{text-decoration:underline}
+.kcroc-guide-hub .gh-hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;background:#fffdf9;border:1px solid #d8cfc2;border-radius:1.5rem;padding:clamp(1.25rem,3vw,2.6rem)}
+.kcroc-guide-hub .gh-kicker{font-size:.78rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#8f4f2c;margin:0 0 .5rem}
+.kcroc-guide-hub .gh-lead{font-size:clamp(1.05rem,2vw,1.3rem);font-weight:600;color:#0f2a44}
+.kcroc-guide-hub .gh-stats{display:flex;flex-wrap:wrap;gap:.65rem 1.3rem;margin-top:1.5rem;font-size:.9rem;color:#465967}
+.kcroc-guide-hub .gh-stats strong{color:#0f2a44;font-size:1.12rem}
+.kcroc-guide-hub .gh-hero-image{margin:0;min-width:0;overflow:hidden;border-radius:1rem;background:#e9dfd3}
+.kcroc-guide-hub .gh-hero-image img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.kcroc-guide-hub .gh-hero-image figcaption{font-size:.8rem;color:#465967;padding:.65rem .9rem}
+.kcroc-guide-hub .gh-search,.kcroc-guide-hub .gh-method{background:#fffdf9;border:1px solid #d8cfc2;border-radius:1.25rem;padding:clamp(1.1rem,2.6vw,2rem);margin-top:1.5rem}
+.kcroc-guide-hub .gh-search label{display:block;font-weight:600;margin:.75rem 0 .35rem}
+.kcroc-guide-hub .gh-search-field{display:flex;align-items:center;gap:.65rem;background:#fff;border:1px solid #687b89;border-radius:.75rem;padding:.3rem .6rem}
+.kcroc-guide-hub .gh-search-field input{flex:1;min-width:0;width:100%;min-height:44px;background:transparent;color:#0f2a44;padding:.5rem;border:0;font-size:1rem}
+.kcroc-guide-hub .gh-search-field input::placeholder{color:#52636e}
+.kcroc-guide-hub button{cursor:pointer;font:inherit}
+.kcroc-guide-hub .gh-search-field button,.kcroc-guide-hub .gh-inline-button{color:#0f2a44;text-decoration:underline;min-height:44px;padding:.3rem .6rem}
+.kcroc-guide-hub .gh-filters{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+.kcroc-guide-hub .gh-filters button{border:1px solid #687b89;border-radius:999px;color:#0f2a44;background:#fffdf9;padding:.5rem .85rem;min-height:44px;font-size:.88rem;font-weight:600}
+.kcroc-guide-hub .gh-filters button[aria-pressed=true]{background:#0f2a44;border-color:#0f2a44;color:#fff}
+.kcroc-guide-hub .gh-result{font-size:.9rem;margin:0}
+.kcroc-guide-hub .gh-featured,.kcroc-guide-hub .gh-track{margin-top:clamp(2.2rem,5vw,3.5rem);scroll-margin-top:7rem}
+.kcroc-guide-hub .gh-feature-grid,.kcroc-guide-hub .gh-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.15rem}
+.kcroc-guide-hub .gh-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kcroc-guide-hub .gh-feature-card,.kcroc-guide-hub .gh-card{position:relative;min-width:0;border:1px solid #d8cfc2;background:#fffdf9;border-radius:1rem;padding:1.25rem 1.35rem;display:flex;flex-direction:column;align-items:flex-start}
+.kcroc-guide-hub .gh-feature-card{border-top:3px solid #8f4f2c}
+.kcroc-guide-hub .gh-card:hover,.kcroc-guide-hub .gh-feature-card:hover{border-color:#8f4f2c}
+.kcroc-guide-hub .gh-card h3 a,.kcroc-guide-hub .gh-feature-card h3 a{text-decoration:underline;text-decoration-color:#9ba6ad}
+.kcroc-guide-hub .gh-card h3 a::after,.kcroc-guide-hub .gh-feature-card h3 a::after{content:"";position:absolute;inset:0;border-radius:1rem}
+.kcroc-guide-hub .gh-card:focus-within,.kcroc-guide-hub .gh-feature-card:focus-within{outline:3px solid #8f4f2c;outline-offset:3px}
+.kcroc-guide-hub .gh-track-head{display:flex;gap:1rem;align-items:flex-start;border-bottom:1px solid #d8cfc2;padding-bottom:.8rem}
+.kcroc-guide-hub .gh-track-head p:last-child{margin:0}
+.kcroc-guide-hub .gh-track-icon{display:grid;place-items:center;flex:0 0 3rem;height:3rem;background:#0f2a44;color:#fff;border-radius:.7rem}
+.kcroc-guide-hub .gh-card-meta{display:flex;gap:.45rem .9rem;flex-wrap:wrap;font-size:.78rem;font-weight:650;color:#8f4f2c}
+.kcroc-guide-hub .gh-card p,.kcroc-guide-hub .gh-feature-card p:not(.gh-kicker){font-size:.95rem;margin-bottom:1rem}
+.kcroc-guide-hub .gh-card-arrow,.kcroc-guide-hub .gh-feature-card>svg{margin-top:auto;color:#8f4f2c}
+.kcroc-guide-hub [dir=rtl] :is(h2,h3,.gh-kicker){letter-spacing:0}
+.kcroc-guide-hub [dir=rtl] .gh-card-arrow{transform:scaleX(-1)}
+.kcroc-guide-hub .gh-arabic-link{margin-top:1rem}
+.kcroc-guide-hub .gh-method{margin-top:3rem}
+.kcroc-guide-hub .gh-method a,.kcroc-guide-hub .gh-arabic-link a{text-decoration:underline;font-weight:600}
+.kcroc-guide-hub .gh-conversion{background:#0f2a44;color:#fff;border-radius:1.25rem;padding:clamp(1.25rem,3vw,2.5rem);margin-top:1.5rem}
+.kcroc-guide-hub .gh-conversion :is(h2,p,a){color:#fff}
+.kcroc-guide-hub .gh-conversion .gh-kicker{color:#f4c49f}
+.kcroc-guide-hub .gh-actions,.kcroc-guide-hub .gh-service-links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}
+.kcroc-guide-hub .gh-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1rem;border-radius:.65rem;font-weight:700;text-align:center}
+.kcroc-guide-hub .gh-actions .gh-primary{background:#fffdf9;color:#0f2a44}
+.kcroc-guide-hub .gh-actions .gh-secondary{border:1px solid #fff;color:#fff}
+.kcroc-guide-hub .gh-service-links a{font-size:.9rem;text-decoration:underline}
+.kcroc-guide-hub .gh-conversion a:focus-visible{outline-color:#f4c49f}
+@media(max-width:760px){.kcroc-guide-hub .gh-hero,.kcroc-guide-hub .gh-card-grid,.kcroc-guide-hub .gh-feature-grid{grid-template-columns:minmax(0,1fr)}.kcroc-guide-hub .gh-hero-image img{aspect-ratio:16/9}.kcroc-guide-hub .gh-track-head{gap:.7rem}.kcroc-guide-hub .gh-actions a{width:100%}}

@@ -48,6 +48,7 @@ import {
 
 interface SEOEngineProps {
   entityId: string;
+  collection?: { title: string; description: string; name: string; items: { name: string; path: string }[] };
 }
 
 const AUTHOR_ID = 'https://www.computerrepairkuwait.com/author/imran#person';
@@ -95,7 +96,7 @@ const getDefaultBreadcrumbs = (entity: RoutableEntity): { name: string; url: str
   return crumbs;
 };
 
-export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
+export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) => {
   // 1. Fetch Core Graph Entities
   const entity = SEO_GRAPH.routableEntities.find(e => e.id === entityId);
   const business = SEO_GRAPH.business;
@@ -115,8 +116,8 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
   }
 
   const {
-    title,
-    description,
+    title: entityTitle,
+    description: entityDescription,
     canonicalUrl,
     ogType,
     ogImage,
@@ -130,6 +131,9 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
     breadcrumbs,
     schemaTypes
   } = entity.seo;
+
+  const title = collection?.title ?? entityTitle;
+  const description = collection?.description ?? entityDescription;
 
   // Ensure canonical URL is absolute
   const fullCanonicalUrl = canonicalUrl.startsWith('http')
@@ -1046,6 +1050,36 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId }) => {
           });
         }
       }
+    });
+  }
+
+  // The hub's visible list is the authority for collection membership. Replace
+  // only its generic page/collection/breadcrumb nodes, preserving site identity.
+  if (collection) {
+    for (let i = schemaGraph.length - 1; i >= 0; i--) {
+      if (['WebPage', 'CollectionPage', 'BreadcrumbList'].includes(schemaGraph[i]['@type'])) schemaGraph.splice(i, 1);
+    }
+    const listId = fullCanonicalUrl + '#guides';
+    const breadcrumbId = fullCanonicalUrl + '#breadcrumb';
+    schemaGraph.push({
+      '@type': 'CollectionPage', '@id': fullCanonicalUrl + '#webpage',
+      url: fullCanonicalUrl, name: collection.name, description,
+      inLanguage: 'en', publisher: { '@id': business.websiteUrl + '/#business' },
+      isPartOf: { '@id': business.websiteUrl + '/#website' },
+      mainEntity: { '@id': listId }, breadcrumb: { '@id': breadcrumbId }
+    }, {
+      '@type': 'ItemList', '@id': listId, name: collection.name,
+      numberOfItems: collection.items.length,
+      itemListElement: collection.items.map((item, index) => ({
+        '@type': 'ListItem', position: index + 1, name: item.name,
+        url: business.websiteUrl + item.path
+      }))
+    }, {
+      '@type': 'BreadcrumbList', '@id': breadcrumbId,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: business.websiteUrl + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Guides', item: fullCanonicalUrl }
+      ]
     });
   }
 
