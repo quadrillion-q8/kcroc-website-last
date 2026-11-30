@@ -31,7 +31,7 @@ assert.equal((html.match(/data-local-pricing-anchor="true"/g) ?? []).length, 6, 
 const servicePosition = html.indexOf('data-location-service-card="true"');
 const pricingPosition = html.indexOf('Transparent Repair Pricing for Qortuba Customers');
 assert.ok(servicePosition >= 0 && pricingPosition > servicePosition, 'Qortuba pricing must follow the service grid');
-for (const price of ['FREE', 'From 8 KWD', 'From 10 KWD', 'From 15 KWD', 'From 25 KWD', 'From 30 KWD']) {
+for (const price of ['FREE', 'External removable from 15 KD; internal from 25 KD (installation included)', 'From 10 KWD', 'From 15 KWD', 'From 25 KWD', 'From 30 KWD']) {
   assert.ok(html.includes(price), 'Missing visible Qortuba price anchor: ' + price);
 }
 assert.ok(html.includes('SSD/RAM installation labour from 5 KWD'), 'FAQ must disclose SSD/RAM installation labour');
