@@ -69,7 +69,7 @@ const pricingCategories: PricingCategory[] = [
     {name:'RAM / SSD Installation',price:'5–10 KWD',priceKind:'INSTALLATION LABOUR',priceNote:'Compatible SSD / RAM parts are priced separately.',scope:'Installation labour and compatibility checks; migration is considered only on a healthy source drive.',turnaround:'Same Day / 24 Hours when a compatible part is available.',href:'/ssd-ram-upgrade-kuwait',devices:['windows-laptop','macbook','gaming','desktop'],symptoms:['slow-upgrade']},
   ]},
   { title:'Hardware Replacements & Physical Repair',anchor:'hardware',eyebrow:'Model-matched parts',icon:Laptop,items:[
-    {name:'Laptop Battery Replacement',price:'8–15 KWD',priceKind:'INSTALLATION LABOUR',priceNote:'Exact-model battery cost is quoted separately.',scope:'Battery and charging-path checks, safe removal and installation of the compatible battery.',turnaround:'Confirmed after exact model and battery availability are checked.',href:'/battery-replacement-kuwait',devices:['windows-laptop','gaming'],symptoms:['charging']},
+    {name:'Laptop Battery Replacement',price:'External from 15 KD / internal from 25 KD',priceKind:'INSTALLATION INCLUDED',priceNote:'No separate replacement charge; exact battery price confirmed before work.',scope:'Battery and charging-path checks, safe removal and installation of the compatible battery.',turnaround:'Confirmed after exact model and battery availability are checked.',href:'/battery-replacement-kuwait',devices:['windows-laptop','gaming'],symptoms:['charging']},
     {name:'Keyboard Replacement',price:'10–20 KWD',priceKind:'INSTALLATION LABOUR',priceNote:'Keyboard, palmrest or top-case assembly is priced separately.',scope:'Keyboard and input-fault diagnosis, followed by model-matched fitting where replacement is required.',turnaround:'Same day to 24 hours when the compatible part is available; timing is confirmed after model checks.',href:'/laptop-keyboard-replacement-kuwait',devices:['windows-laptop','macbook','gaming'],symptoms:['liquid-spill']},
     {name:'Laptop & MacBook Screen Replacement',price:'From 30 KWD',priceKind:'INSTALLATION LABOUR',priceNote:'Laptop panel or MacBook display assembly is priced separately.',scope:'Panel, cable, connector and backlight diagnosis before a compatible display is quoted.',turnaround:'Same day only when the compatible panel or display assembly is in stock; otherwise confirmed after model checks.',href:'/laptop-screen-repair-kuwait',secondaryLink:{label:'MacBook screen replacement',href:'/macbook-screen-replacement-kuwait'},devices:['windows-laptop','macbook','gaming'],symptoms:['screen-damage']},
     {name:'Hinge / Chassis Reconstruction',price:'15–30 KWD',priceKind:'SERVICE RANGE',scope:'Mounting-point reconstruction, structural reinforcement and hinge-tension checks where the chassis is repairable.',turnaround:'Same Day / 24 Hours; confirmed after inspection and parts checks.',href:'/laptop-hinge-repair-kuwait',devices:['windows-laptop','macbook','gaming'],symptoms:['screen-damage']},
@@ -94,11 +94,11 @@ const faqs = Object.freeze([
   },
   {
     q: 'Will the final price always match the price shown here?',
-    a: 'The prices shown are starting rates or typical service ranges. The final price depends on your exact device, fault, repair complexity and part availability. For screen, battery and keyboard replacements, any amount marked as labor plus a panel, battery, keyboard or other part does not include that component. We provide a fixed, no-obligation total quote before repair begins.',
+    a: 'The prices shown are starting rates or typical service ranges. The final price depends on your exact device, fault, repair complexity and part availability. For screen and keyboard replacements, amounts marked labor plus part exclude that component. Laptop battery prices include installation. We provide a fixed, no-obligation total quote before repair begins.',
   },
   {
     q: 'Why are some prices listed as "Labor + Part"?',
-    a: 'Parts vary significantly by model and grade. On screen, battery and keyboard replacements, the listed labor charge is separate from the panel, battery, keyboard or assembly itself. We confirm the component option and complete price with you before any paid work begins.',
+    a: 'Parts vary significantly by model and grade. On screen and keyboard replacements, the listed labor charge is separate from the panel, keyboard or assembly itself. Windows laptop batteries include installation. We confirm the component option and complete price with you before any paid work begins.',
   },
   {
     q: 'What happens if I do not approve the repair?',
@@ -355,9 +355,9 @@ export default function Pricing() {
                 <span className="mt-1 block text-xs leading-5 text-slate-400">The replacement display panel is priced separately.</span>
               </Link>
               <Link to="/battery-replacement-kuwait" className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition-colors hover:border-cyan-500/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
-                <span className="text-xs font-bold text-slate-400">Laptop battery labor</span>
-                <span className="mt-1 block text-xl font-black text-white">From 8 KWD + battery</span>
-                <span className="mt-1 block text-xs leading-5 text-slate-400">Battery price depends on model and availability.</span>
+                <span className="text-xs font-bold text-slate-400">Laptop battery replacement</span>
+                <span className="mt-1 block text-xl font-black text-white">External from 15 KD / internal from 25 KD</span>
+                <span className="mt-1 block text-xs leading-5 text-slate-400">Free installation; battery price depends on model and availability.</span>
               </Link>
               <Link to="/ssd-ram-upgrade-kuwait" className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition-colors hover:border-cyan-500/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
                 <span className="text-xs font-bold text-slate-400">SSD / RAM installation labor</span>
@@ -617,7 +617,7 @@ export default function Pricing() {
               </Card>;
             })}
           </div>
-          <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/30 p-5 sm:p-6"><div className="flex items-start gap-3"><CircleDollarSign className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" aria-hidden="true" /><div><h3 className="text-sm font-black text-white">Why some prices show labour + part</h3><p className="mt-2 text-xs leading-6 text-slate-500 sm:text-sm">Screen, battery, keyboard and upgrade parts vary by model and grade. The published labour figure is not the component price; we confirm the compatible part and complete total before paid work begins. For Apple laptops, see our <Link to="/macbook-battery-replacement-kuwait" className="font-bold text-cyan-300 underline underline-offset-2 hover:text-cyan-200">MacBook battery replacement installed quote</Link>.</p></div></div></div>
+          <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/30 p-5 sm:p-6"><div className="flex items-start gap-3"><CircleDollarSign className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" aria-hidden="true" /><div><h3 className="text-sm font-black text-white">Why some prices show labour + part</h3><p className="mt-2 text-xs leading-6 text-slate-500 sm:text-sm">Screen, keyboard and upgrade parts vary by model and grade. The published labour figure is not the component price; we confirm the compatible part and complete total before paid work begins. For Apple laptops, see our <Link to="/macbook-battery-replacement-kuwait" className="font-bold text-cyan-300 underline underline-offset-2 hover:text-cyan-200">MacBook battery replacement installed quote</Link>.</p></div></div></div>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"><Button asChild className="h-12 w-full rounded-xl bg-cyan-500 px-7 font-black text-slate-950 hover:bg-cyan-400 sm:w-auto"><a href={whatsappUrl}><MessageCircle className="mr-2 h-5 w-5" aria-hidden="true" />Get My Exact Quote</a></Button><Link to="/services" className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-800 bg-slate-900/50 px-7 text-sm font-bold text-slate-300 transition-colors hover:border-cyan-500/40 hover:text-cyan-400 sm:w-auto">Browse All Services <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link></div>
           <p className="mt-6 text-center text-xs leading-5 text-slate-500">Typical turnaround is an estimate after the device reaches our Hawalli lab. Confirmed timing depends on diagnosis, workload, compatible parts and the repair you approve.</p>
         </div>

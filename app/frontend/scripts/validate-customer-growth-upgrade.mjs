@@ -945,8 +945,8 @@ add('Homepage hero exposes one tracked Arabic commercial link shared by mobile a
 add('Homepage Arabic links distinguish national repair and near-me intent', serviceAreas.includes("{ label: 'تصليح كمبيوتر في الكويت', path: '/ar/computer-repair-kuwait' }") && serviceAreas.includes("{ label: 'تصليح كمبيوتر بالقرب مني', path: '/ar/near-me' }"));
 add('Homepage Arabic hero anchor uses the national repair intent', hero.includes('تصليح كمبيوتر ولابتوب في الكويت · استلام مجاني') && hero.includes('to={ar ? "/ar/computer-repair-kuwait" : "/ar"}'));
 add('Near-me footer label stays focused on nearby repair rather than the technician head term', footer.includes("'/near-me': 'تصليح كمبيوتر بالقرب منك'"));
-add('English pricing snippet leads with qualified starting labor prices', graph.includes('Laptop screen labor from 30 KWD + panel; battery labor from 8 KWD + battery') && seoProjection.includes('Laptop screen labor from 30 KWD + panel; battery labor from 8 KWD + battery'));
-add('Pricing hero visibly shows qualified prices with relevant service links', englishPricing.includes('From 30 KWD + panel') && englishPricing.includes('From 8 KWD + battery') && englishPricing.includes('to="/ssd-ram-upgrade-kuwait"'));
+add('English pricing snippet leads with qualified starting labor prices', graph.includes('Laptop screen labor from 30 KWD + panel; laptop batteries from 15 KD external and 25 KD internal, installation included') && seoProjection.includes('Laptop screen labor from 30 KWD + panel; laptop batteries from 15 KD external and 25 KD internal, installation included'));
+add('Pricing hero visibly shows qualified prices with relevant service links', englishPricing.includes('From 30 KWD + panel') && englishPricing.includes('External from 15 KD / internal from 25 KD') && englishPricing.includes('to="/ssd-ram-upgrade-kuwait"'));
 
 add('Arabic Farwaniya page has a shorter local search title, social image and fresh graph timestamp', graph.includes('title: "تصليح كمبيوتر الفروانية | فحص مجاني واستلام | KCROC"') && graph.includes("ogImage: 'https://www.computerrepairkuwait.com/images/laptop-repair-kuwait.webp'") && graph.includes("lastModified: '2026-10-29T00:00:00+03:00'") && seoProjection.includes("تصليح كمبيوتر الفروانية | فحص مجاني واستلام | KCROC") && seoProjection.includes("https://www.computerrepairkuwait.com/images/laptop-repair-kuwait.webp"));
 add('Arabic Farwaniya page includes first-party repair photos, symptom guidance and pickup workflow', arabicCommercial.includes('laptopDcPowerJackConnectorReplacement') && arabicCommercial.includes('laptopScreenAssemblyDisassemblyRepair') && arabicCommercial.includes('رتب استلام مجاني من الفروانية') && arabicCommercial.includes('لا ترسل كلمة مرور أو بيانات حساسة'));
@@ -1543,9 +1543,9 @@ const arabicBatteryConfig = arabicBatteryConfigStart >= 0 && arabicBatteryConfig
   ? arabicCommercial.slice(arabicBatteryConfigStart, arabicBatteryConfigEnd)
   : '';
 
-add('Arabic battery page targets core laptop-battery intent with a transparent labour-only starting price',
+add('Arabic battery page targets core laptop-battery intent with a transparent installed starting prices',
   arabicBatteryPageEntity.includes("title: 'تبديل بطارية لابتوب Windows في الكويت | HP وDell وLenovo | KCROC'") &&
-  arabicBatteryPageEntity.includes('أجرة العمل من 8 د.ك + البطارية') &&
+  arabicBatteryPageEntity.includes('الخارجية القابلة للإزالة من 15 د.ك، والداخلية من 25 د.ك، والتركيب مجاني') &&
   seoProjection.includes('"id": "page-ar-battery-replacement"') &&
   seoProjection.includes('"title": "تبديل بطارية لابتوب Windows في الكويت | HP وDell وLenovo | KCROC"'));
 
@@ -1607,7 +1607,7 @@ add('Arabic Windows battery page includes a diagnostic matrix, model compatibili
   arabicCommercial.includes('id="battery-compatibility-guide"') &&
   arabicCommercial.includes('id="battery-installed-price"') &&
   arabicCommercial.includes('لا نعتمد على قوائم Part Numbers عامة') &&
-  arabicCommercial.includes('تبدأ من 8 د.ك، وهي أجرة عمل فقط ولا تشمل سعر البطارية'));
+  arabicCommercial.includes('التركيب مجاني بدون أجرة تبديل إضافية'));
 
 add('Old Arabic Windows battery URL permanently redirects to the dedicated laptop URL',
   JSON.parse(vercelConfig).redirects.some((item) =>
@@ -1911,7 +1911,7 @@ add('HP published price table matches existing pricing categories and keeps part
   hpBrand.includes("price: '15–30 KWD'") &&
   hpBrand.includes("price: '20–35 KWD'") &&
   hpBrand.includes("price: '25–60 KWD'") &&
-  hpBrand.includes("price: '8–15 KWD labour + battery'") &&
+  hpBrand.includes("price: 'External removable from 15 KD; internal from 25 KD (installation included)'") &&
   hpBrand.includes("price: 'Labour from 30 KWD + panel'") &&
   brandTemplate.includes('priceGuide.map') &&
   /price\s*:\s*['"]15–20 KWD['"]/.test(englishPricing) &&

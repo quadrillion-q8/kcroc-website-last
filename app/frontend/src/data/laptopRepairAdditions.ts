@@ -25,15 +25,15 @@ export const LAPTOP_EXTRA_PRICE_ROWS = [
     "max": 15,
     "en": {
       "name": "Laptop battery replacement",
-      "price": "8–15 KWD labour + battery",
-      "scope": "Battery and charging-path checks; compatible battery priced separately.",
+      "price": "External removable from 15 KD; internal from 25 KD (installation included)",
+      "scope": "Battery and charging-path checks; installation included.",
       "timing": "After exact model and battery availability are checked.",
       "path": "/battery-replacement-kuwait"
     },
     "ar": {
       "name": "تبديل بطارية اللابتوب",
-      "price": "8–15 د.ك أجرة + البطارية",
-      "scope": "فحص البطارية ومسار الشحن؛ سعر البطارية المتوافقة منفصل.",
+      "price": "الخارجية القابلة للإزالة من 15 د.ك، والداخلية من 25 د.ك، والتركيب مجاني",
+      "scope": "فحص البطارية ومسار الشحن؛ التركيب مجاني.",
       "timing": "بعد التأكد من الموديل وتوفر البطارية.",
       "path": "/ar/laptop-battery-replacement-kuwait"
     }

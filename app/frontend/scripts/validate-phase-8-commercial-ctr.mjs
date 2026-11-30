@@ -9,8 +9,8 @@ const targets={
     "description": "Windows laptop screen repair in Kuwait. Labor from 30 KWD + compatible panel, not the total price. Free diagnosis and pickup; quote before repair."
   },
   "/battery-replacement-kuwait": {
-    "title": "Laptop Battery Replacement Kuwait | Free Pickup | KCROC",
-    "description": "Windows laptop battery replacement in Kuwait. Labour from 8 KWD + compatible battery. Free charging-path diagnosis and pickup; quote before paid work."
+    "title": "Laptop Battery Replacement Kuwait | From 15 KD | KCROC",
+    "description": "Laptop battery replacement in Kuwait: external removable batteries from 15 KD, internal from 25 KD. Free installation, diagnosis, pickup and delivery."
   },
   "/hp-laptop-repair-kuwait": {
     "title": "HP Laptop Repair Kuwait | Independent Lab | KCROC",
@@ -46,7 +46,7 @@ for (const [route, expected] of Object.entries(targets)) {
   assert.ok(!/noindex/i.test($('head meta[name="robots"]').attr('content')||''), route+' remains indexable');
 }
 assert.match(targets['/laptop-screen-repair-kuwait'].description,/30 KWD \+ compatible panel, not the total price/);
-assert.match(targets['/battery-replacement-kuwait'].description,/8 KWD \+ compatible battery/);
+assert.match(targets['/battery-replacement-kuwait'].description,/external removable batteries from 15 KD, internal from 25 KD\. Free installation/);
 assert.match(targets['/hp-laptop-repair-kuwait'].description,/not HP-authorized/);
 assert.match(targets['/location/hawalli'].description,/Basement Shop 19.*10 AM–10 PM/);
 for(const route of ['/ar/computer-repair-jahra','/ar/computer-repair-salmiya'])assert.ok(targets[route].description.includes('مختبر KCROC بحولي'));
