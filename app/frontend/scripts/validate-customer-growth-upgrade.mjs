@@ -1950,7 +1950,7 @@ add('Mishref service cards cover all fifteen active services in three named grou
 add('Mishref visible pricing has six accurate starting anchors and follows the service grid',
   mishrefEntity.includes("localPricingHeading: 'Transparent Repair Pricing for Mishref Customers'") &&
   mishrefEntity.includes("localPricingAnchorsPlacement: 'after-services'") &&
-  ['FREE', 'From 8 KWD', 'From 10 KWD', 'From 15 KWD', 'From 25 KWD', 'From 30 KWD', '45–100+ KWD'].every((price) => mishrefEntity.includes(price)) &&
+  ['FREE', 'External removable from 15 KD; internal from 25 KD (installation included)', 'From 10 KWD', 'From 15 KWD', 'From 25 KWD', 'From 30 KWD', '45–100+ KWD'].every((price) => mishrefEntity.includes(price)) &&
   locations.includes("location.localPricingAnchorsPlacement === 'after-services'") &&
   locations.includes('data-local-pricing-anchor="true"'));
 const locationRelationshipsStart = graph.indexOf('const LOCATION_RELATIONSHIPS');
