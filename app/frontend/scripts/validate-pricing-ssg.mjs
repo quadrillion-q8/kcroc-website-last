@@ -28,6 +28,9 @@ const batteryRow=pricingRows.find(row=>row.includes('Laptop Battery Replacement'
 assert.ok(batteryRow,'Missing laptop battery price row');
 assert.ok(batteryRow.includes('External from 15 KD / internal from 25 KD'),'Laptop battery row must show both approved starting prices');
 assert.ok(batteryRow.includes('INSTALLATION INCLUDED') && batteryRow.includes('No separate replacement charge'),'Laptop battery row must explicitly include free installation');
+const pricingText=html.replace(/\s+/g,' ');
+assert.ok(pricingText.includes('Windows laptop batteries start from 15 KD for external removable batteries and 25 KD for internal batteries, with free installation.'),'Pricing explanation must include approved Windows battery starting prices and free installation');
+assert.ok(!pricingText.includes('For screen, battery and keyboard replacements'),'Pricing explanation must not group Windows batteries with separate-labor replacements');
 for(const [index,row] of pricingRows.entries()){
   const rowQuoteLinks=(row.match(/https:\/\/wa\.me\/\d+\?text=/g)||[]).length;
   assert.equal(rowQuoteLinks,1,'Expected exactly one prefilled WhatsApp quote link inside pricing row '+(index+1));
