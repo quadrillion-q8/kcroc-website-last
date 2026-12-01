@@ -48,7 +48,7 @@ console.log('Phase 6 bilingual site: '+pairs.length+' reciprocal route pairs; '+
 const bookingEn = read('/book'), bookingAr = read('/ar/book');
 for (const $ of [bookingEn, bookingAr]) {
   assert.equal($('main form button[aria-pressed]').length, 6, 'Booking categories');
-  assert.equal($('main form button[aria-pressed="true"]').length, 1, 'Default device');
+  assert.equal($('main form button[aria-pressed="false"]').length, 6, 'Booking starts without a selected device');
   for (const name of ['deviceModel','issue','location','preferredPickup']) {
     assert.equal($('main form [name="'+name+'"]').length, 1, name);
   }

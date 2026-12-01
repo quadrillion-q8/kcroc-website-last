@@ -154,10 +154,16 @@
 }
 [data-kcroc-premium="true"] [data-kcroc-rollout^="booking"] form button[aria-pressed] {
   background: #fff !important;
-  border: 1px solid #909b98 !important;
+  border: 1px solid var(--premium-muted) !important;
   color: var(--premium-ink) !important;
   min-height: 48px;
   transform: none;
+}
+[data-kcroc-premium="true"] [data-kcroc-rollout^="booking"] form :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+  border-color: var(--premium-muted) !important;
+}
+[data-kcroc-rollout="booking-ar"] form [dir="auto"]:placeholder-shown {
+  direction: rtl;
 }
 [data-kcroc-premium="true"] [data-kcroc-rollout^="booking"] form button[aria-pressed="true"] {
   background: #f6e9db !important;
