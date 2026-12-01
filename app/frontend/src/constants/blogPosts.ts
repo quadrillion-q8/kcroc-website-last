@@ -9230,7 +9230,7 @@ export const BLOG_POSTS: BlogPost[] = [
     "image": "/images/custom-gaming-pc-teardown-and-diagnostics-workbench.webp",
     "discoverImage": "/images/discover/custom-gaming-pc-teardown-and-diagnostics-workbench-1200x675.webp",
     "date": "2026-10-01",
-    "technicalReviewDate": "November 12, 2026",
+    "technicalReviewDate": "2026-11-12",
     "author": "Imran Natiq",
     "category": "Gaming Hardware Troubleshooting",
     "readTime": "15–18 min read",
