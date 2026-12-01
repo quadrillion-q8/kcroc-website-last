@@ -1,0 +1,282 @@
+{
+  "status": "Marketing master catalog; review live Google categories and current entries before replacing service items. Not a product inventory or runtime pricing authority.",
+  "pricePolicy": {
+    "windowsLaptopBattery": {
+      "externalRemovableStartingKWD": 15,
+      "internalStartingKWD": 25,
+      "installationKWD": 0
+    },
+    "macbookBattery": "Do not publish a numeric GBP price pending owner confirmation. Existing website labor reference remains unchanged.",
+    "variablePrices": "Use guide prices only when confirmed; leave numeric GBP price unset."
+  },
+  "notes": [
+    "Services Editor for repairs; Product Editor only for physical goods actually sold.",
+    "No Fix No Fee and 30-day hardware repair warranty subject to applicable KCROC terms; do not imply a software warranty.",
+    "Use dedicated canonical landing page for promotional posts, not as a required Services Editor field.",
+    "Use actual Google business category IDs; six groups are internal organization.",
+    "Do not claim excluded services or at-home repairs. Retain existing site exclusions.",
+    "Before live write, read and back up all existing GBP services; preserve valid structured services, deduplicate and verify read-back."
+  ],
+  "services": [
+    {
+      "category": "Core Device & Motherboard Repairs",
+      "name": "Laptop Repair",
+      "arabicName": "تصليح لابتوب",
+      "landingPage": "https://www.computerrepairkuwait.com/laptop-repair-kuwait",
+      "priceGuide": "From 15 KWD",
+      "description": "Component-level laptop repair for Dell, HP, Lenovo, ASUS, Acer and MSI. No-power, charging, display and overheating faults. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "نفحص ونصلح أعطال التشغيل والشحن والشاشة والحرارة للابتوبات حسب الموديل. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Core Device & Motherboard Repairs",
+      "name": "MacBook Repair",
+      "arabicName": "تصليح ماك بوك",
+      "landingPage": "https://www.computerrepairkuwait.com/macbook-repair-kuwait",
+      "priceGuide": "Selected repairs from 25 KWD; logic board 45–100+ KWD",
+      "description": "Independent MacBook Air and Pro repair for charging, battery, screen and logic-board faults. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "تصليح مستقل لماك بوك Air وPro لأعطال الشحن والبطارية والشاشة واللوحة. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Core Device & Motherboard Repairs",
+      "name": "Desktop & PC Repair",
+      "arabicName": "تصليح كمبيوتر مكتبي",
+      "landingPage": "https://www.computerrepairkuwait.com/desktop-pc-repair-kuwait",
+      "priceGuide": "From 15 KWD",
+      "description": "Desktop diagnosis for no power, crashes, overheating and motherboard faults. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "فحص أعطال التشغيل والتعليق والحرارة والمذربورد للكمبيوتر المكتبي. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Core Device & Motherboard Repairs",
+      "name": "Gaming PC Repair",
+      "arabicName": "تصليح بي سي قيمنق",
+      "landingPage": "https://www.computerrepairkuwait.com/gaming-pc-repair-kuwait",
+      "priceGuide": "From 25 KWD",
+      "description": "Full-system gaming PC diagnostics for crashes, black screens, power and thermal faults. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "فحص وتصليح بي سي القيمنق الكامل لأعطال التشغيل والتعليق والحرارة. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Core Device & Motherboard Repairs",
+      "name": "Gaming Laptop Repair",
+      "arabicName": "تصليح لابتوب قيمنق",
+      "landingPage": "https://www.computerrepairkuwait.com/gaming-laptop-repair-kuwait",
+      "priceGuide": "Quote after diagnosis",
+      "description": "Gaming laptop repair for ROG, Legion, MSI, Predator, OMEN and Alienware. Charging, overheating and motherboard faults. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "تصليح لابتوبات القيمنق لأعطال الحرارة والشحن والمذربورد حسب الموديل. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Core Device & Motherboard Repairs",
+      "name": "Motherboard Repair",
+      "arabicName": "تصليح مذربورد",
+      "landingPage": "https://www.computerrepairkuwait.com/motherboard-repair-kuwait",
+      "priceGuide": "From 25 KWD",
+      "description": "Component-level diagnosis and micro-soldering for repairable laptop, MacBook and desktop motherboards. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "فحص وتصليح المذربورد على مستوى المكونات واللحام الدقيق حسب حالة اللوحة. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Screen, Battery, Keyboard & Trackpad",
+      "name": "Laptop Screen Replacement",
+      "arabicName": "تبديل شاشة لابتوب",
+      "landingPage": "https://www.computerrepairkuwait.com/laptop-screen-repair-kuwait",
+      "priceGuide": "Labor from 30 KWD + panel",
+      "description": "Model-matched LCD, IPS, OLED and touch display replacement after panel, cable and backlight diagnosis. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "نفحص الشاشة والكابل والإضاءة قبل تبديل الشاشة بقطعة متوافقة. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Screen, Battery, Keyboard & Trackpad",
+      "name": "MacBook Screen Replacement",
+      "arabicName": "تبديل شاشة ماك بوك",
+      "landingPage": "https://www.computerrepairkuwait.com/macbook-screen-replacement-kuwait",
+      "priceGuide": "Labor from 30 KWD + display assembly",
+      "description": "MacBook Air and Pro display replacement after checking panel, cable and backlight. Exact model and assembly confirmed. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "تبديل شاشة ماك بوك بعد فحص الشاشة والكابل والإضاءة ومطابقة الموديل. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Screen, Battery, Keyboard & Trackpad",
+      "name": "Laptop Battery Replacement",
+      "arabicName": "تبديل بطارية لابتوب",
+      "landingPage": "https://www.computerrepairkuwait.com/battery-replacement-kuwait",
+      "priceGuide": "External removable from 15 KWD; internal from 25 KWD; installation included",
+      "description": "Windows laptop battery and charging-path checks, compatible replacement and free installation. External removable from 15 KD; internal from 25 KD. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "بطارية لابتوب خارجية من 15 د.ك وداخلية من 25 د.ك، التركيب والفحص الأولي مجاناً. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Screen, Battery, Keyboard & Trackpad",
+      "name": "MacBook Battery Replacement",
+      "arabicName": "تبديل بطارية ماك بوك",
+      "landingPage": "https://www.computerrepairkuwait.com/macbook-battery-replacement-kuwait",
+      "priceGuide": "Quote after model check; price policy pending owner confirmation",
+      "description": "MacBook Air and Pro battery health and charging checks with exact A-number matching. Complete installed quote before work. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "نفحص بطارية وشحن ماك بوك ونطابق رقم الموديل؛ السعر الشامل قبل الشغل. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Screen, Battery, Keyboard & Trackpad",
+      "name": "Laptop Keyboard Replacement",
+      "arabicName": "تبديل كيبورد لابتوب",
+      "landingPage": "https://www.computerrepairkuwait.com/laptop-keyboard-replacement-kuwait",
+      "priceGuide": "Labor from 10 KWD + part",
+      "description": "Diagnosis and compatible Arabic/English or backlit keyboard replacement for dead, sticky or repeating keys. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "نفحص الكيبورد والفلاتة ونركب قطعة متوافقة عربي أو إنجليزي حسب الموديل. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Screen, Battery, Keyboard & Trackpad",
+      "name": "MacBook Keyboard & Trackpad Replacement",
+      "arabicName": "تبديل كيبورد وتراك باد ماك بوك",
+      "landingPage": "https://www.computerrepairkuwait.com/macbook-keyboard-trackpad-replacement-kuwait",
+      "priceGuide": "Quote after model and assembly check",
+      "description": "MacBook keyboard, trackpad, flex cable and top-case diagnosis. Compatible parts and complete installed quote confirmed. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "نفحص كيبورد وتراك باد وفلاتة وتوب كيس ماك بوك ونأكد السعر حسب الموديل. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Power, Charging & Firmware Repairs",
+      "name": "Laptop Charging Port Repair",
+      "arabicName": "تصليح مدخل شحن لابتوب",
+      "landingPage": "https://www.computerrepairkuwait.com/laptop-charging-port-repair-kuwait",
+      "priceGuide": "20–35 KWD guide",
+      "description": "DC jack and USB-C charging port diagnosis and repair after checking the adapter and motherboard power path. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "نفحص الشاحن ومدخل الشحن ومسار الطاقة قبل تصليح المدخل. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Power, Charging & Firmware Repairs",
+      "name": "MacBook USB-C Charging Port Repair",
+      "arabicName": "تصليح مدخل شحن ماك بوك",
+      "landingPage": "https://www.computerrepairkuwait.com/macbook-charging-port-repair-kuwait",
+      "priceGuide": "Quote after diagnosis",
+      "description": "MacBook USB-C power delivery, port assembly and motherboard charging-path diagnostics. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "نفحص شحن USB-C والمدخل ومسار الطاقة في ماك بوك قبل التصليح. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Power, Charging & Firmware Repairs",
+      "name": "Laptop & MacBook Charger Testing & Replacement",
+      "arabicName": "فحص وتبديل شاحن لابتوب وماك بوك",
+      "landingPage": "https://www.computerrepairkuwait.com/laptop-charger-replacement-kuwait",
+      "priceGuide": "Quote after compatibility check",
+      "description": "DC, USB-C PD and MagSafe charger testing to distinguish adapter faults from port or battery problems. Compatible replacement quoted if needed. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "نفحص الشاحن ونفرق بين عطل الشاحن والجهاز ونحدد البديل المتوافق إذا احتاج. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Power, Charging & Firmware Repairs",
+      "name": "Desktop PC Power Supply Replacement",
+      "arabicName": "تبديل باور سبلاي كمبيوتر",
+      "landingPage": "https://www.computerrepairkuwait.com/pc-power-supply-replacement-kuwait",
+      "priceGuide": "Quote after diagnosis",
+      "description": "Desktop power diagnosis and compatible sealed PSU replacement. Wattage and connectors verified before quoting. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "نفحص الباور سبلاي ونحدد البديل المتوافق مع قدرة الجهاز والتوصيلات. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Power, Charging & Firmware Repairs",
+      "name": "BIOS & UEFI Firmware Repair",
+      "arabicName": "تصليح بايوس",
+      "landingPage": "https://www.computerrepairkuwait.com/bios-repair-kuwait",
+      "priceGuide": "20–40 KWD guide",
+      "description": "Supported board-level BIOS/UEFI firmware diagnosis and recovery for failed updates or no-POST faults. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "فحص وإصلاح بايوس وUEFI للأجهزة المدعومة بعد فشل التحديث أو عدم الإقلاع. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Cooling, Thermal & Hardware Upgrades",
+      "name": "Gaming Laptop Cleaning & Thermal Repaste",
+      "arabicName": "تنظيف لابتوب قيمنق",
+      "landingPage": "https://www.computerrepairkuwait.com/gaming-laptop-cleaning-kuwait",
+      "priceGuide": "From 15 KWD",
+      "description": "Internal dust cleaning, airflow restoration, condition-based thermal interface service and load testing for gaming laptops. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "تنظيف داخلي وفحص التبريد والمعجون والحرارة للابتوبات القيمنق حسب الحاجة. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Cooling, Thermal & Hardware Upgrades",
+      "name": "Gaming PC Cleaning & Thermal Service",
+      "arabicName": "تنظيف بي سي قيمنق",
+      "landingPage": "https://www.computerrepairkuwait.com/gaming-pc-cleaning-kuwait",
+      "priceGuide": "20–30 KWD guide",
+      "description": "Full gaming desktop cooling maintenance, dust removal, airflow checks and CPU thermal servicing as needed. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "تنظيف بي سي القيمنق وفحص تدفق الهواء والتبريد والمعجون حسب الحاجة. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Cooling, Thermal & Hardware Upgrades",
+      "name": "Laptop Cleaning & Thermal Paste Service",
+      "arabicName": "تنظيف لابتوب وتبديل معجون حراري",
+      "landingPage": "https://www.computerrepairkuwait.com/laptop-cleaning-thermal-paste-kuwait",
+      "priceGuide": "15–20 KWD guide",
+      "description": "Standard laptop internal dust removal and condition-based thermal paste service for heat and fan noise. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "تنظيف داخلي وفحص حرارة وصوت المروحة وتبديل المعجون حسب الحاجة. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Cooling, Thermal & Hardware Upgrades",
+      "name": "Laptop Cooling Fan Replacement",
+      "arabicName": "تبديل مروحة لابتوب",
+      "landingPage": "https://www.computerrepairkuwait.com/laptop-fan-replacement-kuwait",
+      "priceGuide": "Quote after diagnosis",
+      "description": "Diagnosis of noisy, stalled or intermittent fans and model-matched replacement when needed. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "نفحص المروحة والتوصيلات ونركب البديل المتوافق إذا احتاج. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Cooling, Thermal & Hardware Upgrades",
+      "name": "SSD & RAM Upgrade",
+      "arabicName": "ترقية SSD والرامات",
+      "landingPage": "https://www.computerrepairkuwait.com/ssd-ram-upgrade-kuwait",
+      "priceGuide": "Labor from 5 KWD + part",
+      "description": "Compatible SATA/NVMe SSD and RAM upgrades with model and stability checks. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "ترقية SSD والرامات بعد فحص التوافق واختبار الاستقرار. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Liquid Damage & Structural Repairs",
+      "name": "Laptop Liquid Damage Repair",
+      "arabicName": "تصليح لابتوب انكب عليه ماي",
+      "landingPage": "https://www.computerrepairkuwait.com/laptop-liquid-damage-repair-kuwait",
+      "priceGuide": "35–90+ KWD guide",
+      "description": "Hardware inspection, corrosion treatment and repairable board faults after spills. Power off and unplug immediately. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "فحص أضرار السوائل والتآكل والمذربورد. طف الجهاز وافصل الشاحن فوراً. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Liquid Damage & Structural Repairs",
+      "name": "MacBook Liquid Damage Repair",
+      "arabicName": "تصليح ماك بوك بعد انسكاب سوائل",
+      "landingPage": "https://www.computerrepairkuwait.com/macbook-liquid-damage-repair-kuwait",
+      "priceGuide": "Quote after diagnosis",
+      "description": "MacBook hardware-only liquid damage inspection, corrosion treatment and repairable board faults. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "فحص أضرار السوائل والتآكل في ماك بوك وتصليح اللوحة إذا كانت قابلة للإصلاح. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Liquid Damage & Structural Repairs",
+      "name": "Laptop Hinge & Chassis Repair",
+      "arabicName": "تصليح مفصلات وهيكل لابتوب",
+      "landingPage": "https://www.computerrepairkuwait.com/laptop-hinge-repair-kuwait",
+      "priceGuide": "15–30 KWD guide",
+      "description": "Hinge, cracked mount and chassis repair with display cable inspection and movement testing. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "تصليح المفصلات والقواعد والهيكل وفحص كابل الشاشة وحركة الفتح والإغلاق. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    },
+    {
+      "category": "Windows Installation & Software Repair",
+      "name": "Windows Installation, Formatting & OS Repair",
+      "arabicName": "فورمات كمبيوتر وتنزيل ويندوز",
+      "landingPage": "https://www.computerrepairkuwait.com/windows-installation-kuwait",
+      "priceGuide": "10–15 KWD standard labor guide; license and hardware separate",
+      "description": "Legitimate Windows installation, formatting, official drivers and boot repair. Back up files first; license and hardware separate. Free initial diagnosis and free pickup & delivery across Kuwait. Quote before paid work.",
+      "arabicDescription": "تنزيل ويندوز وفورمات وتعريفات رسمية وإصلاح الإقلاع. احفظ ملفاتك أول؛ الترخيص والقطع منفصلة. الفحص الأولي والاستلام والتوصيل مجاني بكل الكويت. نأكد السعر قبل الشغل.",
+      "gbpNumericPrice": null
+    }
+  ]
+}
