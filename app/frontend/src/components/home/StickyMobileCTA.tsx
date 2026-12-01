@@ -28,7 +28,7 @@ export const StickyMobileCTA = () => {
       pathname.includes('motherboard') ? 'تصليح المذربورد' :
       pathname.startsWith('/guides/') || pathname.startsWith('/blog/') ? 'اسأل فنيًا' :
       'راسل فنيًا عبر واتساب'
-    : pathname === '/pricing' ? 'Get Exact Price' :
+    : pathname === '/pricing' ? 'Request a Quote' :
       pathname.includes('battery') ? 'Battery Help' :
       pathname.includes('screen') ? 'Get Screen Quote' :
       pathname.includes('gaming') ? 'Gaming Help' :
