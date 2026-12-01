@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  BadgeCheck, CheckCircle2, Clock3, MessageCircle, ShieldCheck,
+  ChevronDown, Clock3, MessageCircle,
   Truck, ClipboardCheck, Wrench, Phone, CircleHelp,
 } from 'lucide-react';
 import { SEOEngine } from '../core/components/SEOEngine';
@@ -12,36 +12,44 @@ import { buildWhatsAppLink } from '../utils/whatsappIntent';
 
 const PRICE_GROUPS = [
   {
+    id: 'arabic-pricing-diagnostics',
+    jumpLabel: 'الفحص والبرامج',
     title: 'الفحص والبرامج',
     subtitle: 'ابدأ بتحديد المشكلة قبل دفع تكلفة الإصلاح',
     items: [
       { name: 'الفحص والتشخيص الأولي', price: 'مجاني', note: 'تقييم أولي بدون التزام بالإصلاح' },
-      { name: 'إعادة تثبيت Windows وضبط النظام', price: '10–15 د.ك', note: 'قد يؤدي التثبيت النظيف إلى حذف الملفات والتطبيقات. احتفظ بنسخة احتياطية من ملفاتك المتاحة قبل الموافقة.' },
+      { name: 'إعادة تثبيت Windows وضبط النظام', price: '10–15 د.ك', note: 'أجرة الشغل المعتادة. الترخيص والقطع بعرض منفصل. خذ نسخة احتياطية من ملفاتك المتاحة قبل الموافقة على التثبيت النظيف، لأنه ممكن يمسح الملفات والتطبيقات.' },
       { name: 'تبديل مروحة اللابتوب', price: 'السعر بعد الفحص', note: 'نطابق المروحة مع موديل الجهاز ونتأكد من توفر القطعة قبل عرض السعر.' },
-      { name: 'استعادة BIOS أو Firmware', price: '20–40 د.ك', note: 'يعتمد على نوع الجهاز وطريقة الاستعادة' },
+      { name: 'استعادة BIOS أو Firmware', price: '20–40 د.ك', note: 'السعر يعتمد على موديل الجهاز وطريقة الاستعادة المدعومة.', secondaryLink: { href: '/guides/ar/bios-uefi-recovery-kuwait', label: 'اقرأ دليل استعادة BIOS وUEFI' } },
     ],
   },
   {
+    id: 'arabic-pricing-cooling',
+    jumpLabel: 'التبريد وتحسين الأداء',
     title: 'التبريد وتحسين الأداء',
     subtitle: 'للتعامل مع الحرارة والغبار وبطء الأداء',
     items: [
-      { name: 'تنظيف اللابتوب وخدمة التبريد', price: '15–20 د.ك', note: 'تنظيف داخلي وخدمة المعجون الحراري' },
-      { name: 'خدمة تبريد Gaming PC', price: '20–30 د.ك', note: 'حسب نظام التبريد وتجهيزه' },
+      { name: 'تنظيف اللابتوب وخدمة التبريد', price: '15–20 د.ك', note: 'تنظيف داخلي للابتوبات ويندوز العادية وفحص التهوية، وتبديل المعجون حسب حالة الجهاز.' },
+      { name: 'خدمة تبريد Gaming PC', price: '20–30 د.ك', note: 'للبي سي القيمنق المكتبي الكامل. القطع والشغل الإضافي بعرض منفصل.' },
       { name: 'ضبط أداء Gaming PC', price: '20–40 د.ك', note: 'فحص وضبط الإعدادات والأداء' },
-      { name: 'تركيب RAM أو SSD', price: '5–10 د.ك', note: 'أجرة تركيب؛ القطعة ونقل البيانات بشكل منفصل عند الحاجة' },
+      { name: 'تركيب RAM أو SSD', price: '5–10 د.ك', note: 'هذي أجرة التركيب. سعر القطعة منفصل، ونأكد إمكانية نقل البيانات من وحدة تخزين سليمة وتكلفته عند الحاجة.' },
     ],
   },
   {
+    id: 'arabic-pricing-hardware',
+    jumpLabel: 'تبديل القطع والهيكل',
     title: 'تبديل القطع والإصلاحات الميكانيكية',
     subtitle: 'السعر يتأثر بموديل الجهاز وتوفر القطعة',
     items: [
       { name: 'تبديل بطارية اللابتوب', price: 'خارجية من 15 د.ك / داخلية من 25 د.ك', note: 'التركيب مجاني؛ نتأكد من توافق البطارية مع الموديل' },
       { name: 'تبديل كيبورد اللابتوب', price: '10–20 د.ك + القطعة', note: 'قد يختلف العمل حسب تصميم الكيبورد' },
-      { name: 'تبديل شاشة اللابتوب', price: 'يبدأ من 30 د.ك + القطعة', note: 'نوع الشاشة ومقاسها ومعدل التحديث تؤثر في التكلفة' },
+      { name: 'تبديل شاشة اللابتوب وماك بوك', price: 'يبدأ من 30 د.ك + القطعة', note: 'السعر لأجرة التركيب. سعر لوحة شاشة اللابتوب أو تجميعة شاشة الماك بوك منفصل ويتحدد بعد مطابقة الموديل.', secondaryLink: { href: '/ar/macbook-screen-replacement-kuwait', label: 'تفاصيل تبديل شاشة ماك بوك' } },
       { name: 'إصلاح المفصلات والهيكل', price: '15–30 د.ك', note: 'حسب مستوى الكسر وطريقة إعادة التثبيت' },
     ],
   },
   {
+    id: 'arabic-pricing-motherboard',
+    jumpLabel: 'اللوحة الأم',
     title: 'إصلاح اللوحة الأم والأعطال المتقدمة',
     subtitle: 'تشخيص على مستوى المكونات بدل التخمين',
     items: [
@@ -54,19 +62,20 @@ const PRICE_GROUPS = [
   },
 ] as const;
 
+type PriceItemName = (typeof PRICE_GROUPS)[number]['items'][number]['name'];
 
-const PRICE_LINKS: Partial<Record<string, { href: string; label: string }>> = {
+const PRICE_LINKS: Record<PriceItemName, { href: string; label: string }> = {
   'الفحص والتشخيص الأولي': { href: '/ar/computer-repair-kuwait', label: 'تفاصيل خدمة التصليح والفحص' },
   'إعادة تثبيت Windows وضبط النظام': { href: '/ar/windows-installation-kuwait', label: 'تفاصيل فورمات وتنزيل ويندوز' },
   'تبديل مروحة اللابتوب': { href: '/ar/laptop-fan-replacement-kuwait', label: 'تفاصيل تبديل مروحة اللابتوب' },
-  'استعادة BIOS أو Firmware': { href: '/guides/ar/bios-uefi-recovery-kuwait', label: 'اقرأ دليل استعادة BIOS وUEFI' },
-  'تنظيف اللابتوب وخدمة التبريد': { href: '/ar/laptop-repair-kuwait', label: 'تفاصيل تصليح اللابتوب' },
+  'استعادة BIOS أو Firmware': { href: '/ar/bios-repair-kuwait', label: 'تفاصيل تصليح BIOS وUEFI' },
+  'تنظيف اللابتوب وخدمة التبريد': { href: '/ar/laptop-cleaning-thermal-paste-kuwait', label: 'تفاصيل تنظيف اللابتوب وتبريده' },
   'خدمة تبريد Gaming PC': { href: '/ar/gaming-pc-cleaning-kuwait', label: 'تفاصيل تنظيف وتبريد بي سي قيمنق' },
   'ضبط أداء Gaming PC': { href: '/ar/gaming-pc-repair-kuwait', label: 'تفاصيل تصليح Gaming PC' },
   'تركيب RAM أو SSD': { href: '/ar/ssd-ram-upgrade-kuwait', label: 'تفاصيل ترقية SSD وRAM' },
   'تبديل بطارية اللابتوب': { href: '/ar/laptop-battery-replacement-kuwait', label: 'تفاصيل تبديل البطارية' },
   'تبديل كيبورد اللابتوب': { href: '/ar/laptop-keyboard-replacement-kuwait', label: 'تفاصيل تبديل الكيبورد' },
-  'تبديل شاشة اللابتوب': { href: '/ar/laptop-screen-repair-kuwait', label: 'تفاصيل تبديل الشاشة' },
+  'تبديل شاشة اللابتوب وماك بوك': { href: '/ar/laptop-screen-repair-kuwait', label: 'تفاصيل تبديل شاشة اللابتوب' },
   'إصلاح المفصلات والهيكل': { href: '/ar/laptop-hinge-repair-kuwait', label: 'تفاصيل تصليح المفصلات والهيكل' },
   'إصلاح منفذ الشحن': { href: '/ar/laptop-charging-port-repair-kuwait', label: 'تفاصيل إصلاح منفذ الشحن' },
   'إصلاح مكونات اللوحة الأم': { href: '/ar/motherboard-repair-kuwait', label: 'تفاصيل إصلاح اللوحة الأم' },
@@ -113,7 +122,7 @@ const FAQS = [
   },
   {
     q: 'هل يوجد ضمان على الإصلاح؟',
-    a: 'نعم، الإصلاحات المكتملة مشمولة بضمان لمدة 30 يومًا على العمل الذي تم تنفيذه، وفق شروط الإصلاح الموضحة عند التسليم. نوضح نطاق الضمان قبل الموافقة.',
+    a: 'في إصلاحات الأجهزة المكتملة المشمولة، الضمان 30 يومًا على القطع اللي بدّلناها والشغل اللي سوّيناه. نوضح لك نطاق الضمان وشروطه قبل الموافقة.',
   },
   {
     q: 'شنو المعلومات المطلوبة للحصول على سعر أدق؟',
@@ -132,7 +141,6 @@ const FAQS = [
 const canonicalUrl = 'https://www.computerrepairkuwait.com/ar/pricing';
 const business = KCROC_GRAPH.business!;
 const waQuote = buildWhatsAppLink('السلام عليكم KCROC، أريد معرفة سعر تصليح جهازي. نوع الجهاز والموديل والعطل: ');
-const waPickup = buildWhatsAppLink('السلام عليكم KCROC، أريد ترتيب استلام مجاني من الكويت. المنطقة ونوع الجهاز والعطل: ');
 
 const schema = {
   '@graph': [
@@ -183,54 +191,24 @@ export default function ArabicPricingPage() {
             <span aria-current="page" className="text-slate-300">أسعار التصليح</span>
           </nav>
 
-          <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-12">
-            <div className="max-w-4xl">
-              <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-4 py-2 text-xs font-black text-cyan-300 sm:text-sm">
-                <BadgeCheck className="h-4 w-4" aria-hidden="true" /> أسعار واضحة قبل الإصلاح
-              </p>
-              <h1 className="text-3xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-                أسعار تصليح الكمبيوتر واللابتوب في الكويت
-              </h1>
-              <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
-                شوف أسعار البداية للخدمات الشائعة لدى KCROC. نفحص العطل أولًا، ونوضح لك التكلفة قبل بدء أي عمل مدفوع. إذا كانت القطعة مطلوبة، نتحقق من توافقها مع موديل جهازك ونوضح سعرها بشكل منفصل عندما ينطبق ذلك.
-              </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 font-black text-slate-950 transition hover:bg-cyan-400">
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" /> اسأل عن سعر جهازك
-                </a>
-                <Link to="/ar/book" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/60 px-6 py-3 font-bold text-white transition hover:border-cyan-500/50 hover:text-cyan-200">
-                  <Truck className="h-5 w-5" aria-hidden="true" /> احجز استلامًا مجانيًا
-                </Link>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-300 sm:text-sm">
-                {['فحص أولي مجاني', 'عرض السعر قبل الإصلاح', 'استلام وتوصيل مجاني', 'ضمان 30 يومًا على الإصلاحات المكتملة'].map((label) => (
-                  <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-2">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" /> {label}
-                  </span>
-                ))}
-              </div>
+          <div className="max-w-4xl">
+            <h1 className="text-3xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              أسعار تصليح الكمبيوتر واللابتوب في الكويت
+            </h1>
+            <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
+              شوف الأسعار الإرشادية لخدمات التصليح. الفحص الأولي مجاني، ونأكد لك السعر بعد الفحص وقبل أي شغل مدفوع.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 transition hover:bg-cyan-400">
+                <MessageCircle className="h-5 w-5" aria-hidden="true" /> اطلب عرض سعر على واتساب
+              </a>
+              <Link to="/ar/book" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/60 px-5 py-3 font-bold text-white transition hover:border-cyan-500/50 hover:text-cyan-200">
+                <Truck className="h-5 w-5" aria-hidden="true" /> اطلب استلام جهازك مجانًا
+              </Link>
+              <a href="#arabic-pricing-list" className="inline-flex min-h-12 items-center gap-2 rounded-md px-2 text-sm font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                شوف قائمة الأسعار <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
-            <aside className="rounded-2xl border border-slate-800 bg-slate-900/65 p-5 shadow-xl sm:p-6 lg:w-72">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-300"><ShieldCheck className="h-6 w-6" aria-hidden="true" /></div>
-                <div>
-                  <h2 className="font-black text-white">قبل ما تدفع</h2>
-                  <p className="mt-1 text-xs text-slate-400">التشخيص أولًا، والقرار لك</p>
-                </div>
-              </div>
-              <ol className="mt-5 space-y-4">
-                {[
-                  ['١', 'أرسل الموديل والعطل'],
-                  ['٢', 'نفحص ونحدد السبب'],
-                  ['٣', 'نرسل لك عرض السعر'],
-                  ['٤', 'نبدأ بعد موافقتك'],
-                ].map(([number, title]) => (
-                  <li key={number} className="flex items-center gap-3 text-sm font-semibold text-slate-200">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cyan-500/30 text-xs font-black text-cyan-300">{number}</span>{title}
-                  </li>
-                ))}
-              </ol>
-            </aside>
           </div>
         </div>
       </section>
@@ -238,10 +216,17 @@ export default function ArabicPricingPage() {
       <section className="px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="arabic-pricing-list">
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 max-w-3xl">
-            <p className="text-xs font-black uppercase tracking-widest text-cyan-400">قائمة الأسعار</p>
-            <h2 id="arabic-pricing-list" className="mt-2 text-2xl font-black text-white sm:text-4xl">كم يكلف تصليح جهازك؟</h2>
-            <p className="mt-3 leading-7 text-slate-400">الأسعار بالدينار الكويتي، وهي أسعار بداية أو نطاقات إرشادية لخدمات KCROC وليست متوسط أسعار السوق. السعر الدقيق يعتمد على موديل الجهاز والعطل والقطعة المتوافقة. عبارة «+ القطعة» تعني أن أجرة العمل لا تشمل ثمن القطعة.</p>
+            <h2 id="arabic-pricing-list" tabIndex={-1} className="scroll-mt-32 text-2xl font-black text-white sm:text-4xl">كم يكلف تصليح جهازك؟</h2>
+            <p className="mt-3 leading-7 text-slate-400">هذي أسعار البداية والنطاقات الإرشادية لخدمات KCROC بالدينار الكويتي. السعر النهائي يعتمد على الموديل والعطل والقطعة المطلوبة. «+ القطعة» يعني إن سعرها ينحسب فوق أجرة الشغل.</p>
           </div>
+
+          <nav aria-label="أقسام قائمة الأسعار" className="mb-6 flex flex-wrap gap-2">
+            {PRICE_GROUPS.map((group) => (
+              <a key={group.id} href={`#${group.id}`} className="inline-flex min-h-11 items-center rounded-lg border border-slate-700 bg-slate-900/60 px-3 py-2 text-sm font-bold text-slate-200 hover:border-cyan-500/50 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                {group.jumpLabel}
+              </a>
+            ))}
+          </nav>
 
           <div className="mb-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {PRICE_HIGHLIGHTS.map((item) => (
@@ -256,31 +241,38 @@ export default function ArabicPricingPage() {
 
           <div className="grid items-start gap-5 lg:grid-cols-2">
             {PRICE_GROUPS.map((group) => (
-              <section key={group.title} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/45">
+              <section key={group.id} id={group.id} tabIndex={-1} aria-labelledby={`${group.id}-heading`} className="scroll-mt-32 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/45">
                 <div className="border-b border-slate-800 bg-slate-900/70 p-5 sm:p-6">
                   <div className="flex items-start gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-300"><Wrench className="h-5 w-5" aria-hidden="true" /></div>
                     <div>
-                      <h3 className="text-lg font-black text-white sm:text-xl">{group.title}</h3>
+                      <h3 id={`${group.id}-heading`} className="text-lg font-black text-white sm:text-xl">{group.title}</h3>
                       <p className="mt-1 text-sm text-slate-400">{group.subtitle}</p>
                     </div>
                   </div>
                 </div>
                 <ul className="divide-y divide-slate-800/80">
-                  {group.items.map((item) => (
-                    <li key={item.name} className="p-5 sm:p-6">
-                      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                        <h4 className="font-bold leading-6 text-slate-100">{item.name}</h4>
-                        <p className="shrink-0 text-base font-black text-cyan-300 sm:text-left">{item.price}</p>
-                      </div>
-                      <p className="mt-2 text-sm leading-6 text-slate-400">{item.note}</p>
-                      {PRICE_LINKS[item.name] && (
-                        <Link to={PRICE_LINKS[item.name]!.href} className="mt-3 inline-flex min-h-9 items-center text-sm font-bold text-cyan-300 underline-offset-4 hover:text-cyan-200 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
-                          {PRICE_LINKS[item.name]!.label} ←
-                        </Link>
-                      )}
-                    </li>
-                  ))}
+                  {group.items.map((item) => {
+                    const primaryLink = PRICE_LINKS[item.name];
+                    const links = 'secondaryLink' in item ? [primaryLink, item.secondaryLink] : [primaryLink];
+
+                    return (
+                      <li key={item.name} className="p-5 sm:p-6">
+                        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                          <h4 className="font-bold leading-6 text-slate-100">{item.name}</h4>
+                          <p className="shrink-0 text-base font-black text-cyan-300 sm:text-end">{item.price}</p>
+                        </div>
+                        <p className="mt-2 text-sm leading-6 text-slate-400">{item.note}</p>
+                        <div className="mt-3 flex flex-wrap gap-x-5">
+                          {links.map((link) => (
+                            <Link key={link.href} to={link.href} className="inline-flex min-h-9 items-center gap-1 text-sm font-bold text-cyan-300 underline-offset-4 hover:text-cyan-200 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                              {link.label} <span aria-hidden="true">←</span>
+                            </Link>
+                          ))}
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             ))}
@@ -314,8 +306,8 @@ export default function ArabicPricingPage() {
                 alt: 'تنظيف الغبار من نظام تبريد اللابتوب لتحسين تدفق الهواء',
                 title: 'التبريد والتنظيف الداخلي',
                 desc: 'يختلف وقت العمل حسب تصميم الجهاز وحالة المراوح والمشتت الحراري. الغبار والحرارة يستدعيان تشخيصًا قبل تحديد الخدمة المناسبة.',
-                href: '/ar/laptop-repair-kuwait',
-                link: 'تفاصيل تصليح اللابتوب',
+                href: '/ar/laptop-cleaning-thermal-paste-kuwait',
+                link: 'تفاصيل تنظيف اللابتوب وتبريده',
               },
               {
                 image: IMAGES.laptopHardware.laptopMotherboardDiagnosticBenchRepair,
@@ -397,7 +389,15 @@ export default function ArabicPricingPage() {
         <div className="mx-auto max-w-4xl">
           <h2 id="arabic-pricing-faq" className="text-2xl font-black text-white sm:text-3xl">أسئلة شائعة عن أسعار التصليح</h2>
           <div data-kcroc-faq-list="true" className="mt-6 divide-y divide-slate-800 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/45">
-            {FAQS.map((item) => <details key={item.q} data-kcroc-faq-item="true" className="p-5 sm:p-6"><summary className="cursor-pointer font-bold leading-7 text-white marker:text-cyan-400">{item.q}</summary><p className="mt-3 text-sm leading-7 text-slate-400">{item.a}</p></details>)}
+            {FAQS.map((item) => (
+              <details key={item.q} data-kcroc-faq-item="true" className="group">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 p-5 text-start font-bold sm:p-6 [&::-webkit-details-marker]:hidden">
+                  <span>{item.q}</span>
+                  <ChevronDown className="h-5 w-5 shrink-0 text-[var(--kcroc-faq-copper)] transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+                </summary>
+                <p className="px-5 pb-5 text-sm leading-7 text-slate-400 sm:px-6 sm:pb-6">{item.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
@@ -415,8 +415,8 @@ export default function ArabicPricingPage() {
             </div>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:min-w-56">
-            <a href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 hover:bg-cyan-400"><MessageCircle className="h-5 w-5" aria-hidden="true" /> اسأل عن السعر</a>
-            <a href={waPickup} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:border-cyan-500/50"><Truck className="h-5 w-5" aria-hidden="true" /> رتب الاستلام</a>
+            <a href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 hover:bg-cyan-400"><MessageCircle className="h-5 w-5" aria-hidden="true" /> اطلب عرض سعر على واتساب</a>
+            <Link to="/ar/book" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:border-cyan-500/50"><Truck className="h-5 w-5" aria-hidden="true" /> اطلب استلام جهازك مجانًا</Link>
             <a href={`tel:+${business.telephone}`} className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-slate-300 hover:text-white"><Phone className="h-4 w-4" aria-hidden="true" /> اتصل بـ KCROC</a>
           </div>
         </div>

@@ -1,6 +1,6 @@
 // File: app/frontend/src/pages/Pricing.tsx
 
-import React, { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Check,
@@ -11,17 +11,10 @@ import {
   ArrowRight,
   ChevronDown,
   ShieldCheck,
-  Thermometer,
   Wrench,
   Activity,
-  ShieldAlert,
   FileCheck2,
   BadgeCheck,
-  CircleDollarSign,
-  Eye,
-  Scale,
-  MessageCircle,
-  ClipboardCheck,
   Sparkles,
 } from 'lucide-react';
 
@@ -35,6 +28,11 @@ import { KCROC_GRAPH } from '../data/graph';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
 
 const business = KCROC_GRAPH.business!;
+const categoryLinkClass = 'inline-flex min-h-11 items-center py-1 text-sm font-semibold text-cyan-200 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300';
+
+const filterButtonClass = (selected: boolean) =>
+  'min-h-11 rounded-lg border px-2.5 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 ' +
+  (selected ? 'border-cyan-300 bg-cyan-500/15 text-cyan-100' : 'border-slate-600 bg-slate-950/70 text-slate-200 hover:border-cyan-400');
 
 /* ─────────────────────────────────────────────────────────────────────────────
    PRICING DATA
@@ -45,7 +43,7 @@ type DeviceFilter = 'all' | DeviceType;
 type SymptomType = 'dead-no-power' | 'screen-damage' | 'overheating' | 'charging' | 'liquid-spill' | 'slow-upgrade';
 type SymptomFilter = 'all' | SymptomType;
 type PricingItem = { name:string; price:string; priceKind:string; priceNote?:string; scope:string; note?:string; turnaround:string; href:string; secondaryLink?:{label:string;href:string}; devices:DeviceType[]; symptoms:SymptomType[]; };
-type PricingCategory = { title:string; anchor:string; eyebrow:string; icon:React.ElementType; featured?:boolean; items:PricingItem[]; };
+type PricingCategory = { title:string; anchor:string; featured?:boolean; items:PricingItem[]; };
 const deviceFilters: {label:string;value:DeviceFilter}[] = [
   {label:'All Devices',value:'all'},{label:'Windows Laptop',value:'windows-laptop'},
   {label:'MacBook Air / Pro',value:'macbook'},{label:'Gaming PC / Laptop',value:'gaming'},{label:'Desktop Tower',value:'desktop'},
@@ -56,30 +54,30 @@ const symptomFilters: {label:string;value:SymptomFilter}[] = [
   {label:'Not Charging / Loose Port',value:'charging'},{label:'Liquid Spill',value:'liquid-spill'},{label:'Slow / Upgrade',value:'slow-upgrade'},
 ];
 const pricingCategories: PricingCategory[] = [
-  { title:'Diagnostics, OS & Firmware Setup',anchor:'diagnostics',eyebrow:'Start with the fault',icon:Search,items:[
+  { title:'Diagnostics, OS & Firmware Setup',anchor:'diagnostics',items:[
     {name:'Diagnostic & Inspection',price:'FREE',priceKind:'INITIAL ASSESSMENT',scope:'No-obligation initial assessment of the reported fault, with component-level checks where relevant.',turnaround:'Same Day / 24 Hours for the initial assessment; timing is confirmed when the device reaches our Hawalli lab.',href:'/computer-repair-kuwait',devices:['windows-laptop','macbook','gaming','desktop'],symptoms:['dead-no-power','screen-damage','overheating','charging','liquid-spill','slow-upgrade']},
-    {name:'Windows OS Restoration',price:'10–15 KWD',priceKind:'SERVICE RANGE',scope:'Clean Windows installation, official drivers and essential updates.',note:'A clean installation can remove existing files and applications. Back up accessible files before approving the work.',turnaround:'Same Day / 24 Hours, depending on system condition and installation requirements.',href:'/windows-installation-kuwait',devices:['windows-laptop','gaming','desktop'],symptoms:['slow-upgrade']},
+    {name:'Windows OS Restoration',price:'10–15 KWD',priceKind:'LABOUR GUIDE',priceNote:'Standard labour. Licensing and hardware are quoted separately.',scope:'Clean Windows installation, official drivers and essential updates.',note:'Back up accessible files before approving a clean installation, which can remove files and applications.',turnaround:'Same Day / 24 Hours, depending on system condition and installation requirements.',href:'/windows-installation-kuwait',devices:['windows-laptop','gaming','desktop'],symptoms:['slow-upgrade']},
     {name:'Laptop Cooling Fan Replacement',price:'Quote after diagnosis',priceKind:'MODEL-SPECIFIC QUOTE',scope:'Cooling fan diagnosis and compatible replacement after confirming the failed part and its availability.',note:'Part, labor and turnaround are quoted for the exact laptop model before paid work.',turnaround:'Confirmed after fan inspection and compatible part availability.',href:'/laptop-fan-replacement-kuwait',devices:['windows-laptop','gaming'],symptoms:['overheating']},
-    {name:'BIOS / Firmware Recovery',price:'20–40 KWD',priceKind:'SERVICE RANGE',scope:'Firmware diagnosis and SPI / EEPROM programmer recovery where appropriate.',turnaround:'24–48 Hours; underlying board-level faults or parts requirements can extend the estimate.',href:'/guides/bios-uefi-recovery-kuwait',devices:['windows-laptop','gaming','desktop'],symptoms:['dead-no-power']},
+    {name:'BIOS / Firmware Recovery',price:'20–40 KWD',priceKind:'SERVICE RANGE',scope:'Firmware diagnosis and recovery on supported models.',turnaround:'24–48 Hours; underlying motherboard faults or parts requirements can extend the estimate.',href:'/bios-repair-kuwait',secondaryLink:{label:'BIOS recovery guide',href:'/guides/bios-uefi-recovery-kuwait'},devices:['windows-laptop','gaming','desktop'],symptoms:['dead-no-power']},
   ]},
-  { title:'Cooling, Performance & Upgrades',anchor:'thermal',eyebrow:'Keep performance stable',icon:Thermometer,items:[
+  { title:'Cooling, Performance & Upgrades',anchor:'thermal',items:[
     {name:'Laptop Thermal Service',price:'15–20 KWD',priceKind:'SERVICE RANGE',scope:'Internal dust removal, heatsink and fan-path cleaning, and thermal paste service as appropriate for the model.',turnaround:'Same Day / 24 Hours, subject to scheduling and inspection.',href:'/laptop-cleaning-thermal-paste-kuwait',devices:['windows-laptop'],symptoms:['overheating']},
-    {name:'Gaming PC Thermal Service',price:'20–30 KWD',priceKind:'SERVICE RANGE',scope:'Thermal maintenance for complete desktop towers, including suitable cooler and airflow checks.',note:'Complete desktop systems only; standalone graphics cards are not accepted as repair jobs.',turnaround:'Typically 24–48 hours for complete gaming PC service; confirmed after inspection.',href:'/gaming-pc-cleaning-kuwait',devices:['gaming','desktop'],symptoms:['overheating']},
+    {name:'Gaming PC Thermal Service',price:'20–30 KWD',priceKind:'SERVICE RANGE',priceNote:'Parts and extra work are quoted separately.',scope:'Cooling maintenance for complete gaming desktops, including cooler and airflow checks.',turnaround:'Typically 24–48 hours for complete gaming PC service; confirmed after inspection.',href:'/gaming-pc-cleaning-kuwait',devices:['gaming','desktop'],symptoms:['overheating']},
     {name:'Gaming PC Tuning',price:'20–40 KWD',priceKind:'SERVICE RANGE',scope:'FPS stability checks, fan-curve tuning and supported BIOS / XMP / EXPO configuration.',turnaround:'Typically 24–48 hours for complete gaming PC service; confirmed after inspection.',href:'/gaming-pc-repair-kuwait',devices:['gaming','desktop'],symptoms:['overheating','slow-upgrade']},
-    {name:'RAM / SSD Installation',price:'5–10 KWD',priceKind:'INSTALLATION LABOUR',priceNote:'Compatible SSD / RAM parts are priced separately.',scope:'Installation labour and compatibility checks; migration is considered only on a healthy source drive.',turnaround:'Same Day / 24 Hours when a compatible part is available.',href:'/ssd-ram-upgrade-kuwait',devices:['windows-laptop','macbook','gaming','desktop'],symptoms:['slow-upgrade']},
+    {name:'RAM / SSD Installation',price:'5–10 KWD',priceKind:'INSTALLATION LABOUR',priceNote:'Parts and any eligible migration are quoted separately.',scope:'Installation and compatibility checks. Migration is considered when the existing drive is healthy.',turnaround:'Same Day / 24 Hours when a compatible part is available.',href:'/ssd-ram-upgrade-kuwait',devices:['windows-laptop','macbook','gaming','desktop'],symptoms:['slow-upgrade']},
   ]},
-  { title:'Hardware Replacements & Physical Repair',anchor:'hardware',eyebrow:'Model-matched parts',icon:Laptop,items:[
+  { title:'Hardware Replacements & Physical Repair',anchor:'hardware',items:[
     {name:'Laptop Battery Replacement',price:'External from 15 KD / internal from 25 KD',priceKind:'INSTALLATION INCLUDED',priceNote:'No separate replacement charge; exact battery price confirmed before work.',scope:'Battery and charging-path checks, safe removal and installation of the compatible battery.',turnaround:'Confirmed after exact model and battery availability are checked.',href:'/battery-replacement-kuwait',devices:['windows-laptop','gaming'],symptoms:['charging']},
     {name:'Keyboard Replacement',price:'10–20 KWD',priceKind:'INSTALLATION LABOUR',priceNote:'Keyboard, palmrest or top-case assembly is priced separately.',scope:'Keyboard and input-fault diagnosis, followed by model-matched fitting where replacement is required.',turnaround:'Same day to 24 hours when the compatible part is available; timing is confirmed after model checks.',href:'/laptop-keyboard-replacement-kuwait',devices:['windows-laptop','macbook','gaming'],symptoms:['liquid-spill']},
     {name:'Laptop & MacBook Screen Replacement',price:'From 30 KWD',priceKind:'INSTALLATION LABOUR',priceNote:'Laptop panel or MacBook display assembly is priced separately.',scope:'Panel, cable, connector and backlight diagnosis before a compatible display is quoted.',turnaround:'Same day only when the compatible panel or display assembly is in stock; otherwise confirmed after model checks.',href:'/laptop-screen-repair-kuwait',secondaryLink:{label:'MacBook screen replacement',href:'/macbook-screen-replacement-kuwait'},devices:['windows-laptop','macbook','gaming'],symptoms:['screen-damage']},
     {name:'Hinge / Chassis Reconstruction',price:'15–30 KWD',priceKind:'SERVICE RANGE',scope:'Mounting-point reconstruction, structural reinforcement and hinge-tension checks where the chassis is repairable.',turnaround:'Same Day / 24 Hours; confirmed after inspection and parts checks.',href:'/laptop-hinge-repair-kuwait',devices:['windows-laptop','macbook','gaming'],symptoms:['screen-damage']},
   ]},
-  { title:'Component-Level Motherboard & Logic Board Repair',anchor:'motherboard',eyebrow:'Specialist board work',icon:Cpu,featured:true,items:[
+  { title:'Motherboard & Component Repair',anchor:'motherboard',featured:true,items:[
     {name:'Charging Port Repair',price:'20–35 KWD',priceKind:'SERVICE RANGE',scope:'DC jack, USB-C or other supported connector diagnosis, replacement and micro-soldering where appropriate.',turnaround:'Same Day / 24 Hours for common connector work; deeper board-level charging faults may take longer.',href:'/laptop-charging-port-repair-kuwait',devices:['windows-laptop','macbook','gaming'],symptoms:['charging','dead-no-power']},
     {name:'Motherboard Component Repair',price:'25–60 KWD',priceKind:'SERVICE RANGE',scope:'Diagnosis and targeted replacement of failed MOSFETs, power ICs, capacitors and related components where technically viable.',turnaround:'24–48 hours is typical for many component-level board repairs; complex faults or parts orders can take longer.',href:'/motherboard-repair-kuwait',devices:['windows-laptop','macbook','gaming','desktop'],symptoms:['dead-no-power','charging']},
     {name:'Advanced Motherboard Repair',price:'50–90+ KWD',priceKind:'SERVICE RANGE',scope:'Advanced board diagnosis and suitable BGA / chipset-level rework; repairability depends on the board and confirmed fault.',turnaround:'24–72 Hours for advanced board work; testing or parts requirements can extend the estimate.',href:'/motherboard-repair-kuwait',devices:['windows-laptop','macbook','gaming','desktop'],symptoms:['dead-no-power','charging']},
     {name:'Liquid-Damage Repair',price:'35–90+ KWD',priceKind:'SERVICE RANGE',scope:'Power isolation, corrosion assessment, board cleaning and component / trace repair where viable.',note:'Data access or preservation cannot be guaranteed after liquid exposure. Keep a spilled device switched off and unplugged.',turnaround:'24–72 hours is the published typical range; actual timing depends on damage and parts.',href:'/laptop-liquid-damage-repair-kuwait',devices:['windows-laptop','macbook','gaming'],symptoms:['liquid-spill','dead-no-power','charging']},
-    {name:'MacBook Board-Level Repair',price:'45–100+ KWD',priceKind:'SERVICE RANGE',scope:'MacBook Air and Pro logic-board diagnosis and component-level repair where the original board is technically repairable.',note:'Repairing the original logic board may help retain access to existing storage, but data access is not guaranteed and data recovery is not offered.',turnaround:'24–48 hours is typical for many MacBook repairs; complex faults or parts orders can take longer.',href:'/macbook-repair-kuwait',devices:['macbook'],symptoms:['dead-no-power','charging','liquid-spill']},
+    {name:'MacBook Board-Level Repair',price:'45–100+ KWD',priceKind:'SERVICE RANGE',scope:'MacBook Air and Pro motherboard diagnosis and component-level repair where the original board is repairable.',turnaround:'24–48 hours is typical for many MacBook repairs; complex faults or parts orders can take longer.',href:'/macbook-repair-kuwait',devices:['macbook'],symptoms:['dead-no-power','charging','liquid-spill']},
   ]},
 ];
 
@@ -90,7 +88,7 @@ const pricingCategories: PricingCategory[] = [
 const faqs = Object.freeze([
   {
     q: 'Do you charge for diagnostics?',
-    a: 'No — diagnostics are free. We perform advanced component-level testing and thermal imaging at no cost and give you a fixed quote before any repair begins. You only pay if you decide to go ahead.',
+    a: 'Initial diagnostics are free. We use component-level checks where relevant and give you a fixed quote before any paid repair begins.',
   },
   {
     q: 'Will the final price always match the price shown here?',
@@ -114,7 +112,7 @@ const faqs = Object.freeze([
   },
   {
     q: 'How long does a motherboard repair take?',
-    a: 'Most component-level motherboard and motherboard repairs are completed within 24 to 48 hours, including full-load stress testing before the device is returned.',
+    a: 'Many component-level motherboard repairs take 24 to 48 hours after diagnosis. We confirm timing based on the fault, compatible parts and the testing needed before return.',
   },
   {
     q: 'Is my personal data safe during repair?',
@@ -186,53 +184,46 @@ const PRICING_SCHEMA = [
 ];
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   SMALL REUSABLE UI
-───────────────────────────────────────────────────────────────────────────── */
-
-function TrustItem({
-  icon: Icon,
-  title,
-  description,
-}: {
-  icon: React.ElementType;
-  title: string;
-  description: string;
-}) {
-  return (
-    <div className="flex items-start gap-3">
-      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10">
-        <Icon className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-      </div>
-
-      <div>
-        <div className="text-sm font-bold text-white">{title}</div>
-        <div className="mt-0.5 text-xs leading-relaxed text-slate-400">
-          {description}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────────────────
    MAIN COMPONENT
 ───────────────────────────────────────────────────────────────────────────── */
 
 export default function Pricing() {
   const [deviceFilter, setDeviceFilter] = useState<DeviceFilter>('all');
   const [symptomFilter, setSymptomFilter] = useState<SymptomFilter>('all');
+  const allDevicesButton = useRef<HTMLButtonElement>(null);
+  const hasFilters = deviceFilter !== 'all' || symptomFilter !== 'all';
 
-  // Normalize the WhatsApp number at the page boundary so display formatting
-  // applied to business.telephone anywhere else can never break these links.
-  const whatsappNumber = business.telephone.replace(/\D/g, '');
+  const visibleCategories = pricingCategories.map((category) => ({
+    ...category,
+    items: category.items.filter((item) =>
+      (deviceFilter === 'all' || item.devices.includes(deviceFilter)) &&
+      (symptomFilter === 'all' || item.symptoms.includes(symptomFilter)),
+    ),
+  })).filter((category) => category.items.length > 0);
+  const visibleItems = visibleCategories.flatMap((category) => category.items);
+  const visibleAnchors = new Set(visibleCategories.map((category) => category.anchor));
+  const hasSpecificMatch = visibleItems.some((item) => item.priceKind !== 'INITIAL ASSESSMENT');
 
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hi KCROC, I'd like to get a repair price estimate for my device."
-  )}`;
+  let filterStatus = 'All ' + visibleItems.length + ' published services are shown.';
+  if (hasFilters) {
+    if (hasSpecificMatch) {
+      filterStatus = visibleItems.length + ' matching services.';
+    } else {
+      filterStatus = visibleItems.length > 0
+        ? 'Only the free initial assessment matches these filters.'
+        : 'No published service matches these filters.';
+    }
+  }
 
-  const bookingUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hi KCROC, I'd like to book a free diagnostic and get a fixed repair quote."
-  )}`;
+  const clearFilters = () => {
+    setDeviceFilter('all');
+    setSymptomFilter('all');
+    allDevicesButton.current?.focus();
+  };
+
+  const whatsappUrl = buildWhatsAppLink(
+    "Hi KCROC, I'd like to request a repair quote. Device model: ____. Symptoms: ____. Kuwait area: ____.",
+  );
 
   return (
     <div className="w-full min-h-screen overflow-hidden bg-transparent font-sans text-slate-100 selection:bg-cyan-500/30">
@@ -286,68 +277,36 @@ export default function Pricing() {
 
       <section className="relative px-4 pb-12 text-center sm:px-6 sm:pb-16">
         <div className="mx-auto max-w-4xl">
-          <Badge className="mb-5 border border-cyan-500/25 bg-cyan-500/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-400 sm:text-xs">
-            Transparent Repair Pricing · Kuwait
-          </Badge>
-
           <h1 className="text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Computer Repair Prices in Kuwait
-            <br />
-            <span className="bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
-              Know the price. Approve the repair.
-            </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-400 sm:text-lg sm:leading-8">
-            Professional computer, laptop, MacBook and gaming PC repair in
-            Kuwait with clear starting prices, free diagnostics and a fixed
-            quotation before repair begins.
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-lg sm:leading-8">
+            Compare starting prices for laptop, MacBook and PC repairs. We diagnose your device for free at our Hawalli lab and confirm the total before any paid work.
           </p>
 
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            <a href="#price-list" className="inline-flex min-h-12 items-center px-3 text-sm font-bold text-cyan-200 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+              See prices
+            </a>
             <Button
               asChild
-              className="h-12 rounded-xl bg-cyan-500 px-7 font-black text-slate-950 shadow-[0_0_28px_rgba(6,182,212,0.18)] transition-all hover:scale-[1.01] hover:bg-cyan-400"
+              className="h-12 rounded-xl bg-cyan-500 px-5 font-bold text-slate-950 hover:bg-cyan-400"
             >
-              <a href={whatsappUrl}>
-                <MessageCircle className="mr-2 h-5 w-5" aria-hidden="true" />
-                Get My Price Estimate
-              </a>
+              <a href={whatsappUrl}>Request a quote on WhatsApp</a>
             </Button>
 
             <Button
               asChild
               variant="outline"
-              className="h-12 rounded-xl border-slate-700 bg-slate-900/50 px-7 font-bold text-white hover:border-cyan-500/50 hover:bg-slate-900"
+              className="h-12 rounded-xl border-slate-600 bg-slate-900/50 px-5 font-bold text-white hover:border-cyan-500/50 hover:bg-slate-900"
             >
-              <a href={bookingUrl}>
-                Book Free Diagnostic
-              </a>
+              <Link to="/book">Request free pickup</Link>
             </Button>
           </div>
 
-          <div className="mt-7 flex flex-wrap justify-center gap-2">
-            {[
-              'Free Initial Diagnostic',
-              'Fixed Quote Before Repair',
-              'Free Pickup & Delivery',
-              '30-Day Warranty',
-            ].map((item) => (
-              <span
-                key={item}
-                className="inline-flex items-center rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-[11px] font-semibold text-slate-300"
-              >
-                <Check
-                  className="mr-1.5 h-3.5 w-3.5 text-emerald-400"
-                  aria-hidden="true"
-                />
-                {item}
-              </span>
-            ))}
-          </div>
-
           <div className="mx-auto mt-8 max-w-5xl text-left" aria-label="Starting repair labor prices">
-            <p className="mb-3 text-xs font-black uppercase tracking-[0.16em] text-cyan-300">Starting prices · parts charged separately where stated</p>
+            <p className="mb-3 text-sm font-semibold text-slate-200">Common repair prices</p>
             <div className="grid gap-3 sm:grid-cols-3">
               <Link to="/laptop-screen-repair-kuwait" className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition-colors hover:border-cyan-500/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
                 <span className="text-xs font-bold text-slate-400">Laptop screen labor</span>
@@ -365,188 +324,6 @@ export default function Pricing() {
                 <span className="mt-1 block text-xs leading-5 text-slate-400">Upgrade parts and data migration are separate where required.</span>
               </Link>
             </div>
-            <p className="mt-3 text-xs leading-5 text-slate-500">A free initial diagnosis is available. You receive the repair quote and approve it before paid repair work begins.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────────────
-          TRUST PROMISE
-      ───────────────────────────────────────────────────────────────────── */}
-
-      <section className="px-4 pb-12 sm:px-6 sm:pb-16">
-        <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/45 shadow-2xl shadow-black/20 backdrop-blur-xl">
-          <div className="border-b border-slate-800 bg-brand-dark/50 px-5 py-5 sm:px-8">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10">
-                <ShieldCheck
-                  className="h-5 w-5 text-emerald-400"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <div>
-                <h2 className="text-base font-black text-white sm:text-lg">
-                  The KCROC Pricing Promise
-                </h2>
-                <p className="text-xs text-slate-500 sm:text-sm">
-                  Diagnose first. Quote second. Repair only with your approval.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-6 p-5 sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
-            <TrustItem
-              icon={Eye}
-              title="No Surprise Bill"
-              description="You receive the repair quote before repair work begins."
-            />
-
-            <TrustItem
-              icon={ClipboardCheck}
-              title="Your Approval Comes First"
-              description="You decide whether the quoted repair makes sense."
-            />
-
-            <TrustItem
-              icon={Scale}
-              title="Repair-or-Replace Advice"
-              description="The goal is to make the right financial decision for your device."
-            />
-
-            <TrustItem
-              icon={BadgeCheck}
-              title="Warranty Included"
-              description="Approved repairs are backed by the stated repair warranty."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────────────
-          HOW PRICING WORKS
-      ───────────────────────────────────────────────────────────────────── */}
-
-      <section
-        aria-labelledby="pricing-process-heading"
-        className="px-4 pb-16 sm:px-6 sm:pb-24"
-      >
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-2xl">
-            <Badge className="mb-4 border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-[10px] uppercase tracking-widest text-blue-400">
-              Simple process
-            </Badge>
-
-            <h2
-              id="pricing-process-heading"
-              className="text-3xl font-black tracking-tight text-white sm:text-4xl"
-            >
-              How your repair price is determined
-            </h2>
-
-            <p className="mt-4 text-sm leading-7 text-slate-400 sm:text-base">
-              Online pricing is useful for setting expectations. Your actual
-              quotation is based on the specific machine and fault—not a guess.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                number: '01',
-                title: 'Tell us the problem',
-                desc: 'Send your device model and symptoms on WhatsApp.',
-                icon: MessageCircle,
-              },
-              {
-                number: '02',
-                title: 'Free diagnosis',
-                desc: 'We inspect the machine and identify the fault.',
-                icon: Search,
-              },
-              {
-                number: '03',
-                title: 'Fixed quotation',
-                desc: 'You receive the repair price before work begins.',
-                icon: FileCheck2,
-              },
-              {
-                number: '04',
-                title: 'Approve or decline',
-                desc: 'Repair starts only when you choose to proceed.',
-                icon: Check,
-              },
-            ].map((step) => {
-              const Icon = step.icon;
-
-              return (
-                <div
-                  key={step.number}
-                  className="relative rounded-2xl border border-slate-800 bg-slate-900/35 p-5"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black tracking-widest text-cyan-500">
-                      {step.number}
-                    </span>
-
-                    <Icon
-                      className="h-5 w-5 text-slate-600"
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <h3 className="mt-6 text-sm font-black text-white">
-                    {step.title}
-                  </h3>
-
-                  <p className="mt-2 text-xs leading-6 text-slate-500">
-                    {step.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────────────
-          IMPORTANT PRICING NOTE
-      ───────────────────────────────────────────────────────────────────── */}
-
-      <section className="px-4 pb-12 sm:px-6 sm:pb-16">
-        <div className="mx-auto max-w-6xl rounded-3xl border border-cyan-500/15 bg-cyan-950/15 p-5 sm:p-8">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10">
-              <ShieldAlert
-                className="h-5 w-5 text-cyan-400"
-                aria-hidden="true"
-              />
-            </div>
-
-            <div>
-              <h2 className="text-lg font-black text-white sm:text-xl">
-                How to read these prices
-              </h2>
-
-              <p className="mt-2 text-sm leading-7 text-slate-300">
-                Prices below are starting rates or service ranges. The final
-                price depends on the exact device, fault, repair complexity and
-                part availability. For screen and keyboard replacements,
-                the amount marked as labor plus a part does not include that component.
-                Windows laptop batteries start from 15 KD for external removable batteries
-                and 25 KD for internal batteries, with free installation.
-              </p>
-
-              <p className="mt-3 text-sm leading-7 text-slate-300">
-                <strong className="text-white">
-                  You receive a fixed, no-obligation quotation after diagnosis
-                  and before repair begins.
-                </strong>{' '}
-                You are never required to approve a repair simply because the
-                device has been diagnosed.
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -555,73 +332,159 @@ export default function Pricing() {
           PRICE MENU
       ───────────────────────────────────────────────────────────────────── */}
 
-      <section id="price-list" aria-labelledby="pricing-heading" className="px-4 pb-16 sm:px-6 sm:pb-24">
+      <section id="price-list" aria-labelledby="pricing-heading" tabIndex={-1} className="scroll-mt-24 px-4 pb-16 sm:px-6 sm:pb-24">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-8 text-center sm:mb-12">
-            <Badge className="mb-4 border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-[10px] uppercase tracking-widest text-cyan-400">Service pricing</Badge>
+          <div className="mb-6 max-w-3xl">
             <h2 id="pricing-heading" className="text-3xl font-black tracking-tight text-white sm:text-4xl">Laptop, MacBook, Gaming PC &amp; Motherboard Repair Price List (KWD)</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">Compare published guide prices, what each service covers and its typical turnaround. Your exact quote is confirmed after diagnosis and before paid work.</p>
+            <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
+              These are starting prices or guide ranges. Parts are quoted separately where noted. We confirm the total after diagnosis and start paid work after you approve it.
+            </p>
+            <p className="mt-2 text-sm leading-7 text-slate-300">
+              Windows laptop batteries start from 15 KD for external removable batteries and 25 KD for internal batteries, with free installation.
+            </p>
           </div>
 
-          <nav aria-label="Pricing categories" className="mb-8 rounded-2xl border border-slate-800 bg-slate-900/35 p-4 sm:p-5">
-            <p className="mb-3 text-center text-xs font-black uppercase tracking-[0.15em] text-cyan-300">Jump to a price category</p>
-            <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center">
-              <a href="#pricing-diagnostics" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-slate-700 bg-slate-950/70 px-4 py-2 text-xs font-bold text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-cyan-200">Diagnostics &amp; Firmware</a>
-              <a href="#pricing-thermal" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-slate-700 bg-slate-950/70 px-4 py-2 text-xs font-bold text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-cyan-200">Cooling &amp; Upgrades</a>
-              <a href="#pricing-hardware" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-slate-700 bg-slate-950/70 px-4 py-2 text-xs font-bold text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-cyan-200">Hardware Replacements</a>
-              <a href="#pricing-motherboard" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-slate-700 bg-slate-950/70 px-4 py-2 text-xs font-bold text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-cyan-200">Motherboard &amp; Logic Board</a>
+          <nav aria-label="Pricing categories" className="mb-5 rounded-2xl border border-slate-800 bg-slate-900/35 p-4">
+            <p className="mb-2 text-sm font-semibold text-slate-200">Jump to a price category</p>
+            <div className="flex flex-wrap gap-x-5 gap-y-1">
+              {visibleAnchors.has('diagnostics') && <a href="#pricing-diagnostics" className={categoryLinkClass}>Diagnostics &amp; firmware</a>}
+              {visibleAnchors.has('thermal') && <a href="#pricing-thermal" className={categoryLinkClass}>Cooling &amp; upgrades</a>}
+              {visibleAnchors.has('hardware') && <a href="#pricing-hardware" className={categoryLinkClass}>Hardware replacements</a>}
+              {visibleAnchors.has('motherboard') && <a href="#pricing-motherboard" className={categoryLinkClass}>Motherboard repair</a>}
             </div>
           </nav>
 
-          <div className="mb-8 space-y-5 rounded-3xl border border-slate-800 bg-slate-900/50 p-4 sm:p-6">
-            <div><p className="mb-3 text-xs font-black uppercase tracking-[0.15em] text-cyan-300">Filter by device</p><div role="group" aria-label="Filter pricing by device" className="flex flex-wrap gap-2">
-              {deviceFilters.map((filter) => <button key={filter.value} type="button" aria-pressed={deviceFilter===filter.value} onClick={() => setDeviceFilter(filter.value)} className={'min-h-10 rounded-full border px-3.5 py-2 text-xs font-bold transition-colors sm:text-sm '+(deviceFilter===filter.value?'border-cyan-400/60 bg-cyan-500/15 text-cyan-100':'border-slate-700 bg-slate-950/70 text-slate-300 hover:border-cyan-500/40 hover:text-cyan-200')}>{filter.label}</button>)}
-            </div></div>
-            <div><p className="mb-3 text-xs font-black uppercase tracking-[0.15em] text-cyan-300">Filter by symptom</p><div role="group" aria-label="Filter pricing by symptom" className="flex flex-wrap gap-2">
-              {symptomFilters.map((filter) => <button key={filter.value} type="button" aria-pressed={symptomFilter===filter.value} onClick={() => setSymptomFilter(filter.value)} className={'min-h-10 rounded-full border px-3.5 py-2 text-xs font-bold transition-colors sm:text-sm '+(symptomFilter===filter.value?'border-cyan-400/60 bg-cyan-500/15 text-cyan-100':'border-slate-700 bg-slate-950/70 text-slate-300 hover:border-cyan-500/40 hover:text-cyan-200')}>{filter.label}</button>)}
-            </div></div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
-              <p aria-live="polite" className="text-xs leading-5 text-slate-400">{deviceFilter==='all'&&symptomFilter==='all'?'All 17 published services are shown.':pricingCategories.reduce((count,cat)=>count+cat.items.filter((item)=>(deviceFilter==='all'||item.devices.includes(deviceFilter))&&(symptomFilter==='all'||item.symptoms.includes(symptomFilter))).length,0)+' matching services highlighted. All 17 rows remain in the page.'}</p>
-              {(deviceFilter!=='all'||symptomFilter!=='all')&&<button type="button" onClick={()=>{setDeviceFilter('all');setSymptomFilter('all');}} className="min-h-9 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-bold text-cyan-300">Clear filters</button>}
+          <div className="mb-6 space-y-4 rounded-2xl border border-slate-800 bg-slate-900/50 p-4 sm:p-5">
+            <div>
+              <p className="mb-2 text-sm font-semibold text-slate-200">Filter by device</p>
+              <div role="group" aria-label="Filter pricing by device" className="flex flex-wrap gap-2">
+                {deviceFilters.map((filter) => (
+                  <button
+                    key={filter.value}
+                    ref={filter.value === 'all' ? allDevicesButton : undefined}
+                    type="button"
+                    aria-pressed={deviceFilter === filter.value}
+                    onClick={() => setDeviceFilter(filter.value)}
+                    className={filterButtonClass(deviceFilter === filter.value)}
+                  >
+                    {filter.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="mb-2 text-sm font-semibold text-slate-200">Filter by symptom</p>
+              <div role="group" aria-label="Filter pricing by symptom" className="flex flex-wrap gap-2">
+                {symptomFilters.map((filter) => (
+                  <button
+                    key={filter.value}
+                    type="button"
+                    aria-pressed={symptomFilter === filter.value}
+                    onClick={() => setSymptomFilter(filter.value)}
+                    className={filterButtonClass(symptomFilter === filter.value)}
+                  >
+                    {filter.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-slate-800 pt-3">
+              <p role="status" className="text-sm leading-6 text-slate-300">{filterStatus}</p>
+              {hasFilters && (
+                <button type="button" onClick={clearFilters} className="min-h-11 rounded-lg border border-slate-600 px-3 text-sm font-semibold text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                  Clear filters
+                </button>
+              )}
+              {hasFilters && !hasSpecificMatch && <a href={whatsappUrl} className={categoryLinkClass}>Request a quote on WhatsApp</a>}
             </div>
           </div>
 
-          <div className="space-y-6">
-            {pricingCategories.map((category) => {
-              const Icon=category.icon;
-              return <Card key={category.title} id={`pricing-${category.anchor}`} className={'scroll-mt-6 overflow-hidden border bg-slate-900/45 shadow-2xl backdrop-blur-xl '+(category.featured?'border-cyan-500/30 shadow-cyan-950/10':'border-slate-800')}>
-                <CardHeader className="border-b border-slate-800/70 p-5 sm:p-6"><div className="flex items-start justify-between gap-4"><div className="flex items-start gap-3"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-brand-dark"><Icon className="h-5 w-5 text-cyan-400" aria-hidden="true" /></div><div><p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-cyan-500">{category.eyebrow}</p><CardTitle className="text-lg font-black text-white sm:text-xl">{category.title}</CardTitle></div></div>{category.featured&&<Badge className="shrink-0 border border-cyan-500/20 bg-cyan-500/10 text-[9px] uppercase tracking-wider text-cyan-400">Specialist</Badge>}</div></CardHeader>
-                {category.featured&&<div className="grid gap-4 border-b border-cyan-500/15 bg-cyan-950/15 p-5 sm:grid-cols-2 sm:p-6">
-                  <div className="rounded-2xl border border-slate-700/70 bg-slate-950/50 p-4"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-400">Whole-board replacement</p><h3 className="mt-2 text-base font-black text-white">Replace the complete assembly</h3><p className="mt-2 text-xs leading-6 text-slate-400">A full motherboard or logic-board assembly is a model-specific parts decision. Compatibility and part cost must be checked before it can be quoted.</p></div>
-                  <div className="rounded-2xl border border-cyan-500/25 bg-cyan-950/20 p-4"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-cyan-300">KCROC component-level approach</p><h3 className="mt-2 text-base font-black text-white">We fix the board where repair is viable.</h3><p className="mt-2 text-xs leading-6 text-slate-300">We trace the fault and consider a targeted connector, MOSFET, power IC or other component repair before recommending a whole-board replacement.</p><p className="mt-3 text-xs font-bold leading-5 text-cyan-200">Published guide ranges: 25–60 KWD component repair · 50–90+ KWD advanced board work · 45–100+ KWD MacBook logic-board repair.</p></div>
-                  <p className="text-xs leading-5 text-slate-500 sm:col-span-2">Repairing the original board may help retain access to existing storage on some devices, but data access is not guaranteed. KCROC does not offer standalone data recovery.</p>
-                </div>}
+          <div className="space-y-5">
+            {visibleCategories.map((category) => (
+              <Card key={category.anchor} id={`pricing-${category.anchor}`} tabIndex={-1} className="scroll-mt-24 overflow-hidden border-slate-800 bg-slate-900/45">
+                <CardHeader className="border-b border-slate-800/70 p-4 sm:p-5">
+                  <CardTitle className="text-lg font-bold text-white sm:text-xl">{category.title}</CardTitle>
+                </CardHeader>
+                {category.featured && (
+                  <div className="grid gap-4 border-b border-slate-800/70 p-4 sm:grid-cols-2 sm:p-5">
+                    <div>
+                      <h3 className="text-sm font-bold text-white">Whole-board replacement</h3>
+                      <p className="mt-1 text-sm leading-6 text-slate-300">We confirm the compatible motherboard assembly and its price before quoting a replacement.</p>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-white">We fix the board where repair is viable.</h3>
+                      <p className="mt-1 text-sm leading-6 text-slate-300">We trace the fault and check whether a targeted component repair will work.</p>
+                    </div>
+                  </div>
+                )}
                 <CardContent className="p-0">
-                  <table data-pricing-table={category.anchor} aria-label={category.title+' prices in Kuwaiti dinars'} className="block w-full text-left md:table">
-                    <caption className="sr-only">{category.title}: service, scope and notes, typical turnaround, price in KWD and direct quote action.</caption>
-                    <thead className="hidden bg-slate-950/70 text-[10px] uppercase tracking-[0.12em] text-slate-400 md:table-header-group"><tr><th scope="col" className="px-5 py-4 font-black">Service</th><th scope="col" className="px-5 py-4 font-black">Scope &amp; notes</th><th scope="col" className="px-5 py-4 font-black">Typical turnaround</th><th scope="col" className="px-5 py-4 font-black">Price (KWD)</th><th scope="col" className="px-5 py-4 text-right font-black">Action</th></tr></thead>
+                  <table data-pricing-table={category.anchor} aria-label={category.title + ' prices in Kuwaiti dinars'} className="block w-full text-left md:table">
+                    <caption className="sr-only">{category.title}: service, price in KWD, scope and notes, typical turnaround and quote action.</caption>
+                    <thead className="hidden bg-slate-950/70 text-xs text-slate-300 md:table-header-group">
+                      <tr>
+                        <th scope="col" className="px-4 py-3 font-bold">Service</th>
+                        <th scope="col" className="px-4 py-3 font-bold">Price (KWD)</th>
+                        <th scope="col" className="px-4 py-3 font-bold">Scope &amp; notes</th>
+                        <th scope="col" className="px-4 py-3 font-bold">Typical turnaround</th>
+                        <th scope="col" className="px-4 py-3 font-bold">Quote</th>
+                      </tr>
+                    </thead>
                     <tbody className="block divide-y divide-slate-800/80 md:table-row-group">
                       {category.items.map((item) => {
-                        const matches=(deviceFilter==='all'||item.devices.includes(deviceFilter))&&(symptomFilter==='all'||item.symptoms.includes(symptomFilter));
-                        const hasFilter=deviceFilter!=='all'||symptomFilter!=='all';
-                        const message='Hello KCROC, I am checking '+item.name+'. Published price: '+item.price+(item.priceNote?'; '+item.priceNote:'')+'. My device model is: ____. Symptoms: ____. Kuwait area: ____. Please confirm the expected turnaround and total quote before any paid work.';
-                        return <tr key={item.name} data-pricing-row="true" data-filter-match={matches?'true':'false'} className={'block border-b border-slate-800/80 p-4 transition-opacity last:border-b-0 md:table-row md:border-b-0 md:p-0 '+(hasFilter?(matches?'bg-cyan-950/10 opacity-100':'bg-slate-950/20 opacity-45'):'hover:bg-brand-dark/25')}>
-                          <td className="block py-2 align-top md:table-cell md:w-[22%] md:px-5 md:py-5"><span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-slate-500 md:hidden">Service</span><div className="text-sm font-black leading-6 text-slate-100"><Link to={item.href} className="underline decoration-slate-700 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-400">{item.name}</Link></div>{item.secondaryLink&&<Link to={item.secondaryLink.href} className="mt-2 inline-flex text-xs font-bold text-cyan-300 underline-offset-4 hover:text-cyan-200 hover:underline">{item.secondaryLink.label} <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" /></Link>}</td>
-                          <td className="block py-2 align-top md:table-cell md:px-5 md:py-5"><span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-slate-500 md:hidden">Scope &amp; notes</span><p className="text-xs leading-6 text-slate-300">{item.scope}</p>{item.note&&<p className="mt-2 text-[11px] leading-5 text-amber-200/80">{item.note}</p>}</td>
-                          <td className="block py-2 align-top md:table-cell md:w-[18%] md:px-5 md:py-5"><span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-slate-500 md:hidden">Typical turnaround</span><span className="inline-flex rounded-lg border border-slate-700 bg-slate-950/60 px-2.5 py-1.5 text-xs font-semibold leading-5 text-slate-300">{item.turnaround}</span></td>
-                          <td className="block py-2 align-top md:table-cell md:w-[16%] md:px-5 md:py-5"><span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-slate-500 md:hidden">Price (KWD)</span><div className="flex flex-wrap items-center gap-2 md:items-start"><span className="rounded-xl border border-cyan-500/20 bg-cyan-500/10 px-3 py-2 text-sm font-black tabular-nums text-cyan-300">{item.price}</span><span className="text-[9px] font-black uppercase tracking-wider text-slate-500">{item.priceKind}</span></div>{item.priceNote&&<p className="mt-2 max-w-[15rem] text-[11px] leading-5 text-slate-400">{item.priceNote}</p>}</td>
-                          <td className="block py-2 align-top md:table-cell md:px-5 md:py-5 md:text-right"><span className="mb-1 block text-[10px] font-black uppercase tracking-wider text-slate-500 md:hidden">Get an exact quote</span><a href={buildWhatsAppLink(message)} target="_blank" rel="noopener noreferrer" aria-label={'Get exact quote for '+item.name+' on WhatsApp'} className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-xs font-black text-emerald-200 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/15"><MessageCircle className="h-4 w-4" aria-hidden="true" />Get Exact Quote</a></td>
-                        </tr>;
+                        const message = [
+                          'Hello KCROC, I am checking ' + item.name + '.',
+                          'Published price: ' + item.price + '.',
+                          item.priceNote,
+                          'My device model is: ____. Symptoms: ____. Kuwait area: ____.',
+                          'Please confirm the expected turnaround and total quote before any paid work.',
+                        ].filter(Boolean).join(' ');
+
+                        return (
+                          <tr key={item.name} data-pricing-row="true" data-filter-match="true" className="block p-4 md:table-row md:p-0">
+                            <th scope="row" className="block pb-2 text-left align-top text-sm font-bold leading-6 text-slate-100 md:table-cell md:w-[21%] md:p-4">
+                              <Link to={item.href} className="underline decoration-cyan-400 underline-offset-4 hover:decoration-2">{item.name}</Link>
+                              {item.secondaryLink && <Link to={item.secondaryLink.href} className="mt-1 block text-xs font-semibold text-cyan-200 underline underline-offset-4">{item.secondaryLink.label}</Link>}
+                            </th>
+                            <td className="block py-2 align-top md:table-cell md:w-[21%] md:p-4">
+                              <span className="block text-sm font-bold tabular-nums text-cyan-200">{item.price}</span>
+                              <span className="mt-0.5 block text-xs font-semibold text-slate-300">{item.priceKind}</span>
+                              {item.priceNote && <p className="mt-1 text-xs leading-6 text-slate-300">{item.priceNote}</p>}
+                            </td>
+                            <td className="block py-2 align-top text-xs leading-6 text-slate-300 md:table-cell md:p-4">
+                              <p>{item.scope}</p>
+                              {item.note && <p className="mt-1">{item.note}</p>}
+                            </td>
+                            <td className="block py-2 align-top text-xs leading-6 text-slate-300 md:table-cell md:w-[18%] md:p-4">
+                              <span className="mr-1 font-semibold md:hidden">Typical turnaround</span>{item.turnaround}
+                            </td>
+                            <td className="block pt-2 align-top md:table-cell md:p-4">
+                              <a href={buildWhatsAppLink(message)} target="_blank" rel="noopener noreferrer" aria-label={'Request quote on WhatsApp for ' + item.name} className="inline-flex min-h-11 items-center rounded-lg border border-emerald-500/40 px-3 py-2 text-xs font-semibold leading-5 text-emerald-200 hover:bg-emerald-500/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300">
+                                Request quote on WhatsApp
+                              </a>
+                            </td>
+                          </tr>
+                        );
                       })}
                     </tbody>
                   </table>
                 </CardContent>
-              </Card>;
-            })}
+              </Card>
+            ))}
           </div>
-          <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/30 p-5 sm:p-6"><div className="flex items-start gap-3"><CircleDollarSign className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" aria-hidden="true" /><div><h3 className="text-sm font-black text-white">Why some prices show labour + part</h3><p className="mt-2 text-xs leading-6 text-slate-500 sm:text-sm">Screen, keyboard and upgrade parts vary by model and grade. The published labour figure is not the component price; we confirm the compatible part and complete total before paid work begins. For Apple laptops, see our <Link to="/macbook-battery-replacement-kuwait" className="font-bold text-cyan-300 underline underline-offset-2 hover:text-cyan-200">MacBook battery replacement installed quote</Link>.</p></div></div></div>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"><Button asChild className="h-12 w-full rounded-xl bg-cyan-500 px-7 font-black text-slate-950 hover:bg-cyan-400 sm:w-auto"><a href={whatsappUrl}><MessageCircle className="mr-2 h-5 w-5" aria-hidden="true" />Get My Exact Quote</a></Button><Link to="/services" className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-800 bg-slate-900/50 px-7 text-sm font-bold text-slate-300 transition-colors hover:border-cyan-500/40 hover:text-cyan-400 sm:w-auto">Browse All Services <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link></div>
-          <p className="mt-6 text-center text-xs leading-5 text-slate-500">Typical turnaround is an estimate after the device reaches our Hawalli lab. Confirmed timing depends on diagnosis, workload, compatible parts and the repair you approve.</p>
+
+          <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/30 p-4 sm:p-5">
+            <h3 className="text-sm font-bold text-white">Parts and the final quote</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-300">
+              Screen, keyboard and upgrade parts vary by model. We confirm the compatible part and full price before work. For Apple laptops, see our <Link to="/macbook-battery-replacement-kuwait" className="font-semibold text-cyan-200 underline underline-offset-4">MacBook battery replacement prices</Link>.
+            </p>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Turnaround is estimated after your device reaches our Hawalli lab. We confirm timing after checking the fault, parts and workload.</p>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Button asChild className="h-12 rounded-xl bg-cyan-500 px-5 font-bold text-slate-950 hover:bg-cyan-400">
+              <a href={whatsappUrl}>Request a quote on WhatsApp</a>
+            </Button>
+            <Link to="/services" className={categoryLinkClass}>Browse all services</Link>
+          </div>
         </div>
       </section>
 
@@ -767,10 +630,7 @@ export default function Pricing() {
                 asChild
                 className="h-12 rounded-xl bg-white px-6 font-black text-slate-950 hover:bg-slate-200"
               >
-                <a href={bookingUrl}>
-                  Arrange Pickup
-                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                </a>
+                <Link to="/book">Request free pickup</Link>
               </Button>
             </div>
           </div>
@@ -939,10 +799,7 @@ export default function Pricing() {
               asChild
               className="h-12 rounded-xl bg-cyan-500 px-7 font-black text-slate-950 hover:bg-cyan-400"
             >
-              <a href={whatsappUrl}>
-                <MessageCircle className="mr-2 h-5 w-5" aria-hidden="true" />
-                WhatsApp KCROC
-              </a>
+              <a href={whatsappUrl}>Request a quote on WhatsApp</a>
             </Button>
 
             <Button
@@ -959,7 +816,7 @@ export default function Pricing() {
               asChild
               className="h-12 rounded-xl bg-emerald-500 px-7 font-black text-slate-950 hover:bg-emerald-400"
             >
-              <a href="/book">Request Free Pickup</a>
+              <Link to="/book">Request free pickup</Link>
             </Button>
           </div>
 
