@@ -532,8 +532,10 @@ export default function Pricing() {
               <p className="mt-2 text-sm leading-7 text-slate-300">
                 Prices below are starting rates or service ranges. The final
                 price depends on the exact device, fault, repair complexity and
-                part availability. For screen, battery and keyboard replacements,
+                part availability. For screen and keyboard replacements,
                 the amount marked as labor plus a part does not include that component.
+                Windows laptop batteries start from 15 KD for external removable batteries
+                and 25 KD for internal batteries, with free installation.
               </p>
 
               <p className="mt-3 text-sm leading-7 text-slate-300">
