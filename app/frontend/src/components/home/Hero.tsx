@@ -13,8 +13,8 @@ export default function Hero() {
   const business = KCROC_GRAPH.business;
   const heroWhatsAppLink = buildWhatsAppLink(t('Hi KCROC, I need computer repair in Kuwait. Can I get a free diagnosis and pickup?', 'هلا KCROC، عندي جهاز يحتاج تصليح. ممكن ترتبون فحص واستلام مجاني؟'));
   const googleProfileUrl = business?.socialLinks?.googleMaps;
-  const desktopImage = '/images/gallery/sony-vaio-laptops-screen-repair-workbench-kuwait.webp';
-  const heroImage640 = '/images/gallery/sony-vaio-laptops-screen-repair-workbench-kuwait.w640.webp';
+  const desktopImage = '/images/kcroc-pc-doctor-windows-repair-services.webp';
+  const heroImage768 = '/images/kcroc-pc-doctor-windows-repair-services.w768.webp';
 
   if (!hero) return null;
 
@@ -86,12 +86,12 @@ export default function Hero() {
 
         <figure className="min-w-0">
           <img
-            src={heroImage640}
-            srcSet={`${heroImage640} 640w, ${desktopImage} 1400w`}
+            src={heroImage768}
+            srcSet={`${heroImage768} 768w, ${desktopImage} 1000w`}
             sizes="(max-width: 1023px) calc(100vw - 2rem), 50vw"
-            alt={t('Sony VAIO laptops and display on the KCROC repair bench', 'لابتوبات سوني فايو وشاشة على طاولة التصليح في مختبر KCROC')}
-            width="1400"
-            height="1400"
+            alt={t('KCROC PC Doctor illustration with Windows computers and computer repair components', 'صورة توضيحية لخدمات KCROC لتصليح أجهزة ويندوز ومكونات الكمبيوتر')}
+            width="1000"
+            height="1000"
             loading="eager"
             fetchPriority="high"
             decoding="async"

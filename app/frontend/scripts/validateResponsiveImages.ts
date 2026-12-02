@@ -11,8 +11,7 @@ const publicDir = path.resolve(process.cwd(), 'public');
 
 const required = new Set<string>([
   '/images/kcroc-pc-doctor-windows-repair-services.w768.webp',
-  '/images/gallery/sony-vaio-laptops-screen-repair-workbench-kuwait.webp',
-  '/images/gallery/sony-vaio-laptops-screen-repair-workbench-kuwait.w640.webp',
+  '/images/kcroc-pc-doctor-windows-repair-services.webp',
   '/logo-mark.w96.webp',
 ]);
 
