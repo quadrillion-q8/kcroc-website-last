@@ -17,6 +17,14 @@ assert.equal(arHome.find('img').length,enHome.find('img').length);
 assert.ok(arHome.find('img[fetchpriority="high"]').length === 1);
 assert.ok(arHome.find('a[href="/ar/book"]').length >= 3);
 assert.equal(arHome.find('a[href="/book"]').length,0);
+for (const [home, bookingPath, bookingLabel, whatsappLabel] of [
+  [enHome, '/book', 'Book Free Pickup', 'Chat on WhatsApp'],
+  [arHome, '/ar/book', 'احجز استلام مجاني', 'راسلنا على واتساب'],
+]) {
+  const hero = home.find('section[aria-labelledby="home-hero-heading"]');
+  assert.equal(hero.find(`a[href="${bookingPath}"]`).text().trim(), bookingLabel);
+  assert.equal(hero.find('a[href^="https://wa.me/96555301913?text="]').text().trim(), whatsappLabel);
+}
 assert.equal(arHome.find('#homepage-services-grid a').length,6);
 assert.equal(arHome.find('article').length,enHome.find('article').length);
 for (const dest of ['/ar/laptop-battery-replacement-kuwait','/ar/computer-repair-mangaf','/ar/computer-repair-ahmadi']) assert.ok(arHome.find('a[href="'+dest+'"]').length > 0,dest);

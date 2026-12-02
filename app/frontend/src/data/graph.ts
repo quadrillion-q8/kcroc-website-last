@@ -81,7 +81,13 @@ export const rawGraphData: RawGraphData = {
       id: 'page-home', slug: '', entityType: 'WebPage', isActive: true,
       title: 'Home', description: 'KCROC Homepage — Component-level computer repair in Kuwait',
       seo: { title: 'Laptop & Computer Repair Kuwait | KCROC Repair Lab', description: 'Computer and laptop repair at KCROC’s Hawalli component-level lab, with free Kuwait-wide pickup, a quote before paid work and a 30-day repair warranty.', canonicalUrl: 'https://www.computerrepairkuwait.com/', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/', 'ar-KW': 'https://www.computerrepairkuwait.com/ar', 'x-default': 'https://www.computerrepairkuwait.com/' }, ogType: 'website', schemaTypes: ['LocalBusiness', 'WebSite', 'WebPage'], lastModified: '2026-11-17T00:00:00+03:00' },
-      hero: { headline: 'Expert Laptop & Computer Repair in Kuwait.', subheadline: 'We Fix the Board. We Don\'t Just Swap It.', description: 'We diagnose and repair failed components at board level — restoring devices that most repair shops in Kuwait would simply declare beyond repair.', primaryCTA: { text: 'WhatsApp a Technician', route: 'https://wa.me/96555301913' }, secondaryCTA: { text: 'View All Services', route: '/services' } },
+      hero: {
+        headline: 'Laptop and Computer Repair in Kuwait',
+        subheadline: 'Free pickup and delivery across Kuwait',
+        description: 'We diagnose laptops, MacBooks, desktop PCs and gaming PCs at our Hawalli workshop. We repair failed motherboard components where possible and quote before paid work.',
+        primaryCTA: { text: 'Book Free Pickup', route: '/book' },
+        secondaryCTA: { text: 'Chat on WhatsApp', route: 'https://wa.me/96555301913' },
+      },
       featuredFAQIds: [
         'faq-pick-and-drop', 
         'faq-liquid-damage', 
@@ -118,6 +124,13 @@ export const rawGraphData: RawGraphData = {
       id: 'page-ar-home', slug: 'ar', entityType: 'WebPage', isActive: true,
       title: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت | مختبر KCROC حولي',
       description: 'تحتاج فني كمبيوتر في الكويت؟ مختبر KCROC بحولي لتصليح الكمبيوتر واللابتوب. فحص أولي واستلام وتوصيل مجاني، وضمان 30 يومًا على الإصلاح المكتمل.',
+      hero: {
+        headline: 'فني كمبيوتر في الكويت',
+        subheadline: 'استلام وتوصيل مجاني بكل الكويت',
+        description: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت من مختبر KCROC بحولي. نفحص اللابتوب والماك بوك والكمبيوتر المكتبي وكمبيوتر الألعاب، ونصلح مكونات المذربورد إذا أمكن. نعطيك السعر قبل لا نبدأ التصليح.',
+        primaryCTA: { text: 'احجز استلام مجاني', route: '/ar/book' },
+        secondaryCTA: { text: 'راسلنا على واتساب', route: 'https://wa.me/96555301913' },
+      },
       seo: {
         title: 'فني كمبيوتر في الكويت | فحص واستلام مجاني | KCROC',
         description: 'تحتاج فني كمبيوتر في الكويت؟ مختبر KCROC بحولي لتصليح الكمبيوتر واللابتوب. فحص أولي واستلام وتوصيل مجاني، وضمان 30 يومًا على الإصلاح المكتمل.',
@@ -353,7 +366,7 @@ export const rawGraphData: RawGraphData = {
       description: 'تشخيص وإصلاح كمبيوتر ألعاب مكتبي كامل في الكويت، بما في ذلك GPU وVRAM عندما تكون البطاقة مركبة داخل الجهاز، مع فحص الحرارة والطاقة والشاشة السوداء واستلام البرج كاملًا. لا تشمل الخدمة استقبال كروت شاشة منفصلة.',
       seo: {
         title: 'تصليح Gaming PC في الكويت | فحص GPU ضمن الكمبيوتر الكامل | KCROC',
-        description: 'تصليح Gaming PC مكتبي كامل في الكويت لمشاكل GPU المركب وFPS والحرارة والطاقة والشاشة السوداء. لا نستقبل كروت شاشة منفصلة؛ فحص أولي مجاني واستلام البرج وضمان 30 يومًا.',
+        description: 'تصليح Gaming PC مكتبي كامل في الكويت لمشاكل GPU المركب وFPS والحرارة والطاقة والشاشة السوداء. فحص أولي مجاني واستلام البرج وضمان 30 يومًا.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/gaming-pc-repair-kuwait',
         locale: 'ar_KW',
         alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/gaming-pc-repair-kuwait', 'en-KW': 'https://www.computerrepairkuwait.com/gaming-pc-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/gaming-pc-repair-kuwait' },
@@ -1720,7 +1733,7 @@ export const rawGraphData: RawGraphData = {
           },
           {
             title: 'Apple MacBook — USB-C and MagSafe',
-            description: 'The repair route varies by generation: the fault may be in the cable or port, a separate I/O assembly on supported models, or the logic-board charging and USB-C power-delivery circuitry. Some board designs use controller families such as CD3215 or CD3217, but the relevant part depends on the exact model and logic-board revision. We identify the board before deciding whether a modular I/O replacement or board-level repair is appropriate.'
+            description: 'The repair route varies by generation: the fault may be in the cable or port, a separate I/O assembly on supported models, or the motherboard charging and USB-C power-delivery circuitry. Some board designs use controller families such as CD3215 or CD3217, but the relevant part depends on the exact model and motherboard revision. We identify the board before deciding whether a modular I/O replacement or board-level repair is appropriate.'
           },
           {
             title: 'Microsoft Surface',
@@ -2440,7 +2453,7 @@ export const rawGraphData: RawGraphData = {
         },
         {
           question: 'Can you guarantee my files will be preserved?',
-          answer: 'No repair shop can promise data access before the extent and location of the damage are known. We avoid unnecessary storage access and may prioritise repairing the original board where practical, but liquid damage can affect storage power or the logic board itself. Keep the device switched off; do not reconnect power to try to make a backup.'
+          answer: 'No repair shop can promise data access before the extent and location of the damage are known. We avoid unnecessary storage access and may prioritise repairing the original board where practical, but liquid damage can affect storage power or the motherboard itself. Keep the device switched off; do not reconnect power to try to make a backup.'
         },
         {
           question: 'How long does liquid-damage repair take?',
@@ -2570,7 +2583,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'liquid-faq-2',
           title: 'Do you repair liquid-damaged MacBooks?',
-          answer: 'Yes. We inspect MacBook Air and MacBook Pro assemblies, including the logic board, USB-C or MagSafe charging path where fitted, display and keyboard / trackpad connections. If the affected circuit is repairable, component-level work may be considered. On many Apple-silicon models the storage is integrated with the logic-board assembly, so retaining the original board can matter; neither repair nor data access is guaranteed.'
+          answer: 'Yes. We inspect MacBook Air and MacBook Pro assemblies, including the motherboard, USB-C or MagSafe charging path where fitted, display and keyboard / trackpad connections. If the affected circuit is repairable, component-level work may be considered. On many Apple-silicon models the storage is integrated with the motherboard assembly, so retaining the original board can matter; neither repair nor data access is guaranteed.'
         },
         {
           id: 'liquid-faq-3',
@@ -2600,14 +2613,14 @@ export const rawGraphData: RawGraphData = {
       relatedResourcePaths: [
         { label: 'Laptop Spill Emergency Steps', path: '/spilled-water-on-laptop' },
         { label: 'Motherboard Component-Level Repair', path: '/motherboard-repair-kuwait' },
-        { label: 'MacBook Repair & Logic-Board Diagnostics', path: '/macbook-repair-kuwait' }
+        { label: 'MacBook Repair & Motherboard Diagnostics', path: '/macbook-repair-kuwait' }
       ],
       technicalOverview: {
         heading: 'Why the Liquid and Laptop Design Change the Repair',
         paragraphs: [
           'Water, karak, coffee, juice and soft drinks do not leave the same residue. Water can carry dissolved minerals and contamination; sweetened or dairy-based drinks may leave sticky deposits around keyboard membranes, connectors and components. Drying the exterior does not remove material trapped inside the chassis, and applying heat or repeatedly powering the laptop can make diagnosis harder or worsen electrical damage.',
           'Laptop power architecture also differs by model. Some Windows designs use a nominal 19-volt adapter input and separate standby rails; Apple boards use their own power-rail naming and sequencing, including PPBUS_G3H on applicable models. A technician must use the correct schematic or boardview and measurement references for the exact board rather than treating one voltage or signal as universal.',
-          'MacBook Air and MacBook Pro generations vary. Many Apple-silicon configurations integrate storage with the logic-board assembly, so keeping the original board may be important when data access is a concern. We do not promise data preservation: the condition of the board, storage and security architecture determines what remains accessible.',
+          'MacBook Air and MacBook Pro generations vary. Many Apple-silicon configurations integrate storage with the motherboard assembly, so keeping the original board may be important when data access is a concern. We do not promise data preservation: the condition of the board, storage and security architecture determines what remains accessible.',
           'Gaming and high-performance Windows laptops can combine high-current CPU / GPU power stages with compact keyboard, display and charging connectors. A spill may affect the keyboard path, charging circuitry or the display / backlight connection. We trace the reported symptoms and test the relevant circuit; we do not assume that fans, RGB lighting or a black screen identifies one specific failed component.'
         ]
       },
@@ -2736,8 +2749,8 @@ export const rawGraphData: RawGraphData = {
       title: 'MacBook Repair Kuwait', primaryKeyword: "MacBook repair Kuwait", secondaryKeywords: ["MacBook Air repair Kuwait","MacBook Pro repair Kuwait","MacBook motherboard repair Kuwait","MacBook not charging Kuwait","MacBook liquid damage repair Kuwait","MacBook black screen repair Kuwait","MacBook screen repair Kuwait","MacBook USB-C charging repair","MacBook M1 M2 M3 M4 repair Kuwait"], 
       iconKey: 'apple', 
       shortDescription: 'MacBook Air and Pro repair in Kuwait for power, USB-C charging, screen, battery, keyboard and liquid-damage faults, with component-level board diagnostics where repair is viable.',
-      description: 'Need MacBook repair in Kuwait? KCROC diagnoses MacBook Air and MacBook Pro faults including no power, USB-C charging problems, liquid damage, black or flickering screens, battery swelling, keyboard and trackpad faults, overheating and boot failures. We check the model, symptom and affected circuit before recommending a component-level repair or a compatible part replacement. Where technically viable, board-level micro-soldering can repair the original logic board rather than automatically replacing the whole board. Diagnostics are free, the quote is approved before paid work, and free pickup and delivery can be arranged across Kuwait. Repairs are completed at our Hawalli lab with a 30-day warranty on covered work; data preservation is a priority but cannot be guaranteed for every damaged device.', 
-      idealCustomer: 'MacBook Air and MacBook Pro owners who need a clear diagnosis and repair options for power, charging, display, battery, keyboard, liquid-damage or logic-board faults.',
+      description: 'Need MacBook repair in Kuwait? KCROC diagnoses MacBook Air and MacBook Pro faults including no power, USB-C charging problems, liquid damage, black or flickering screens, battery swelling, keyboard and trackpad faults, overheating and boot failures. We check the model, symptom and affected circuit before recommending a component-level repair or a compatible part replacement. Where technically viable, board-level micro-soldering can repair the original motherboard rather than automatically replacing the whole board. Diagnostics are free, the quote is approved before paid work, and free pickup and delivery can be arranged across Kuwait. Repairs are completed at our Hawalli lab with a 30-day warranty on covered work; data preservation is a priority but cannot be guaranteed for every damaged device.',
+      idealCustomer: 'MacBook Air and MacBook Pro owners who need a clear diagnosis and repair options for power, charging, display, battery, keyboard, liquid-damage or motherboard faults.',
       deviceTypes: [
         'MacBook Air (Apple Silicon and Intel generations; confirm exact model)',
         'MacBook Pro 13-inch (Intel and M-series)',
@@ -2776,7 +2789,7 @@ export const rawGraphData: RawGraphData = {
 
       whyChooseUs: [
         { title: 'Chip-Level Motherboard Repair', description: 'We trace the fault to the specific failed component — a MOSFET, a power IC, a corroded trace — and repair it directly, instead of defaulting to a full board swap.' },
-        { title: 'Data-Conscious Board Repair', description: 'When technically feasible, repairing the original logic board may avoid replacing it. We focus on the reported hardware fault, recommend backups where possible, and cannot guarantee data preservation or recovery.' },
+        { title: 'Data-Conscious Board Repair', description: 'When technically feasible, repairing the original motherboard may avoid replacing it. We focus on the reported hardware fault, recommend backups where possible, and cannot guarantee data preservation or recovery.' },
         { title: 'USB-C Charging Diagnostics', description: 'Charging faults can involve the adapter, cable, port, power-negotiation circuitry or other board-level components. We test the relevant path before recommending a repair.' },
         { title: 'Liquid Damage Ultrasonic Cleaning', description: 'The board is fully stripped and run through an industrial ultrasonic cleaner to remove corrosion at a microscopic level before we assess what, if anything, needs replacing.' },
         { title: 'Free Diagnostic Before Any Quote', description: 'Thermal imaging and multimeter tracing happen before you\'re quoted anything — you know the actual fault, not a guess based on symptoms alone.' },
@@ -2790,7 +2803,7 @@ export const rawGraphData: RawGraphData = {
           id: 'no-power', 
           title: 'No Power / Completely Dead Device', 
           severity: 'critical', 
-          description: 'No response to the power button can have several causes, including the adapter, charging path, battery, power circuitry or logic board. We test the device and trace the fault before deciding whether component-level repair is viable.' 
+          description: 'No response to the power button can have several causes, including the adapter, charging path, battery, power circuitry or motherboard. We test the device and trace the fault before deciding whether component-level repair is viable.'
         },
         { 
           id: 'liquid-damage', 
@@ -2860,9 +2873,9 @@ export const rawGraphData: RawGraphData = {
         },
         { 
           id: 'dead-macbook-data-recovery', 
-          title: 'Dead MacBook — Hardware Power & Logic Board Diagnosis', 
+          title: 'Dead MacBook — Hardware Power & Motherboard Diagnosis',
           severity: 'critical', 
-          description: 'If a MacBook with important data will not start, avoid repeated power attempts after liquid exposure and explain the data priority before repair. Storage architecture varies by model, and a board replacement or severe board damage may affect data access; recovery cannot be guaranteed. KCROC repairs hardware faults and does not provide standalone data recovery.' 
+          description: 'If a MacBook with important data will not start, avoid repeated power attempts after liquid exposure and explain the data priority before repair. Storage architecture varies by model, and a board replacement or severe board damage may affect data access. Back up any files you can still access.'
         }
       ], 
 
@@ -2896,12 +2909,12 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-data-loss-board-repair',
           title: 'Will I lose my data if my MacBook needs board-level repair?',
-          answer: 'Repairing the original logic board can help retain the original hardware, but it does not guarantee that data will survive or remain accessible. Back up important files if possible, explain data concerns before work begins, and understand that severe board damage or board replacement can affect access.'
+          answer: 'Repairing the original motherboard can help retain the original hardware, but it does not guarantee that data will survive or remain accessible. Back up important files if possible, explain data concerns before work begins, and understand that severe board damage or board replacement can affect access.'
         },
         {
           id: 'faq-apple-silicon-harder-repair',
           title: 'Is it true that Apple Silicon (M1/M2/M3) MacBooks are harder to repair than older Intel models?',
-          answer: 'Repairability differs by model and fault. Many Apple Silicon models integrate memory and storage-related components more closely with the logic board, while older Intel models vary in their storage design. The exact model matters, and neither component-level repair nor data recovery is guaranteed.'
+          answer: 'Repairability differs by model and fault. Many Apple Silicon models integrate memory and storage-related components more closely with the motherboard, while older Intel models vary in their storage design. What can be repaired and whether files remain accessible depend on the model and the damage.'
         },
         {
           id: 'faq-intel-macbooks',
@@ -2991,7 +3004,7 @@ export const rawGraphData: RawGraphData = {
       repairDecision: {
         heading: 'How we choose the right MacBook repair path',
         items: [
-          { condition: 'MacBook will not power on or charge.', action: 'Check the charger, USB-C port behaviour and relevant power circuits before assuming the logic board needs replacement.' },
+          { condition: 'MacBook will not power on or charge.', action: 'Check the charger, USB-C port behaviour and relevant power circuits before assuming the motherboard needs replacement.' },
           { condition: 'MacBook has a black, flickering or lined display.', action: 'Separate possible screen, cable, backlight and board faults before quoting a display assembly.' },
           { condition: 'Liquid has spilled onto the keyboard or ports.', action: 'Power off, unplug it, do not try to restart it, and arrange prompt inspection for corrosion and shorts.' },
           { condition: 'Battery is swollen or pushing up the trackpad or case.', action: 'Stop using and charging the device; avoid pressing or puncturing the battery and arrange safe handling.' },
@@ -3002,12 +3015,12 @@ export const rawGraphData: RawGraphData = {
       warranty: { duration: '30 Days', coverage: 'All parts and labor.', noFixNoFee: true }, 
       contentImages: [
         { src: IMAGES.macbook.diagnostics.src, alt: IMAGES.macbook.diagnostics.alt, width: IMAGES.macbook.diagnostics.width, height: IMAGES.macbook.diagnostics.height, placement: 'hero', caption: 'Opened MacBook inspected at the KCROC repair bench before model-specific diagnosis.' },
-        { src: IMAGES.macbook.logicBoard.src, alt: IMAGES.macbook.logicBoard.alt, width: IMAGES.macbook.logicBoard.width, height: IMAGES.macbook.logicBoard.height, placement: 'coreFeatures', caption: 'MacBook logic-board and cooling hardware inspected during component-level repair.' },
+        { src: IMAGES.macbook.logicBoard.src, alt: IMAGES.macbook.logicBoard.alt, width: IMAGES.macbook.logicBoard.width, height: IMAGES.macbook.logicBoard.height, placement: 'coreFeatures', caption: 'MacBook motherboard and cooling hardware inspected during component-level repair.' },
         { src: IMAGES.macbook.swollenBattery1.src, alt: IMAGES.macbook.swollenBattery1.alt, width: IMAGES.macbook.swollenBattery1.width, height: IMAGES.macbook.swollenBattery1.height, placement: 'process', caption: 'Battery condition checked as one part of a wider MacBook hardware assessment.' }
       ],
       seo: { 
         title: 'MacBook Repair Kuwait | Air, Pro, Charging & Board | KCROC', 
-        description: 'MacBook Air and Pro repair in Kuwait for power, USB-C charging, liquid damage, screen, battery and logic-board faults. Free diagnosis, pickup across Kuwait and a 30-day warranty on covered repairs.', 
+        description: 'MacBook Air and Pro repair in Kuwait for power, USB-C charging, liquid damage, screen, battery and motherboard faults. Free diagnosis, pickup across Kuwait and a 30-day warranty on covered repairs.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/macbook-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/macbook-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/macbook-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/macbook-repair-kuwait' }, 
         ogType: 'article', 
         schemaTypes: ['Service', 'FAQPage'] 
@@ -3387,8 +3400,8 @@ export const rawGraphData: RawGraphData = {
       isActive: true, 
       title: 'Gaming PC Repair Kuwait', primaryKeyword: "gaming PC repair Kuwait", secondaryKeywords: ["gaming computer repair Kuwait", "gaming PC graphics diagnosis Kuwait", "gaming PC no display repair", "gaming PC overheating repair Kuwait", "gaming PC FPS drop diagnosis"], 
       iconKey: 'gaming', 
-      shortDescription: 'Gaming desktop PC repair in Kuwait for GPU faults, black screens, FPS drops, overheating, crashes, power faults and cooling problems.', 
-      description: 'KCROC diagnoses complete gaming desktop systems in Kuwait, including faults involving the GPU installed in the PC, VRAM, power delivery, motherboard, memory and cooling. Every job starts with a free initial assessment at our ESD-controlled Hawalli lab (Ibn Khaldoun Street, Al Mullah Complex, Basement Shop 19), followed by a written quote before paid work. We assess NVIDIA GeForce RTX and AMD Radeon systems, AM5, LGA1700 and LGA1851 platforms, and AIO or custom-loop cooling as part of the complete desktop. We do not accept individual graphics cards as standalone repair jobs. Free pickup and delivery are available for complete desktop towers across Kuwait, with a 30-day warranty on completed repairs under our stated terms.',
+      shortDescription: 'Gaming PC repair for black screens, overheating, crashes, performance drops and power faults.',
+      description: 'KCROC diagnoses and repairs complete gaming desktop PCs, including graphics, power, motherboard, memory and cooling faults. We test the whole system at our Hawalli workshop and send a written quote before paid work. Initial diagnostics, pickup and delivery are free across Kuwait. Completed repairs carry a 30-day warranty under our repair terms.',
       idealCustomer: 'Owners of custom-built or pre-built gaming desktops, streamers and high-performance PC users who need a fault-based diagnosis for graphics, power, cooling, display or stability problems. Gaming laptops are covered by our separate gaming laptop repair service.',
       symptomLinks: [
         { label: 'Gaming PC won’t turn on', path: '/guides/gaming-pc-not-turning-on-kuwait', description: 'No power, intermittent startup, dead tower or a PC that clicks on then shuts back off.' },
@@ -3443,7 +3456,7 @@ export const rawGraphData: RawGraphData = {
       ],
       coreFeatures: [
         'GPU and VRAM diagnostics for graphics hardware installed in a complete gaming desktop (GDDR6X / GDDR7 where fitted)',
-        '12VHPWR / 12V-2x6 connector and PCIe 5.0 power-path inspection',
+        'Graphics power and connector checks in complete gaming PCs',
         'VRM, DrMOS and SPS MOSFET power-stage diagnostics',
         'AM5, LGA1700 and LGA1851 socket and DDR4 / DDR5 memory assessment',
         'BIOS and VBIOS recovery, DDR5 EXPO/XMP training and stability checks',
@@ -3455,10 +3468,10 @@ export const rawGraphData: RawGraphData = {
 
       whyChooseUs: [
         { title: 'Diagnosis before replacement', description: 'We identify the failed component or layer first, so you are never asked to replace a GPU or motherboard on a guess.' },
-        { title: 'Board-level repair where it makes sense', description: 'For a GPU installed in a complete gaming desktop, a fault confined to a power stage, connector, VRAM chip or similar component may be suitable for component-level repair instead of a full replacement. We do not accept individual graphics cards as standalone repair jobs, and not every board is repairable.' },
+        { title: 'Board-level repair where it makes sense', description: 'For a GPU installed in a complete gaming desktop, a fault confined to a power stage, connector, VRAM chip or similar component may be suitable for component-level repair instead of a full replacement. Repair options depend on the damage.' },
         { title: 'Tested under load', description: 'We verify the repair with the workload that caused the fault, using monitoring and thermal imaging where useful, before the system is returned.' },
         { title: 'ESD-safe laboratory', description: 'All work is done on grounded, static-controlled workstations in our Hawalli lab to protect sensitive GPU and motherboard components.' },
-        { title: 'Free pickup and delivery, Kuwait-wide', description: 'We collect and return complete gaming desktop towers anywhere in Kuwait at no extra cost. We do not accept individual graphics cards as standalone repair jobs.' },
+        { title: 'Free pickup and delivery, Kuwait-wide', description: 'We collect and return complete gaming desktop towers anywhere in Kuwait at no extra cost.' },
         { title: 'Clear quote, No Fix, No Fee', description: 'You receive a written explanation of the fault and an itemised quote before any paid work. If we cannot repair it, you do not pay, under our service terms.' }
       ],
 
@@ -3473,7 +3486,7 @@ export const rawGraphData: RawGraphData = {
           id: 'gpu-artifacting',
           title: 'GPU Artifacts, VRAM Errors or Black Screens',
           severity: 'critical',
-          description: 'Coloured blocks, flickering textures, driver resets or a black screen can come from the GPU core, VRAM, thermals, drivers, the display path or power delivery. On high-power cards such as the RTX 4090 and 5090 class, we also inspect the 12VHPWR / 12V-2x6 connector and PCIe 5.0 power path. Memory faults need platform-appropriate diagnostics before any BGA work is considered.'
+          description: 'Coloured blocks, flickering textures, driver resets or a black screen can come from the GPU core, VRAM, thermals, drivers, the display path or power delivery. On high-power cards such as the RTX 4090 and 5090 class, we also inspect the graphics power connector and its power path. Memory faults need platform-appropriate diagnostics before any BGA work is considered.'
         },
         {
           id: 'random-shutdown',
@@ -3528,7 +3541,7 @@ export const rawGraphData: RawGraphData = {
       inspectionChecklist: [
         'CPU and GPU temperatures under a relevant workload, including GPU hotspot',
         'VRAM behaviour and supported memory diagnostics',
-        '12VHPWR / 12V-2x6 connector seating, cable and pin condition',
+        'Graphics power connector seating, cable and pin condition',
         'PSU stability and PCIe power cables',
         'VRM, DrMOS and SPS MOSFET power stages',
         'DDR4 / DDR5 stability and EXPO/XMP training',
@@ -3566,7 +3579,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-gaming-repair-or-replace',
           title: 'Can the GPU in my gaming desktop be repaired, or should I replace it?',
-          answer: 'Sometimes. We assess the GPU only as part of a complete gaming desktop system. Blown fuses, shorted components, power-stage or connector damage and selected VRAM faults may be repairable when the GPU and board are otherwise sound. We do not accept individual graphics cards as standalone repair jobs. We explain the diagnosis and quote before any paid work.'
+          answer: 'Sometimes. We assess the GPU only as part of a complete gaming desktop system. Blown fuses, shorted components, power-stage or connector damage and selected VRAM faults may be repairable when the GPU and board are otherwise sound. We explain the diagnosis and quote before any paid work.'
         },
         {
           id: 'faq-gaming-thermal-paste',
@@ -3588,8 +3601,8 @@ export const rawGraphData: RawGraphData = {
           title: 'Is there a warranty, and what happens to my data?',
           answer: 'Completed repairs carry a 30-day warranty under KCROC’s stated terms. GPU, motherboard and cooling work does not normally involve your storage drive, but we recommend backing up important files before any service.'
         },
-        { id: 'faq-gaming-rtx-repair', title: 'Do you diagnose RTX and Radeon GPUs in Kuwait?', answer: 'Yes, when the GPU is installed in a complete gaming desktop that KCROC receives for diagnosis. We assess artifacts, black screens, no display, overheating and power faults as part of the full system. We do not accept a standalone graphics card without its complete desktop.' },
-        { id: 'faq-gaming-burnt-connector', title: 'The GPU power connector in my gaming desktop is burnt or melted. What should I do?', answer: 'Switch the complete PC off, disconnect it from power if safe, and do not keep retrying. A damaged 12VHPWR or 12V-2x6 connection can involve the GPU installed in the system, its cable and the PSU side. KCROC can inspect these parts as part of a complete gaming desktop assessment. We do not accept an individual graphics card as a standalone repair job.' }
+        { id: 'faq-gaming-rtx-repair', title: 'Do you diagnose RTX and Radeon GPUs in Kuwait?', answer: 'Yes, when the GPU is installed in a complete gaming desktop that KCROC receives for diagnosis. We assess artifacts, black screens, no display, overheating and power faults as part of the full system.' },
+        { id: 'faq-gaming-burnt-connector', title: 'The GPU power connector in my gaming desktop is burnt or melted. What should I do?', answer: 'Switch the complete PC off, disconnect it from power if safe, and do not keep retrying. A damaged graphics power connection can involve the GPU installed in the system, its cable and the PSU side. KCROC can inspect these parts as part of a complete gaming desktop assessment.' }
       ],
             contentImages: [
         { src: IMAGES.laptopHardware.desktopPcTowerRepairKuwait.src, alt: 'Desktop PC tower on the KCROC repair bench for complete-system hardware diagnosis', width: IMAGES.laptopHardware.desktopPcTowerRepairKuwait.width, height: IMAGES.laptopHardware.desktopPcTowerRepairKuwait.height, placement: 'hero', caption: 'Complete desktop tower on the repair bench; gaming systems are assessed as whole PCs rather than built to order.' },
@@ -3800,14 +3813,14 @@ export const rawGraphData: RawGraphData = {
       slug: 'motherboard-repair-kuwait', 
       entityType: 'Service', 
       isActive: true, 
-      title: 'Motherboard Repair Kuwait', primaryKeyword: "motherboard repair Kuwait", secondaryKeywords: ["laptop motherboard repair Kuwait","computer motherboard repair Kuwait","desktop motherboard repair Kuwait","MacBook logic board repair Kuwait","component-level motherboard repair","motherboard chip-level repair Kuwait"], 
+      title: 'Motherboard Repair Kuwait', primaryKeyword: "motherboard repair Kuwait", secondaryKeywords: ["laptop motherboard repair Kuwait","computer motherboard repair Kuwait","desktop motherboard repair Kuwait","MacBook motherboard repair Kuwait","component-level motherboard repair","motherboard chip-level repair Kuwait"],
       iconKey: 'cpu', 
       shortDescription: 'Laptop, desktop, and MacBook motherboard repair for power, charging, and component-level board faults where repair is suitable.',
       description: 'A laptop that\'s completely dead, one that shuts off randomly during normal use, or one a retail shop already quoted a "full motherboard replacement" for — these are the cases where component-level repair can be useful. We use a multimeter, thermal camera and boardview schematics to trace the fault to a component such as a shorted MOSFET, blown fuse, degraded capacitor or corroded trace, and repair the original board when technically practical. Repairing the original board can avoid an unnecessary board swap, but it does not guarantee that stored data will remain accessible; the result depends on the device design, storage condition and extent of damage.',
-      idealCustomer: 'Users with completely dead or liquid-damaged devices who have been told by standard retail shops that their laptop is "unfixable" and want to save up to 80% versus a full board replacement.',
+      idealCustomer: 'Customers with a device that will not turn on or has liquid damage who want to know whether the motherboard can be repaired.',
       deviceTypes: [
         'Windows Laptop Motherboards (Dell, HP, Lenovo, ASUS, Acer, MSI)',
-        'MacBook Logic Boards (Intel & Apple Silicon)',
+        'MacBook Motherboards (Intel & Apple Silicon)',
         'Gaming Laptop Motherboards (high-draw VRM designs)',
         'Desktop Motherboards (ATX / Micro-ATX)'
       ],
@@ -3824,7 +3837,6 @@ export const rawGraphData: RawGraphData = {
       coreFeatures: [
         'Power Rail Voltage Tracing',
         'MOSFET & Power IC Replacement',
-        'BGA Rework & Chip Reballing',
         'Liquid Damage Ultrasonic Cleaning',
         'Blown Fuse Diagnosis & Replacement',
         'Capacitor Replacement',
@@ -3972,7 +3984,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-motherboard-data-loss',
           title: 'Will I lose my data during motherboard repair?',
-          answer: 'Not necessarily, but we cannot guarantee that files will remain accessible. Repairing the original board where technically possible may avoid an unnecessary board replacement, yet the result depends on the device design, the extent of the damage and the storage condition. Back up important files whenever possible. KCROC does not provide standalone data recovery.'
+          answer: 'Not necessarily, but we cannot guarantee that files will remain accessible. Repairing the original board where technically possible may avoid an unnecessary board replacement, yet the result depends on the device design, the extent of the damage and the storage condition. Back up important files whenever possible.'
         },
         {
           id: 'faq-motherboard-cost-vs-new',
@@ -4028,8 +4040,8 @@ export const rawGraphData: RawGraphData = {
         { src: IMAGES.motherboard.gigabyteAorus.src, alt: IMAGES.motherboard.gigabyteAorus.alt, width: IMAGES.motherboard.gigabyteAorus.width, height: IMAGES.motherboard.gigabyteAorus.height, placement: 'process', caption: 'Motherboard components and board condition inspected before recommending repair or replacement.' }
       ],
       seo: { 
-        title: 'Laptop Motherboard Repair Kuwait | MacBook Logic Board | KCROC', 
-        description: 'Laptop, desktop and MacBook logic board repair in Kuwait. Selected component repairs start from 25 KWD, with free diagnosis, pickup and delivery, and a 30-day warranty.', 
+        title: 'Laptop & MacBook Motherboard Repair Kuwait | KCROC',
+        description: 'Motherboard repair for laptops, desktop PCs and MacBooks in Kuwait. Selected component repairs start from 25 KWD, with free diagnosis, pickup and delivery, and a 30-day warranty.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/motherboard-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/motherboard-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/motherboard-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/motherboard-repair-kuwait' }, 
         ogType: 'article', 
         schemaTypes: ['Service', 'FAQPage'] 
@@ -4394,8 +4406,8 @@ export const rawGraphData: RawGraphData = {
         },
         {
           id: 'faq-replace-vs-new-laptop',
-          title: 'Should I replace the battery or just buy a new laptop?',
-          answer: 'If the rest of the machine — screen, keyboard, motherboard, storage — is in good condition, battery replacement is almost always the far cheaper path to a laptop that works like new again. We\'ll tell you honestly if we think the device has other issues that make replacement a better call.'
+          title: 'When is a battery replacement worth it?',
+          answer: 'Battery replacement may make sense if the rest of the laptop is in good condition. We check for other faults and confirm the cost before you decide.'
         },
         {
           id: 'faq-data-loss-battery',
@@ -4472,7 +4484,7 @@ export const rawGraphData: RawGraphData = {
     /* ═══════════════════════════════════════════════════════════════
        LOCATION
     ═══════════════════════════════════════════════════════════════ */
-    'loc-hawalli': { id: 'loc-hawalli', slug: 'hawalli', entityType: 'Location', isActive: true, isPhysicalLocation: true, title: 'Hawalli Repair Center', description: "Precision micro-soldering, logic-board recovery and hardware repair for MacBooks, gaming PCs and laptops at our Hawalli lab. We fix the board. We don't just swap it. Walk in on Ibn Khaldoun St or book free pickup and delivery across Kuwait.", landmark: 'Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19', coords: { lat: 29.3416921515256, lng: 48.00761257498341 }, serviceRadiusKm: 40, serviceAreas: ['Hawalli', 'Salmiya', 'Kuwait City', 'Farwaniya', 'Ahmadi', 'Jahra', 'Fahaheel', 'Mishref', 'Shuwaikh Residential', 'Abdullah Al-Salem', 'Shamiya', 'Nuzha', 'Adailiya', 'Kaifan', 'Yarmouk', 'Qortuba'], contentImage: { src: IMAGES.brand.shopExteriorDay.src, alt: IMAGES.brand.shopExteriorDay.alt, width: IMAGES.brand.shopExteriorDay.width, height: IMAGES.brand.shopExteriorDay.height, caption: 'Our repair center at Al Mullah Complex, Ibn Khaldoun St, Hawalli.' }, seo: { title: 'Computer & Laptop Repair Hawalli | Walk-In Lab | KCROC', description: 'Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup.', canonicalUrl: 'https://www.computerrepairkuwait.com/location/hawalli', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/location/hawalli', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/computer-repair-hawalli', 'x-default': 'https://www.computerrepairkuwait.com/location/hawalli' }, ogType: 'website', schemaTypes: ['LocalBusiness'], lastModified: '2026-11-05T00:00:00+03:00' }, relatedServiceIds: ['srv-gaming', 'srv-laptop', 'srv-motherboard', 'srv-gaming-laptop-cleaning'], navigationPriority: 100 } as LocationEntity,
+    'loc-hawalli': { id: 'loc-hawalli', slug: 'hawalli', entityType: 'Location', isActive: true, isPhysicalLocation: true, title: 'Hawalli Repair Center', description: "Precision micro-soldering, motherboard recovery and hardware repair for MacBooks, gaming PCs and laptops at our Hawalli lab. We fix the board. We don't just swap it. Walk in on Ibn Khaldoun St or book free pickup and delivery across Kuwait.", landmark: 'Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19', coords: { lat: 29.3416921515256, lng: 48.00761257498341 }, serviceRadiusKm: 40, serviceAreas: ['Hawalli', 'Salmiya', 'Kuwait City', 'Farwaniya', 'Ahmadi', 'Jahra', 'Fahaheel', 'Mishref', 'Shuwaikh Residential', 'Abdullah Al-Salem', 'Shamiya', 'Nuzha', 'Adailiya', 'Kaifan', 'Yarmouk', 'Qortuba'], contentImage: { src: IMAGES.brand.shopExteriorDay.src, alt: IMAGES.brand.shopExteriorDay.alt, width: IMAGES.brand.shopExteriorDay.width, height: IMAGES.brand.shopExteriorDay.height, caption: 'Our repair center at Al Mullah Complex, Ibn Khaldoun St, Hawalli.' }, seo: { title: 'Computer & Laptop Repair Hawalli | Walk-In Lab | KCROC', description: 'Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup.', canonicalUrl: 'https://www.computerrepairkuwait.com/location/hawalli', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/location/hawalli', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/computer-repair-hawalli', 'x-default': 'https://www.computerrepairkuwait.com/location/hawalli' }, ogType: 'website', schemaTypes: ['LocalBusiness'], lastModified: '2026-11-05T00:00:00+03:00' }, relatedServiceIds: ['srv-gaming', 'srv-laptop', 'srv-motherboard', 'srv-gaming-laptop-cleaning'], navigationPriority: 100 } as LocationEntity,
 
     'loc-kuwait-city': {
       id: 'loc-kuwait-city',
@@ -4483,7 +4495,7 @@ export const rawGraphData: RawGraphData = {
       heroBadge: 'Kuwait City Office & Home Collection',
       heroHeadline: 'Corporate Laptop & Computer Repair in Kuwait City',
       localServicesHeading: 'Laptop, Screen, Motherboard & MacBook Repair in Kuwait City',
-      localIntro: "When a laptop fails in the middle of a workday, leaving a tower office or arranging a trip across downtown is not always practical. KCROC arranges free collection from offices, residences and agreed reception or lobby handover points across Sharq, Qibla, Mirqab, Dasman, Al-Sawaber and Bneid Al-Gar. We record the device at collection, carry out hardware diagnosis and approved repair at our ESD-safe Hawalli workshop, then arrange free return delivery. Share the building name, street, block, floor or suite, contact person and location pin so the collection point and time can be confirmed. Kuwait City is a pickup and delivery service area, not a separate walk-in branch or on-site repair service.",
+      localIntro: "When a laptop fails in the middle of a workday, leaving a tower office or arranging a trip across downtown is not always practical. KCROC arranges free collection from offices, residences and agreed reception or lobby handover points across Sharq, Qibla, Mirqab, Dasman, Al-Sawaber and Bneid Al-Gar. We record the device at collection, carry out hardware diagnosis and approved repair at our ESD-safe Hawalli workshop, then arrange free return delivery. Share the building name, street, block, floor or suite, contact person and location pin so the collection point and time can be confirmed.",
       localHighlights: [
         {
           title: 'Office-tower and reception collection by arrangement',
@@ -4531,7 +4543,7 @@ export const rawGraphData: RawGraphData = {
         {
           title: 'MacBook Air & MacBook Pro Repair',
           problem: 'A MacBook will not power on, will not charge over USB-C or MagSafe, has a black or damaged display, or has suffered liquid damage.',
-          expertise: 'We assess the model and logic-board fault first, then consider component-level repair where technically suitable. A board repair is not a data-recovery guarantee, particularly after liquid or storage-related damage.',
+          expertise: 'We assess the model and motherboard fault first, then consider component-level repair where technically suitable. Access to files depends on the condition of the device and its storage, especially after a spill.',
           solution: 'MacBook board-level repair is listed from 45 KWD, with complex work and parts quoted after diagnosis. Free Kuwait City collection and return delivery can be arranged.',
           serviceIds: ['srv-macbook']
         }
@@ -4575,7 +4587,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-kuwait-city-local-8',
           question: 'How do you protect confidential business files, and can our IT team remove the SSD?',
-          answer: 'Our normal diagnostics are hardware-focused and technicians do not browse customer documents or personal files. For a supported Windows laptop with an accessible removable NVMe or SATA SSD, the owner or IT administrator can ask us about retaining the drive before collection; confirm the exact model with us first. Some devices, including many MacBooks, use onboard storage that is not a removable NVMe module. Hardware repair is not a backup or data-recovery guarantee, so keep a separate backup whenever possible.'
+          answer: 'Our normal diagnostics are hardware-focused and technicians do not browse customer documents or personal files. For a supported Windows laptop with an accessible removable NVMe or SATA SSD, the owner or IT administrator can ask us about retaining the drive before collection; confirm the exact model with us first. Some devices, including many MacBooks, use onboard storage that is not a removable NVMe module. Back up any files you can still access before repair.'
         },
         {
           id: 'faq-kuwait-city-local-9',
@@ -4645,7 +4657,7 @@ export const rawGraphData: RawGraphData = {
       heroHeadline: 'Computer, MacBook & Gaming PC Repair in Salmiya',
       localValueHeading: 'From Salmiya Doorstep to KCROC’s Own Hawalli Repair Lab',
       localServicesHeading: 'Seven Specialist Repair Services for Salmiya, Bidaa & Salwa',
-      localIntro: "A liquid spill, dead MacBook or gaming PC black screen needs a diagnosis—not a guess. KCROC arranges free collection from Salmiya, Al-Bidaa and Salwa, then carries out the inspection and approved repair at our own ESD-safe workshop in Hawalli (Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19). A retail drop-off counter is not the same as the bench where component-level work is performed: with KCROC, your device is collected for direct intake at the lab that diagnoses and repairs it. We inspect the original board and cooling system first, explain what we find, and provide the quote before paid work begins. The coastal pickup area includes Salmiya Blocks 1–12, Al-Bidaa Blocks 1–10 and Salwa Blocks 1–12. We do not operate a separate Salmiya branch or provide on-site repairs.",
+      localIntro: "A liquid spill, dead MacBook or gaming PC black screen needs a diagnosis—not a guess. KCROC arranges free collection from Salmiya, Al-Bidaa and Salwa, then carries out the inspection and approved repair at our own ESD-safe workshop in Hawalli (Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19). A retail drop-off counter is not the same as the bench where component-level work is performed: with KCROC, your device is collected for direct intake at the lab that diagnoses and repairs it. We inspect the original board and cooling system first, explain what we find, and provide the quote before paid work begins. The coastal pickup area includes Salmiya Blocks 1–12, Al-Bidaa Blocks 1–10 and Salwa Blocks 1–12.",
       localEmergencyProtocol: {
         heading: 'Liquid spill? Take these three steps before collection',
         intro: 'Liquid can reach the keyboard, connectors and motherboard even when the laptop still appears to work. Repeated power-on tests can make the damage worse.',
@@ -4701,7 +4713,7 @@ export const rawGraphData: RawGraphData = {
         },
         {
           title: 'Liquid-damage and original-board assessment',
-          description: 'We isolate power, inspect for residue and corrosion, and select a board-cleaning method suited to the device. Where the fault is repairable, microscope inspection and component-level work can avoid an unnecessary full-board swap; neither repairability nor data recovery can be promised before inspection.'
+          description: 'We isolate power, inspect for residue and corrosion, and select a board-cleaning method suited to the device. Where the fault is repairable, microscope inspection and component-level work can avoid an unnecessary full-board swap. The inspection determines what can be repaired and whether existing files are still accessible.'
         },
         {
           title: 'Gaming cooling and GPU diagnostics',
@@ -4723,7 +4735,7 @@ export const rawGraphData: RawGraphData = {
         {
           title: 'MacBook Air & MacBook Pro Repair',
           problem: 'A MacBook will not turn on, has USB-C or MagSafe charging problems, shows a black display, or has suffered a liquid spill.',
-          expertise: 'We assess the Intel or Apple Silicon model, charging path, display symptoms and logic-board condition, then consider component-level repair where technically suitable rather than automatically recommending a complete board swap.',
+          expertise: 'We assess the Intel or Apple Silicon model, charging path, display symptoms and motherboard condition, then consider component-level repair where technically suitable rather than automatically recommending a complete board swap.',
           solution: 'MacBook board-level repair is listed at 45–100+ KWD. The final quote depends on the model and fault; data access or preservation is not guaranteed, especially after liquid damage.',
           serviceIds: ['srv-macbook']
         },
@@ -4738,7 +4750,7 @@ export const rawGraphData: RawGraphData = {
           title: 'Gaming PC & GPU Hardware Diagnostics',
           problem: 'A complete gaming desktop black-screens under load, restarts, overheats, loses performance or fails to POST.',
           expertise: 'We assess the complete tower, including GPU and VRAM behaviour, power delivery, memory, motherboard, PSU and cooling. We reproduce the symptom under a suitable workload rather than assuming the graphics card is the cause.',
-          solution: 'Free initial assessment and a quote before paid work. Free pickup and return delivery can be arranged for complete desktop towers; individual graphics cards are not accepted as standalone repair jobs.',
+          solution: 'Free initial assessment and a quote before paid work. Free pickup and return delivery can be arranged for complete desktop towers.',
           serviceIds: ['srv-gaming']
         },
         {
@@ -4771,8 +4783,8 @@ export const rawGraphData: RawGraphData = {
         },
         {
           id: 'faq-salmiya-local-2',
-          question: 'Can a MacBook with liquid damage be repaired without replacing the whole logic board?',
-          answer: 'Sometimes. We inspect the original logic board for contamination, corrosion, damaged traces and failed components, then assess whether cleaning and component-level repair are technically viable. The result depends on how far the liquid travelled and what was damaged. We do not promise that every board can be saved or that data will remain accessible; keep the MacBook powered off and let us inspect it before trying to start it again.'
+          question: 'Can a MacBook with liquid damage be repaired without replacing the whole motherboard?',
+          answer: 'Sometimes. We inspect the original motherboard for contamination, corrosion, damaged traces and failed components, then assess whether cleaning and component-level repair are technically viable. The result depends on how far the liquid travelled and what was damaged. We do not promise that every board can be saved or that data will remain accessible; keep the MacBook powered off and let us inspect it before trying to start it again.'
         },
         {
           id: 'faq-salmiya-local-3',
@@ -4863,7 +4875,7 @@ export const rawGraphData: RawGraphData = {
       ],
       serviceTypes: [
         'Laptop and MacBook liquid-damage assessment and component-level repair',
-        'MacBook logic-board and charging diagnostics',
+        'MacBook motherboard and charging diagnostics',
         'Laptop and desktop motherboard repair',
         'Gaming PC GPU, power and stability diagnostics',
         'Gaming laptop cooling-system cleaning and thermal service',
@@ -5004,7 +5016,7 @@ export const rawGraphData: RawGraphData = {
             service: 'MacBook board-level repair',
             startingPrice: '45–100+ KWD',
             typicalTurnaround: '24–48 hours is typical for many repairs; complex faults or parts orders can take longer.',
-            includes: 'MacBook Air / Pro logic-board diagnosis and component-level repair where the original board is repairable.'
+            includes: 'MacBook Air / Pro motherboard diagnosis and component-level repair where the original board is repairable.'
           }
         ]
       },
@@ -5053,15 +5065,15 @@ export const rawGraphData: RawGraphData = {
           title: 'Gaming PC Repair',
           summary: 'Repair and diagnostics for complete gaming desktop systems collected from homes and offices across Farwaniya.',
           problem: 'A complete gaming tower may black-screen, fail to POST, restart under load or overheat because of a system-level power, motherboard, memory or cooling fault.',
-          expertise: 'We assess the complete desktop system, including power-supply stability, motherboard, memory, cooling and system behaviour under suitable tests. We do not accept standalone graphics cards.',
+          expertise: 'We assess the complete desktop system, including power-supply stability, motherboard, memory, cooling and system behaviour under suitable tests.',
           solution: 'The full tower is diagnosed at our Hawalli workshop and receives a repair quote before paid work. Collection and return delivery can be arranged for complete desktop systems.',
           serviceIds: ['srv-gaming']
         },
         {
-          title: 'MacBook Repair & Logic-Board Diagnostics',
+          title: 'MacBook Repair & Motherboard Diagnostics',
           summary: 'MacBook Air and MacBook Pro repair for power, charging, display, battery, keyboard and liquid-spill symptoms.',
           problem: 'A MacBook may show no power, USB-C / MagSafe charging trouble, a black display, battery issues or a liquid-related fault.',
-          expertise: 'We identify the exact model and inspect its charging path, display symptoms and logic-board condition. Component-level repair is considered only where the original board is technically repairable.',
+          expertise: 'We identify the exact model and inspect its charging path, display symptoms and motherboard condition. Component-level repair is considered only where the original board is technically repairable.',
           solution: 'Published MacBook board-level repair is 45–100+ KWD. The final quote depends on the model and fault; data access or preservation cannot be guaranteed.',
           serviceIds: ['srv-macbook']
         },
@@ -5070,7 +5082,7 @@ export const rawGraphData: RawGraphData = {
           summary: 'Power isolation, corrosion assessment and board-level repair after water, coffee, tea or karak spills.',
           problem: 'A spill can affect the keyboard, connectors or motherboard even after visible moisture has dried.',
           expertise: 'We isolate power, assess the affected assemblies and corrosion, and clean the board using a method appropriate to its materials. Microscope inspection, trace repair and micro-soldering are considered where viable.',
-          solution: 'Published liquid-damage repair is 35–90+ KWD, with a typical 24–72 hour window. Keep a spilled device switched off and unplugged; data recovery is not offered and data access cannot be guaranteed.',
+          solution: 'Published liquid-damage repair is 35–90+ KWD, with a typical 24–72 hour window. Keep a spilled device switched off and unplugged. Access to existing files depends on the condition of the device and its storage.',
           serviceIds: ['srv-liquid-damage']
         }
       ],
@@ -5112,8 +5124,8 @@ export const rawGraphData: RawGraphData = {
         }
       ],
       localScopeNotice: {
-        heading: 'What KCROC Repairs — and What We Do Not Offer',
-        body: 'KCROC focuses on laptops, MacBooks, desktop PCs and complete gaming PC towers. We do not repair smartphones, tablets / iPads or printers; buy used equipment; accept standalone graphics cards removed from a computer; or provide specialist data-recovery / dead-drive file-rescue services. Our technicians follow hardware-only privacy procedures and do not browse customers’ personal files.'
+        heading: 'What KCROC Repairs',
+        body: 'KCROC focuses on laptops, MacBooks, desktop PCs and complete gaming PC towers. Our technicians follow hardware-only privacy procedures and do not browse customers’ personal files.'
       },
       localFaqs: [
         {
@@ -5302,7 +5314,7 @@ export const rawGraphData: RawGraphData = {
         title: 'MacBook Power, Charging & Display Diagnosis',
         summary: 'The exact fault is identified before a part or board repair is proposed.',
         problem: 'A MacBook will not start, will not charge, has no display, or has developed a fault after liquid exposure.',
-        expertise: 'We assess the model, adapter, USB-C charging path, display symptoms and relevant logic-board circuitry before recommending a suitable repair.',
+        expertise: 'We assess the model, adapter, USB-C charging path, display symptoms and relevant motherboard circuitry before recommending a suitable repair.',
         solution: 'Book collection from the Ahmadi pickup area. MacBook diagnosis and approved repairs are performed at the Hawalli lab, with a quote before paid work.',
         serviceIds: ['srv-macbook', 'srv-motherboard'],
       },
@@ -5498,9 +5510,9 @@ export const rawGraphData: RawGraphData = {
         },
         {
           title: 'MacBook Air & MacBook Pro Repair',
-          summary: 'Power, USB-C and MagSafe charging, display, battery and logic-board faults.',
+          summary: 'Power, USB-C and MagSafe charging, display, battery and motherboard faults.',
           problem: 'A MacBook will not start, does not charge reliably, shows a black or flickering screen, has a battery issue or has suffered liquid exposure.',
-          expertise: 'We confirm the exact model and compatible charger, then inspect the USB-C or MagSafe ports, any relevant I/O assembly and the logic-board power path. Controller and charging-circuit checks are model-specific; the component is identified by measurements rather than assumption.',
+          expertise: 'We confirm the exact model and compatible charger, then inspect the USB-C or MagSafe ports, any relevant I/O assembly and the motherboard power path. Controller and charging-circuit checks are model-specific; the component is identified by measurements rather than assumption.',
           solution: 'We explain the repair options and price after diagnosis. Collection and return delivery can be arranged from Abu Halifa, and covered completed repairs include KCROC’s 30-day warranty.',
           serviceIds: ['srv-macbook']
         },
@@ -5561,8 +5573,8 @@ export const rawGraphData: RawGraphData = {
         },
         {
           id: 'faq-abu-halifa-macbook-charging',
-          question: 'My MacBook is not charging. Is the problem the adapter, USB-C port or logic board?',
-          answer: 'It can be in the charger or cable, the port or I/O assembly, or the logic-board power-delivery and charging circuit. We start by checking a compatible known-good charger and cable, then inspect the ports and model-specific power path. USB-C controller and charging-IC names vary by MacBook generation, so the exact failed part is identified from the measurements and board design before a repair is quoted.'
+          question: 'My MacBook is not charging. Is the problem the adapter, USB-C port or motherboard?',
+          answer: 'It can be in the charger or cable, the port or I/O assembly, or the motherboard power-delivery and charging circuit. We start by checking a compatible known-good charger and cable, then inspect the ports and model-specific power path. USB-C controller and charging-IC names vary by MacBook generation, so the exact failed part is identified from the measurements and board design before a repair is quoted.'
         },
         {
           id: 'faq-abu-halifa-charging-port',
@@ -5587,7 +5599,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-abu-halifa-data-privacy',
           question: 'How do you protect personal files on family and office devices?',
-          answer: 'Our hardware diagnostics focus on the device and its circuits rather than browsing personal documents. For many Windows laptops and desktop PCs, you may ask to keep a removable NVMe or SATA SSD before collection; tell us before handover so we can confirm whether removal is practical for that model. Some MacBooks have storage soldered to the logic board, so it cannot be removed like a standard drive. Data preservation is a priority, but it cannot be guaranteed for every fault or damaged device.'
+          answer: 'Our hardware diagnostics focus on the device and its circuits rather than browsing personal documents. For many Windows laptops and desktop PCs, you may ask to keep a removable NVMe or SATA SSD before collection; tell us before handover so we can confirm whether removal is practical for that model. Some MacBooks have storage soldered to the motherboard, so it cannot be removed like a standard drive. Data preservation is a priority, but it cannot be guaranteed for every fault or damaged device.'
         }
       ],
       landmark: 'Mobile Dispatch Area (Diagnosis and repair take place at KCROC’s Hawalli lab: Ibn Khaldoun Street, Al Mullah Complex, Basement Shop 19)',
@@ -5611,7 +5623,7 @@ export const rawGraphData: RawGraphData = {
       ],
       serviceTypes: [
         'Laptop and motherboard repair',
-        'MacBook repair and logic-board diagnostics',
+        'MacBook repair and motherboard diagnostics',
         'Laptop DC jack, Slim-Tip and USB-C charging-port repair',
         'Complete gaming PC system diagnostics',
         'Desktop and home-office PC repair'
@@ -5733,7 +5745,7 @@ export const rawGraphData: RawGraphData = {
       areaPostalRegion: 'Mubarak Al-Kabeer Governorate',
       serviceTypes: [
         'Laptop and computer hardware repair',
-        'MacBook charging and logic-board repair',
+        'MacBook charging and motherboard repair',
         'Laptop screen and display repair',
         'Motherboard component-level repair',
         'Laptop charging port and power-delivery repair',
@@ -5757,7 +5769,7 @@ export const rawGraphData: RawGraphData = {
         {
           title: 'MacBook Air & MacBook Pro Repair',
           problem: 'MacBook does not start, stops charging over USB-C, shows a black screen or has been exposed to liquid.',
-          expertise: 'We inspect the charging input, connectors and relevant logic-board power circuitry, with component-level repair where the model and fault make it technically practical.',
+          expertise: 'We inspect the charging input, connectors and relevant motherboard power circuitry, with component-level repair where the model and fault make it technically practical.',
           solution: 'Your MacBook is assessed at our Hawalli lab. We explain the diagnosis and repair options before any paid work, then arrange return delivery after testing.',
           serviceIds: ['srv-macbook'],
         },
@@ -5788,7 +5800,7 @@ export const rawGraphData: RawGraphData = {
         { id: 'faq-sabah-al-salem-local-2', question: 'Do you collect from Adan and Qurain as well?', answer: 'Yes. Sabah Al-Salem, Adan and Qurain are connected through KCROC’s Mubarak Al-Kabeer pickup coverage. For details about the wider governorate service area, see the Mubarak Al-Kabeer page or send your location on WhatsApp.' },
         { id: 'faq-sabah-al-salem-local-3', question: 'My laptop will not turn on. What can I check before arranging pickup?', answer: 'Try a different wall outlet, check that the charger is firmly connected, disconnect USB accessories and hold the power button for about 15 seconds. If it remains unresponsive, send us the model and what happened before it stopped. We will diagnose the power path before recommending a repair.' },
         { id: 'faq-sabah-al-salem-local-4', question: 'The laptop was dropped and now shows nothing. Is it the screen or motherboard?', answer: 'Either is possible. If the laptop powers on but the display stays black, the panel, cable, connector or backlight path may be involved. If the laptop has no power at all, the power input or motherboard may be responsible. We test the relevant paths and explain the findings before quoting.' },
-        { id: 'faq-sabah-al-salem-local-5', question: 'Can you repair a MacBook with a USB-C charging or no-power fault?', answer: 'We diagnose MacBook charging and no-power faults and carry out component-level logic-board repair where it is technically viable for the model and fault. We explain the repair options and quote before any paid work begins.' },
+        { id: 'faq-sabah-al-salem-local-5', question: 'Can you repair a MacBook with a USB-C charging or no-power fault?', answer: 'We diagnose MacBook charging and no-power faults and carry out component-level motherboard repair where it is technically viable for the model and fault. We explain the repair options and quote before any paid work begins.' },
         { id: 'faq-sabah-al-salem-local-6', question: 'How much does laptop screen replacement cost?', answer: 'Screen-replacement labour starts from 30 KWD, plus the cost of the compatible panel. We confirm the exact part and total price for your laptop model before any paid work begins.' },
         { id: 'faq-sabah-al-salem-local-7', question: 'Where is my device repaired, and can I visit the workshop?', answer: 'All repairs are carried out at KCROC’s Hawalli lab: Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19. The workshop is open daily from 10:00 AM to 10:00 PM. You can visit in person or arrange free pickup from Sabah Al-Salem.' },
       ],
@@ -5932,8 +5944,8 @@ export const rawGraphData: RawGraphData = {
         },
         {
           title: 'MacBook Air & MacBook Pro Repair',
-          problem: 'MacBooks with no power, USB-C charging faults, liquid exposure, a black or flickering display, battery problems or logic-board symptoms.',
-          expertise: 'We check the model and affected circuit first. Where the board design and damage allow it, technicians trace and repair the failed component on the original logic board rather than defaulting to a full-board replacement.',
+          problem: 'MacBooks with no power, USB-C charging faults, liquid exposure, a black or flickering display, battery problems or motherboard symptoms.',
+          expertise: 'We check the model and affected circuit first. Where the board design and damage allow it, technicians trace and repair the failed component on the original motherboard rather than defaulting to a full-board replacement.',
           solution: 'MacBook service starts from 25 KWD. The exact repair and parts quote is confirmed after inspection; data preservation is a priority but cannot be guaranteed for every fault.',
           serviceIds: ['srv-macbook']
         },
@@ -5971,7 +5983,7 @@ export const rawGraphData: RawGraphData = {
         { id: 'faq-surra-local-2', question: 'Do you collect from Jabriya, Qadsiya and Shaab as well as Surra?', answer: 'Yes. Free pickup and return delivery can be arranged across Surra, Jabriya, Qadsiya and Shaab, as well as nearby Qortuba. Send your district, block, building or house details and a location pin on WhatsApp so the collection time can be confirmed.' },
         { id: 'faq-surra-local-3', question: 'My laptop only charges when I move or hold the cable at an angle. What should I do?', answer: 'Stop moving or forcing the plug and disconnect the charger. An intermittent connection can point to a worn DC jack or USB-C receptacle, fractured solder joints, damaged connector pads, or a fault elsewhere in the charging path. Repeated flexing can worsen the connection and create heat; unplug immediately if the port becomes hot, sparks or smells burnt. KCROC tests the adapter, port and charging circuit before quoting a repair.' },
         { id: 'faq-surra-local-4', question: 'Can you repair a laptop that turns on but shows a black screen?', answer: 'Yes. A black display can be caused by the panel, display cable or connector, backlight path, memory or motherboard initialization. We check the likely causes at the Hawalli lab before recommending a panel or board repair, then quote before paid work.' },
-        { id: 'faq-surra-local-5', question: 'Can you repair a MacBook motherboard without replacing the whole logic board?', answer: 'Where the MacBook model, board design and fault make it technically viable, we trace the affected circuit and can replace a failed component on the original logic board. Some boards are not economically or technically repairable, and data access or preservation cannot be guaranteed.' },
+        { id: 'faq-surra-local-5', question: 'Can you repair the original MacBook motherboard?', answer: 'Where the MacBook model, board design and fault make it technically viable, we trace the affected circuit and can replace a failed component on the original motherboard. Some boards are not economically or technically repairable, and data access or preservation cannot be guaranteed.' },
         { id: 'faq-surra-local-6', question: 'How much does computer and laptop repair cost for these four districts?', answer: 'Pickup, return delivery and the initial diagnostic are free. Published anchors include laptop thermal service at 15–20 KWD, charging-port service from 20 KWD, motherboard component repair from 25 KWD, and screen-replacement labour from 30 KWD plus the panel. MacBook service starts from 25 KWD. We confirm the exact price before paid work begins; under No Fix, No Fee, there is no repair charge if we cannot complete the agreed repair.' },
         { id: 'faq-surra-local-7', question: 'How long does pickup and repair take?', answer: 'Collection is arranged for an agreed time based on your block, the courier route and driver availability; we do not promise a fixed 5–10 minute dispatch or a guaranteed one-to-two-hour pickup. After the device reaches our Hawalli lab, the diagnostic and repair estimate depend on the fault, workload and parts availability. We confirm a realistic turnaround after inspection.' },
         { id: 'faq-surra-local-8', question: 'How do you protect personal, clinic or office data during repair?', answer: 'Our diagnostics are hardware-focused and technicians do not browse personal files as part of normal fault testing. For supported Windows laptops and desktops with removable NVMe or SATA storage, you may remove and keep the drive before collection. This is not possible on every device; many MacBooks have onboard or soldered storage. Data preservation is a priority, but cannot be guaranteed for every damaged device.' },
@@ -6025,7 +6037,7 @@ export const rawGraphData: RawGraphData = {
       ],
       serviceTypes: [
         'Component-level laptop and desktop computer repair',
-        'MacBook Air and MacBook Pro diagnostics and logic-board repair',
+        'MacBook Air and MacBook Pro diagnostics and motherboard repair',
         'Laptop charging-port, USB-C and DC-jack repair',
         'Motherboard micro-soldering and power-rail diagnostics',
         'Laptop screen, display-cable and backlight fault diagnosis'
@@ -6135,7 +6147,7 @@ export const rawGraphData: RawGraphData = {
       ],
       localEmergencyProtocol: {
         heading: 'MacBook got wet? Stop powering it on and arrange an inspection.',
-        intro: 'A MacBook that still starts after a water, coffee or tea spill may still have moisture or residue around connectors and logic-board components. Continuing to use or charge it can make the damage worse. Switch it off and keep it disconnected while arranging an assessment.',
+        intro: 'A MacBook that still starts after a water, coffee or tea spill may still have moisture or residue around connectors and motherboard components. Continuing to use or charge it can make the damage worse. Switch it off and keep it disconnected while arranging an assessment.',
         steps: [
           {
             title: 'Shut it down and unplug it',
@@ -6169,11 +6181,11 @@ export const rawGraphData: RawGraphData = {
           serviceIds: ['srv-motherboard']
         },
         {
-          title: 'MacBook Air & MacBook Pro — Liquid, Charging & Logic-Board Repair',
+          title: 'MacBook Air & MacBook Pro — Liquid, Charging & Motherboard Repair',
           summary: 'Model-specific assessment for Intel and Apple-silicon MacBook Air and Pro devices.',
           problem: 'A MacBook has been exposed to water or coffee, will not charge, has no power, or shows a dim or black display even though it previously appeared to work.',
-          expertise: 'We inspect the ports, connectors, affected board areas and relevant power or display paths before deciding whether cleaning, connector work, component-level logic-board repair or a compatible part is appropriate. Data preservation is treated carefully but cannot be guaranteed on a liquid-damaged device.',
-          solution: 'The diagnosis identifies the practical repair options before approval. MacBook logic-board repair is published at 45–100+ KWD; liquid-damage work is generally 35–90+ KWD depending on the model and extent of corrosion.',
+          expertise: 'We inspect the ports, connectors, affected board areas and relevant power or display paths before deciding whether cleaning, connector work, component-level motherboard repair or a compatible part is appropriate. Data preservation is treated carefully but cannot be guaranteed on a liquid-damaged device.',
+          solution: 'The diagnosis identifies the practical repair options before approval. MacBook motherboard repair is published at 45–100+ KWD; liquid-damage work is generally 35–90+ KWD depending on the model and extent of corrosion.',
           serviceIds: ['srv-macbook', 'srv-liquid-damage']
         },
         {
@@ -6189,7 +6201,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-riggae-local-1',
           question: 'How do you protect personal or office files during repair?',
-          answer: 'Our normal diagnostic process is hardware-focused: technicians test the requested fault without browsing personal or business documents. For a Windows laptop or desktop with a removable NVMe or SATA drive, you can remove and keep that drive before collection; tell us first so the team can plan the hardware checks. Many newer MacBooks use onboard storage that is not removable like a standard laptop SSD. Keep a backup whenever possible, because no repair process can guarantee data access if the storage or logic board is damaged.'
+          answer: 'Our normal diagnostic process is hardware-focused: technicians test the requested fault without browsing personal or business documents. For a Windows laptop or desktop with a removable NVMe or SATA drive, you can remove and keep that drive before collection; tell us first so the team can plan the hardware checks. Many newer MacBooks use onboard storage that is not removable like a standard laptop SSD. Keep a backup whenever possible, because no repair process can guarantee data access if the storage or motherboard is damaged.'
         },
         {
           id: 'faq-riggae-local-2',
@@ -6246,7 +6258,7 @@ export const rawGraphData: RawGraphData = {
         { label: 'Laptop screen replacement', price: 'Labour from 30 KWD + panel', note: 'Panel cost depends on model, resolution, touch support and refresh rate.' },
         { label: 'Component-level motherboard repair', price: '25–60 KWD', note: 'Published guide range; complex faults may require a separate quote.' },
         { label: 'Laptop liquid-damage repair', price: '35–90+ KWD', note: 'Depends on corrosion, affected areas, model and repairability.' },
-        { label: 'MacBook logic-board repair', price: '45–100+ KWD', note: 'Model- and fault-dependent; data preservation cannot be guaranteed.' }
+        { label: 'MacBook motherboard repair', price: '45–100+ KWD', note: 'Model- and fault-dependent; data preservation cannot be guaranteed.' }
       ],
       relatedServiceIds: ['srv-laptop', 'srv-charging-port', 'srv-macbook', 'srv-liquid-damage', 'srv-screen', 'srv-motherboard'],
       relatedProblemIds: ['problem-no-power', 'problem-overheating', 'problem-black-screen', 'problem-liquid-spill', 'problem-not-charging', 'problem-keyboard-fail'],
@@ -6331,7 +6343,7 @@ export const rawGraphData: RawGraphData = {
         {
           title: 'MacBook Air & MacBook Pro Repair',
           problem: 'A MacBook will not start, no longer charges through USB-C or MagSafe, has a black display, or has suffered a liquid spill.',
-          expertise: 'We assess the exact Intel or Apple Silicon model, charging path, display and logic-board condition, then consider component-level repair where technically suitable. A board repair is not a data-recovery guarantee.',
+          expertise: 'We assess the exact Intel or Apple Silicon model, charging path, display and motherboard condition, then consider component-level repair where technically suitable. Access to existing files depends on the condition of the device and its storage.',
           solution: 'Arrange free collection from Mahboula. We explain the repair options and quote before work; completed repairs are tested and covered by KCROC’s 30-day warranty.',
           serviceIds: ['srv-macbook']
         },
@@ -6339,7 +6351,7 @@ export const rawGraphData: RawGraphData = {
           title: 'Complete Gaming PC Repair & GPU No-Display Diagnostics',
           problem: 'A full gaming desktop powers on but shows no picture, crashes under load, restarts during games, overheats, or loses performance.',
           expertise: 'We assess the complete system: monitor path, installed GPU, memory, PSU, PCIe power connectors, motherboard and relevant VRM/VRAM symptoms. A black screen is diagnosed systematically rather than treated as proof that the graphics card has failed.',
-          solution: 'Collection of a complete tower can be arranged from Mahboula. Share the case size, cooling setup and symptoms when booking; individual graphics cards are not accepted as standalone repair jobs.',
+          solution: 'Collection of a complete tower can be arranged from Mahboula. Share the case size, cooling setup and symptoms when booking.',
           serviceIds: ['srv-gaming']
         },
         {
@@ -6375,7 +6387,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-mahboula-local-3',
           question: 'Can you collect a full-tower gaming PC from Mahboula?',
-          answer: 'Yes. We can arrange collection for a complete gaming desktop tower. When booking, share the case size, approximate weight, cooling setup (air, AIO or custom loop) and the fault symptoms so transport can be planned. We diagnose the installed graphics card as part of the complete system; individual graphics cards are not accepted as standalone repair jobs.'
+          answer: 'Yes. We can arrange collection for a complete gaming desktop tower. When booking, share the case size, approximate weight, cooling setup (air, AIO or custom loop) and the fault symptoms so transport can be planned. We diagnose the installed graphics card as part of the complete system.'
         },
         {
           id: 'faq-mahboula-local-4',
@@ -6410,7 +6422,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-mahboula-local-10',
           question: 'Where is my device repaired, how is my data handled, and what if it cannot be fixed?',
-          answer: 'All repairs take place at KCROC’s Hawalli laboratory: Ibn Khaldoun Street, Al Mullah Complex, Basement Shop 19. Our process is hardware-focused; technicians do not browse personal files. For supported Windows laptops and desktops with removable NVMe or SATA storage, you may retain the drive before collection. Many MacBooks use onboard storage, and no data-recovery or data-preservation result is guaranteed. Under the No Fix, No Fee policy, if we cannot complete a viable repair under the service terms, there is no repair charge and return delivery is free.'
+          answer: 'All repairs take place at KCROC’s Hawalli laboratory: Ibn Khaldoun Street, Al Mullah Complex, Basement Shop 19. Our process is hardware-focused; technicians do not browse personal files. For supported Windows laptops and desktops with removable NVMe or SATA storage, you may retain the drive before collection. Many MacBooks use onboard storage. Access to existing files depends on the condition of that storage. Under the No Fix, No Fee policy, if we cannot complete a viable repair under the service terms, there is no repair charge and return delivery is free.'
         }
       ],
       landmark: 'Mobile Dispatch Area (Equipment processed at our central Hawalli workshop: Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19)',
@@ -6433,7 +6445,7 @@ export const rawGraphData: RawGraphData = {
       ],
       serviceTypes: [
         'Laptop and computer hardware repair',
-        'MacBook repair and logic-board diagnostics',
+        'MacBook repair and motherboard diagnostics',
         'Complete gaming PC and installed GPU diagnostics',
         'Gaming laptop cleaning and thermal-interface service',
         'Component-level motherboard repair'
@@ -6560,12 +6572,12 @@ export const rawGraphData: RawGraphData = {
       areaPostalCode: '70000',
       serviceTypes: [
         'Component-level motherboard diagnostics and repair',
-        'MacBook logic-board diagnostics and micro-soldering',
+        'MacBook motherboard diagnostics and micro-soldering',
         'Windows laptop and business-ultrabook hardware repair',
         'Complete gaming desktop and workstation diagnostics',
         'Laptop display and battery diagnostics and replacement'
       ],
-      localIntro: 'A failed MacBook, premium Windows laptop or custom gaming PC should not mean carrying it across Kuwait just to get a reliable diagnosis. KCROC arranges free doorstep collection for Shuwaikh Residential (Shuwaikh B), then takes supported devices to its ESD-safe repair lab at Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19, Hawalli. There, the team checks the relevant power, charging, display, motherboard or cooling systems and explains the repair options before paid work begins. Where the fault and board condition allow, component-level repair can preserve the original logic board instead of defaulting to a full-board replacement; data access still depends on the health of the storage and related circuitry. For a removable Windows NVMe or SATA drive, ask about keeping the drive with you before collection. Use Shuwaikh B Co-op in Block 2, Shuwaikh Beach Park or Jamal Abdul Nasser Street as nearby map references when sending your pin. Share your block, street, device model, fault and map pin on WhatsApp so the team can confirm collection arrangements.',
+      localIntro: 'A failed MacBook, premium Windows laptop or custom gaming PC should not mean carrying it across Kuwait just to get a reliable diagnosis. KCROC arranges free doorstep collection for Shuwaikh Residential (Shuwaikh B), then takes supported devices to its ESD-safe repair lab at Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19, Hawalli. There, the team checks the relevant power, charging, display, motherboard or cooling systems and explains the repair options before paid work begins. Where the fault and board condition allow, component-level repair can preserve the original motherboard instead of defaulting to a full-board replacement; data access still depends on the health of the storage and related circuitry. For a removable Windows NVMe or SATA drive, ask about keeping the drive with you before collection. Use Shuwaikh B Co-op in Block 2, Shuwaikh Beach Park or Jamal Abdul Nasser Street as nearby map references when sending your pin. Share your block, street, device model, fault and map pin on WhatsApp so the team can confirm collection arrangements.',
       localHighlights: [
         {
           title: 'Hardware-only diagnostics and privacy',
@@ -6586,9 +6598,9 @@ export const rawGraphData: RawGraphData = {
       ],
       localServiceCards: [
         {
-          title: 'MacBook Pro & MacBook Air Logic-Board Repair',
+          title: 'MacBook Pro & MacBook Air Motherboard Repair',
           problem: 'No-power faults, USB-C charging failures, liquid-related board damage, startup trouble or a black display on supported Intel and Apple silicon MacBooks.',
-          expertise: 'We inspect the model-specific power, charging, display and logic-board circuits, then assess whether the original board can be repaired at component level.',
+          expertise: 'We inspect the model-specific power, charging, display and motherboard circuits, then assess whether the original board can be repaired at component level.',
           solution: 'Free doorstep collection from Shuwaikh B and a clear quote before paid work. Data preservation depends on the condition of the storage and related circuitry.',
           serviceIds: ['srv-macbook', 'srv-motherboard']
         },
@@ -6603,7 +6615,7 @@ export const rawGraphData: RawGraphData = {
           title: 'Gaming Desktop & Workstation Diagnostics',
           problem: 'No display, GPU-related instability, overheating, loud fans, shutdowns, crashes or performance drops on a complete gaming desktop or workstation.',
           expertise: 'We assess the complete system, including GPU, VRAM, motherboard, power delivery, memory and cooling. AIO and custom-loop cooling are assessed as part of the desktop system.',
-          solution: 'Complete desktop towers can be collected for lab diagnosis. We confirm the fault and repair scope before proceeding; individual graphics cards are not accepted as standalone repair jobs.',
+          solution: 'Complete desktop towers can be collected for lab diagnosis. We confirm the fault and repair scope before proceeding.',
           serviceIds: ['srv-gaming']
         },
         {
@@ -6632,8 +6644,8 @@ export const rawGraphData: RawGraphData = {
         },
         {
           id: 'faq-shuwaikh-residential-4',
-          question: 'Can you repair a MacBook logic board without replacing it or losing my data?',
-          answer: 'Where the fault is repairable, KCROC assesses component-level repair of the original logic board before recommending a complete board replacement. Keeping the original board may preserve access to data on supported models, but it is not a data-recovery guarantee: storage chips, controllers or related power circuits may also be damaged.'
+          question: 'Can you repair a MacBook motherboard without replacing it or losing my data?',
+          answer: 'Where the fault is repairable, KCROC assesses component-level repair of the original motherboard before recommending a complete board replacement. Keeping the original board may preserve access to data on supported models, depending on the condition of the storage chips, controllers and related power circuits.'
         },
         {
           id: 'faq-shuwaikh-residential-5',
@@ -6682,7 +6694,7 @@ export const rawGraphData: RawGraphData = {
       isActive: true,
       isPhysicalLocation: false,
       title: 'Abdullah Al-Salem',
-      description: 'USB-C charging and power-circuit diagnostics, MacBook logic-board repair, and random-freezing or crash diagnostics for Abdullah Al-Salem (Al-Dahiya), with free doorstep collection to KCROC’s Hawalli lab.',
+      description: 'USB-C charging and power-circuit diagnostics, MacBook motherboard repair, and random-freezing or crash diagnostics for Abdullah Al-Salem (Al-Dahiya), with free doorstep collection to KCROC’s Hawalli lab.',
       heroBadge: 'Al-Dahiya doorstep collection · Blocks 1–4 · Area code 72100',
       heroHeadline: 'Computer & MacBook Repair in Abdullah Al-Salem (Al-Dahiya)',
       localValueHeading: 'Charging Faults, Board-Level Repair & System Stability for Al-Dahiya',
@@ -6691,7 +6703,7 @@ export const rawGraphData: RawGraphData = {
       serviceTypes: [
         'USB-C Power Delivery and DC charging-port diagnostics',
         'Laptop charging-circuit and power-rail micro-soldering',
-        'MacBook logic-board diagnostics and component-level repair',
+        'MacBook motherboard diagnostics and component-level repair',
         'Motherboard power-fault and stability diagnostics',
         'Computer freezing, random restart and crash diagnostics'
       ],
@@ -6723,10 +6735,10 @@ export const rawGraphData: RawGraphData = {
           serviceIds: ['srv-charging-port', 'srv-motherboard']
         },
         {
-          title: 'MacBook Air & MacBook Pro Logic-Board Restoration',
+          title: 'MacBook Air & MacBook Pro Motherboard Restoration',
           problem: 'A MacBook will not power on, will not charge over USB-C or MagSafe, repeatedly disconnects from its adapter, or starts but shows an unstable display or startup behavior.',
-          expertise: 'Model-specific checks trace the charging and power path, affected controllers, protection components and logic-board rails. Where the fault and board condition permit, we assess micro-soldering on the original board rather than assuming a complete board replacement.',
-          solution: 'The Hawalli lab shares the findings and a repair quote before work. Keeping the original logic board may preserve access to soldered storage, but data preservation depends on storage and controller condition and is never guaranteed.',
+          expertise: 'Model-specific checks trace the charging and power path, affected controllers, protection components and motherboard rails. Where the fault and board condition permit, we assess micro-soldering on the original board rather than assuming a complete board replacement.',
+          solution: 'The Hawalli lab shares the findings and a repair quote before work. Keeping the original motherboard may preserve access to soldered storage, but data preservation depends on storage and controller condition and is never guaranteed.',
           serviceIds: ['srv-macbook', 'srv-motherboard']
         },
         {
@@ -6762,8 +6774,8 @@ export const rawGraphData: RawGraphData = {
         },
         {
           id: 'faq-abdullah-al-salem-4',
-          question: 'Can you repair the original MacBook logic board without replacing it?',
-          answer: 'Where the damaged circuit and board condition make it technically viable, we assess component-level repair of the original logic board before recommending a complete replacement. Keeping the original board may preserve access to soldered storage, but it is not a data-recovery guarantee: storage chips, controllers or related power circuits may also be damaged.'
+          question: 'Can you repair the original MacBook motherboard without replacing it?',
+          answer: 'Where the damaged circuit and board condition make it technically viable, we assess component-level repair of the original motherboard before recommending a complete replacement. Keeping the original board may preserve access to soldered storage, depending on the condition of the storage chips, controllers and related power circuits.'
         },
         {
           id: 'faq-abdullah-al-salem-5',
@@ -6791,7 +6803,7 @@ export const rawGraphData: RawGraphData = {
       },
       seo: {
         title: 'Computer Repair Abdullah Al-Salem (Al-Dahiya) | KCROC',
-        description: 'USB-C charging, MacBook logic-board and random-crash diagnostics for Abdullah Al-Salem (Al-Dahiya). Free doorstep pickup to KCROC’s Hawalli lab.',
+        description: 'USB-C charging, MacBook motherboard and random-crash diagnostics for Abdullah Al-Salem (Al-Dahiya). Free doorstep pickup to KCROC’s Hawalli lab.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/location/abdullah-al-salem', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/location/abdullah-al-salem', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/computer-repair-abdullah-al-salem', 'x-default': 'https://www.computerrepairkuwait.com/location/abdullah-al-salem' },
         ogType: 'website',
         schemaTypes: ['LocalBusiness'],
@@ -6817,7 +6829,7 @@ export const rawGraphData: RawGraphData = {
         'Laptop and MacBook screen, display-cable and backlight diagnostics',
         'Laptop battery replacement and charging-path testing',
         'Desktop PC and workstation hardware diagnostics',
-        'Component-level motherboard and MacBook logic-board repair',
+        'Component-level motherboard repair for laptops and MacBooks',
         'Cracked laptop display and compatible screen replacement'
       ],
       localIntro: 'A laptop with cracked glass and a laptop that powers on but shows a black screen do not automatically need the same repair. Physical panel damage may call for a model-matched display assembly, while a dark or dim image can also come from the display cable or connector, panel power, a motherboard backlight circuit or a lid/sleep sensor where the model uses one. KCROC’s Shamiya service focuses on checking the relevant display path before recommending a screen or board repair. We arrange free doorstep collection from homes and offices across Shamiya Blocks 1–9, then diagnose and repair supported laptops, MacBooks and complete desktop towers at our ESD-safe Hawalli lab: Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19. You do not need to unplug a multi-monitor workstation and carry it through Hawalli traffic; send your block, street, device model and a location pin so the collection team can confirm the arrangements. Shamiya’s area/post-office code is 71500, while Blocks 1–9 use the block postal codes 71501–71509. For a familiar map reference, you can mention Shamiya & Shuwaikh Cooperative Society (Shamiya Mall) or the neighbourhood park in Block 3. Shamiya sits between the First and Second Ring Roads, so include your exact block and street rather than relying on a broad road name. The device is logged for workshop intake, diagnosed first and quoted before any paid repair work begins.',
@@ -6866,10 +6878,10 @@ export const rawGraphData: RawGraphData = {
           serviceIds: ['srv-desktop-pc', 'srv-gaming']
         },
         {
-          title: 'Component-Level Motherboard & MacBook Logic-Board Repair',
+          title: 'Laptop and MacBook Motherboard Repair',
           problem: 'No-power faults, charging failures, liquid-related board damage, short circuits or instability that persists after basic adapter and peripheral checks.',
           expertise: 'The Hawalli lab traces the affected power and board circuits and assesses component-level repair of the original board where the fault and board condition make it viable.',
-          solution: 'You receive the diagnostic result and repair quote before paid work starts. Keeping the original board may preserve access to existing storage on some devices, but it is not a data-recovery guarantee.',
+          solution: 'You receive the diagnostic result and repair quote before paid work starts. Keeping the original board may preserve access to existing storage on some devices if the storage is still working.',
           serviceIds: ['srv-motherboard', 'srv-macbook', 'srv-laptop']
         }
       ],
@@ -6953,7 +6965,7 @@ export const rawGraphData: RawGraphData = {
         'Laptop cooling-system cleaning and model-matched thermal-interface service',
         'Laptop USB-C, Thunderbolt and DC charging-port diagnostics and repair',
         'Charging-controller, power-rail and battery-path testing',
-        'MacBook logic-board and component-level motherboard diagnostics'
+        'Motherboard diagnostics for laptops and MacBooks'
       ],
       localIntro: 'A laptop that becomes hot and shuts down under load needs more than a quick blast of air or an automatic thermal-paste replacement. In Nuzha, KCROC focuses on the cooling system and the power-delivery chain that can also cause unexpected shutdowns: we inspect fan operation, heatsink contact, blocked fins, thermal-interface condition and measured CPU/GPU behaviour under a suitable workload. For charging and battery complaints, we trace the device-specific path from adapter and USB-C/DC port through its charging controller and input-power circuitry to battery health, rather than replacing whichever part the symptom seems to suggest. Nuzha is close to our Hawalli lab through the Third Ring Road and Damascus Street (Route 45) corridor. You can skip the extra drive, Ibn Khaldoun Street parking and basement drop-off: we arrange free doorstep collection from Nuzha Blocks 1, 2 and 3, log the device at intake, and carry out diagnostics and approved repairs at Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19, Hawalli. The Nuzha area/post-office code is 72900; the block codes are 72901, 72902 and 72903. For a precise pickup pin, use your block and street, or nearby references such as Nuzha Cooperative Society in Block 2 on Abdulrahman Al-Faris Street, the Block 1 co-op area on Mohammed Saleh Al-Humaidi Street, or the community park beside the Block 3 co-op near Mohammed Bin La’aboun Street. The Second Ring Road and King Fahd Road (Route 40) are additional nearby route references; send your exact pin rather than relying on a broad road name. You receive the diagnosis and repair quote before any paid work begins.',
       localHighlights: [
@@ -6987,10 +6999,10 @@ export const rawGraphData: RawGraphData = {
           serviceIds: ['srv-laptop', 'srv-gaming-laptop-cleaning']
         },
         {
-          title: 'MacBook Air & MacBook Pro Logic-Board and Power Repair',
+          title: 'MacBook Air & MacBook Pro Motherboard and Power Repair',
           problem: 'A MacBook will not power on, has unstable charging, shuts down unexpectedly, shows liquid-related symptoms or has a battery fault.',
-          expertise: 'We check the model-specific charging, power and logic-board circuits, then assess component-level repair of the original board where the fault and board condition make it viable.',
-          solution: 'You receive the diagnostic result and quote before paid work. Keeping the original logic board may preserve access to existing storage on some models, but board repair is not a data-recovery guarantee.',
+          expertise: 'We check the model-specific charging, power and motherboard circuits, then assess component-level repair of the original board where the fault and board condition make it viable.',
+          solution: 'You receive the diagnostic result and quote before paid work. Keeping the original motherboard may preserve access to existing storage on some models if the storage is still working.',
           serviceIds: ['srv-macbook', 'srv-motherboard']
         },
         {
@@ -7086,7 +7098,7 @@ export const rawGraphData: RawGraphData = {
       additionalAreaPostalCodes: [{ name: 'Rawda', postalCode: '73300' }],
       serviceTypes: [
         'Laptop no-power and motherboard power-rail diagnostics',
-        'MacBook logic-board and USB-C charging diagnostics',
+        'MacBook motherboard and USB-C charging diagnostics',
         'Laptop black-screen, display-cable and backlight diagnostics',
         'Cracked and damaged high-resolution laptop display replacement',
         'Laptop battery health and complete charging-path testing'
@@ -7099,7 +7111,7 @@ export const rawGraphData: RawGraphData = {
         },
         {
           title: 'MacBook and engineering-laptop board diagnostics',
-          description: 'We assess MacBook Air/Pro and supported business or engineering laptops such as ThinkPad and XPS families against the exact model and fault. Charging, no-power and display faults are traced through their model-specific logic-board or motherboard circuits; component repair is offered only when the board condition makes it technically viable.'
+          description: 'We assess MacBook Air/Pro and supported business or engineering laptops such as ThinkPad and XPS families against the exact model and fault. Charging, no-power and display faults are traced through their model-specific motherboard circuits; component repair is offered only when the board condition makes it technically viable.'
         },
         {
           title: 'Hardware-only privacy with an optional removable-SSD handover',
@@ -7123,10 +7135,10 @@ export const rawGraphData: RawGraphData = {
           serviceIds: ['srv-laptop', 'srv-motherboard']
         },
         {
-          title: 'MacBook Air & MacBook Pro Logic-Board Repair',
+          title: 'MacBook Air & MacBook Pro Motherboard Repair',
           problem: 'A MacBook will not power on, has unstable USB-C charging, shows liquid-related symptoms or has a display/power fault.',
-          expertise: 'We assess the exact model’s USB-C power-delivery, charging, input-power and logic-board circuits, then inspect whether component-level repair of the original board is viable. Chip selection and test points vary by generation and board number.',
-          solution: 'The lab explains the fault, repair scope and quote before work starts. Repairing the original board may avoid an unnecessary board swap, but it is not a guarantee of data recovery or preservation if the onboard storage itself is damaged.',
+          expertise: 'We assess the exact model’s USB-C power-delivery, charging, input-power and motherboard circuits, then inspect whether component-level repair of the original board is viable. Chip selection and test points vary by generation and board number.',
+          solution: 'The lab explains the fault, repair scope and quote before work starts. Repairing the original board may avoid an unnecessary board swap, and access to files depends on the condition of the onboard storage.',
           serviceIds: ['srv-macbook', 'srv-motherboard']
         },
         {
@@ -7169,8 +7181,8 @@ export const rawGraphData: RawGraphData = {
         },
         {
           id: 'faq-adailiya-4',
-          question: 'Can you repair MacBook USB-C charging and logic-board faults?',
-          answer: 'We diagnose the model-specific USB-C power-delivery, charging and logic-board circuits and assess component-level repair where technically viable. The exact controller and repair method depend on the MacBook generation and board number; not every board fault can be repaired or guarantees that onboard data remains accessible.'
+          question: 'Can you repair MacBook USB-C charging and motherboard faults?',
+          answer: 'We diagnose the model-specific USB-C power-delivery, charging and motherboard circuits and assess component-level repair where technically viable. The exact controller and repair method depend on the MacBook generation and board number; not every board fault can be repaired or guarantees that onboard data remains accessible.'
         },
         {
           id: 'faq-adailiya-5',
@@ -7449,17 +7461,17 @@ export const rawGraphData: RawGraphData = {
     localFaqs: [
       { id: 'faq-qortuba-1', question: 'Do you have a walk-in repair shop in Qortuba, or how does pickup work?', answer: 'KCROC does not operate a walk-in storefront inside Qortuba. Qortuba (Qurtuba) is a free pickup-and-delivery area covering Blocks 1–5. Our courier collects from your home or office, and diagnostics and repairs are completed at our central Hawalli workshop: Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19. You can also hand over the device at that Hawalli lab.' },
       { id: 'faq-qortuba-2', question: 'How do I arrange free laptop or PC pickup from Qortuba?', answer: 'WhatsApp your block number or location pin, device model and fault to +965 55301913, or use Book Free Pickup. We confirm the handover point and collection window, log the device for workshop intake and return it after the approved repair and testing.' },
-      { id: 'faq-qortuba-3', question: 'How much does laptop, MacBook or computer repair cost for Qortuba customers?', answer: 'Initial hardware diagnosis and pickup/return delivery are free. Published guide rates include SSD/RAM installation labour from 5 KWD, external laptop batteries from 15 KD and internal from 25 KD with free installation, keyboard labour from 10 KWD plus the part, selected laptop and desktop repairs from 15 KWD, laptop thermal service at 15–20 KWD, hinge/chassis repair at 15–30 KWD, charging-port repair at 20–35 KWD, component-level motherboard repair at 25–60 KWD, liquid-damage repair at 35–90+ KWD, screen labour from 30 KWD plus the panel, and MacBook logic-board repair at 45–100+ KWD. Parts are separate where stated; we confirm the complete quote before paid work.' },
+      { id: 'faq-qortuba-3', question: 'How much does laptop, MacBook or computer repair cost for Qortuba customers?', answer: 'Initial hardware diagnosis and pickup/return delivery are free. Published guide rates include SSD/RAM installation labour from 5 KWD, external laptop batteries from 15 KD and internal from 25 KD with free installation, keyboard labour from 10 KWD plus the part, selected laptop and desktop repairs from 15 KWD, laptop thermal service at 15–20 KWD, hinge/chassis repair at 15–30 KWD, charging-port repair at 20–35 KWD, component-level motherboard repair at 25–60 KWD, liquid-damage repair at 35–90+ KWD, screen labour from 30 KWD plus the panel, and MacBook motherboard repair at 45–100+ KWD. Parts are separate where stated; we confirm the complete quote before paid work.' },
       { id: 'faq-qortuba-4', question: 'How long does a repair take after collection from Qortuba?', answer: 'Timing starts after the device reaches the Hawalli lab and the fault is assessed. Many standard replacements and thermal services take around 24–48 hours when a compatible part is available. Component-level motherboard and liquid-damage work commonly needs 24–72 hours or longer for diagnosis, repair and stability testing. We confirm a realistic estimate after inspection.' },
-      { id: 'faq-qortuba-5', question: 'Can you repair MacBooks with liquid spills, USB-C charging faults or board problems?', answer: 'Yes. We assess supported MacBook Air and MacBook Pro models for liquid exposure, USB-C charging, no-power, display, battery and logic-board faults. Where the original board is technically repairable, we consider targeted component-level work before recommending a full assembly replacement. MacBook logic-board repair has its own published price range, and data access or preservation is not guaranteed.' },
-      { id: 'faq-qortuba-6', question: 'Can you fix a gaming PC or gaming laptop that overheats, restarts or shows a black screen?', answer: 'Yes. We diagnose complete gaming PCs and gaming laptops for cooling, fan, power-delivery, memory, storage, display and stability faults, then test the system under a suitable workload. Desktop collection and diagnosis are for the complete PC; KCROC does not accept standalone graphics cards or offer custom gaming-PC builds.' },
-      { id: 'faq-qortuba-7', question: 'Will technicians browse my personal files, and can I keep my SSD?', answer: 'Routine hardware diagnosis focuses on the reported fault; technicians do not browse personal documents or photos. For supported Windows laptops and desktops with a removable NVMe or SATA drive, ask about retaining it before collection. Tests requiring the operating system or storage cannot be completed while the drive is removed, and no data-recovery or data-preservation result is guaranteed.' },
+      { id: 'faq-qortuba-5', question: 'Can you repair MacBooks with liquid spills, USB-C charging faults or board problems?', answer: 'Yes. We assess supported MacBook Air and MacBook Pro models for liquid exposure, USB-C charging, no-power, display, battery and motherboard faults. Where the original board is technically repairable, we consider targeted component-level work before recommending a full assembly replacement. MacBook motherboard repair has its own published price range, and data access or preservation is not guaranteed.' },
+      { id: 'faq-qortuba-6', question: 'Can you fix a gaming PC or gaming laptop that overheats, restarts or shows a black screen?', answer: 'Yes. We diagnose complete gaming PCs and gaming laptops for cooling, fan, power-delivery, memory, storage, display and stability faults, then test the system under a suitable workload. For desktop repairs, we collect and diagnose the complete PC.' },
+      { id: 'faq-qortuba-7', question: 'Will technicians browse my personal files, and can I keep my SSD?', answer: 'Routine hardware diagnosis focuses on the reported fault; technicians do not browse personal documents or photos. For supported Windows laptops and desktops with a removable NVMe or SATA drive, ask about retaining it before collection. Tests requiring the operating system or storage cannot be completed while the drive is removed. Back up accessible files before repair.' },
       { id: 'faq-qortuba-8', question: 'What happens if my device cannot be repaired, and what warranty applies?', answer: 'Under KCROC’s No Fix, No Fee policy, when bench diagnosis finds that a device is not economically or technically repairable under the service terms, there is no repair or initial diagnostic charge and pickup/return remains free. Completed hardware repairs carry a 30-day parts and labour warranty, subject to the confirmed repair terms.' }
     ],
     landmark: 'Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19',
     serviceRadiusKm: 12,
     serviceAreas: ['Qortuba', 'Adailiya', 'Yarmouk', 'Surra'],
-    serviceTypes: ['Laptop and desktop hardware repair', 'MacBook and logic-board diagnostics', 'Complete gaming PC and gaming laptop diagnostics', 'Component-level motherboard and liquid-damage repair', 'Screen, battery, charging, keyboard, hinge and SSD/RAM services'],
+    serviceTypes: ['Laptop and desktop hardware repair', 'MacBook and motherboard diagnostics', 'Complete gaming PC and gaming laptop diagnostics', 'Component-level motherboard and liquid-damage repair', 'Screen, battery, charging, keyboard, hinge and SSD/RAM services'],
     localPricingHeading: 'Transparent Repair Pricing for Qortuba Customers',
     localPricingAnchorsPlacement: 'after-services',
     localPricingAnchors: [
@@ -7467,17 +7479,17 @@ export const rawGraphData: RawGraphData = {
       { label: 'Laptop battery replacement', price: 'External removable from 15 KD; internal from 25 KD (installation included)', note: 'Exact battery and availability confirmed before work.' },
       { label: 'Laptop keyboard replacement labour', price: 'From 10 KWD', note: 'Published labour range is 10–20 KWD. The compatible keyboard or larger assembly is priced separately.' },
       { label: 'Selected laptop, desktop, hinge & thermal services', price: 'From 15 KWD', note: 'Selected laptop and desktop repairs start from 15 KWD; hinge/chassis work is 15–30 KWD and laptop thermal service is 15–20 KWD.' },
-      { label: 'Component-level motherboard repair', price: 'From 25 KWD', note: 'The published component-repair range is 25–60 KWD. Advanced board work, liquid damage and MacBook logic-board repairs have separate ranges.' },
+      { label: 'Component-level motherboard repair', price: 'From 25 KWD', note: 'The published component-repair range is 25–60 KWD. Advanced board work, liquid damage and MacBook motherboard repairs have separate ranges.' },
       { label: 'Laptop screen replacement labour', price: 'From 30 KWD', note: 'Labour only. The compatible laptop panel or MacBook display assembly is priced separately after exact-model verification.' }
     ],
     localServiceCards: [
       { category: 'Board-Level & Micro-Soldering', title: 'Laptop & Desktop Motherboard Repair', summary: 'Component-level power, charging and board diagnosis at the Hawalli lab.', problem: 'A laptop or desktop has no power, shuts down, fails to charge or shows a likely board fault.', expertise: 'We inspect the input path, measure power rails and assess connectors and board components.', solution: 'Where technically viable, we quote targeted component repair before recommending complete-board replacement.', serviceIds: ['srv-motherboard'] },
-      { category: 'Board-Level & Micro-Soldering', title: 'Laptop Liquid-Damage & Corrosion Repair', summary: 'Hardware assessment after a liquid spill.', problem: 'A spill is followed by power loss, keyboard faults, charging problems or corrosion.', expertise: 'We assess affected assemblies, connectors and board circuits to determine viable cleaning and repair.', solution: 'Keep the device switched off and unplugged. We quote after inspection; standalone data recovery is not offered.', serviceIds: ['srv-liquid-damage'] },
+      { category: 'Board-Level & Micro-Soldering', title: 'Laptop Liquid-Damage & Corrosion Repair', summary: 'Hardware assessment after a liquid spill.', problem: 'A spill is followed by power loss, keyboard faults, charging problems or corrosion.', expertise: 'We assess affected assemblies, connectors and board circuits to determine viable cleaning and repair.', solution: 'Keep the device switched off and unplugged. We quote after inspection.', serviceIds: ['srv-liquid-damage'] },
       { category: 'Board-Level & Micro-Soldering', title: 'USB-C & Laptop Charging-Port Repair', summary: 'DC-in, USB-C and charging-path diagnostics.', problem: 'A laptop charges intermittently, only at a cable angle or fails to recognise a compatible charger.', expertise: 'We test the adapter and port, inspect connector condition and check the charging circuit.', solution: 'We confirm the repair recommendation and quote before work, then test stable charging.', serviceIds: ['srv-charging-port'] },
       { category: 'Board-Level & Micro-Soldering', title: 'Desktop PC & Workstation Repair', summary: 'Hardware diagnosis for desktop towers and office PCs.', problem: 'A desktop will not start, has no display, overheats or becomes unstable under load.', expertise: 'The lab checks the PSU, motherboard, memory, storage, cooling and display path.', solution: 'We collect the complete tower, quote after diagnosis and test the repaired system before return.', serviceIds: ['srv-desktop-pc'] },
-      { category: 'MacBook & Gaming Systems', title: 'MacBook Air & MacBook Pro Hardware Repair', summary: 'Model-specific Intel and Apple silicon diagnostics.', problem: 'A MacBook has charging, USB-C, power, keyboard, display, battery or logic-board symptoms.', expertise: 'We assess the model and test relevant power, charging and logic-board circuits.', solution: 'The repair route and quote depend on model and fault; logic-board work has a separate published range.', serviceIds: ['srv-macbook'] },
+      { category: 'MacBook & Gaming Systems', title: 'MacBook Air & MacBook Pro Hardware Repair', summary: 'Model-specific Intel and Apple silicon diagnostics.', problem: 'A MacBook has charging, USB-C, power, keyboard, display, battery or motherboard symptoms.', expertise: 'We assess the model and test relevant power, charging and motherboard circuits.', solution: 'The repair route and quote depend on model and fault; motherboard work has a separate published range.', serviceIds: ['srv-macbook'] },
       { category: 'MacBook & Gaming Systems', title: 'MacBook Screen Replacement', summary: 'MacBook Air and Pro display diagnosis.', problem: 'A MacBook screen is cracked, flickers, shows lines or remains black.', expertise: 'We check the display assembly, cable and connectors and verify the exact model.', solution: 'The assembly is priced separately from labour; we confirm the full quote before fitting.', serviceIds: ['srv-macbook-screen'] },
-      { category: 'MacBook & Gaming Systems', title: 'Gaming PC Hardware & Stability Repair', summary: 'Fault-led checks for complete gaming desktops.', problem: 'A gaming PC has black screens, shutdowns, crashes, overheating or unstable performance.', expertise: 'We assess installed hardware, PSU, motherboard, memory, storage, cooling and display path.', solution: 'We diagnose complete systems only; custom PC builds and standalone graphics-card repair are not offered.', serviceIds: ['srv-gaming'] },
+      { category: 'MacBook & Gaming Systems', title: 'Gaming PC Hardware & Stability Repair', summary: 'Fault-led checks for complete gaming desktops.', problem: 'A gaming PC has black screens, shutdowns, crashes, overheating or unstable performance.', expertise: 'We assess installed hardware, PSU, motherboard, memory, storage, cooling and display path.', solution: 'Bring the full tower so we can test it under load.', serviceIds: ['srv-gaming'] },
       { category: 'MacBook & Gaming Systems', title: 'Gaming Laptop Repair', summary: 'Hardware and thermal-fault diagnosis.', problem: 'A gaming laptop overheats, loses charging, shuts down or has a black display.', expertise: 'We inspect cooling, fans, charging, display and related motherboard circuits.', solution: 'We quote before repair and verify the affected functions and stability before return.', serviceIds: ['srv-gaming-laptop'] },
       { category: 'MacBook & Gaming Systems', title: 'Gaming Laptop Cleaning & Thermal Service', summary: 'Internal dust cleaning and model-appropriate thermal maintenance.', problem: 'A gaming laptop runs hot, has loud fans or throttles under sustained load.', expertise: 'We inspect airflow, fans, heatsink contact and thermal-interface condition.', solution: 'We perform suitable cleaning and thermal service, then check temperatures and fan behaviour.', serviceIds: ['srv-gaming-laptop-cleaning'] },
       { category: 'Screens, Batteries & Upgrades', title: 'General Laptop Hardware Repair', summary: 'Everyday laptop fault diagnosis across supported brands.', problem: 'A laptop will not start, freezes or develops display, charging, keyboard or cooling faults.', expertise: 'We distinguish software, replaceable-part and board-level causes before recommending work.', solution: 'You receive the findings and quote before paid repair; approved work is tested at the Hawalli lab.', serviceIds: ['srv-laptop'] },
@@ -7538,7 +7550,7 @@ export const rawGraphData: RawGraphData = {
       landmark: 'Mobile pickup and delivery area: Mishref, West Mishref and Mubarak Al-Abdullah',
       serviceRadiusKm: 15,
       serviceAreas: ['Mishref', 'West Mishref', 'Mubarak Al-Abdullah'],
-      localIntro: "KCROC serves residents, families, professionals and students across Mishref, West Mishref and Mubarak Al-Abdullah through free door-to-door pickup and return delivery. Every collected laptop, MacBook or desktop PC is taken to our central Hawalli workshop at Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19 for ESD-safe hardware diagnosis and approved repair. Our team assesses power and charging faults, liquid spills, cracked displays, batteries, hinges, keyboards, storage and memory upgrades, plus gaming-system cooling and stability problems. We trace motherboard faults to the affected circuit where technically suitable rather than defaulting to a complete board replacement. The reported hardware fault guides normal diagnostics; technicians do not browse personal files as part of routine hardware checks. For supported Windows devices, ask whether a removable NVMe or SATA drive can be retained before collection. Data access and preservation are not guaranteed, and KCROC does not offer standalone data recovery.",
+      localIntro: "KCROC serves residents, families, professionals and students across Mishref, West Mishref and Mubarak Al-Abdullah through free door-to-door pickup and return delivery. Every collected laptop, MacBook or desktop PC is taken to our central Hawalli workshop at Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19 for ESD-safe hardware diagnosis and approved repair. Our team assesses power and charging faults, liquid spills, cracked displays, batteries, hinges, keyboards, storage and memory upgrades, plus gaming-system cooling and stability problems. We trace motherboard faults to the affected circuit where technically suitable rather than defaulting to a complete board replacement. The reported hardware fault guides normal diagnostics; technicians do not browse personal files as part of routine hardware checks. For supported Windows devices, ask whether a removable NVMe or SATA drive can be retained before collection. Access to existing files depends on the condition of the device and its storage.",
       localHighlights: [
         { title: 'Free home or office collection across the Mishref cluster', description: 'Share your block, street, building or house number and WhatsApp location pin. The team confirms the collection point and available handover window before dispatch.' },
         { title: 'One central workshop, not a local storefront', description: 'Mishref, West Mishref and Mubarak Al-Abdullah are mobile collection areas. All bench diagnosis, micro-soldering and approved repair work takes place at the Hawalli lab.' },
@@ -7559,15 +7571,15 @@ export const rawGraphData: RawGraphData = {
         { label: 'Laptop battery replacement', price: 'External removable from 15 KD; internal from 25 KD (installation included)', note: 'Exact battery and availability confirmed before work.' },
         { label: 'Laptop keyboard replacement labour', price: 'From 10 KWD', note: 'Labour only. The correct keyboard, palmrest or top-case assembly is priced separately where required.' },
         { label: 'Selected laptop & desktop repairs', price: 'From 15 KWD', note: 'Published starting guide for selected common repairs. The actual fault, model, parts and total are confirmed after diagnosis.' },
-        { label: 'Motherboard repair & selected MacBook work', price: 'From 25 KWD', note: 'Component-level motherboard repair guide: 25–60 KWD. Selected MacBook work starts from 25 KWD; MacBook logic-board repair is a separate 45–100+ KWD range.' },
+        { label: 'Motherboard repair & selected MacBook work', price: 'From 25 KWD', note: 'Component-level motherboard repair guide: 25–60 KWD. Selected MacBook work starts from 25 KWD; MacBook motherboard repair is a separate 45–100+ KWD range.' },
         { label: 'Laptop screen replacement labour', price: 'From 30 KWD', note: 'Replacement labour only. The compatible display panel or assembly is priced separately by model.' }
       ],
       localServiceCards: [
         { category: 'Board-Level & Micro-Soldering', title: 'Laptop & Desktop Motherboard Repair', summary: 'Power, charging and component-level board diagnosis at our central Hawalli lab.', problem: 'A laptop or desktop has no power, shuts down unexpectedly, fails to charge or shows symptoms that may originate on the motherboard.', expertise: 'We inspect the input and charging path, measure relevant power rails and assess connectors and board components before identifying a suitable repair path.', solution: 'Where the fault is technically repairable, we explain targeted component work and quote first. A complete board replacement is recommended only when the diagnosis supports it.', serviceIds: ['srv-motherboard'] },
-        { category: 'Board-Level & Micro-Soldering', title: 'Laptop Liquid-Damage & Corrosion Repair', summary: 'Prompt hardware assessment after a spill on a laptop or MacBook.', problem: 'A drink spill is followed by power loss, keyboard faults, charging problems, corrosion or an unstable system.', expertise: 'We assess the affected areas, connectors and board circuits, then determine which cleaning and component-level repairs are technically suitable.', solution: 'Keep the device switched off and unplugged and arrange collection. We quote after inspection; standalone data recovery is not offered and data access cannot be guaranteed.', serviceIds: ['srv-liquid-damage'] },
+        { category: 'Board-Level & Micro-Soldering', title: 'Laptop Liquid-Damage & Corrosion Repair', summary: 'Prompt hardware assessment after a spill on a laptop or MacBook.', problem: 'A drink spill is followed by power loss, keyboard faults, charging problems, corrosion or an unstable system.', expertise: 'We assess the affected areas, connectors and board circuits, then determine which cleaning and component-level repairs are technically suitable.', solution: 'Keep the device switched off and unplugged and arrange collection. We quote after inspection. Access to existing files depends on the condition of the device and its storage.', serviceIds: ['srv-liquid-damage'] },
         { category: 'Board-Level & Micro-Soldering', title: 'USB-C & Laptop Charging-Port Repair', summary: 'Diagnosis of DC-in, USB-C and charging-path problems.', problem: 'A laptop charges intermittently, only works at a certain cable angle, or does not recognise a compatible charger.', expertise: 'We test the adapter and port, inspect connector condition and check the relevant charging circuit before deciding whether a port, cable or board repair is needed.', solution: 'The repair recommendation and total quote are confirmed before paid work. The device is tested for stable charging before return.', serviceIds: ['srv-charging-port'] },
         { category: 'Board-Level & Micro-Soldering', title: 'Desktop PC & Workstation Repair', summary: 'Hardware diagnosis for desktop towers, office PCs and workstations.', problem: 'A desktop will not start, has no display, overheats, freezes or becomes unstable under load.', expertise: 'The Hawalli lab checks the power supply, motherboard, memory, storage, cooling and display path according to the reported symptom.', solution: 'We arrange free collection for the tower, confirm the fault and quote before work, then test the repaired system before free return delivery.', serviceIds: ['srv-desktop-pc'] },
-        { category: 'MacBook & Gaming Systems', title: 'MacBook Air & MacBook Pro Hardware Repair', summary: 'Model-specific diagnosis for Apple silicon and Intel MacBooks.', problem: 'A MacBook has charging, USB-C, power, keyboard, display, battery or logic-board symptoms.', expertise: 'We identify the exact model and assess the relevant power, charging and logic-board circuits alongside replaceable hardware.', solution: 'Selected MacBook work is available from 25 KWD; logic-board repair has its own published guide range. The exact scope, parts and quote are confirmed after diagnosis.', serviceIds: ['srv-macbook'] },
+        { category: 'MacBook & Gaming Systems', title: 'MacBook Air & MacBook Pro Hardware Repair', summary: 'Model-specific diagnosis for Apple silicon and Intel MacBooks.', problem: 'A MacBook has charging, USB-C, power, keyboard, display, battery or motherboard symptoms.', expertise: 'We identify the exact model and assess the relevant power, charging and motherboard circuits alongside replaceable hardware.', solution: 'Selected MacBook work is available from 25 KWD; motherboard repair has its own published guide range. The exact scope, parts and quote are confirmed after diagnosis.', serviceIds: ['srv-macbook'] },
         { category: 'MacBook & Gaming Systems', title: 'MacBook Screen Replacement', summary: 'Display and screen-assembly diagnosis for MacBook Air and Pro.', problem: 'A MacBook screen is cracked, flickering, showing lines or remains black.', expertise: 'We check the display assembly, cable and related connectors and verify the exact model before quoting a compatible replacement.', solution: 'The display assembly is priced separately from labour. We confirm the full quote and expected timing before fitting and testing the screen.', serviceIds: ['srv-macbook-screen'] },
         { category: 'MacBook & Gaming Systems', title: 'Gaming PC Hardware & Stability Repair', summary: 'Fault-led checks for gaming desktops and full PC systems.', problem: 'A gaming PC experiences black screens, shutdowns, crashes, overheating or unstable performance.', expertise: 'We assess the installed hardware, power delivery, cooling and system stability under an appropriate workload.', solution: 'The diagnosis determines whether the issue needs a cooling service, connector or motherboard repair, or another confirmed hardware solution. We do not offer custom gaming-PC builds.', serviceIds: ['srv-gaming'] },
         { category: 'MacBook & Gaming Systems', title: 'Gaming Laptop Repair', summary: 'Hardware and thermal-fault diagnosis for gaming notebooks.', problem: 'A gaming laptop overheats, loses charging, shuts down, has a black display or becomes unstable during play.', expertise: 'We inspect the cooling system, fans, charging path, display and relevant motherboard circuits based on the symptoms.', solution: 'We explain the diagnosis and quote before repair, then verify the affected functions and system stability before return.', serviceIds: ['srv-gaming-laptop'] },
@@ -7669,7 +7681,7 @@ export const rawGraphData: RawGraphData = {
       id: 'faq-near-me-home', slug: 'computer-repair-pickup-delivery', entityType: 'FAQ', isActive: true,
       title: 'Can KCROC collect my computer or laptop from home or office?',
       description: 'How pickup and delivery work for customers across Kuwait.',
-      answer: 'Yes. KCROC can arrange pickup from your home or office across Kuwait. The device is transported to our Hawalli workshop for diagnosis and repair, then returned after testing. We do not offer at-home or on-site computer repairs.',
+      answer: 'Yes. KCROC can arrange pickup from your home or office across Kuwait. The device is transported to our Hawalli workshop for diagnosis and repair, then returned after testing.',
       seo: { title: 'FAQ: Computer Repair Pickup & Delivery Kuwait', description: 'Learn how KCROC collects devices from home or office and repairs them at the Hawalli workshop.', canonicalUrl: 'https://www.computerrepairkuwait.com/near-me', schemaTypes: ['FAQPage'] }
     } as FAQEntity,
     'faq-arabic-computer-technician': {
@@ -7805,7 +7817,7 @@ export const rawGraphData: RawGraphData = {
     'faq-cost': { id: 'faq-cost', slug: 'repair-cost', entityType: 'FAQ', isActive: true, title: 'How much does computer repair cost in Kuwait?', description: 'Base pricing for common repair services.', answer: 'Diagnostics are free. Laptop screen-replacement labor starts from 30 KWD, plus the panel; external removable laptop batteries start from 15 KD and internal laptop batteries from 25 KD, with free installation; and keyboard-replacement labor starts from 10 KWD, with the part cost confirmed for the exact model. Common laptop repairs start from 15 KWD, MacBook repair from 25 KWD, and component-level motherboard repair from 25 KWD. The complete price depends on the model, fault and parts, and is confirmed before paid work begins.', seo: { title: 'FAQ: Repair Costs Kuwait', description: 'Computer repair pricing in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#cost', schemaTypes: ['FAQPage'] } } as FAQEntity,
     
     'faq-macbook-brands': { id: 'faq-macbook-brands', slug: 'macbook-models', entityType: 'FAQ', isActive: true, title: 'Which MacBook models do you repair?', description: 'List of supported Apple MacBook models for repair.', answer: 'We repair all MacBook models including MacBook Air (M1, M2, M3), MacBook Pro 13", 14", and 16" (M1, M2, M3, M3 Pro, M3 Max), and all Intel MacBook models from 2015 onward. This includes motherboard micro-soldering, USB-C power IC replacement, screen replacement, battery replacement, and liquid damage recovery for all these models.', seo: { title: 'Which MacBook models do you repair?', description: 'We repair all MacBook Air and Pro models including M1, M2, M3, and Intel variations.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#macbook-models', schemaTypes: ['FAQPage'] } } as FAQEntity,
-    'faq-data-loss': { id: 'faq-data-loss', slug: 'data-loss', entityType: 'FAQ', isActive: true, title: 'Will I lose my data during repair?', description: 'Information regarding data preservation during component repairs.', answer: 'Routine hardware repairs such as screen, battery, keyboard and charging-port work do not normally require access to personal files. For motherboard work, repairing the original board where technically possible may help retain data access, but data survival or recovery cannot be guaranteed. Back up important files when possible. KCROC does not provide standalone data recovery.', seo: { title: 'Will I lose my data during repair?', description: 'How KCROC handles customer files during hardware repairs and why original-board repair does not guarantee data recovery.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#data-loss', schemaTypes: ['FAQPage'] } } as FAQEntity,
+    'faq-data-loss': { id: 'faq-data-loss', slug: 'data-loss', entityType: 'FAQ', isActive: true, title: 'Will I lose my data during repair?', description: 'Information regarding data preservation during component repairs.', answer: 'Screen, battery, keyboard and charging-port repairs usually leave files in place. Motherboard faults and repairs can affect access to files, so back up anything you can access before approving work.', seo: { title: 'Will I lose my data during repair?', description: 'How hardware faults and repairs can affect your files, and when to make a backup.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#data-loss', schemaTypes: ['FAQPage'] } } as FAQEntity,
     'faq-same-day-booking': { id: 'faq-same-day-booking', slug: 'same-day-booking', entityType: 'FAQ', isActive: true, title: 'How do I book a same-day repair?', description: 'Instructions for booking a same-day repair service.', answer: 'Message us on WhatsApp before 11:00 AM for same-day collection and repair eligibility. Share your device model, the fault description, and your area in Kuwait. We confirm availability and send our driver to collect within a few hours.', seo: { title: 'How do I book a same-day repair?', description: 'Message us on WhatsApp before 11:00 AM for same-day computer repair in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#same-day-booking', schemaTypes: ['FAQPage'] } } as FAQEntity,
     'faq-payment': { id: 'faq-payment', slug: 'payment', entityType: 'FAQ', isActive: true, title: 'What payment methods do you accept?', description: 'Available payment methods for repair services.', answer: 'We accept cash on delivery when we return your repaired device. Payment is only due after the repair is completed, tested, and you are satisfied. We never take payment upfront.', seo: { title: 'What payment methods do you accept?', description: 'Cash on delivery accepted after successful computer repair.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#payment', schemaTypes: ['FAQPage'] } } as FAQEntity,
     'faq-ssd-upgrade': { id: 'faq-ssd-upgrade', slug: 'ssd-upgrade', entityType: 'FAQ', isActive: true, title: 'Can you upgrade my laptop to an SSD?', description: 'Information on NVMe and SATA SSD upgrade services.', answer: 'Yes. SSD upgrades are one of the most cost-effective performance improvements for older laptops. We install NVMe or SATA SSDs compatible with your model, migrate your existing Windows installation to the new drive, and verify performance after installation.', seo: { title: 'Can you upgrade my laptop to an SSD?', description: 'We provide NVMe and SATA SSD upgrades to drastically improve laptop speed.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#ssd-upgrade', schemaTypes: ['FAQPage'] } } as FAQEntity,
@@ -7856,8 +7868,8 @@ export const rawGraphData: RawGraphData = {
     'faq-bios-security-risk': { id: 'faq-bios-security-risk', slug: 'bios-security-risk', entityType: 'FAQ', isActive: true, title: 'Is BIOS/UEFI firmware a security risk?', description: 'Why firmware-update authentication and secure recovery matter.', answer: 'Yes, in principle. It\u2019s part of why the industry treats firmware-update authentication, signature verification and secure recovery as standard protections, and why manufacturers restrict which firmware files a board will accept.', seo: { title: 'Is BIOS/UEFI firmware a security risk?', description: 'Why firmware-update authentication and secure recovery matter.', canonicalUrl: 'https://www.computerrepairkuwait.com/guides/bios-uefi-recovery-kuwait#faq', schemaTypes: ['FAQPage'] } } as FAQEntity,
     'faq-bios-bitlocker-after-success': { id: 'faq-bios-bitlocker-after-success', slug: 'bios-update-bitlocker-after-success', entityType: 'FAQ', isActive: true, title: 'Can a BIOS update cause BitLocker to ask for recovery even when the update succeeded?', description: 'Why successful firmware updates can change measured-boot values.', answer: 'Yes. A successful firmware update can change TPM measured-boot values enough to trigger BitLocker recovery. If the system then starts normally after the correct recovery key is entered, that points toward a security-state change rather than proving that the BIOS flash failed.', seo: { title: 'Can a successful BIOS update trigger BitLocker recovery?', description: 'Why a firmware update can trigger BitLocker recovery even when POST and the BIOS update succeeded.', canonicalUrl: 'https://www.computerrepairkuwait.com/guides/bios-uefi-recovery-kuwait#faq', schemaTypes: ['FAQPage'] } } as FAQEntity,
     'faq-bios-intake-before-technician': { id: 'faq-bios-intake-before-technician', slug: 'bios-recovery-technician-intake', entityType: 'FAQ', isActive: true, title: 'What should I collect before taking a bricked laptop to a technician?', description: 'The model, firmware event, diagnostic evidence and encryption information needed for firmware triage.', answer: 'Provide the exact model number, firmware version if known, what happened immediately before the failure, whether power was lost during flashing, any beep, LED or POST codes, and whether the storage drive uses BitLocker or another encryption system. Keep the original firmware package and do not download multiple alternatives.', seo: { title: 'What to collect before BIOS recovery diagnosis', description: 'Record the model, firmware package, interruption point, POST codes and encryption status before a firmware recovery assessment.', canonicalUrl: 'https://www.computerrepairkuwait.com/guides/bios-uefi-recovery-kuwait#faq', schemaTypes: ['FAQPage'] } } as FAQEntity,
-    'faq-virus': { id: 'faq-virus', slug: 'virus-removal', entityType: 'FAQ', isActive: true, title: 'Can you remove viruses and malware from my laptop?', description: 'Information on professional virus, malware, and ransomware removal.', answer: 'Yes. We perform complete malware and virus removal, including ransomware, adware, browser hijackers, and rootkits. For severe infections, we back up your personal files and perform a clean Windows installation.', seo: { title: 'Can you remove viruses and malware?', description: 'Professional malware, virus, and adware removal services in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#virus-removal', schemaTypes: ['FAQPage'] } } as FAQEntity,
-    'faq-windows': { id: 'faq-windows', slug: 'windows-install', entityType: 'FAQ', isActive: true, title: 'Can you reinstall Windows on my laptop?', description: 'Details on clean Windows 10 and 11 installation services.', answer: 'Yes. We perform clean Windows 10 and Windows 11 installations with driver installation and essential updates. A clean installation can remove existing files and applications, so customers should back up accessible files themselves before approving the work. KCROC does not provide standalone data recovery or guarantee recovery of inaccessible files.', seo: { title: 'Can you reinstall Windows on my laptop?', description: 'Clean Windows 10 and 11 installations with driver setup, plus important notes about customer-managed backups and clean-install data loss.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#windows-install', schemaTypes: ['FAQPage'] } } as FAQEntity,
+    'faq-virus': { id: 'faq-virus', slug: 'virus-removal', entityType: 'FAQ', isActive: true, title: 'Which devices can I bring in for repair?', description: 'Devices KCROC repairs at its Hawalli workshop.', answer: 'We repair Windows laptops, MacBooks, desktop PCs, and complete gaming PCs at our Hawalli workshop.', seo: { title: 'Which devices can I bring in for repair?', description: 'KCROC repairs Windows laptops, MacBooks, desktop PCs and complete gaming PCs.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#virus-removal', schemaTypes: ['FAQPage'] } } as FAQEntity,
+    'faq-windows': { id: 'faq-windows', slug: 'windows-install', entityType: 'FAQ', isActive: true, title: 'Can you reinstall Windows on my laptop?', description: 'Details on clean Windows 10 and 11 installation services.', answer: 'Yes. We perform clean Windows 10 and Windows 11 installations with driver installation and essential updates. A clean installation can remove existing files and applications, so customers should back up accessible files themselves before approving the work.', seo: { title: 'Can you reinstall Windows on my laptop?', description: 'Clean Windows 10 and 11 installations with driver setup, plus important notes about customer-managed backups and clean-install data loss.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq#windows-install', schemaTypes: ['FAQPage'] } } as FAQEntity,
 
     /* ═══════════════════════════════════════════════════════════════
        BRANDS
@@ -8683,7 +8695,7 @@ export const rawGraphData: RawGraphData = {
           description: 'A laptop may continue running if the first spill did not immediately bridge a critical circuit. Moisture and dissolved residue can remain beneath the keyboard, connectors or shields; while electrical power is present, that contamination can contribute to leakage paths, corrosion and intermittent faults. There is no reliable universal 48- or 72-hour countdown. Switch it off, disconnect external power safely and do not use a temporary successful boot as a reason to keep testing.'
         },
         {
-          title: 'MacBook logic-board diagnosis is generation-specific',
+          title: 'MacBook motherboard diagnosis is generation-specific',
           description: 'MacBook Air and Pro boards differ across Intel and Apple Silicon generations. Depending on the exact board, a technician may investigate main power rails such as PPBUS_G3H and USB-C power-delivery or charging-controller circuitry; CD3217 is an example only on board revisions where that controller is fitted. These labels are diagnostic examples, not a parts list that applies to every MacBook.'
         },
         {
@@ -8766,7 +8778,7 @@ export const rawGraphData: RawGraphData = {
         },
         {
           question: 'Can KCROC repair a liquid-damaged MacBook?',
-          answer: 'KCROC can inspect MacBook logic boards and affected USB-C, power and display circuits where the exact model supports component-level repair. Board layouts differ by generation, and repairability is confirmed only after inspection.'
+          answer: 'KCROC can inspect MacBook motherboards and affected USB-C, power and display circuits where the exact model supports component-level repair. Board layouts differ by generation, and repairability is confirmed only after inspection.'
         },
         {
           question: 'Will I lose my files if the motherboard was affected?',
@@ -9240,8 +9252,8 @@ export const rawGraphData: RawGraphData = {
       description: "Diagnostic guide for laptops that get stuck on the manufacturer logo, drop into 'Preparing Automatic Repair', or loop endlessly instead of reaching the Windows desktop.",
       symptom: "The laptop powers on normally and reaches the logo screen, but then either freezes there, drops into a blue 'Automatic Repair' / 'Recovery' screen, or restarts and repeats the same failed boot attempt over and over.",
       causes: ['Corrupted Windows system files from an interrupted update or improper shutdown', 'A failing hard drive or SSD with bad sectors that the OS can no longer read from', 'A recently added driver or Windows update conflicting with existing hardware', 'Disconnected or failing storage cable/connector (desktops and some laptops)'],
-      doNotDo: 'Do not keep letting it attempt "Automatic Repair" over and over, and do not run disk-repair tools blindly. On a genuinely failing drive, repeated read/write attempts can worsen the damage. If the files are inaccessible or especially important, stop using the drive and seek a specialist data-recovery provider; KCROC does not offer that service.',
-      solution: 'We first assess storage health and the Windows boot configuration. If the drive is healthy, we can attempt boot-file and startup repair, but customers should back up accessible files whenever possible because no repair path can guarantee data safety. If the drive appears to be failing and the files are inaccessible or especially important, stop using it and arrange specialist data-recovery help; KCROC does not provide standalone data recovery. A clean Windows installation may remove existing files and applications and is only considered after the data implications are explained and you approve the work.',
+      doNotDo: 'Do not keep letting it attempt "Automatic Repair" over and over, and do not run disk-repair tools blindly. On a genuinely failing drive, repeated read/write attempts can worsen the damage. If the files are inaccessible or especially important, stop using the drive.',
+      solution: 'We first assess storage health and the Windows boot configuration. If the drive is healthy, we can attempt boot-file and startup repair, but customers should back up accessible files whenever possible because no repair path can guarantee data safety. If the drive appears to be failing and the files are inaccessible or especially important, stop using it and arrange specialist data-recovery help; A clean Windows installation may remove existing files and applications and is only considered after the data implications are explained and you approve the work.',
       urgency: 'high',
       relatedServiceIds: ['srv-laptop', 'srv-gaming'],
       contentImages: [

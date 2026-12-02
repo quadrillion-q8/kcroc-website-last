@@ -580,7 +580,7 @@ add('Shuwaikh B page uses the concierge hero, privacy/SSD content, four linked s
 add('Generated SEO projection retains Shuwaikh B service types, description and area postal code',
   seoProjection.includes('"areaPostalCode": "70000"') &&
   seoProjection.includes('"serviceTypes": [') &&
-  seoProjection.includes('"MacBook logic-board diagnostics and micro-soldering"') &&
+  seoProjection.includes('"MacBook motherboard diagnostics and micro-soldering"') &&
   seoProjection.includes('Component-level MacBook, laptop and gaming PC repair for Shuwaikh Residential'));
 
 const abdullahStart = graph.indexOf("'loc-abdullah-al-salem': {");
@@ -604,7 +604,7 @@ add('Abdullah Al-Salem generated SEO projection retains 72100 postal code and it
   seoProjection.includes('"areaPostalCode": "72100"') &&
   seoProjection.includes('"USB-C Power Delivery and DC charging-port diagnostics"') &&
   seoProjection.includes('"Computer Repair Abdullah Al-Salem (Al-Dahiya) | KCROC"') &&
-  seoProjection.includes('USB-C charging, MacBook logic-board and random-crash diagnostics'));
+  seoProjection.includes('USB-C charging, MacBook motherboard and random-crash diagnostics'));
 
 add('Requested Abdullah Al-Salem URL redirects to the existing canonical location page',
   JSON.parse(vercelConfig).redirects.some((r) =>
@@ -739,7 +739,7 @@ add('Adailiya and Rawda page uses verified postal blocks, board-first diagnosis,
 add('Adailiya and Rawda generated SEO projection retains area code, dual-district taxonomy and metadata',
   seoProjection.includes('"areaPostalCode": "73100"') &&
   seoProjection.includes('"Laptop no-power and motherboard power-rail diagnostics"') &&
-  seoProjection.includes('"MacBook logic-board and USB-C charging diagnostics"') &&
+  seoProjection.includes('"MacBook motherboard and USB-C charging diagnostics"') &&
   seoProjection.includes('Computer & MacBook Repair Adailiya & Rawda | KCROC'));
 
 add('Requested Adailiya URL redirects to the existing canonical dual-suburb page',
@@ -832,9 +832,10 @@ add('Arabic and English homepage, services, and computer-repair hreflang alterna
   graph.includes("'en-KW': 'https://www.computerrepairkuwait.com/services'") &&
   graph.includes("'ar-KW': 'https://www.computerrepairkuwait.com/ar/computer-repair-kuwait'") &&
   graph.includes("'en-KW': 'https://www.computerrepairkuwait.com/computer-repair-kuwait'"));
+const arabicHomeGraph = graph.slice(graph.indexOf("'page-ar-home': {"), graph.indexOf("'page-ar-services': {"));
 add('Arabic localized homepage and services hub have dedicated content and localized direction',
   arabicHomeSource.includes('export function ArabicHomePage') &&
-  hero.includes('تصليح وصيانة الكمبيوتر واللابتوب في الكويت') &&
+  arabicHomeGraph.includes('تصليح وصيانة الكمبيوتر واللابتوب في الكويت') &&
   arabicHomeSource.includes('<Home locale="ar" />') && sharedHomeSource.includes('dir={ar ? "rtl" : undefined}') &&
   arabicHomeSource.includes('export function ArabicServicesPage') &&
   arabicHomeSource.includes('<Services locale="ar" />') && sharedServicesSource.includes('خدمات تصليح الكمبيوتر واللابتوب في الكويت') &&
@@ -883,9 +884,9 @@ const arH1 = 'تصليح وصيانة كمبيوتر ولابتوب في الك�
 add('Arabic commercial page title targets technician and repair intent in Kuwait', has(graph, `title: '${arTitle}'`) && seoProjection.includes(arTitle));
 add('Arabic commercial metadata describes lab repair, free intake and customer approval', has(graph, `title: 'تصليح وصيانة كمبيوتر ولابتوب في الكويت'`) && has(graph, `تصليح وصيانة كمبيوتر ولابتوب في الكويت داخل مختبر KCROC بحولي. فحص أولي مجاني، استلام وتوصيل مجاني، عرض سعر قبل الإصلاح وضمان 30 يومًا.`) && seoProjection.includes(arTitle));
 add('Arabic computer-repair H1 names repair and pickup rather than an in-home technician visit', has(arabicCommercial, `h1: '${arH1}'`) && arabicCommercial.includes(`                ${arH1}\n              </h1>`));
-add('Arabic computer-repair hero clearly explains workshop-only repair and pickup from home or office', arabicCommercial.includes('الفحص والإصلاح يتمان داخل مختبرنا في حولي، مو داخل البيت') && arabicCommercial.includes('استلام وتوصيل مجاني في الكويت'));
+add('Arabic computer-repair hero clearly explains workshop-only repair and pickup from home or office', arabicCommercial.includes('نستلم جهازك من البيت أو المكتب ونفحصه مجانًا في مختبرنا بحولي') && arabicCommercial.includes('ونرجعه لك مجانًا بكل الكويت'));
 add('Arabic computer repair pricing distinguishes laptop starting prices from all desktop repairs', arabicCommercial.includes('ما فيه سعر بداية موحّد لكل كمبيوتر مكتبي') && arabicCommercial.includes('الأسعار المعروضة تخص خدمات محددة'));
-add('Arabic commercial FAQ explicitly states that repairs are workshop-only', arabicCommercial.includes('لا نقدم زيارة فني أو إصلاحًا داخل المنزل') && arabicCommercial.includes('مختبر KCROC في حولي'));
+add('Arabic commercial FAQ explicitly states that repairs are workshop-only', arabicCommercial.includes('نفحص الجهاز ونصلحه في مختبر KCROC في حولي') && arabicCommercial.includes('نقدر نستلمه من البيت أو المكتب'));
 add('Arabic commercial phone CTA displays a Kuwait country code, not a stray currency symbol', arabicCommercial.includes('+965 {business.telephone.replace(') && !arabicCommercial.includes('                  ${business.telephone.replace'));
 add('Arabic nearby page targets proximity intent and links to the main service page', graph.includes("title: 'تصليح كمبيوتر ولابتوب قريب منك | استلام مجاني بالكويت | KCROC'") && nearMeAr.includes('تصليح وصيانة كمبيوتر ولابتوب') && nearMeAr.includes('to="/ar/computer-repair-kuwait"'));
 add('Arabic Hawalli snippet reflects technician queries, the basement workshop, daily hours and free pickup', has(graph, "title: 'تصليح كمبيوتر حولي | فني كمبيوتر ولابتوب | KCROC") && has(graph, "تصليح كمبيوتر حولي في مختبر KCROC، شارع ابن خلدون، مجمع الملا، السرداب محل 19. يوميًا 10 ص–10 م، فحص واستلام مجاني.") && has(seoProjection, 'تصليح كمبيوتر حولي | فني كمبيوتر ولابتوب | KCROC') && has(seoProjection, 'يوميًا 10 ص–10 م، فحص واستلام مجاني.'));
@@ -920,8 +921,9 @@ add('Arabic contact card displays the Hawalli lab address and opening hours full
 add('Arabic homepage metadata and hero now include native تصليح وصيانة intent without English category labels',
   has(graph, "title: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت | مختبر KCROC حولي'") &&
   seoProjection.includes('فني كمبيوتر في الكويت | فحص واستلام مجاني | KCROC') &&
-  hero.includes('تصليح وصيانة الكمبيوتر واللابتوب في الكويت') && hero.includes('نصلح المذربورد، مو بس نبدلها.') &&
-  hero.includes('نصلح المكونات الدقيقة متى ما كان الإصلاح ممكن'));
+  arabicHomeGraph.includes("headline: 'فني كمبيوتر في الكويت'") &&
+  arabicHomeGraph.includes("description: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت من مختبر KCROC بحولي.") &&
+  arabicHomeGraph.includes('نصلح مكونات المذربورد إذا أمكن'));
 add('Dell and Lenovo laptop-repair snippets use independent positioning and qualified selected-repair starting prices',
   graph.includes("title: 'Dell Laptop Repair Kuwait | Independent Lab | KCROC'") &&
   seoProjection.includes('Dell Laptop Repair Kuwait | Independent Lab | KCROC') &&
@@ -943,7 +945,7 @@ add('Cracked-screen page remains a symptom guide and avoids unsupported OEM or s
 add('Arabic hreflang projection matches homepage alternate', graph.includes("'en-KW': 'https://www.computerrepairkuwait.com/'") && seoProjection.includes('\"en-KW\": \"https://www.computerrepairkuwait.com/\"'));
 add('Homepage hero exposes one tracked Arabic commercial link shared by mobile and desktop', (hero.match(/hero_arabic_computer_repair/g) || []).length === 1 && hero.includes('to={ar ? "/ar/computer-repair-kuwait" : "/ar"}'));
 add('Homepage Arabic links distinguish national repair and near-me intent', serviceAreas.includes("{ label: 'تصليح كمبيوتر في الكويت', path: '/ar/computer-repair-kuwait' }") && serviceAreas.includes("{ label: 'تصليح كمبيوتر بالقرب مني', path: '/ar/near-me' }"));
-add('Homepage Arabic hero anchor uses the national repair intent', hero.includes('تصليح كمبيوتر ولابتوب في الكويت · استلام مجاني') && hero.includes('to={ar ? "/ar/computer-repair-kuwait" : "/ar"}'));
+add('Homepage Arabic hero anchor uses the national repair intent', hero.includes('تصليح كمبيوتر ولابتوب في الكويت') && hero.includes('to={ar ? "/ar/computer-repair-kuwait" : "/ar"}'));
 add('Near-me footer label stays focused on nearby repair rather than the technician head term', footer.includes("'/near-me': 'تصليح كمبيوتر بالقرب منك'"));
 add('English pricing snippet leads with qualified starting labor prices', graph.includes('Laptop screen labor from 30 KWD + panel; laptop batteries from 15 KD external and 25 KD internal, installation included') && seoProjection.includes('Laptop screen labor from 30 KWD + panel; laptop batteries from 15 KD external and 25 KD internal, installation included'));
 add('Pricing hero visibly shows qualified prices with relevant service links', englishPricing.includes('From 30 KWD + panel') && englishPricing.includes('External from 15 KD / internal from 25 KD') && englishPricing.includes('to="/ssd-ram-upgrade-kuwait"'));
@@ -982,11 +984,11 @@ add('Farwaniya money-page conversion modules stay graph-backed and within approv
   && graph.includes("localScopeNotice: {")
   && graph.includes("45–100+ KWD")
   && graph.includes("35–90+ KWD")
-  && graph.includes("specialist data-recovery / dead-drive file-rescue services")
+  && graph.includes("KCROC focuses on laptops, MacBooks, desktop PCs and complete gaming PC towers")
   && graph.includes("localFaqs: [")
   && graph.includes("faq-farwaniya-lab"));
 
-add('Arabic Gaming PC metadata defines full-desktop scope and dedicated Open Graph artwork', graph.includes("title: 'تصليح Gaming PC في الكويت | فحص GPU ضمن الكمبيوتر الكامل | KCROC'") && graph.includes('لا نستقبل كروت شاشة منفصلة') && graph.includes("ogImage: '/images/custom-gaming-pc-teardown-and-diagnostics-workbench.webp'") && graph.includes("lastModified: '2026-11-01T00:00:00+03:00'") && seoProjection.includes("تصليح Gaming PC في الكويت | فحص GPU ضمن الكمبيوتر الكامل | KCROC") && seoProjection.includes("/images/custom-gaming-pc-teardown-and-diagnostics-workbench.webp"));
+add('Arabic Gaming PC metadata defines full-desktop scope and dedicated Open Graph artwork', graph.includes("title: 'تصليح Gaming PC في الكويت | فحص GPU ضمن الكمبيوتر الكامل | KCROC'") && graph.includes('تصليح Gaming PC مكتبي كامل في الكويت') && graph.includes("ogImage: '/images/custom-gaming-pc-teardown-and-diagnostics-workbench.webp'") && graph.includes("lastModified: '2026-11-01T00:00:00+03:00'") && seoProjection.includes("تصليح Gaming PC في الكويت | فحص GPU ضمن الكمبيوتر الكامل | KCROC") && seoProjection.includes("/images/custom-gaming-pc-teardown-and-diagnostics-workbench.webp"));
 add('Arabic Gaming PC page adds a diagnostic decision guide, first-party thermal/BIOS images and safe advice', arabicCommercial.includes('id="gaming-diagnostic-guide"') && arabicCommercial.includes('GAMING_AR_DIAGNOSTIC_PATHS.map') && arabicCommercial.includes('gamingPcThermalThrottlingKuwait') && arabicCommercial.includes('asusRogUefiBiosUtilityTemperatureMonitor') && arabicCommercial.includes('لا تفتح مزوّد الطاقة من الداخل') && arabicCommercial.includes('لا ترسل كلمات المرور أو رموز الدخول'));
 add('Arabic Gaming PC page links contextually to related repair services and troubleshooting guides', arabicCommercial.includes('to="/ar/desktop-pc-repair-kuwait"') && arabicCommercial.includes('to="/ar/motherboard-repair-kuwait"') && arabicCommercial.includes('to="/ar/gaming-laptop-repair-kuwait"') && arabicCommercial.includes('to="/guides/gaming-pc-not-turning-on-kuwait"') && arabicCommercial.includes('to="/blog/gaming-pc-cooling"'));
 
@@ -1000,7 +1002,7 @@ add('Arabic MacBook repair metadata targets Arabic-script queries, model familie
 add('Arabic MacBook repair hero and copy include Arabic-script brand, Apple Silicon generations, and conversion CTAs', arabicMacbookRepairTemplate.includes('تصليح ماك بوك إير وماك بوك برو (MacBook Air & Pro)') && arabicCommercial.includes('تواصل مع فني ماك بوك عبر واتساب') && arabicCommercial.includes('احجز استلام مجاني من منطقتك') && arabicMacbookRepairTemplate.includes('أبل') && arabicMacbookRepairTemplate.includes('ماك بوك برو'));
 add('Arabic MacBook technical guide includes component-level power, spill, keyboard/trackpad, backlight and data-safety guidance', arabicCommercial.includes('macbook-technical-coverage') && arabicCommercial.includes('PPBUS_G3H') && arabicCommercial.includes('CD3215') && arabicCommercial.includes('CD3217') && arabicCommercial.includes('ISL9240') && arabicCommercial.includes('التراك باد') && arabicCommercial.includes('شرائح التخزين ملحومة باللوحة') && arabicCommercial.includes('لا نعد بالحفاظ على كل البيانات'));
 add('Arabic MacBook model coverage lists current Air and Pro model examples while qualifying compatibility', arabicCommercial.includes('macbook-model-number-list') && arabicCommercial.includes('A2337') && arabicCommercial.includes('A2681') && arabicCommercial.includes('A2941') && arabicCommercial.includes('A3113') && arabicCommercial.includes('A3240') && arabicCommercial.includes('A3449') && arabicCommercial.includes('A2141') && arabicCommercial.includes('A2991') && arabicCommercial.includes('هذه أمثلة وليست قائمة كاملة'));
-add('Arabic MacBook Service JSON-LD links to the KCROC business and contains four service catalog offers without unconditional data guarantees', macbookRepairServiceSchema.includes("name: 'تصليح ماك بوك إير وماك بوك برو في الكويت'") && macbookRepairServiceSchema.includes("alternateName: 'MacBook Air & MacBook Pro Repair Kuwait; Apple MacBook Repair'") && macbookRepairServiceSchema.includes('hasOfferCatalog') && macbookRepairServiceSchema.includes("'@id': `${business.websiteUrl}/#business`") && macbookRepairServiceSchema.includes('تبديل كيبورد') && macbookRepairServiceSchema.includes('استعادة الوصول إلى البيانات') && !macbookRepairServiceSchema.includes('ضمان استعادة البيانات'));
+add('Arabic MacBook Service JSON-LD links to the KCROC business and contains four service catalog offers without unconditional data guarantees', macbookRepairServiceSchema.includes("name: 'تصليح ماك بوك إير وماك بوك برو في الكويت'") && macbookRepairServiceSchema.includes("alternateName: 'MacBook Air & MacBook Pro Repair Kuwait; Apple MacBook Repair'") && macbookRepairServiceSchema.includes('hasOfferCatalog') && macbookRepairServiceSchema.includes("'@id': `${business.websiteUrl}/#business`") && macbookRepairServiceSchema.includes('تبديل كيبورد') && macbookRepairServiceSchema.includes('نقيّم إصلاح اللوحة الأم على مستوى المكونات') && !macbookRepairServiceSchema.includes('استعادة البيانات'));
 add('Arabic MacBook workflow exposes six clean single-numbered process steps with no duplicated title numerals', (macbookRepairSteps.match(/\{ n: '[١٢٣٤٥٦]'/g) || []).length === 6 && !macbookRepairSteps.includes("title: '١. تسجيل الموديل والأعراض'") && macbookRepairSteps.includes('list-none'));
 
 const screenService = graph.slice(graph.indexOf("    'srv-screen': {"), graph.indexOf("    'srv-battery': {"));
@@ -1080,7 +1082,7 @@ add('Hawalli hero, phone display, and walk-in access copy remain consistent',
   hawalli.includes('Walk-in directions.') &&
   hawalli.includes('basement-level shop access') &&
   hawalli.includes('curbside handover') &&
-  hawalli.includes('Laptop motherboard & MacBook logic board repair') &&
+  hawalli.includes('Laptop and MacBook motherboard repair') &&
   header.includes('phoneDigits.slice(3)') &&
   footer.includes("business.telephone.replace(/^965/, '')"));
 add('Hawalli problem labels improve readability without changing problem URL targets',
@@ -1311,27 +1313,27 @@ add('Arabic charging troubleshooting page uses relevant gallery photos with resp
   && arabicChargingGuide.includes('loading="lazy"')
   && graph.includes('/images/gallery/laptop-dc-jack-cable-harness-charging-port-replacement-kuwait.webp'));
 
-add('Motherboard service snippet targets laptop, desktop and MacBook logic-board intent',
-  graph.includes("title: 'Laptop Motherboard Repair Kuwait | MacBook Logic Board | KCROC'") &&
-  graph.includes("Laptop, desktop and MacBook logic board repair in Kuwait. Selected component repairs start from 25 KWD") &&
-  graph.includes('MacBook logic board repair Kuwait'));
+add('Motherboard service snippet targets laptop, desktop and MacBook motherboard repair',
+  graph.includes("title: 'Laptop & MacBook Motherboard Repair Kuwait | KCROC'") &&
+  graph.includes("Motherboard repair for laptops, desktop PCs and MacBooks in Kuwait. Selected component repairs start from 25 KWD") &&
+  graph.includes('MacBook motherboard repair Kuwait'));
 
 add('Motherboard page uses a focused visible H1 without changing other service headings',
   serviceTemplate.includes("isMotherboardService ? 'Laptop & Desktop Motherboard Repair in Kuwait' : entity.title") &&
   serviceTemplate.includes("const isMotherboardService = entity.id === 'srv-motherboard';"));
 
-add('Motherboard devices section names laptops, desktop PCs and MacBook logic boards',
-  graph.includes("'MacBook Logic Boards (Intel & Apple Silicon)'") &&
-  serviceTemplate.includes("Devices We Cover: Laptop, Desktop PC & MacBook Logic Boards"));
+add('Motherboard devices section names laptop, desktop PC and MacBook motherboards',
+  graph.includes("'MacBook Motherboards (Intel & Apple Silicon)'") &&
+  serviceTemplate.includes("Laptop, desktop PC and MacBook motherboards"));
 
 add('Motherboard service makes the real Hawalli workshop address visible',
   graph.includes('Ibn Khaldoun Street, Al Mullah Complex, Basement Shop 19') &&
   graph.includes('Free pickup and delivery are available across Kuwait.'));
 
-add('Motherboard internal links use descriptive laptop and MacBook logic-board anchor text outside the Windows battery page',
+add('Motherboard internal links name laptop and MacBook motherboard repair outside the Windows battery page',
   computerRepair.includes("label: 'Laptop & Computer Motherboard Repair Kuwait'") &&
-  hawalli.includes('Laptop motherboard & MacBook logic board repair') &&
-  serviceTemplate.includes("entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop Motherboard & MacBook Logic Board Repair'"));
+  hawalli.includes('Laptop and MacBook motherboard repair') &&
+  serviceTemplate.includes("entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop and MacBook Motherboard Repair'"));
 
 add('Motherboard FAQs remain in native disclosure elements and continue to render answers',
   serviceTemplate.includes('<details') &&
@@ -1343,8 +1345,7 @@ add('Arabic Farwaniya page adds wider governorate, office and university pickup 
   arabicCommercial.includes('صباح الناصر') &&
   arabicCommercial.includes('الضجيج') &&
   arabicCommercial.includes('مدينة صباح السالم الجامعية بالشدادية') &&
-  arabicCommercial.includes('فني كمبيوتر الفروانية خدمة منازل') &&
-  arabicCommercial.includes('تصليح كمبيوتر خدمة منازل الفروانية'));
+  arabicCommercial.includes('نستلم جهازك من البيت أو المكتب في الفروانية ونفحصه بمختبر KCROC بحولي'));
 add('Farwaniya service schema names the Hawalli workshop, expanded service area and six catalog offers',
   arabicCommercial.includes("name: 'KCROC repair workshop — Hawalli'") &&
   arabicCommercial.includes('hasOfferCatalog: {') &&
@@ -1364,7 +1365,7 @@ add('Farwaniya FAQ answers remain visible and the FAQPage schema is derived from
   arabicCommercial.includes("slug === 'computer-repair-farwaniya' ? (") &&
   arabicCommercial.includes('<div key={item.q} data-kcroc-faq-item="true" className="p-6">') &&
   arabicCommercial.includes('<h3 className="font-bold text-white">{item.q}</h3>') &&
-  arabicCommercial.includes('<details key={item.q} data-kcroc-faq-item="true" className="p-6"') &&
+  arabicCommercial.includes('<details key={item.q} data-kcroc-faq-item="true"') &&
   arabicCommercial.includes("acceptedAnswer: { '@type': 'Answer', text: item.a }"));
 
 
@@ -1518,7 +1519,7 @@ add('Arabic gaming-laptop cooling page declares one linked Service entity and it
   arabicCommercial.includes('gamingLaptopThermalSchema && <SchemaMarkup schema={gamingLaptopThermalSchema} />'));
 add('Arabic gaming-laptop FAQ schema is generated from the same six answers that are rendered visibly',
   arabicCommercial.includes("mainEntity: cfg.faq.map((item)") &&
-  arabicCommercial.includes('<summary className="cursor-pointer font-bold text-white">{item.q}</summary>') &&
+  (/<summary[^>]*>\s*<span>\{item\.q\}<\/span>/.test(arabicCommercial)) &&
   arabicCommercial.includes('<p className="mt-3 leading-7 text-slate-400">{item.a}</p>'));
 const arabicGovernorateStart = arabicCommercial.indexOf('const KUWAIT_GOVERNORATE_LINKS = [');
 const arabicGovernorateEnd = arabicCommercial.indexOf('];', arabicGovernorateStart + 1);
@@ -1647,7 +1648,7 @@ add('Arabic general laptop-battery page shows laptop-related guides and keeps Ma
   arabicBatteryConfig.includes("{ label: 'تبديل بطارية MacBook', path: '/ar/macbook-battery-replacement-kuwait' }"));
 
 add('English Windows battery page keeps related motherboard and repair-hub copy MacBook-free without changing shared copy on other services',
-  serviceTemplate.includes("entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop Motherboard & MacBook Logic Board Repair'") &&
+  serviceTemplate.includes("entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop and MacBook Motherboard Repair'") &&
   serviceTemplate.includes("windowsLaptopContext={entity.id === 'srv-battery'}") &&
   coreRepairPillars.includes("windowsLaptopContext = false") &&
   coreRepairPillars.includes("The main commercial repair hub for desktop PCs, Windows laptops, gaming PCs and motherboard faults.") &&
@@ -1940,7 +1941,7 @@ add('Mishref remains a pickup-only service area with no local storefront address
   mishrefEntity.includes('Mobile pickup and delivery area: Mishref, West Mishref and Mubarak Al-Abdullah') &&
   !mishrefEntity.includes('coords:') &&
   mishrefEntity.includes('central Hawalli lab') &&
-  mishrefEntity.includes('does not offer standalone data recovery'));
+  mishrefEntity.includes('Access to existing files depends on the condition of the device and its storage'));
 add('Mishref service cards cover all fifteen active services in three named groups',
   ['srv-motherboard', 'srv-liquid-damage', 'srv-charging-port', 'srv-desktop-pc', 'srv-macbook', 'srv-macbook-screen', 'srv-gaming', 'srv-gaming-laptop', 'srv-gaming-laptop-cleaning', 'srv-laptop', 'srv-screen', 'srv-battery', 'srv-ssd-ram', 'srv-keyboard', 'srv-hinge'].every((id) => mishrefEntity.includes(id)) &&
   ['Board-Level & Micro-Soldering', 'MacBook & Gaming Systems', 'Screens, Batteries & Upgrades'].every((category) => mishrefEntity.includes(category)) &&

@@ -87,7 +87,7 @@
 [data-kcroc-premium="true"] :is([data-service-editorial-panel],[data-problem-editorial-panel="diagnostic-path"]) thead {
   background: #eae3d8 !important;
 }
-[data-kcroc-premium="true"] :is([data-service-editorial-panel],[data-brand-content] > section,[data-problem-editorial-panel="faq"]) details[open] {
+[data-kcroc-premium="true"] :is([data-service-editorial-panel],[data-brand-content] > section,[data-problem-editorial-panel="faq"]) details[open]:where(:not([data-kcroc-faq-item])) {
   border-color: #b77952 !important;
   background-color: #fffaf5 !important;
 }

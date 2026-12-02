@@ -62,7 +62,7 @@ const editorial = {
       ],
       stepsTitle: 'For a faster, more accurate diagnosis',
       steps: [
-        'Back up important files first if the laptop is operating normally. This is a hardware service; KCROC does not provide data recovery.',
+        'If the laptop is working normally, back up important files before handing it over for cooling maintenance.',
         'Send the exact brand and model number, such as Dell Latitude 5420 or Lenovo ThinkPad X1 Carbon.',
         'Include the original charger when the heat problem mainly appears while charging or plugged in.'
       ],
@@ -136,7 +136,7 @@ const editorial = {
       ],
       stepsTitle: 'ثلاث خطوات تساعدنا نفحص جهازك أسرع',
       steps: [
-        'خذ نسخة احتياطية من ملفاتك إذا الجهاز يشتغل طبيعي. هذي صيانة هاردوير، وما نقدم استرجاع بيانات.',
+        'إذا اللابتوب يشتغل طبيعي، خذ نسخة احتياطية من ملفاتك المهمة قبل لا تسلّمه لصيانة التبريد.',
         'أرسل الماركة والموديل الدقيق، مثل Dell Latitude 5420 أو Lenovo ThinkPad X1 Carbon.',
         'حط الشاحن الأصلي مع الجهاز إذا الحرارة تزيد وقت الشحن أو وهو مشبوك بالكهرباء.'
       ],

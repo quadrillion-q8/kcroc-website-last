@@ -68,6 +68,7 @@ const DIRECTORY_SUMMARIES: Partial<Record<string, { en: string; ar: string }>> =
   },
 };
 
+const DIRECTORY_LINK_STYLE = 'block min-h-12 rounded-lg p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kcroc-rollout-copper)] sm:p-5';
 const DIRECTORY_CARD_STYLE = 'group block rounded-2xl border p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kcroc-rollout-copper)] sm:p-5';
 const DIRECTORY_LINK_TITLE = 'text-lg font-bold underline decoration-[color:var(--kcroc-rollout-copper)] underline-offset-4 group-hover:decoration-2 group-focus-visible:decoration-2';
 
@@ -161,19 +162,27 @@ export default function Services({ locale = 'en' }: { locale?: SiteLocale } = {}
             </div>
           </header>
 
-          <section aria-label={t('Main repair options', 'خيارات التصليح الرئيسية')} data-kcroc-editorial-panel="core-repair-hubs" className="mb-10 grid gap-4 sm:grid-cols-3">
-            <Link to={route("/computer-repair-kuwait")} className={DIRECTORY_CARD_STYLE}>
-              <h2 className={DIRECTORY_LINK_TITLE}>{t('Computer repair', 'تصليح الكمبيوتر')}</h2>
-              <p className="mt-2 text-sm leading-relaxed">{t('Desktop and gaming PC faults, including motherboard repairs.', 'أعطال الكمبيوتر المكتبي والبي سي قيمنق، ومن ضمنها تصليح المذربورد.')}</p>
-            </Link>
-            <Link to={route("/laptop-repair-kuwait")} className={DIRECTORY_CARD_STYLE}>
-              <h2 className={DIRECTORY_LINK_TITLE}>{t('Laptop repair', 'تصليح اللابتوب')}</h2>
-              <p className="mt-2 text-sm leading-relaxed">{t('Power, charging, screen, battery, cooling and keyboard faults.', 'أعطال التشغيل والشحن والشاشة والبطارية والتبريد والكيبورد.')}</p>
-            </Link>
-            <Link to={route("/pricing")} className={DIRECTORY_CARD_STYLE}>
-              <h2 className={DIRECTORY_LINK_TITLE}>{t('Repair pricing', 'أسعار التصليح')}</h2>
-              <p className="mt-2 text-sm leading-relaxed">{t('Starting labour prices and how we quote parts.', 'أجور العمل الإرشادية وشلون نحدد أسعار القطع.')}</p>
-            </Link>
+          <section aria-label={t('Main repair options', 'خيارات التصليح الرئيسية')} data-kcroc-editorial-panel="core-repair-hubs" className="mb-10" data-kcroc-surface="light">
+            <ul className="grid rounded-2xl border border-[var(--kcroc-rollout-line)] bg-[var(--kcroc-rollout-white)] sm:grid-cols-3">
+              <li className="border-b border-[var(--kcroc-rollout-line)] last:border-0 sm:border-b-0 sm:border-e">
+                <Link to={route("/computer-repair-kuwait")} className={DIRECTORY_LINK_STYLE}>
+                  <h2 className={DIRECTORY_LINK_TITLE}>{t('Computer repair', 'تصليح الكمبيوتر')}</h2>
+                  <p className="mt-2 text-sm leading-relaxed">{t('Desktop and gaming PC faults, including motherboard repairs.', 'أعطال الكمبيوتر المكتبي والبي سي قيمنق، ومن ضمنها تصليح المذربورد.')}</p>
+                </Link>
+              </li>
+              <li className="border-b border-[var(--kcroc-rollout-line)] last:border-0 sm:border-b-0 sm:border-e">
+                <Link to={route("/laptop-repair-kuwait")} className={DIRECTORY_LINK_STYLE}>
+                  <h2 className={DIRECTORY_LINK_TITLE}>{t('Laptop repair', 'تصليح اللابتوب')}</h2>
+                  <p className="mt-2 text-sm leading-relaxed">{t('Power, charging, screen, battery, cooling and keyboard faults.', 'أعطال التشغيل والشحن والشاشة والبطارية والتبريد والكيبورد.')}</p>
+                </Link>
+              </li>
+              <li className="border-b border-[var(--kcroc-rollout-line)] last:border-0 sm:border-b-0 sm:border-e">
+                <Link to={route("/pricing")} className={DIRECTORY_LINK_STYLE}>
+                  <h2 className={DIRECTORY_LINK_TITLE}>{t('Repair pricing', 'أسعار التصليح')}</h2>
+                  <p className="mt-2 text-sm leading-relaxed">{t('Starting labour prices and how we quote parts.', 'أجور العمل الإرشادية وشلون نحدد أسعار القطع.')}</p>
+                </Link>
+              </li>
+            </ul>
           </section>
 
           {everydayThermalService && (
@@ -184,17 +193,17 @@ export default function Services({ locale = 'en' }: { locale?: SiteLocale } = {}
                 </Link>
               </h2>
               <p className="max-w-3xl text-sm leading-relaxed text-slate-300">{t(
-                'For everyday Windows laptops. The guide price is 15–20 KWD after a free initial check. Gaming laptops have a separate service.',
-                'للابتوبات العادية اللي تشتغل بويندوز. الفحص الأولي مجاني والسعر الإرشادي 15–20 د.ك. لابتوبات القيمنق لها خدمة ثانية.',
+                'For everyday Windows laptops. The guide price is 15–20 KWD after a free initial check.',
+                'للابتوبات العادية اللي تشتغل بويندوز. الفحص الأولي مجاني والسعر الإرشادي 15–20 د.ك.',
               )}</p>
             </section>
           )}
 
           <section aria-labelledby="service-list-heading" data-kcroc-editorial-panel="service-index-cards" className="p-4 sm:p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4">
-              <h2 id="service-list-heading" className="text-2xl font-bold md:text-3xl">{t('Repair services', 'خدمات التصليح')}</h2>
+              <h2 id="service-list-heading" className="text-2xl font-bold md:text-3xl">{t('Find a repair by device or part', 'اختَر التصليح حسب الجهاز أو القطعة')}</h2>
               <Link to={route('/problems')} className="inline-flex min-h-12 items-center py-2 text-sm font-semibold text-[var(--kcroc-rollout-copper)] underline underline-offset-4">
-                {t('Browse by symptom', 'تصفح حسب العطل')}
+                {t('Browse by symptom', 'دوّر حسب العطل')}
               </Link>
             </div>
 
@@ -260,15 +269,21 @@ export default function Services({ locale = 'en' }: { locale?: SiteLocale } = {}
             </div>
           </section>
 
-          <section className="mt-12 grid gap-4 border-t border-slate-800 pt-8 sm:grid-cols-2" aria-label={t('Pickup and repair guides', 'الاستلام وأدلة التصليح')} data-kcroc-editorial-panel="service-index-next-steps">
-            <Link to={route("/near-me")} className={DIRECTORY_CARD_STYLE}>
-              <h2 className={DIRECTORY_LINK_TITLE}>{t('Pickup and delivery', 'الاستلام والتوصيل')}</h2>
-              <p className="mt-2 text-sm leading-relaxed">{t('How free pickup works across Kuwait and where we repair your device.', 'شوف شلون نستلم جهازك ونرجعه مجاناً بكل الكويت، ووين نصلّحه.')}</p>
-            </Link>
-            <Link to={route("/blog")} className={DIRECTORY_CARD_STYLE}>
-              <h2 className={DIRECTORY_LINK_TITLE}>{t('Repair guides and articles', 'مقالات وأدلة التصليح')}</h2>
-              <p className="mt-2 text-sm leading-relaxed">{t('Troubleshooting guides for common computer faults.', 'أدلة للأعطال الشائعة. الفهرس بالإنجليزي وفيه مقالات بالعربي.')}</p>
-            </Link>
+          <section className="mt-12" aria-label={t('Pickup and repair guides', 'الاستلام وأدلة التصليح')} data-kcroc-editorial-panel="service-index-next-steps" data-kcroc-surface="light">
+            <ul className="grid rounded-2xl border border-[var(--kcroc-rollout-line)] bg-[var(--kcroc-rollout-white)] sm:grid-cols-2">
+              <li className="border-b border-[var(--kcroc-rollout-line)] last:border-0 sm:border-b-0 sm:border-e">
+                <Link to={route("/near-me")} className={DIRECTORY_LINK_STYLE}>
+                  <h2 className={DIRECTORY_LINK_TITLE}>{t('Pickup and delivery', 'الاستلام والتوصيل')}</h2>
+                  <p className="mt-2 text-sm leading-relaxed">{t('How free pickup works across Kuwait and where we repair your device.', 'شوف شلون نستلم جهازك ونرجعه مجاناً بكل الكويت، ووين نصلّحه.')}</p>
+                </Link>
+              </li>
+              <li className="border-b border-[var(--kcroc-rollout-line)] last:border-0 sm:border-b-0 sm:border-e">
+                <Link to={route("/blog")} className={DIRECTORY_LINK_STYLE}>
+                  <h2 className={DIRECTORY_LINK_TITLE}>{t('Repair guides and articles', 'مقالات وأدلة التصليح')}</h2>
+                  <p className="mt-2 text-sm leading-relaxed">{t('Troubleshooting guides for common computer faults.', 'أدلة للأعطال الشائعة. الفهرس بالإنجليزي وفيه مقالات بالعربي.')}</p>
+                </Link>
+              </li>
+            </ul>
           </section>
           {ar && <section className="mt-10 flex flex-col gap-4 rounded-3xl border border-[#c9804d]/25 bg-[#c9804d]/[0.07] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9" aria-label="غير متأكد من الخدمة المناسبة؟">
             <div><h2 className="text-2xl font-black text-white">غير متأكد من الخدمة المناسبة؟</h2><p className="mt-3 max-w-2xl leading-7 text-slate-300">صف المشكلة ونوع الجهاز ومنطقتك، ونساعدك في تحديد الخطوة المناسبة للفحص والاستلام.</p></div>

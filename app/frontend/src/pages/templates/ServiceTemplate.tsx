@@ -1,9 +1,8 @@
 import { ScreenQuoteGuide } from '../../components/service/ScreenQuoteGuide';
 // File: app/frontend/src/pages/templates/ServiceTemplate.tsx
-import React from 'react';
 import './ServiceTemplateLaptopLayout.css';
 import { Navigate, Link } from 'react-router-dom';
-import { Laptop, Apple, Gamepad2, Cpu, Wrench, ShieldCheck, Clock, MessageCircle, Users, Monitor, ChevronDown, AlertTriangle, MapPin, Gauge, ArrowRight, BookOpen, Tag } from 'lucide-react';
+import { ShieldCheck, MessageCircle, ChevronDown, AlertTriangle, ArrowRight } from 'lucide-react';
 import { KCROC_GRAPH } from '../../data/graph';
 import { SEOEngine } from '../../core/components/SEOEngine';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
@@ -16,14 +15,6 @@ import { DesktopBreadcrumb, DesktopCommercialSections, DesktopFAQ } from '../../
 import { DESKTOP_HEADING, DESKTOP_INTRO } from '../../data/desktopServiceContent';
 import { LAPTOP_EXTRA_FAQS_EN } from '../../data/laptopRepairAdditions';
 
-
-const ICON_MAP: Record<string, React.ElementType> = {
-  'apple': Apple,
-  'laptop': Laptop,
-  'gaming': Gamepad2,
-  'cpu': Cpu,
-  'monitor': Monitor,
-};
 
 const KEYBOARD_QUICK_DISPATCH = [
   { label: 'Liquid spilled on the keyboard', detail: 'Power-off safety first', message: 'Hi KCROC, liquid has spilled on my laptop keyboard. I have switched the laptop off and disconnected the charger where safe, and I will not power it on to test it. Brand and exact model: ____. Liquid and approximate time: ____. Kuwait area: ____. Please advise on safe free pickup and inspection of the keyboard and underlying board.' },
@@ -70,7 +61,6 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
   }
 
   const isDesktop = entity.id === 'srv-desktop-pc';
-  const ServiceIcon = ICON_MAP[entity.iconKey] || Wrench;
   const business = KCROC_GRAPH.business;
 
   // Optional-with-default fields per the knowledge-graph schema — not every
@@ -159,6 +149,14 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
   // Keep the established motherboard heading expression separate from the
   // gaming-PC-specific H1 so service headings remain independently testable.
   const defaultServiceHeading = isDesktop ? DESKTOP_HEADING.en : isMotherboardService ? 'Laptop & Desktop Motherboard Repair in Kuwait' : entity.title;
+  const serviceHeading =
+    {
+      'srv-liquid-damage': 'Laptop Liquid Damage Repair in Kuwait',
+      'srv-charging-port': 'Laptop Charging Port Repair in Kuwait',
+      'srv-screen': 'Laptop Screen Repair & Replacement in Kuwait',
+      'srv-laptop': 'Laptop Repair in Kuwait',
+      'srv-gaming': 'Gaming PC Repair in Kuwait',
+    }[entity.id] ?? defaultServiceHeading;
   const isScreenService = entity.id === 'srv-screen';
   const isMacbookScreenService = entity.id === 'srv-macbook-screen';
   const isKeyboardService = entity.id === 'srv-keyboard';
@@ -192,34 +190,13 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
       <div data-service-layout={isLaptopService ? 'laptop-repair' : 'service'} className="min-h-screen bg-transparent text-white pt-8 sm:pt-16 lg:pt-32 pb-8 sm:pb-16">
         
         {isDesktop && <DesktopBreadcrumb locale="en" />}
-        <header className="max-w-7xl mx-auto px-6 bg-slate-900/30 backdrop-blur-md border border-slate-800/50 rounded-3xl p-8 mb-12 shadow-2xl">
+        <header data-service-hero className="max-w-7xl mx-auto px-6 bg-slate-900/30 backdrop-blur-md border border-slate-800/50 rounded-3xl p-8 mb-12 shadow-2xl">
           <div className={`grid gap-10 items-center ${heroImage ? 'lg:grid-cols-[1.15fr_1fr]' : ''}`}>
             <div>
-              {entity.id === 'srv-charging-port' && (
-                <p className="mb-4 inline-flex rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3.5 py-2 text-xs font-black uppercase tracking-[0.12em] text-cyan-200">
-                  Component-Level Power &amp; Connector Lab · Hawalli, Kuwait
-                </p>
-              )}
-              <div className="flex items-center space-x-4 mb-6">
-                <div className="w-16 h-16 bg-brand-dark border border-slate-800 rounded-2xl flex items-center justify-center shadow-inner">
-                  <ServiceIcon className="w-8 h-8 text-cyan-400" />
-                </div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl leading-tight font-black text-white">{entity.id === 'srv-liquid-damage' ? 'Laptop Liquid Damage Repair in Kuwait' : entity.id === 'srv-charging-port' ? 'Laptop Charging Port Repair in Kuwait — DC Jack, USB-C & Board-Level Power Restoration' : isScreenService ? 'Laptop Screen Repair & Replacement in Kuwait' : isLaptopService ? 'Laptop Repair Kuwait — Component-Level Diagnostics & Hardware Restoration' : entity.id === 'srv-gaming' ? 'Gaming PC Repair Kuwait — Chip-Level GPU, Motherboard & Cooling Lab' : defaultServiceHeading}</h1>
-              </div>
-
-              <div className="max-w-3xl mb-8 space-y-3">
-                {!isDesktop && entity.shortDescription && (
-                  <p className="text-lg sm:text-xl font-bold text-white leading-relaxed">{entity.shortDescription}</p>
-                )}
-                <p className="text-base sm:text-lg text-slate-300 leading-relaxed">{isDesktop ? DESKTOP_INTRO.en : entity.description}</p>
-              </div>
-
-              {entity.idealCustomer && (
-                <p className="flex items-start gap-3 text-sm text-slate-400 max-w-3xl mb-8">
-                  <Users className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                  <span><span className="font-semibold text-slate-300">Built for:</span> {entity.idealCustomer}</span>
-                </p>
-              )}
+              <h1 className="mb-4 text-3xl font-black leading-tight text-white sm:text-4xl md:text-5xl">{serviceHeading}</h1>
+              <p className="mb-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                {isDesktop ? DESKTOP_INTRO.en : entity.description}
+              </p>
 
               <ServiceConversionActions locale="en" entityId={entity.id} whatsappHref={whatsappLink} whatsappLabel={isScreenService ? 'Get a Screen Repair Quote on WhatsApp' : isMacbookScreenService ? 'Get a MacBook Screen Quote on WhatsApp' : 'Get a Free Quote on WhatsApp'} />
               {entity.id === 'srv-gaming-laptop-cleaning' && (
@@ -239,43 +216,24 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                 </>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl">
-                <div className="bg-brand-dark/80 px-4 py-3 rounded-xl border border-slate-800 flex items-center gap-3">
-                  <Gauge className="w-5 h-5 text-cyan-400 flex-shrink-0" />
-                  <div>
-                    <span className="block text-[10px] text-slate-500 uppercase font-black tracking-wider">Repair level</span>
-                    <span className="font-semibold text-white capitalize">{isScreenService ? 'Panel, Cable & Backlight Diagnostics' : entity.repairLevel.replace(/-/g, ' ')}</span>
-                  </div>
+              <dl className="mt-6 grid gap-x-6 gap-y-3 border-t border-white/15 pt-4 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="text-slate-300">Typical turnaround</dt>
+                  <dd className="font-semibold text-white">{entity.estimatedTurnaround}</dd>
                 </div>
-
-                <div className="bg-brand-dark/80 px-4 py-3 rounded-xl border border-slate-800 flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-cyan-400 flex-shrink-0" />
-                  <div>
-                    <span className="block text-[10px] text-slate-500 uppercase font-black tracking-wider">Typical turnaround</span>
-                    <span className="font-semibold text-white">{entity.estimatedTurnaround}</span>
-                  </div>
-                </div>
-
                 {entity.warranty && (
-                  <div className="bg-brand-dark/80 px-4 py-3 rounded-xl border border-slate-800 flex items-center gap-3">
-                    <ShieldCheck className="w-5 h-5 text-cyan-400 flex-shrink-0" />
-                    <div>
-                      <span className="block text-[10px] text-slate-500 uppercase font-black tracking-wider">Warranty</span>
-                      <span className="font-semibold text-white">{entity.warranty.duration}</span>
-                    </div>
+                  <div>
+                    <dt className="text-slate-300">Warranty</dt>
+                    <dd className="font-semibold text-white">{entity.warranty.duration}</dd>
                   </div>
                 )}
-
-                <div className="bg-cyan-900/20 px-4 py-3 rounded-xl border border-cyan-500/30 flex items-center gap-3">
-                  <Tag className="w-5 h-5 text-cyan-400 flex-shrink-0" />
-                  <div>
-                    <span className="block text-[10px] text-cyan-300/70 uppercase font-black tracking-wider">Pricing</span>
-                    <span className="font-semibold text-cyan-300">{entity.id === 'srv-gaming-laptop' ? 'Thermal 15–20 KWD • board repair 25–60 KWD' : entity.id === 'srv-macbook' ? 'Selected MacBook work from 25 KWD • board-level repair 45–100+ KWD' : entity.pricing?.displayLabel || 'Quote after diagnosis'}</span>
-                  </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-slate-300">Pricing</dt>
+                  <dd className="font-semibold text-white">{entity.id === 'srv-gaming-laptop' ? 'Thermal 15–20 KWD • board repair 25–60 KWD' : entity.id === 'srv-macbook' ? 'Selected MacBook work from 25 KWD • board-level repair 45–100+ KWD' : entity.pricing?.displayLabel || 'Quote after diagnosis'}</dd>
                 </div>
-              </div>
-              <Link to="/pricing" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-cyan-300">
-                See KCROC repair pricing and starting prices <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </dl>
+              <Link to="/pricing" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                View repair pricing
               </Link>
               {entity.id === 'srv-gaming-laptop' && (
                 <p className="mt-2 max-w-3xl text-xs leading-5 text-slate-400">Free diagnosis. Charging-port repair: 20–35 KWD. Screen replacement labour: from 30 KWD plus the panel. Final pricing depends on model, confirmed fault and compatible parts; we provide a written quote before paid work.</p>
@@ -315,7 +273,6 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
             <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white text-slate-950 shadow-xl">
               <div className="grid gap-7 p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(250px,0.52fr)] lg:items-center">
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-600">Laptop display price &amp; replacement cost</p>
                   <h2 id="laptop-screen-cost-kuwait" className="mt-2 text-2xl font-black leading-tight sm:text-3xl">
                     How much does laptop screen repair cost in Kuwait?
                   </h2>
@@ -372,7 +329,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
         {entity.id === 'srv-keyboard' && (
           <section className="max-w-7xl mx-auto px-6 -mt-5 pb-8" aria-labelledby="keyboard-quick-dispatch-heading">
             <div className="rounded-2xl border border-cyan-900/60 bg-slate-950/75 p-5 sm:p-7">
-              <div className="max-w-3xl"><p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-300">Symptom-specific WhatsApp assessment</p><h2 id="keyboard-quick-dispatch-heading" className="mt-2 text-xl font-black text-white sm:text-2xl">What is happening with your laptop keyboard?</h2><p className="mt-2 text-sm leading-6 text-slate-400">Choose the closest symptom. WhatsApp opens with the useful model and fault questions already filled in; review and add your pickup area before sending.</p></div>
+              <div className="max-w-3xl"><h2 id="keyboard-quick-dispatch-heading" className="mt-2 text-xl font-black text-white sm:text-2xl">What is happening with your laptop keyboard?</h2><p className="mt-2 text-sm leading-6 text-slate-400">Choose the closest symptom. WhatsApp opens with the useful model and fault questions already filled in; review and add your pickup area before sending.</p></div>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">{KEYBOARD_QUICK_DISPATCH.map((item) => <a key={item.label} href={buildWhatsAppLink(item.message, KCROC_GRAPH.business.telephone)} target="_blank" rel="noopener noreferrer" className="flex min-h-20 items-center justify-between gap-4 rounded-xl border border-slate-800 bg-slate-900/80 p-4 transition hover:border-cyan-400/60 hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"><span><span className="block font-bold text-white">{item.label}</span><span className="mt-1 block text-xs text-cyan-300">{item.detail}</span></span><MessageCircle className="h-5 w-5 shrink-0 text-cyan-300" aria-hidden="true" /></a>)}</div>
               <p className="mt-4 text-xs leading-5 text-slate-500">After a spill, leave the laptop switched off and disconnected. Do not power it on to test the keyboard; collection is arranged for inspection at our Hawalli workshop.</p>
             </div>
@@ -383,9 +340,8 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           <section className="max-w-7xl mx-auto px-6 -mt-5 pb-8" aria-labelledby="charging-port-quick-dispatch-heading">
             <div className="rounded-2xl border border-cyan-900/60 bg-slate-950/75 p-5 sm:p-7">
               <div className="max-w-3xl">
-                <p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-300">Symptom-specific WhatsApp assessment</p>
-                <h2 id="charging-port-quick-dispatch-heading" className="mt-2 text-xl font-black text-white sm:text-2xl">
-                  Select what is happening with your charging port
+                <h2 id="charging-port-quick-dispatch-heading" className="text-xl font-black text-white sm:text-2xl">
+                  What is wrong with your charging port?
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
                   Each option opens WhatsApp with the symptom and model questions already filled in. Add your laptop model and pickup area before sending.
@@ -415,8 +371,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
         {entity.id === 'srv-macbook' && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="macbook-repair-options">
             <div className="max-w-4xl mb-8">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-cyan-400 mb-2">MacBook repair pricing and choices</p>
-              <h2 id="macbook-repair-options" className="text-2xl sm:text-3xl font-black text-white">Component-level logic-board repair vs. full board replacement</h2>
+              <h2 id="macbook-repair-options" className="text-2xl sm:text-3xl font-black text-white">MacBook motherboard repair and replacement</h2>
               <p className="mt-3 text-sm leading-7 text-slate-400">
                 The right route depends on the exact MacBook model and the fault confirmed during diagnosis. These are KCROC's published starting references, not a substitute for a model-specific quote.
               </p>
@@ -440,7 +395,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                   <tr>
                     <th scope="row" className="px-4 py-4 font-semibold text-white">MacBook board-level component repair</th>
                     <td className="px-4 py-4 whitespace-nowrap">45–100+ KWD</td>
-                    <td className="px-4 py-4">Published range for repair of the original logic board where the measured fault is technically repairable.</td>
+                    <td className="px-4 py-4">Published range for repair of the original motherboard where the measured fault is technically repairable.</td>
                   </tr>
                   <tr>
                     <th scope="row" className="px-4 py-4 font-semibold text-white">MacBook screen replacement</th>
@@ -448,7 +403,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                     <td className="px-4 py-4">The compatible display assembly is priced separately and matched to the exact model.</td>
                   </tr>
                   <tr>
-                    <th scope="row" className="px-4 py-4 font-semibold text-white">Full logic-board replacement</th>
+                    <th scope="row" className="px-4 py-4 font-semibold text-white">Full motherboard replacement</th>
                     <td className="px-4 py-4 whitespace-nowrap">Quote after model and parts check</td>
                     <td className="px-4 py-4">KCROC does not publish one fixed replacement-board price for every MacBook generation; availability and compatibility must be confirmed.</td>
                   </tr>
@@ -464,7 +419,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
               <article className="rounded-2xl border border-cyan-900/50 bg-cyan-950/15 p-5">
                 <h3 className="font-bold text-white">When repairing the original board may make sense</h3>
                 <p className="mt-2 text-sm leading-7 text-slate-300">
-                  If testing identifies a repairable charging, power, connector or corrosion fault, component-level work may retain the original logic board instead of replacing the whole assembly. On Apple silicon MacBooks with onboard storage, keeping the original board can matter for potential access to existing data. Access and data preservation are never guaranteed.
+                  If testing identifies a repairable charging, power, connector or corrosion fault, component-level work may retain the original motherboard instead of replacing the whole assembly. On Apple silicon MacBooks with onboard storage, keeping the original board can matter for potential access to existing data. Access and data preservation are never guaranteed.
                 </p>
               </article>
               <article className="rounded-2xl border border-slate-800 bg-slate-900/55 p-5">
@@ -581,18 +536,15 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
 
         {entity.whyChooseUs && entity.whyChooseUs.length > 0 && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="why-choose-us-heading">
-            <h2 id="why-choose-us-heading" className="text-2xl font-bold mb-8 text-white flex items-center gap-3">
-              <ShieldCheck className="w-6 h-6 text-cyan-400" aria-hidden="true" /> Why Choose Us
-            </h2>
-            {' '}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {entity.whyChooseUs.map((point, idx) => (
-                <article key={idx} aria-labelledby={`why-choose-${entity.id}-${idx}`} className="bg-slate-900/50 backdrop-blur-sm p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/30 transition-colors">
-                  <h3 id={`why-choose-${entity.id}-${idx}`} className="text-white font-bold mb-2">{point.title}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">{point.description}</p>
-                </article>
+            <h2 id="why-choose-us-heading" className="mb-5 text-2xl font-bold">What to expect</h2>
+            <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              {entity.whyChooseUs.map((point) => (
+                <li key={point.title} className="border-t border-[var(--kcroc-rollout-line)] pt-4">
+                  <h3 className="mb-2 font-bold">{point.title}</h3>
+                  <p className="text-sm leading-relaxed">{point.description}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         )}
 
@@ -743,7 +695,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
             {entity.deviceTypes && entity.deviceTypes.length > 0 && (
               <div className="mb-8">
                 <h2 id="devices-we-cover-heading" className="text-2xl font-bold mb-6 text-white flex items-center gap-3">
-                  <Monitor className="w-6 h-6 text-cyan-400" aria-hidden="true" /> {isMotherboardService ? 'Devices We Cover: Laptop, Desktop PC & MacBook Logic Boards' : 'Devices We Cover'}
+                  {isMotherboardService ? 'Laptop, desktop PC and MacBook motherboards' : 'Devices We Cover'}
                 </h2>
                 {' '}
                 <ul role="list" aria-label="Supported device types" className="flex flex-wrap gap-3">
@@ -887,7 +839,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
 
         {entity.performanceOutcomes && entity.performanceOutcomes.items.length > 0 && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10">
-            <h2 className="text-2xl font-bold mb-4 text-white">{entity.id === 'srv-gaming' ? 'KCROC Lab Verification Protocol' : 'Typical Results'}</h2>
+            <h2 className="text-2xl font-bold mb-4 text-white">{entity.id === 'srv-gaming' ? 'How we test gaming PCs' : 'Typical Results'}</h2>
             <p className="text-xs text-slate-500 mb-8 max-w-2xl">{entity.performanceOutcomes.disclaimer}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {entity.performanceOutcomes.items.map((item, idx) => (
@@ -902,7 +854,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
 
         {entity.repairExamples && entity.repairExamples.items.length > 0 && (
           <section data-representative-repair-scenarios className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10">
-            <h2 className="text-2xl font-bold mb-4 text-white">{entity.id === 'srv-gaming' ? 'How Our Hawalli Lab Traces Complex Gaming PC Faults' : 'Representative Repair Scenarios'}</h2>
+            <h2 className="text-2xl font-bold mb-4 text-white">{entity.id === 'srv-gaming' ? 'Examples of gaming PC faults we diagnose' : 'Representative Repair Scenarios'}</h2>
             <p className="text-xs text-slate-500 mb-8 max-w-2xl">{entity.repairExamples.disclaimer}</p>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
               {entity.repairExamples.items.map((example) => (
@@ -1048,7 +1000,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                   <div className="space-y-2">
                     {relatedServiceIds.map((id) => {
                       const item = KCROC_GRAPH.services.find((service) => service.id === id);
-                      return item ? <Link key={id} to={`/${item.slug}`} className="flex items-center justify-between gap-2 text-sm text-slate-300 hover:text-white transition-colors"><span>{item.id === 'srv-motherboard' ? (entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop Motherboard & MacBook Logic Board Repair') : item.title}</span><ArrowRight className="w-4 h-4 text-slate-600" /></Link> : null;
+                      return item ? <Link key={id} to={`/${item.slug}`} className="flex items-center justify-between gap-2 text-sm text-slate-300 hover:text-white transition-colors"><span>{item.id === 'srv-motherboard' ? (entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop and MacBook Motherboard Repair') : item.title}</span><ArrowRight className="w-4 h-4 text-slate-600" /></Link> : null;
                     })}
                   </div>
                 </div>
@@ -1080,7 +1032,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
 
               {relatedResourcePaths.length > 0 && (
                 <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-5">
-                  <h3 className="text-sm uppercase tracking-wider font-black text-cyan-400 mb-4 flex items-center gap-2"><BookOpen className="w-4 h-4" /> Guides</h3>
+                  <h3 className="text-sm uppercase tracking-wider font-black text-cyan-400 mb-4 flex items-center gap-2">Guides</h3>
                   <div className="space-y-2">
                     {relatedResourcePaths.map((guide) => (
                       <Link key={guide.path} to={guide.path} className="flex items-center justify-between gap-2 text-sm text-slate-300 hover:text-white transition-colors"><span>{guide.label}</span><ArrowRight className="w-4 h-4 text-slate-600" /></Link>
@@ -1128,7 +1080,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
         {relatedLocationIds.length > 0 && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="repair-service-areas-heading">
             <h2 id="repair-service-areas-heading" className="text-2xl font-bold mb-3 text-white flex items-center gap-3">
-              <MapPin className="w-6 h-6 text-cyan-400" aria-hidden="true" /> Where We Handle This Repair
+              Pickup areas for this repair
             </h2>
             <p className="text-sm text-slate-400 mb-7 max-w-3xl">
 {entity.id === 'srv-charging-port'
@@ -1160,7 +1112,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
         {KCROC_GRAPH.locations && KCROC_GRAPH.locations.length > 0 && relatedLocationIds.length === 0 && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10">
             <h2 className="text-2xl font-bold mb-8 text-white flex items-center gap-3">
-              <MapPin className="w-6 h-6 text-cyan-400" /> Service Areas in Kuwait
+              Service Areas in Kuwait
             </h2>
             <div className="flex flex-wrap gap-3">
               {KCROC_GRAPH.locations
@@ -1190,9 +1142,9 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
 
         <section className="max-w-7xl mx-auto px-6 py-16 border-t border-slate-800/50 text-center relative z-10">
           <div className="bg-slate-900/40 backdrop-blur-lg border border-slate-800 rounded-3xl p-10 shadow-2xl">
-            <h2 className="text-3xl font-black text-white mb-6">Ready to fix your device?</h2>
+            <h2 className="mb-3 text-3xl font-black text-white">Get a repair quote</h2>
             <p className="text-slate-400 mb-8 max-w-2xl mx-auto">
-              Our technicians are ready to trace the fault. Send us your symptoms via WhatsApp for a fast, free estimate.
+              Tell us your device model and what is wrong. We can also arrange free pickup across Kuwait.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               {business?.telephone && (
@@ -1204,17 +1156,13 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                     'whatsapp_click',
                     { cta_name: 'service_page_whatsapp', button_position: 'bottom_cta', entity_id: entity.id, entity_type: 'Service', entity_slug: entity.slug }
                   )}
-                  className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-4 px-8 rounded-xl transition-all shadow-[0_0_15px_rgba(34,211,238,0.2)] hover:scale-105 duration-200 flex items-center gap-2"
+                  className="bg-cyan-500 hover:bg-cyan-400 min-h-12 rounded-xl px-8 py-4 font-black text-slate-950 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
                 >
-                  <MessageCircle className="w-5 h-5" />
                   Message on WhatsApp
                 </a>
               )}
               {entity.warranty?.noFixNoFee && (
-                <div className="flex items-center justify-center px-8 py-4 border border-slate-800 rounded-xl bg-brand-dark/80 text-slate-300 font-medium">
-                  <ShieldCheck className="w-5 h-5 text-cyan-400 mr-2" />
-                  No Fix, No Fee Guarantee
-                </div>
+                <p className="text-sm font-semibold text-slate-300">No Fix, No Fee</p>
               )}
             </div>
           </div>

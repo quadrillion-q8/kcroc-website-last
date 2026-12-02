@@ -1,6 +1,5 @@
-// Website-wide non-offered-service regression guard. Educational mention and
-// explicit negative answers are allowed; offers, booking CTAs and dead service
-// destinations are not. This runs after SSG so schema and rendered URLs count.
+// Website-wide non-offered-service regression guard. This runs after SSG
+// to check rendered copy, schema and links as well as the route inventory.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -66,10 +65,25 @@ assert.ok(en('main').text().includes('Laptop Cooling Fan Replacement'),'New real
 assert.ok(ar('main').text().includes('تبديل مروحة اللابتوب'),'New real repair must appear on Arabic pricing');
 assert.ok(!/Virus\s*(?:&|and)\s*Malware Removal/i.test(en('main').text()),'Virus removal offered on English pricing');
 assert.ok(!/إزالة الفيروسات والبرامج الضارة/.test(ar('main').text()),'Virus removal offered on Arabic pricing');
-const faq=htmlFor('/faq')('main').text();
-const arFaq=htmlFor('/ar/faq')('main').text();
-assert.ok(faq.includes('Virus and malware removal are not KCROC services'),'English FAQ must clearly decline virus removal');
-assert.ok(arFaq.includes('ما نقدّم إزالة فيروسات'),'Kuwaiti Arabic FAQ must clearly decline virus removal');
+const excludedFaqCopy = /\b(?:virus(?:es)?|malware|ransomware|(?:data|file)[\s-]+(?:recovery|rescue|extraction)|standalone (?:gpu|graphics[\s-]card) repair)\b|فيروسات|برامج ضارة|(?:استعادة|استرجاع) (?:ال)?(?:بيانات|ملفات)|كروت شاشة مستقلة/i;
+for (const [route, supportedDevices] of [
+  ['/faq', /Windows laptops.*MacBooks.*desktop PCs.*complete gaming PCs/],
+  ['/ar/faq', /ويندوز.*الماك بوك.*الكمبيوتر المكتبي.*كمبيوتر الألعاب الكاملة/],
+]) {
+  const $ = htmlFor(route);
+  const faqText = $('main').text();
+  const scopeAnswer = $('main details[id="virus-removal"]').children('div, p').first().text().trim();
+  assert.match(scopeAnswer, supportedDevices, route + ': FAQ must explain supported repair scope at the existing anchor');
+  assert.doesNotMatch(faqText, excludedFaqCopy, route + ': excluded service in FAQ copy');
+  const structuredData = $('script[type="application/ld+json"]').toArray().flatMap(node => {
+    const schema = JSON.parse($(node).text());
+    return schema['@graph'] ?? [schema];
+  });
+  const answers = structuredData.filter(schema => schema['@type'] === 'FAQPage')
+    .flatMap(schema => schema.mainEntity.map(question => question.acceptedAnswer.text));
+  assert.ok(answers.includes(scopeAnswer), route + ': FAQ schema must match the rendered answer');
+  assert.doesNotMatch(answers.join(' '), excludedFaqCopy, route + ': excluded service in FAQ schema');
+}
 const sitemap=fs.readFileSync(path.join(root,'public/sitemap.xml'),'utf8');
 for(const p of forbiddenPaths) assert.ok(!sitemap.includes('<loc>'+domain+p+'</loc>'),'Excluded page found in sitemap: '+p);
 const graph=fs.readFileSync(path.join(root,'src/data/graph.ts'),'utf8');

@@ -128,8 +128,8 @@ export const LAPTOP_EXTRA_FAQS_EN = [
   },
   {
     "id": "faq-laptop-extra-data-scope",
-    "title": "Does hardware repair include data recovery?",
-    "answer": "Hardware diagnosis does not normally require erasing storage. Back up accessible files first; any OS reinstall or storage operation that may affect data needs separate approval. Data preservation is not guaranteed, and specialist data recovery is not offered."
+    "title": "Can hardware repair affect my files?",
+    "answer": "Hardware diagnosis usually leaves storage intact. Back up any files you can access before repair. We ask for your approval before reinstalling the operating system or doing any storage work that could affect your files."
   }
 ];
 export const LAPTOP_EXTRA_FAQS_AR = [
@@ -150,8 +150,8 @@ export const LAPTOP_EXTRA_FAQS_AR = [
     "a": "لا، KCROC مختبر تصليح مستقل وليس مركزًا معتمدًا من Dell أو HP أو Lenovo أو ASUS أو Acer أو MSI أو Microsoft. راجع شروط ضمان الشركة قبل الموافقة على التصليح."
   },
   {
-    "q": "هل تصليح الهاردوير يشمل استرجاع البيانات؟",
-    "a": "عادةً فحص الهاردوير ما يحتاج مسح التخزين. خذ نسخة احتياطية إذا تقدر؛ أي تنزيل ويندوز أو عمل على التخزين ممكن يأثر على الملفات يحتاج موافقتك. ما نضمن بقاء البيانات، وما نقدم استرجاع البيانات المتخصص."
+    "q": "تصليح الهاردوير ممكن يأثر على ملفاتي؟",
+    "a": "فحص الهاردوير عادةً يخلي التخزين مثل ما هو. خذ نسخة من الملفات اللي تقدر توصل لها قبل التصليح. ناخذ موافقتك قبل تنزيل النظام من جديد أو أي شغل على التخزين ممكن يأثر على ملفاتك."
   }
 ];
 export function laptopExtraOfferCatalog(locale: 'en' | 'ar') {

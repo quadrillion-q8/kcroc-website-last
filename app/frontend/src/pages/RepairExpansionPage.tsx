@@ -36,9 +36,9 @@ const VISUALS: Record<string, VisualCopy> = {
     detail: { en: 'Original and replacement cooling fans prepared for model matching', ar: 'مروحة قديمة وبديلة للمقارنة والتأكد من التوافق' },
   },
   'macbook-charging-port-repair-kuwait': {
-    intro: 'A loose USB-C connector or interrupted charging can originate in the port, cable or logic board. We test the power path before recommending the right repair.',
+    intro: 'A loose USB-C connector or interrupted charging can originate in the port, cable or motherboard. We test the power path before recommending the right repair.',
     hero: { en: 'MacBook USB-C connector and board-side charging-port components', ar: 'مدخل شحن USB-C ومكوناته على لوحة ماك بوك' },
-    detail: { en: 'MacBook logic-board area with charging power-control components', ar: 'منطقة التحكم بالشحن والطاقة على لوجك بورد ماك بوك' },
+    detail: { en: 'MacBook motherboard area with charging power-control components', ar: 'منطقة التحكم بالشحن والطاقة على مذربورد ماك بوك' },
   },
   'bios-repair-kuwait': {
     intro: 'A failed firmware update or a computer that will not complete POST does not always mean the BIOS chip is damaged. We verify the board and recovery options first.',
@@ -51,9 +51,9 @@ const VISUALS: Record<string, VisualCopy> = {
     detail: { en: 'Power supply inside a compact desktop computer', ar: 'مزود طاقة داخل كمبيوتر مكتبي صغير الحجم' },
   },
   'macbook-liquid-damage-repair-kuwait': {
-    intro: 'Liquid exposure needs careful inspection, not repeated power-on attempts. We assess contamination and logic-board damage before explaining repair feasibility and cost.',
-    hero: { en: 'MacBook logic board removed for component-level inspection', ar: 'لوجك بورد ماك بوك مفكوك لفحص المكونات' },
-    detail: { en: 'MacBook logic-board cleaning during contamination assessment', ar: 'تنظيف لوجك بورد ماك بوك أثناء فحص آثار السوائل' },
+    intro: 'Liquid exposure needs careful inspection, not repeated power-on attempts. We assess contamination and motherboard damage before explaining repair feasibility and cost.',
+    hero: { en: 'MacBook motherboard removed for component-level inspection', ar: 'مذربورد ماك بوك مفكوكة لفحص المكونات' },
+    detail: { en: 'MacBook motherboard cleaning during contamination assessment', ar: 'تنظيف مذربورد ماك بوك أثناء فحص آثار السوائل' },
   },
 };
 

@@ -196,7 +196,7 @@ export default function HawalliLocationPage() {
     {
       id: 'faq-hawalli-macbook',
       question: 'Do you repair MacBooks in Hawalli?',
-      answer: `Yes. We assess MacBook Air and Pro faults including charging and USB-C issues, liquid damage, screen, battery and keyboard problems, plus logic-board diagnosis and component-level repair where the original board is technically repairable. Selected MacBook work is published from 25 KWD; MacBook logic-board repair is a separate 45–100+ KWD guide range. The exact quote depends on the model, fault and parts.`,
+      answer: `Yes. We assess MacBook Air and Pro faults including charging and USB-C issues, liquid damage, screen, battery and keyboard problems, plus motherboard diagnosis and component-level repair where the original board is technically repairable. Selected MacBook work is published from 25 KWD; MacBook motherboard repair is a separate 45–100+ KWD guide range. The exact quote depends on the model, fault and parts.`,
     },
     {
       id: 'faq-hawalli-gaming',
@@ -216,7 +216,7 @@ export default function HawalliLocationPage() {
     {
       id: 'faq-hawalli-cost',
       question: 'How much does laptop repair cost in Hawalli?',
-      answer: `The initial diagnostic is free. Common laptop repairs start from 15 KWD. Component-level motherboard repair is published from 25 KWD, with a 25–60 KWD guide range. Selected MacBook work starts from 25 KWD, while MacBook logic-board repair is separately listed at 45–100+ KWD. Laptop batteries start from 15 KD external and 25 KD internal with free installation. Keyboard labour starts from 10 KWD and screen labour from 30 KWD; their parts and panels are extra. The final quote depends on the model and fault, and you approve it before paid work begins. See /pricing for the full guide.`,
+      answer: `The initial diagnostic is free. Common laptop repairs start from 15 KWD. Component-level motherboard repair is published from 25 KWD, with a 25–60 KWD guide range. Selected MacBook work starts from 25 KWD, while MacBook motherboard repair is separately listed at 45–100+ KWD. Laptop batteries start from 15 KD external and 25 KD internal with free installation. Keyboard labour starts from 10 KWD and screen labour from 30 KWD; their parts and panels are extra. The final quote depends on the model and fault, and you approve it before paid work begins. See /pricing for the full guide.`,
     },
     {
       id: 'faq-hawalli-turnaround',
@@ -308,7 +308,7 @@ export default function HawalliLocationPage() {
               <p className="text-sm text-slate-400 leading-relaxed">
                 Need chip-level diagnostics for a laptop or MacBook?{' '}
                 <Link to="/motherboard-repair-kuwait" className="font-semibold text-cyan-300 underline decoration-cyan-500/40 underline-offset-4 hover:text-cyan-200">
-                  Laptop motherboard & MacBook logic board repair
+                  Laptop and MacBook motherboard repair
                 </Link>
                 .
               </p>
@@ -603,7 +603,7 @@ export default function HawalliLocationPage() {
               <div data-hawalli-pricing-card="true" data-hawalli-price="macbook" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
                 <p className="text-xs font-semibold text-slate-400">Selected MacBook work</p>
                 <p className="mt-1 text-xl font-black text-white">From 25 KWD</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">MacBook logic-board repair is 45–100+ KWD</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-500">MacBook motherboard repair is 45–100+ KWD</p>
               </div>
               <div data-hawalli-pricing-card="true" data-hawalli-price="battery" className="rounded-xl border border-slate-700/70 bg-slate-950/40 p-4">
                 <p className="text-xs font-semibold text-slate-400">Laptop battery replacement</p>
@@ -622,7 +622,7 @@ export default function HawalliLocationPage() {
               </div>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              These are guide starting points, not guaranteed totals. The 25 KWD MacBook figure applies to selected work, not logic-board repair; MacBook logic-board work is listed separately at 45–100+ KWD. Device model, part grade and fault complexity affect the final quote. See the pricing page for full ranges and parts guidance.
+              These are guide starting points, not guaranteed totals. The 25 KWD MacBook figure applies to selected work, not motherboard repair; MacBook motherboard work is listed separately at 45–100+ KWD. Device model, part grade and fault complexity affect the final quote. See the pricing page for full ranges and parts guidance.
             </p>
           </div>
         </div>

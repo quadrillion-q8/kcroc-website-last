@@ -87,7 +87,7 @@ export const GLOBAL_FAQS = [
     category: "Security",
     question: "Will my files remain on my computer during repair?",
     answer:
-      "Most hardware repairs do not affect your files. However, we always recommend creating a backup before any repair. We do not provide data recovery services."
+      "Most hardware repairs leave your files in place, but the fault and repair can affect them. Back up any files you can access before approving work."
   },
 
   // ─── WARRANTY ────────────────────────────────────────────────────
@@ -177,13 +177,6 @@ export const GLOBAL_FAQS = [
       "Yes. We perform clean Windows installations, install drivers, apply updates, and optimize the operating system for reliable performance."
   },
   {
-    id: "virus-removal",
-    category: "Software",
-    question: "Can you remove viruses and malware?",
-    answer:
-      "No. Virus and malware removal are not KCROC services. We focus on supported computer and laptop hardware repairs, Windows installations, and upgrades. If you suspect infection, consult a qualified cybersecurity provider."
-  },
-  {
     id: "slow-computer",
     category: "Software",
     question: "Can you fix a slow computer?",
@@ -195,12 +188,19 @@ export const GLOBAL_FAQS = [
   {
     id: "gaming-pc",
     category: "Gaming PCs",
-    question: "Do you build or upgrade custom gaming PCs?",
+    question: "Can you repair or upgrade a gaming PC?",
     answer:
-      "Yes. We build, upgrade, and optimize custom gaming PCs, including GPU upgrades, cooling improvements, SSD installations, and performance tuning."
+      "Yes. We diagnose complete gaming PCs and recommend repairs or compatible cooling, storage, and memory upgrades based on the fault."
   },
 
   // ─── GENERAL ─────────────────────────────────────────────────────
+  {
+    id: "virus-removal",
+    category: "General",
+    question: "Which devices can I bring in for repair?",
+    answer:
+      "We repair Windows laptops, MacBooks, desktop PCs, and complete gaming PCs at our Hawalli workshop."
+  },
   {
     id: "brands",
     category: "General",
@@ -218,10 +218,10 @@ export const GLOBAL_FAQS = [
       "Yes. We repair MacBook Air and MacBook Pro models including screen replacement, battery replacement, keyboard repair, motherboard repair, and software troubleshooting."
   },
 
-  // ─── BUSINESS IT ─────────────────────────────────────────────────
+  // ─── OFFICE COMPUTERS ────────────────────────────────────────────
   {
     id: "business-support",
-    category: "Business IT",
+    category: "Office Computers",
     question: "Do you provide computer repair services for businesses?",
     // ✅ Fixed: scoped to hardware repair only — removed "IT support" as active service
     answer:
@@ -229,7 +229,7 @@ export const GLOBAL_FAQS = [
   },
   {
     id: "bulk-repair",
-    category: "Business IT",
+    category: "Office Computers",
     question: "Can you repair multiple computers for a company?",
     answer:
       "Yes. We provide hardware repair and upgrade services for multiple devices, making it straightforward for businesses to keep their systems running reliably."

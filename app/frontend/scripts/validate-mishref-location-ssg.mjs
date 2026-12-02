@@ -67,7 +67,7 @@ for (const question of [
   'How long does a repair take for Mishref customers?',
 ]) assert.ok(html.includes(question), 'Missing Mishref FAQ: ' + question);
 assert.ok(html.includes('initial diagnostic and pickup/return delivery are free'), 'Mishref FAQ must expose free pickup and diagnostic details');
-assert.ok(html.includes('MacBook logic-board repair is separately listed at 45–100+ KWD'), 'Mishref FAQ must preserve the separate MacBook logic-board range');
+assert.ok(html.includes('MacBook motherboard repair is separately listed at 45–100+ KWD'), 'Mishref FAQ must preserve the separate MacBook logic-board range');
 
 assert.ok(html.includes('Free collection across Mishref, West Mishref and Mubarak Al-Abdullah'), 'Pricing block must state pickup coverage');
 assert.ok(html.includes('Mishref is a free pickup and delivery area, not a walk-in branch'), 'Mishref service-area scope notice is missing');

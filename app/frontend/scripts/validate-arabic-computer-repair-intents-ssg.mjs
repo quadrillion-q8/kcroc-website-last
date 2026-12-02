@@ -30,8 +30,7 @@ for (const phrase of [
   'تصليح لاب توب',
   'تصليح لابتوبات',
   'تصليح لاب توب HP',
-  'تصليح شاشات لابتوب',
-  'فني كمبيوتر خدمة منازل',
+  'شاشة اللابتوب إذا كانت سوداء أو مكسورة',
   'تصليح كمبيوتر حولي',
   'تصليح كمبيوتر الجهراء',
   'محل صيانة كمبيوتر قريب مني',
@@ -53,13 +52,11 @@ for (const link of [
   '/ar/near-me',
 ]) assert.ok(links.has(link), 'Missing destination link: ' + link);
 
-assert.ok(mainText.includes('مو ضمن خدماتنا'), 'Must distinguish external monitors from laptop-screen repairs');
 assert.ok(mainText.includes('شاشة اللابتوب سوداء أو مكسورة'), 'Screen problem card must specify laptop screens');
-assert.ok(mainText.includes('لا نصلح شاشات الكمبيوتر المكتبي المنفصلة'), 'Main content must explicitly exclude standalone monitors');
-assert.ok(mainText.includes('ما نقدم تصليح كروت الشاشة المنفصلة'), 'Do not market standalone GPU repair');
-assert.ok(!mainText.includes('تصليح Gaming PC وكرت الشاشة'), 'No ambiguous standalone GPU repair card');
-assert.ok(mainText.includes('لا نقدم زيارة فني أو إصلاحًا داخل المنزل'),
-  'Must not misrepresent pickup as a home repair visit');
+assert.ok(mainText.includes('نفحص كمبيوتر الألعاب كامل'), 'Gaming repair covers the complete desktop');
+assert.doesNotMatch(mainText, /شاشات الكمبيوتر المنفصلة|كروت الشاشة المنفصلة|تصليح Gaming PC وكرت الشاشة|فني كمبيوتر خدمة منازل/, 'Use only supported service descriptions');
+assert.ok(mainText.includes('نفحص الجهاز ونصلحه في مختبر KCROC في حولي'),
+  'Explain where the diagnosis and repair take place');
 
 const structured = $('script[type="application/ld+json"]').map((_, node) => {
   try { return JSON.parse($(node).html() || '{}'); } catch { return null; }
@@ -68,7 +65,7 @@ const nodes = structured.flatMap((item) => item['@graph'] ?? [item]);
 const faq = nodes.find((item) => item['@type'] === 'FAQPage' && item['@id'] === canonical + '#faq');
 assert.ok(faq, 'FAQ structured data missing for hub');
 const questions = faq.mainEntity || [];
-for (const phrase of ['شاشات الكمبيوتر المنفصلة', 'كروت الشاشة المنفصلة', 'فني كمبيوتر خدمة منازل', 'محل صيانة كمبيوتر قريب مني']) {
+for (const phrase of ['شاشة اللابتوب إذا كانت سوداء أو مكسورة', 'شنو تفحصون في كمبيوتر الألعاب؟', 'وين يتم الفحص والتصليح؟', 'محل صيانة كمبيوتر قريب مني']) {
   assert.ok(questions.some((item) => item.name.includes(phrase) && item.acceptedAnswer?.text),
     'Question and answer mismatch in FAQ schema: ' + phrase);
 }

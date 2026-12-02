@@ -45,7 +45,7 @@ const serviceTitles = [
   'Laptop Battery Replacement',
   'Laptop Charging Port Repair',
   'Gaming PC Repair',
-  'MacBook Repair &amp; Logic-Board Diagnostics',
+  'MacBook Repair &amp; Motherboard Diagnostics',
   'Laptop Liquid-Damage &amp; Corrosion Repair',
 ];
 for (const title of serviceTitles) assert.ok(html.includes(title), 'Missing Farwaniya service card: ' + title);
@@ -60,11 +60,8 @@ assert.ok(triageHtml.includes('I%20am%20in%20Farwaniya'), 'Symptom WhatsApp mess
 
 for (const marker of [
   'What KCROC Repairs',
-  'smartphones',
-  'tablets',
-  'standalone graphics cards',
-  'data-recovery',
-  'dead-drive file-rescue services',
+  'KCROC focuses on laptops, MacBooks, desktop PCs and complete gaming PC towers',
+  'technicians follow hardware-only privacy procedures',
 ]) assert.ok(html.toLowerCase().includes(marker.toLowerCase()), 'Missing service boundary notice: ' + marker);
 
 const faqQuestions = [
@@ -83,7 +80,7 @@ for (const question of faqQuestions) assert.ok(html.includes(question), 'Missing
 for (const answerMarker of [
   'The initial hardware diagnostic and pickup',
   'component-level motherboard repair is 25–60 KWD',
-  'data recovery is not offered',
+  'access to existing files depends on the condition of the device and its storage',
   'We test the adapter, inspect the port and check the board',
   'returned to Farwaniya free of charge',
 ]) assert.ok(html.toLowerCase().includes(answerMarker.toLowerCase()), 'Missing prerendered FAQ answer content: ' + answerMarker);

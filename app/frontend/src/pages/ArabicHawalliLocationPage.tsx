@@ -62,7 +62,7 @@ const ARABIC_SERVICES: Record<string, { title: string; description: string; path
   },
   'srv-gaming': {
     title: 'تصليح Gaming PC',
-    description: 'فحص مشاكل الحرارة والطاقة واستقرار الكمبيوتر، مع التحقق من أداء كرت الشاشة ضمن تشخيص الجهاز الكامل. لا نقدم إصلاح كرت الشاشة كخدمة مستقلة.',
+    description: 'فحص مشاكل الحرارة والطاقة واستقرار الكمبيوتر، مع التحقق من أداء كرت الشاشة ضمن تشخيص الجهاز الكامل.',
     path: '/ar/gaming-pc-repair-kuwait',
   },
   'srv-gaming-laptop': {
@@ -537,7 +537,7 @@ export default function ArabicHawalliLocationPage() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs leading-7 text-slate-400">الأسعار استرشادية وليست إجماليًا مضمونًا. سعر 25 د.ك لأعمال MacBook المختارة لا يشمل تصليح اللوحة المنطقية، وسعر تصليحها منفصل (45–100+ د.ك). يختلف السعر بحسب الموديل، ونوع القطعة، وتعقيد العطل. قطع الغيار والشاشات والبطاريات تُحسب بشكل منفصل حيثما ذُكر.</p>
+          <p className="mt-4 text-xs leading-7 text-slate-400">الأسعار استرشادية وليست إجماليًا مضمونًا. سعر 25 د.ك لأعمال MacBook المختارة لا يشمل تصليح المذربورد، وسعر تصليحها منفصل (45–100+ د.ك). يختلف السعر بحسب الموديل، ونوع القطعة، وتعقيد العطل. قطع الغيار والشاشات والبطاريات تُحسب بشكل منفصل حيثما ذُكر.</p>
         </div>
       </section>
 
@@ -584,7 +584,7 @@ export default function ArabicHawalliLocationPage() {
             <article className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-300"><Gamepad2 className="h-6 w-6" aria-hidden="true" /></div>
               <h3 className="mt-4 text-lg font-black text-white">Gaming PC وGaming Laptop</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-400">نفحص الحرارة والتبريد والمراوح والطاقة واستقرار جهاز الألعاب، ونتحقق من أداء كرت الشاشة ضمن تشخيص الكمبيوتر الكامل. لا نقدم إصلاح كرت الشاشة كخدمة مستقلة؛ وتُحدد الصيانة المناسبة بعد فحص الجهاز ومكوناته.</p>
+              <p className="mt-2 text-sm leading-7 text-slate-400">نفحص الحرارة والتبريد والمراوح والطاقة واستقرار جهاز الألعاب، ونتحقق من أداء كرت الشاشة ضمن تشخيص الكمبيوتر الكامل. نحدد التصليح المناسب بعد فحص الجهاز ومكوناته.</p>
               <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
                 <Link to="/ar/gaming-pc-repair-kuwait" className="inline-flex min-h-11 items-center gap-2 text-sm font-black text-cyan-300 hover:text-cyan-200">تصليح Gaming PC <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
                 <Link to="/ar/gaming-laptop-repair-kuwait" className="inline-flex min-h-11 items-center gap-2 text-sm font-black text-cyan-300 hover:text-cyan-200">تصليح Gaming Laptop <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>

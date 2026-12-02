@@ -224,7 +224,7 @@ export default function LocationDeepTemplate() {
       id: `faq-${location.slug}-cost`,
       question: `How much does laptop repair cost for ${location.title} customers?`,
       answer: location.slug === 'mishref'
-        ? 'The initial diagnostic and pickup/return delivery are free. Selected common laptop and desktop repairs start from 15 KWD; external laptop batteries start from 15 KD and internal from 25 KD with free installation, keyboard labour from 10 KWD plus the part, and screen labour from 30 KWD plus the panel. Component-level motherboard repair is published from 25 KWD (25–60 KWD guide range). Selected MacBook work starts from 25 KWD, but MacBook logic-board repair is separately listed at 45–100+ KWD. We confirm the exact quote before paid work begins.'
+        ? 'The initial diagnostic and pickup/return delivery are free. Selected common laptop and desktop repairs start from 15 KWD; external laptop batteries start from 15 KD and internal from 25 KD with free installation, keyboard labour from 10 KWD plus the part, and screen labour from 30 KWD plus the panel. Component-level motherboard repair is published from 25 KWD (25–60 KWD guide range). Selected MacBook work starts from 25 KWD, but MacBook motherboard repair is separately listed at 45–100+ KWD. We confirm the exact quote before paid work begins.'
         : ['fahaheel', 'ahmadi'].includes(location.slug)
           ? 'Selected common laptop repairs start from 15 KWD, screen-replacement labour from 30 KWD plus the panel, and component-level motherboard repair from 25 KWD. These are guide prices: the final cost depends on the exact model, fault and compatible parts. We explain the inspection scope, any applicable charges and the full quote before paid work begins. Under our No Fix, No Fee policy, repair charges are not applied when we cannot complete the repair, subject to the policy terms.'
           : `Diagnostics are free. Common laptop repairs start from 15 KWD, screen-replacement labor from 30 KWD plus the panel, and component-level motherboard repair from 25 KWD. The final price depends on the device, fault and parts. You receive the confirmed quote before paid work begins, and under our No Fix, No Fee policy you pay nothing if we cannot fix it.`,
@@ -425,7 +425,7 @@ export default function LocationDeepTemplate() {
                   KCROC (Kuwait Computer Repair On Call) provides laptop repair, PC repair and
                   hardware-focused computer service for Kuwait City customers. Your device is
                   collected from an agreed office or home pickup point and repaired at our
-                  Hawalli workshop—not by an on-site technician or at a separate downtown branch.
+                  Hawalli workshop.
                 </p>
               )}
               {['mishref', 'qortuba'].includes(location.slug) && (
@@ -959,7 +959,7 @@ export default function LocationDeepTemplate() {
                 <h3 className="text-lg font-bold text-white">Apple MacBook repair</h3>
                 <p className="mt-3 text-sm leading-6 text-slate-300">
                   Independent MacBook Air and MacBook Pro hardware service for power,
-                  charging, screen and logic-board faults, including component-level
+                  charging, screen and motherboard faults, including component-level
                   diagnosis where technically appropriate.
                 </p>
                 <Link to="/macbook-repair-kuwait" className="mt-4 inline-flex min-h-10 items-center text-sm font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">

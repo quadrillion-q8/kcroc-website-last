@@ -25,13 +25,6 @@
   --premium-copper: var(--signature-copper);
   --premium-copper-fill: var(--signature-copper-fill);
   --premium-radius: var(--signature-radius);
-  --kcroc-faq-paper: var(--signature-paper);
-  --kcroc-faq-surface: var(--signature-white);
-  --kcroc-faq-ink: var(--signature-ink);
-  --kcroc-faq-muted: var(--signature-muted);
-  --kcroc-faq-line: #a0abb0;
-  --kcroc-faq-copper: var(--signature-copper);
-  --kcroc-faq-open: #fffaf5;
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   min-width: 0;
 }

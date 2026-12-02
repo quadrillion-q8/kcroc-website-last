@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './KCROCEditorialRollout.css';
 import { Link } from 'react-router-dom';
-import { ChevronDown, MessageCircle, Navigation, Phone } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { ROUTES } from '../constants/routes';
 import MapComponent from '../components/MapComponent';
 import { KCROC_GRAPH } from '../data/graph';
@@ -152,13 +152,13 @@ export default function Contact() {
         </p>
         <div className="mt-5 flex w-full max-w-4xl flex-col justify-center gap-3 sm:flex-row">
           <a href={PHONE_HREF} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 font-black text-slate-950 transition-colors hover:bg-cyan-400">
-            <Phone size={19} aria-hidden="true" /> Call {PHONE_DISPLAY}
+            Call {PHONE_DISPLAY}
           </a>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-6 py-3 font-bold text-emerald-300 transition-colors hover:bg-emerald-500/20">
-            <MessageCircle size={19} aria-hidden="true" /> WhatsApp KCROC
+            WhatsApp KCROC
           </a>
           <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/60 px-6 py-3 font-bold text-white transition-colors hover:border-cyan-500/50 hover:text-cyan-300">
-            <Navigation size={19} aria-hidden="true" /> Get Directions
+            Get directions
           </a>
         </div>
       </section>
@@ -252,12 +252,7 @@ export default function Contact() {
       {/* Real photos help visitors identify the actual complex, basement entrance and lab. */}
       <section className="border-t border-slate-800/50 px-6 py-14 md:py-20" aria-labelledby="contact-location-photos" data-kcroc-editorial-panel="contact-photos">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-8 text-center">
-            <h2 id="contact-location-photos" className="text-2xl font-black text-white md:text-3xl">Find the KCROC Lab at Al Mullah Complex</h2>
-            <p className="mx-auto mt-3 max-w-3xl leading-7 text-slate-300">
-              Look for the Al Mullah Complex entrance and Shop 19 in the basement.
-            </p>
-          </div>
+          <h2 id="contact-location-photos" className="mb-8 text-center text-2xl font-black text-white md:text-3xl">Al Mullah Complex and Shop 19 entrance</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {LOCATION_PHOTOS.map((photo) => (
               <figure key={photo.src} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50">
@@ -278,9 +273,9 @@ export default function Contact() {
       </section>
 
       {/* Map */}
-      <section className="py-20 px-6 border-t border-slate-800/50">
+      <section className="py-20 px-6 border-t border-slate-800/50" aria-labelledby="contact-directions">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl font-black mb-4 text-center">Find Us in Hawalli</h2>
+          <h2 id="contact-directions" className="text-2xl font-black mb-4 text-center">Directions to the Hawalli lab</h2>
           <p className="mx-auto mb-6 max-w-3xl text-center leading-7 text-slate-300">
             <strong className="text-white">Dropping off in person?</strong> Visit our ESD-safe repair lab at Ibn Khaldoun Street, Al Mullah Complex, Basement Shop 19, Hawalli. We&apos;re open daily from 10:00 AM to 10:00 PM, and no appointment is needed.
           </p>
