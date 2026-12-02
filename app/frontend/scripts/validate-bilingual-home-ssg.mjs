@@ -22,6 +22,12 @@ for (const [home, bookingPath, bookingLabel, whatsappLabel] of [
   [arHome, '/ar/book', 'احجز استلام مجاني', 'راسلنا على واتساب'],
 ]) {
   const hero = home.find('section[aria-labelledby="home-hero-heading"]');
+  const heroImage = hero.find('img');
+  assert.equal(heroImage.length, 1);
+  assert.equal(heroImage.attr('src'), '/images/kcroc-pc-doctor-windows-repair-services.w768.webp');
+  assert.equal(heroImage.attr('srcset'), '/images/kcroc-pc-doctor-windows-repair-services.w768.webp 768w, /images/kcroc-pc-doctor-windows-repair-services.webp 1000w');
+  assert.equal(heroImage.attr('width'), '1000');
+  assert.equal(heroImage.attr('height'), '1000');
   assert.equal(hero.find(`a[href="${bookingPath}"]`).text().trim(), bookingLabel);
   assert.equal(hero.find('a[href^="https://wa.me/96555301913?text="]').text().trim(), whatsappLabel);
 }
