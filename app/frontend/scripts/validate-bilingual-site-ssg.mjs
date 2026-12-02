@@ -307,19 +307,26 @@ console.log(JSON.stringify(counts));
 for(const f of uniqueFindings)console.warn('[Phase 7F review] '+f.kind+' '+f.route+' '+f.detail);
 
 
-// Phase 7G: premium design opt-in must never affect the two pricing pages.
+// Phase 7G: verify the premium shell and the three pricing treatments.
 for (const [en,ar] of commercialPairs) {
  for (const route of [en,ar]) {
   const $=read(route);
-  const protectedPricing=route==='/pricing'||route==='/ar/pricing';
-  assert.equal($('main#main-content').attr('data-kcroc-premium'),protectedPricing?undefined:'true',route+' premium design scope');
+  assert.equal($('main#main-content').attr('data-kcroc-premium'),'true',route+' premium design scope');
  }
+}
+for (const [route, booking] of [['/pricing', '/book'], ['/ar/pricing', '/ar/book']]) {
+ const $=read(route);
+ const hero=$('main [data-pricing-visual="hero"]');
+ assert.equal(hero.find('h1').length,1,route+' graphite hero');
+ assert.equal($('main [data-pricing-visual="terms"] dt').length,4,route+' paper repair terms');
+ assert.equal(hero.find('[data-premium-action="booking"]').attr('href'),booking,route+' pickup action');
+ assert.match(hero.find('[data-premium-action="whatsapp"]').attr('href') ?? '', /^https:\/\/wa\.me\//,route+' WhatsApp action');
 }
 const premiumCss=fs.readFileSync(path.join(root,'src/styles/kcroc-premium.css'),'utf8');
 for(const token of ['--premium-graphite','--premium-paper','--premium-white','--premium-copper','[data-service-conversion]','[data-location-hero-actions]','[data-problem-cta]','[aria-pressed="true"]','prefers-reduced-motion']){
  assert.ok(premiumCss.includes(token),'Premium visual contract: '+token);
 }
-console.log('Phase 7G: premium opt-in, pricing exclusions and three visual treatments verified in static markup/source.');
+console.log('Phase 7G: premium opt-in and three pricing treatments verified in static markup/source.');
 
 
 // Phase 7G.1B: ensure the exact formerly low-contrast elements retain their
@@ -339,7 +346,7 @@ const cityVisual=read('/location/kuwait-city');
 assert.ok(cityVisual('main [data-location-problem-link]').length>0,'Kuwait City problem card visual contract');
 assert.ok(cityVisual('main [data-location-brand-link]').length>0,'Kuwait City brand card visual contract');
 assert.equal(cityVisual('main [data-premium-light-card][href="/macbook-repair-kuwait"]').length,1,'Kuwait City Apple card visual contract');
-console.log('Phase 7G.1B: brand and location visual hooks, conversion targets and pricing exclusion verified.');
+console.log('Phase 7G.1B: brand and location visual hooks and conversion targets verified.');
 
 
 // The Arabic Kuwait City route uses ArabicCommercialPage, rather than
