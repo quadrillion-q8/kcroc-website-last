@@ -31,6 +31,9 @@ for (const dest of ['/ar/laptop-battery-replacement-kuwait','/ar/computer-repair
 assert.equal(arHome.find('[id^="homepage-faq-question-"]').length,7);
 assert.equal(arHome.find('[id^="homepage-faq-answer-faq-ar-home-"]').length,7);
 for (const phrase of ['تصليح وصيانة الكمبيوتر واللابتوب','أسعار التصليح بكل وضوح','قول لنا شنو المشكلة بجهازك','شوف تقييمات عملائنا على Google']) assert.ok(arHome.text().includes(phrase),phrase);
+const arWorkshop = arHome.find('section[aria-labelledby="behind-bench-title"]');
+assert.equal(arWorkshop.length, 1, 'Arabic homepage must include its workshop repair section');
+assert.ok(arWorkshop.text().includes('نصلح المكوّن المتضرر متى ما كان إصلاح اللوحة ممكنًا فنيًا.'), 'Arabic homepage must retain qualified component-level board repair');
 assert.equal(ar('link[rel="canonical"]').attr('href'),'https://www.computerrepairkuwait.com/ar');
 assert.equal(en('link[rel="canonical"]').attr('href'),'https://www.computerrepairkuwait.com/');
 assert.ok(ar('link[hreflang="en-KW"]').length); assert.ok(en('link[hreflang="ar-KW"]').length);
