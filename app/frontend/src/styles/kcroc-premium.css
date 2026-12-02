@@ -35,17 +35,6 @@
   background-color: var(--premium-graphite) !important;
   border-color: rgba(225, 177, 138, .18);
 }
-[data-kcroc-premium="true"] [aria-labelledby="home-hero-heading"] {
-  background-image: radial-gradient(ellipse at 18% 15%,rgba(201,128,77,.10),transparent 56%), linear-gradient(155deg,#101619,#192327 68%,#101619);
-}
-[data-kcroc-premium="true"] [aria-labelledby="home-hero-heading"] .kcroc-kicker {
-  color: #e4b18a;
-}
-[data-kcroc-premium="true"] [aria-labelledby="home-hero-heading"] .kcroc-photo-frame {
-  border: 1px solid rgba(228,177,138,.24);
-  border-radius: var(--premium-radius);
-  box-shadow: 0 20px 48px rgba(0,0,0,.22);
-}
 [data-kcroc-premium="true"] :is([aria-labelledby="home-hero-heading"],[data-service-layout] > header,[data-kcroc-rollout="brand"] > section:first-of-type,[data-location-hero="true"],[data-pricing-visual="hero"]) h1 {
   text-wrap: balance;
 }

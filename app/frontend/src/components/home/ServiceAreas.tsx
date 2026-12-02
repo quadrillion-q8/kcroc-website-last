@@ -25,12 +25,12 @@ export const ServiceAreas = () => {
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-10 sm:mb-14">
           <div>
-            <div className="mb-4 inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#D4DBDE]">
-              <MapPin className="w-3.5 h-3.5" aria-hidden="true" /> {t("Kuwait-Wide Pickup","استلام من كل الكويت")}
+            <div className="mb-4 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#D4DBDE]">
+              <MapPin className="w-3.5 h-3.5" aria-hidden="true" /> {t("Pickup across Kuwait","استلام من كل الكويت")}
             </div>
             <h2 className="text-white text-3xl sm:text-4xl font-black mb-4">{t("Free Pickup & Delivery Across Kuwait","استلام وتوصيل مجاني بكل الكويت")}</h2>
             <p className="mb-6 text-base leading-relaxed text-[#C4CDD1]">
-              {t("Based in Hawalli (Al-Mulla Complex), KCROC collects laptops, MacBooks, gaming PCs and other computers from homes and offices across Kuwait. Repairs are completed at the central lab, then the device is returned after testing. See our main pages for","مختبرنا في مجمع الملا بحولي. نستلم اللابتوبات وماك بوك والكمبيوترات من البيت أو المكتب في كل الكويت، ونفحصها ونصلحها بالمختبر المركزي ونرجعها بعد الاختبار. شوف تفاصيل")}{' '}
+              {t("Based in Hawalli (Al Mullah Complex), KCROC collects laptops, MacBooks, gaming PCs and other computers from homes and offices across Kuwait. Repairs are completed at the central lab, then the device is returned after testing. See our main pages for","مختبرنا في مجمع الملا بحولي. نستلم اللابتوبات وماك بوك والكمبيوترات من البيت أو المكتب في كل الكويت، ونفحصها ونصلحها بالمختبر المركزي ونرجعها بعد الاختبار. شوف تفاصيل")}{' '}
               <Link to={path("/laptop-repair-kuwait")} className="font-semibold text-[#D4DBDE] underline decoration-white/35 underline-offset-4 hover:text-white">{t("laptop repair in Kuwait","تصليح اللابتوب بالكويت")}</Link>
               {' '}{t('and','و')}{' '}
               <Link to={path("/computer-repair-kuwait")} className="font-semibold text-[#D4DBDE] underline decoration-white/35 underline-offset-4 hover:text-white">{t("computer repair in Kuwait","تصليح الكمبيوتر بالكويت")}</Link>.
@@ -46,7 +46,7 @@ export const ServiceAreas = () => {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-black text-white group-hover:text-cyan-300">{ar ? gov.arabic : gov.name}</span>
+                        <span className="text-sm font-black text-white group-hover:text-[#efc19c]">{ar ? gov.arabic : gov.name}</span>
                         {!ar && <span className="text-xs text-[#B7C1C5]">{gov.arabic}</span>}
                       </div>
                       <p className="mt-1 text-xs leading-5 text-[#B7C1C5] line-clamp-2">{ar ? ['مدينة الكويت والمناطق التجارية','المختبر المركزي والمناطق السكنية القريبة','الفروانية وخيطان والرقعي','الأحمدي والفحيحيل والمناطق الساحلية','الجهراء والمناطق المحيطة','العدان والقرين وصباح السالم — تفاصيل المنطقة بالإنجليزي'][index] : gov.note}</p>
@@ -84,7 +84,7 @@ export const ServiceAreas = () => {
             </div>
           </div>
 
-          <div className="relative group rounded-3xl overflow-hidden border border-slate-800 bg-brand-dark shadow-2xl">
+          <div className="relative group rounded-xl overflow-hidden border border-white/10 bg-brand-dark">
             <div className="aspect-[16/9] sm:aspect-[16/10] relative overflow-hidden">
               <picture>
                 <source media="(max-width: 640px)" srcSet="/images/kcroc-al-mullah-complex-hawalli-exterior.webp" />
@@ -94,13 +94,12 @@ export const ServiceAreas = () => {
                   width="1200"
                   height="800"
                   sizes="(max-width: 1023px) 100vw, 50vw"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90"
+                  className="w-full h-full object-cover opacity-100"
                   loading="lazy"
                   decoding="async"
                 />
               </picture>
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-70" />
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/[0.12] bg-brand-dark/90 px-4 py-2 text-xs font-bold text-[#D4DBDE] backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-4">
+              <div className="absolute bottom-3 inset-x-3 flex items-center justify-between rounded-lg bg-brand-dark px-4 py-2 text-xs font-medium text-[#D4DBDE] sm:bottom-4 sm:inset-x-4">
                 <span className="truncate">{t("Hawalli Lab · Pickup & Delivery","مختبر حولي · استلام وتوصيل")}</span>
                 <span className="text-[#D4DBDE]">{t("Kuwait-wide","كل الكويت")}</span>
               </div>

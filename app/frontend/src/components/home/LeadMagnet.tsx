@@ -95,21 +95,20 @@ export const LeadMagnet = () => {
         : 'Chat with a technician now';
 
   const selectClass = (active: boolean) =>
-    `group relative min-h-[92px] min-w-12 rounded-2xl border p-3.5 text-start transition-all sm:min-h-[104px] sm:p-4 ${
+    `group relative min-h-[92px] min-w-12 rounded-lg border p-3 text-start transition-colors sm:min-h-[104px] sm:p-4 ${
       active
-        ? 'border-cyan-400/70 bg-cyan-500/10 shadow-[0_0_0_1px_rgba(34,211,238,0.15)]'
+        ? 'border-[#dfa86f] bg-[#2d2420]'
         : 'border-slate-800 bg-slate-950/30 hover:border-slate-600 hover:bg-slate-900/60'
     }`;
 
   return (
     <section className="w-full py-12 sm:py-24 px-4 sm:px-6 bg-brand-dark/40 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/10 via-transparent to-transparent pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/50 shadow-2xl relative z-10">
+      <div className="max-w-6xl mx-auto rounded-xl overflow-hidden border border-white/10 bg-[#141b1e]">
         <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
           <div className="p-5 sm:p-8 lg:p-12">
             <div className="flex items-center justify-between gap-4 mb-3">
-              <p className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+              <p className="text-xs font-semibold text-slate-300 flex items-center gap-2">
                 <MessageCircle className="w-4 h-4" aria-hidden="true" /> {t("Quick Repair Check","فحص سريع للجهاز")}
               </p>
               <span className="text-[11px] text-slate-400 font-semibold">{t("Optional — start with WhatsApp","اختياري · تقدر تراسلنا مباشرة")}</span>
@@ -125,7 +124,7 @@ export const LeadMagnet = () => {
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-sm font-bold text-slate-200">{t("1. Select device","1. اختر الجهاز")}</h3>
-                  {selectedDevice && <span className="text-xs text-cyan-400 font-semibold">{ar ? AR_OPTIONS[selectedDevice.label] : selectedDevice.label}</span>}
+                  {selectedDevice && <span className="text-xs text-[#efc19c] font-semibold">{ar ? AR_OPTIONS[selectedDevice.label] : selectedDevice.label}</span>}
                 </div>
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   {DEVICES.map(({ id, label, Icon }) => (
@@ -136,9 +135,9 @@ export const LeadMagnet = () => {
                       onClick={() => setDevice(id)}
                       className={selectClass(device === id)}
                     >
-                      <Icon className={`w-5 h-5 mb-3 ${device === id ? 'text-cyan-300' : 'text-slate-400 group-hover:text-cyan-400'}`} aria-hidden="true" />
+                      <Icon className={`w-5 h-5 mb-3 ${device === id ? 'text-[#efc19c]' : 'text-slate-400 group-hover:text-white'}`} aria-hidden="true" />
                       <span className="block text-xs sm:text-sm font-bold text-white leading-snug">{ar ? AR_OPTIONS[label] : label}</span>
-                      {device === id && <CheckCircle2 className="absolute top-3 end-3 w-4 h-4 text-emerald-400" aria-hidden="true" />}
+                      {device === id && <CheckCircle2 className="absolute top-3 end-3 w-4 h-4 text-[#efc19c]" aria-hidden="true" />}
                     </button>
                   ))}
                 </div>
@@ -147,7 +146,7 @@ export const LeadMagnet = () => {
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-sm font-bold text-slate-200">{t("2. Select issue","2. اختر العطل")}</h3>
-                  {selectedIssue && <span className="text-xs text-cyan-400 font-semibold">{ar ? AR_OPTIONS[selectedIssue.label] : selectedIssue.label}</span>}
+                  {selectedIssue && <span className="text-xs text-[#efc19c] font-semibold">{ar ? AR_OPTIONS[selectedIssue.label] : selectedIssue.label}</span>}
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                   {ISSUES.map(({ id, label, Icon }) => (
@@ -158,20 +157,20 @@ export const LeadMagnet = () => {
                       onClick={() => setIssue(id)}
                       className={selectClass(issue === id)}
                     >
-                      <Icon className={`w-5 h-5 mb-2.5 ${issue === id ? 'text-cyan-300' : 'text-slate-400 group-hover:text-cyan-400'}`} aria-hidden="true" />
+                      <Icon className={`w-5 h-5 mb-2.5 ${issue === id ? 'text-[#efc19c]' : 'text-slate-400 group-hover:text-white'}`} aria-hidden="true" />
                       <span className="block text-xs font-bold text-white leading-snug">{ar ? AR_OPTIONS[label] : label}</span>
-                      {issue === id && <CheckCircle2 className="absolute top-3 end-3 w-4 h-4 text-emerald-400" aria-hidden="true" />}
+                      {issue === id && <CheckCircle2 className="absolute top-3 end-3 w-4 h-4 text-[#efc19c]" aria-hidden="true" />}
                     </button>
                   ))}
                 </div>
               </div>
 
               {selectedDevice && selectedIssue && (
-                <div className="rounded-2xl border border-cyan-500/20 bg-cyan-950/20 p-4 sm:p-5">
+                <div className="rounded-lg border border-white/15 bg-[#1c2426] p-4 sm:p-5">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
-                      <p className="text-[11px] font-black uppercase tracking-[0.14em] text-cyan-400">{t("Your starting estimate","سعر البداية التقريبي")}</p>
-                      <p className="mt-1 text-xl sm:text-2xl font-black text-white">
+                      <p className="text-xs font-semibold text-[#efc19c]">{t("Your starting estimate","سعر البداية التقريبي")}</p>
+                      <p className="mt-1 text-xl sm:text-2xl font-semibold tabular-nums text-white">
                         {estimate != null ? t(`From ${estimate} KWD`, `من ${estimate} د.ك`) : t('Diagnosis required','السعر بعد الفحص')}
                       </p>
                       <p className="mt-1 text-xs leading-5 text-slate-400">
@@ -183,7 +182,7 @@ export const LeadMagnet = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackConversion('whatsapp_click', { cta_name: trackName('lead_magnet_visual_selector'), button_position: 'lead_magnet', device: device || 'unspecified', issue: issue || 'unspecified' })}
-                      className="inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3.5 text-sm font-black text-slate-950 transition-all hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 motion-reduce:transition-none sm:min-w-[250px]"
+                      className="inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-[#51df83] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 motion-reduce:transition-none sm:min-w-[250px]"
                     >
                       <MessageCircle className="w-5 h-5" aria-hidden="true" />
                       {ar ? 'راسل فني على واتساب' : actionLabel}
@@ -193,10 +192,10 @@ export const LeadMagnet = () => {
               )}
 
               <div className="flex items-start gap-2 text-xs text-slate-400">
-                <ArrowRight className="w-4 h-4 text-cyan-500 mt-0.5 shrink-0 rtl:rotate-180" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-slate-300 mt-0.5 shrink-0 rtl:rotate-180" aria-hidden="true" />
                 <span>{t("You can message us immediately. Your selections only make the WhatsApp message more specific.","تقدر تراسلنا مباشرة؛ اختيارك بس يساعدنا نفهم تفاصيل العطل.")}</span>
               </div>
-              <p className="text-[11px] leading-5 text-slate-400">{t("🔒 We keep repair handling privacy-conscious and do not browse personal files as part of normal hardware diagnostics.","🔒 نحافظ على خصوصيتك وما نتصفح ملفاتك الشخصية أثناء فحص الهاردوير المعتاد.")}</p>
+              <p className="text-[11px] leading-5 text-slate-400">{t("We do not browse personal files during routine hardware diagnostics.","ما نتصفح ملفاتك الشخصية أثناء فحص الهاردوير المعتاد.")}</p>
             </div>
           </div>
 
@@ -208,15 +207,13 @@ export const LeadMagnet = () => {
                 alt={t("KCROC laptop repair workbench used for diagnostics and hardware restoration","طاولة فحص وتصليح اللابتوبات في مختبر KCROC")}
                 width="960"
                 height="524"
-                className="absolute inset-0 w-full h-full object-cover opacity-90"
+                className="absolute inset-0 w-full h-full object-cover"
                 loading="lazy"
                 decoding="async"
               />
             </picture>
-            <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-slate-900/95 via-slate-900/20 to-transparent lg:block hidden" />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent lg:hidden" />
             <div className="absolute bottom-4 inset-x-4 sm:bottom-6 sm:inset-x-6 flex justify-end">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 bg-brand-dark/80 backdrop-blur-md px-3 py-2 rounded-xl border border-emerald-500/30 shadow-lg">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-200 bg-brand-dark px-3 py-2 rounded-lg">
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                 {t("Free pickup · Diagnosis first","استلام مجاني · الفحص أول")}
               </div>

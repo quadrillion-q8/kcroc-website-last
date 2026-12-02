@@ -353,21 +353,30 @@
   contain-intrinsic-size: auto 720px;
 }
 
-/* Mobile conversion controls: keep the consent panel above the persistent
-   contact bar without allowing it to consume the full short viewport. */
+/* The consent panel temporarily occupies the mobile contact bar's space. */
 .kcroc-cookie-banner {
   max-height: calc(100vh - 7rem - env(safe-area-inset-bottom));
   max-height: calc(100dvh - 7rem - env(safe-area-inset-bottom));
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 
 @media (max-width: 767px) {
+  body:has(.kcroc-cookie-banner) :is(.kcroc-mobile-sticky-cta, .kcroc-mobile-cta-spacer) {
+    display: none;
+  }
+
   .kcroc-cookie-banner {
-    bottom: calc(4.25rem + env(safe-area-inset-bottom));
-    max-height: min(calc(100vh - 7rem - env(safe-area-inset-bottom)), 15rem);
-    max-height: min(calc(100dvh - 7rem - env(safe-area-inset-bottom)), 15rem);
+    max-height: min(calc(100vh - 7rem), 15rem);
+    max-height: min(calc(100dvh - 7rem), 15rem);
+  }
+}
+
+@media (min-width: 640px) {
+  .kcroc-cookie-banner {
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
   }
 }
 

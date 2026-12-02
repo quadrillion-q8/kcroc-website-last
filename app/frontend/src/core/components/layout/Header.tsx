@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect, useCallback, Suspense } from 'react
 import { Link, useLocation, matchPath } from 'react-router-dom';
 import { Menu, X, ChevronDown, Phone, CalendarCheck, Laptop, Search } from 'lucide-react';
 import { NAV_GRAPH } from '../../../data/navGraph.generated';
-import { COMPILED_NAVIGATION, getLocalizedNavigation } from '../../navigation/NavigationCompiler';
+import { getLocalizedNavigation } from '../../navigation/NavigationCompiler';
 import { useAnalytics } from '../../analytics/AnalyticsProvider';
 import { Button } from '@/components/ui/button';
 import MobileMenu from './MobileMenu';
@@ -16,6 +16,7 @@ const SearchBar = React.lazy(() => import('../SearchBar').then(m => ({ default: 
 
 const INTENT_OPEN_DELAY = 200;
 const INTENT_CLOSE_DELAY = 200;
+const RESOURCE_NAV_IDS = new Set(['nav_blog', 'nav_news', 'nav_guides']);
 
 export default function Header() {
   const [activeMegaId, setActiveMegaId] = useState<string | null>(null);
@@ -23,6 +24,7 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [panelPositions, setPanelPositions] = useState<Record<string, number>>({});
+  const [headerHeight, setHeaderHeight] = useState(73);
   const [logoError, setLogoError] = useState(false);
 
   // 🚀 PERF FIX: DesktopMegaMenu was rendered unconditionally below (inside
@@ -48,6 +50,7 @@ export default function Header() {
   const isGlobalTechnicalGuide = isEnglishTechnicalGuideRoute(location.pathname);
   const hideConversionActions = isGlobalEditorialArticle || isGlobalTechnicalGuide;
   const isArabicRoute = isArabicPath(location.pathname);
+  const isHomepage = /^\/(ar\/?)?$/.test(location.pathname);
   const { trackConversion } = useAnalytics();
   
   const baseNavModel = getLocalizedNavigation(location.pathname);
@@ -66,14 +69,29 @@ export default function Header() {
           ),
         }
       : baseNavModel;
+  const desktopNavigation = isHomepage
+    ? navModel.header.flatMap((link) => {
+        if (link.id === 'nav_blog') {
+          return [{
+            ...link,
+            id: 'nav_resources',
+            label: navModel.megaMenus.resources_mega.title,
+            megaMenuId: 'resources_mega',
+          }];
+        }
+        return RESOURCE_NAV_IDS.has(link.id) ? [] : [link];
+      })
+    : navModel.header;
   const languageSwitch = getLanguageSwitchPath(location.pathname);
   
   const phoneDigits = NAV_GRAPH.business!.telephone.replace(/\D/g, '');
   const phoneDisplay = phoneDigits.startsWith('965') ? `+965 ${phoneDigits.slice(3)}` : `+${phoneDigits}`;
   const cleanTel = phoneDigits;
   useEffect(() => {
-    if (!headerRef.current) return;
+    const header = headerRef.current;
+    if (!header) return;
     const observer = new ResizeObserver(() => {
+      setHeaderHeight(header.offsetHeight);
       const newPositions: Record<string, number> = {};
       Object.entries(navRefs.current).forEach(([id, el]) => {
         if (el) {
@@ -83,7 +101,7 @@ export default function Header() {
       });
       setPanelPositions(newPositions);
     });
-    observer.observe(headerRef.current);
+    observer.observe(header);
     return () => observer.disconnect();
   }, []);
 
@@ -193,7 +211,7 @@ export default function Header() {
             </Link>
 
             <nav aria-label={isArabicRoute ? "التنقل الرئيسي" : "Main navigation"} className="hidden min-w-0 flex-wrap items-center gap-0.5 xl:flex 2xl:gap-1">
-              {navModel.header.map(link => {
+              {desktopNavigation.map(link => {
                 const isGraphMatch = !!matchPath({ path: link.href, end: false }, location.pathname);
 
                 if (link.hasMega && link.megaMenuId) {
@@ -212,17 +230,17 @@ export default function Header() {
                           setActiveMegaId(prev => prev === link.megaMenuId ? null : link.megaMenuId!);
                         }}
                         onKeyDown={e => handleMegaTriggerKeyDown(e, link.megaMenuId!)}
-                        className={`flex min-h-12 min-w-12 items-center justify-center gap-1.5 px-2.5 py-2 rounded-md whitespace-nowrap text-[13px] font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c] ${isOpen || isGraphMatch ? 'text-[#8f4f2c] border-b border-[#c9804d]' : 'text-slate-700 hover:text-[#8f4f2c]'}`}
+                        className={`flex min-h-12 min-w-12 items-center justify-center gap-1.5 px-2.5 py-2 rounded-md whitespace-nowrap text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c] ${isOpen || isGraphMatch ? 'text-[#8f4f2c] border-b border-[#c9804d]' : 'text-slate-700 hover:text-[#8f4f2c]'}`}
                       >
                         {link.label}
-                        <ChevronDown size={15} className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#8f4f2c]' : ''}`} aria-hidden="true" />
+                        <ChevronDown size={16} strokeWidth={1.5} className={`transition-transform duration-150 motion-reduce:transition-none ${isOpen ? 'rotate-180 text-[#8f4f2c]' : ''}`} aria-hidden="true" />
                       </button>
                     </div>
                   );
                 }
 
                 return (
-                  <Link key={link.id} to={link.href} aria-current={matchPath({ path: link.href, end: true }, location.pathname) ? 'page' : undefined} className={`inline-flex min-h-12 min-w-12 items-center justify-center px-2.5 py-2 rounded-md text-[13px] font-medium whitespace-nowrap transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c] ${isGraphMatch ? 'text-[#8f4f2c] border-b border-[#c9804d]' : 'text-slate-700 hover:text-[#8f4f2c]'}`}>
+                  <Link key={link.id} to={link.href} aria-current={matchPath({ path: link.href, end: true }, location.pathname) ? 'page' : undefined} className={`inline-flex min-h-12 min-w-12 items-center justify-center px-2.5 py-2 rounded-md text-[13px] font-medium whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c] ${isGraphMatch ? 'text-[#8f4f2c] border-b border-[#c9804d]' : 'text-slate-700 hover:text-[#8f4f2c]'}`}>
                     {link.label}
                   </Link>
                 );
@@ -249,14 +267,14 @@ export default function Header() {
                 aria-expanded={searchOpen}
                 aria-controls="header-search-panel"
                 aria-label={searchOpen ? (isArabicRoute ? 'إغلاق البحث' : 'Close search') : (isArabicRoute ? 'بحث' : 'Search')}
-                className={`min-h-12 min-w-12 flex items-center justify-center rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c] ${searchOpen ? 'text-[#8f4f2c] bg-[#fbf5ef]' : 'text-slate-700 hover:text-[#8f4f2c] hover:bg-slate-100'}`}
+                className={`min-h-12 min-w-12 flex items-center justify-center rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c] ${searchOpen ? 'text-[#8f4f2c] bg-[#fbf5ef]' : 'text-slate-700 hover:text-[#8f4f2c] hover:bg-slate-100'}`}
               >
-                {searchOpen ? <X size={18} aria-hidden="true" /> : <Search size={18} aria-hidden="true" />}
+                {searchOpen ? <X size={18} strokeWidth={1.5} aria-hidden="true" /> : <Search size={18} strokeWidth={1.5} aria-hidden="true" />}
               </button>
               {!hideConversionActions && (
                 <>
-                <a href={`tel:+${cleanTel}`} onClick={() => trackConversion('phone_call_click', { cta_name: 'header_phone', button_position: 'header' })} className="flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-md text-sm font-medium text-slate-700 transition-colors hover:text-[#8f4f2c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c]">
-                  <Phone size={15} className="text-[#8f4f2c]" aria-hidden="true" />
+                <a href={`tel:+${cleanTel}`} aria-label={isArabicRoute ? `اتصل بـ KCROC ${phoneDisplay}` : `Call KCROC at ${phoneDisplay}`} onClick={() => trackConversion('phone_call_click', { cta_name: 'header_phone', button_position: 'header' })} className="flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-md text-sm font-medium text-slate-700 transition-colors hover:text-[#8f4f2c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c]">
+                  <Phone size={18} strokeWidth={1.5} className="text-[#8f4f2c]" aria-hidden="true" />
                   <span className="hidden kcroc-header-phone-number 2xl:block">{phoneDisplay}</span>
                 </a>
                 <Button
@@ -265,10 +283,10 @@ export default function Header() {
                   className="min-h-12 max-w-full gap-2 rounded-lg bg-[#dfa86f] px-3 py-2 text-center text-sm leading-tight text-[#17110c] font-extrabold transition-colors hover:bg-[#efc697] focus-visible:ring-2 focus-visible:ring-[#8f4f2c]"
                 >
                   <Link data-premium-header-booking="true" to={localizedSitePath("/book", isArabicRoute ? "ar" : "en")} onClick={() => trackConversion('cta_click', { cta_name: 'header_book', button_position: 'header' })}>
-                    <CalendarCheck size={15} aria-hidden="true" />
+                    <CalendarCheck size={18} strokeWidth={1.5} aria-hidden="true" />
                     <span className="flex min-w-0 flex-col items-start leading-tight">
                       <span>{isArabicRoute ? 'احجز استلام مجاني' : 'Book Free Pickup'}</span>
-                      <span data-premium-booking-subtitle="true" className="mt-0.5 text-[10px] font-semibold text-[#4b321e]">{isArabicRoute ? 'استلام مجاني في جميع مناطق الكويت' : 'Free pickup across Kuwait'}</span>
+                      <span data-premium-booking-subtitle="true" className="mt-0.5 text-[10px] font-semibold text-[#4b321e]">{isArabicRoute ? 'في جميع مناطق الكويت' : 'Free pickup across Kuwait'}</span>
                     </span>
                   </Link>
                 </Button>
@@ -348,6 +366,7 @@ export default function Header() {
           <DesktopMegaMenu
             isOpen
             panelLeft={panelPositions[activeMegaId] || 0}
+            headerHeight={headerHeight}
             config={navModel.megaMenus[activeMegaId]}
             onMouseEnter={() => handleMouseEnter(activeMegaId)}
             onMouseLeave={handleMouseLeave}

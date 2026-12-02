@@ -67,6 +67,8 @@ const SPECIALIST_SERVICES = [
   },
 ];
 
+const INITIAL_SERVICE_IDS = ['srv-laptop', 'srv-screen', 'srv-battery', 'srv-desktop-pc', 'srv-gaming', 'srv-laptop-thermal-service'];
+
 const ServiceCard = React.memo(({ service }: { service: ServiceEntity }) => {
   const { ar, t, path, serviceCopy } = useHomeLocale();
   const cardImage = homepageServiceImage(service.id);
@@ -114,8 +116,9 @@ export default function ServicesGrid() {
   const { t, path, serviceCopy } = useHomeLocale();
   const services = KCROC_GRAPH.services;
   const [showAllServices, setShowAllServices] = useState(false);
-  const desktop = services.find(service => service.id === 'srv-desktop-pc');
-  const visibleServices = showAllServices ? services : desktop ? [...services.filter(service => service.id !== desktop.id).slice(0,5),desktop] : services.slice(0, 6);
+  const initialServices = INITIAL_SERVICE_IDS.flatMap(id => services.filter(service => service.id === id));
+  const orderedServices = [...initialServices, ...services.filter(service => !INITIAL_SERVICE_IDS.includes(service.id))];
+  const visibleServices = showAllServices ? orderedServices : orderedServices.slice(0, 6);
   const featuredServiceIds = ['srv-laptop', 'srv-screen', 'srv-battery'];
   const everydayThermalService = KCROC_GRAPH.routableEntities.find((entity) => entity.id === 'srv-laptop-thermal-service' && entity.isActive);
   const featuredServices = featuredServiceIds

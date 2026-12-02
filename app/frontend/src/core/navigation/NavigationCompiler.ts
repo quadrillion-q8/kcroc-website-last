@@ -416,39 +416,17 @@ export class NavigationCompiler {
 
   // 10. Resources Mega Menu — combines guides, blog and news
   private static compileResourcesMegaMenu(): MegaMenuConfig {
-    const toContent = (entry: { id: string; slug: string; title: string; description: string; iconKey?: string; primaryKeyword?: string }): NavEntity => ({
-      id: entry.id,
-      slug: entry.slug,
-      entityType: 'Page' as any,
-      primaryKeyword: entry.primaryKeyword || entry.title.toLowerCase(),
-      title: entry.title,
-      description: entry.description,
-      iconKey: entry.iconKey || 'laptop',
-      weight: 0,
-      commercialIntent: 'informational',
-    });
-
-    const guideFeatured = [
-      'guides/laptop-wont-turn-on',
-      'guides/why-is-my-laptop-so-hot',
-      'guides/dell-laptop-overheating',
-    ].map(path => NAV_GRAPH.guideEntries.find(entry => entry.slug === path)).filter(Boolean).map(toContent);
-    const blogFeatured = [
-      'blog/why-is-my-laptop-so-slow',
-      'blog/laptop-buying-guide-kuwait-2026',
-    ].map(path => NAV_GRAPH.blogEntries.find(entry => entry.slug === path)).filter(Boolean).map(toContent);
-    const featured = [...guideFeatured, ...blogFeatured].slice(0, 6);
     const links: NavEntity[] = [
-      { id: 'resources-guides', slug: 'guides', title: 'Troubleshooting Guides', description: 'Problem-first repair and troubleshooting guides.', iconKey: 'shield', entityType: 'Page' as any, primaryKeyword: 'computer repair guides', weight: 80, commercialIntent: 'informational' },
-      { id: 'resources-blog', slug: 'blog', title: 'Tech Blog', description: 'Practical explainers, buying guides and repair advice.', iconKey: 'laptop', entityType: 'Page' as any, primaryKeyword: 'tech blog Kuwait', weight: 70, commercialIntent: 'informational' },
-      { id: 'resources-news', slug: 'news', title: 'Tech News', description: 'Current Windows, hardware, Apple, gaming and AI news.', iconKey: 'monitor', entityType: 'Page' as any, primaryKeyword: 'tech news', weight: 60, commercialIntent: 'informational' },
+      { id: 'resources-blog', slug: 'blog', title: 'Blog', description: '', iconKey: 'laptop', entityType: 'Page', primaryKeyword: 'tech blog Kuwait', weight: 70, commercialIntent: 'informational' },
+      { id: 'resources-news', slug: 'news', title: 'News', description: '', iconKey: 'newspaper', entityType: 'Page', primaryKeyword: 'tech news', weight: 60, commercialIntent: 'informational' },
+      { id: 'resources-guides', slug: 'guides', title: 'Guides', description: '', iconKey: 'book-open', entityType: 'Page', primaryKeyword: 'computer repair guides', weight: 80, commercialIntent: 'informational' },
     ];
 
     return {
       id: 'resources_mega',
       title: 'Resources',
-      featured,
-      sections: [{ title: 'Browse Resources', items: links }],
+      featured: [],
+      sections: [{ title: 'Resources', items: links }],
     };
   }
 
@@ -510,6 +488,7 @@ export class NavigationCompiler {
         blog_mega: this.compileBlogMegaMenu(),
         news_mega: this.compileNewsMegaMenu(),
         guides_mega: this.compileGuidesMegaMenu(),
+        resources_mega: this.compileResourcesMegaMenu(),
         about_mega: this.compileAboutMegaMenu(),
         gallery_mega: this.compileGalleryMegaMenu(),
       },
@@ -561,6 +540,7 @@ export function getLocalizedNavigation(pathname: string): CompiledNavigationMode
   if (!isArabicRoute) return COMPILED_NAVIGATION;
 
   const blogMenu = COMPILED_NAVIGATION.megaMenus.blog_mega;
+  const resourcesMenu = COMPILED_NAVIGATION.megaMenus.resources_mega;
   const localize = (item: NavEntity): NavEntity => {
     const variant = BLOG_ARABIC_VARIANTS[item.id];
     return variant ? { ...item, ...variant } : item;
@@ -574,6 +554,18 @@ export function getLocalizedNavigation(pathname: string): CompiledNavigationMode
     }),
     megaMenus: blogMenu ? {
       ...COMPILED_NAVIGATION.megaMenus,
+      resources_mega: {
+        ...resourcesMenu,
+        title: 'المصادر',
+        sections: resourcesMenu.sections.map((section) => ({
+          ...section,
+          title: 'المصادر',
+          items: section.items.map((item) => ({
+            ...item,
+            title: ARABIC_HEADER_VARIANTS[`nav_${item.slug}`].label,
+          })),
+        })),
+      },
       blog_mega: {
         ...blogMenu,
         featured: blogMenu.featured.map(localize),

@@ -12,42 +12,36 @@ export default function Hero() {
   const hero = KCROC_GRAPH.pages?.find((page) => page.id === (ar ? 'page-ar-home' : 'page-home'))?.hero;
   const business = KCROC_GRAPH.business;
   const heroWhatsAppLink = buildWhatsAppLink(t('Hi KCROC, I need computer repair in Kuwait. Can I get a free diagnosis and pickup?', 'هلا KCROC، عندي جهاز يحتاج تصليح. ممكن ترتبون فحص واستلام مجاني؟'));
-  const rating = business?.aggregateRating;
   const googleProfileUrl = business?.socialLinks?.googleMaps;
-  const desktopImage = '/images/kcroc-pc-doctor-windows-repair-services.webp';
-  const heroImage768 = '/images/kcroc-pc-doctor-windows-repair-services.w768.webp';
+  const desktopImage = '/images/kcroc-laptop-repair-technicians-hawalli-kuwait.webp';
+  const heroImage768 = '/images/kcroc-laptop-repair-technicians-hawalli-kuwait.w768.webp';
 
   if (!hero) return null;
 
   return (
     <section
       aria-labelledby="home-hero-heading"
-      className="relative overflow-hidden bg-transparent pb-8 pt-5 sm:pb-10 sm:pt-7 lg:pb-14 lg:pt-20"
+      className="border-b border-white/10 py-8 sm:py-12 lg:py-16"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(201,128,77,0.18),transparent_42%)] lg:bg-[radial-gradient(circle_at_15%_20%,rgba(201,128,77,0.13),transparent_32%),radial-gradient(circle_at_86%_18%,rgba(223,170,98,0.08),transparent_26%)]"
-      />
-
-      <div className="container relative mx-auto grid w-full max-w-xl items-center gap-6 px-4 lg:max-w-none lg:gap-12 lg:px-8 xl:grid-cols-[0.98fr_1.02fr] 2xl:gap-16">
-        <div className="min-w-0 text-center lg:max-w-2xl lg:text-start">
+      <div className="mx-auto grid w-full max-w-xl items-center gap-8 px-4 sm:px-6 lg:max-w-[1360px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-8">
+        <div className="min-w-0 text-start">
           <h1
             id="home-hero-heading"
-            className="kcroc-display max-w-2xl text-[2rem] font-black leading-[1.03] tracking-[-0.045em] text-white sm:text-[2.4rem] lg:text-[3.3rem] lg:leading-[1.01] xl:text-[3.85rem] 2xl:text-[4.25rem]"
+            className="kcroc-display max-w-xl text-[2rem] font-bold leading-[1.12] text-white sm:text-[2.5rem] lg:text-[2.875rem] xl:text-[3.125rem]"
           >
             {hero.headline}
           </h1>
 
-          <p className="mx-auto mt-3 max-w-lg text-base font-extrabold leading-snug text-cyan-300 sm:text-lg lg:mx-0 lg:mt-5 lg:max-w-xl lg:text-xl">
+          <p className="mt-4 max-w-lg text-base font-semibold leading-snug text-[#efc19c] sm:text-lg lg:mt-6">
             {hero.subheadline}
           </p>
 
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base lg:mx-0 lg:mt-4 lg:text-[1.05rem] lg:leading-7">
+          <p className="mt-3 max-w-md text-base leading-relaxed text-[#c3cccd]">
             {hero.description}
           </p>
 
-          <div className="mt-5 grid grid-cols-2 gap-2.5 lg:mt-8 lg:flex lg:flex-wrap lg:gap-3.5">
-            <Button asChild size="lg" variant="ctaPrimary" className="h-14 w-full min-w-0 rounded-xl px-2 text-[13px] sm:px-5 sm:text-base lg:w-auto lg:px-7">
+          <div className="mt-6 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3 min-[520px]:flex min-[520px]:flex-wrap">
+            <Button asChild size="lg" className="h-auto min-h-12 min-w-0 whitespace-normal rounded-lg border border-transparent bg-[#dfa86f] px-3 py-2 text-center text-sm font-semibold text-[#17110c] shadow-none transition-colors hover:bg-[#efc697] sm:px-5">
               <Link
                 to={hero.primaryCTA.route}
                 onClick={() => trackConversion('cta_click', { cta_name: trackName('hero_book_pickup'), button_position: 'hero' })}
@@ -55,7 +49,7 @@ export default function Hero() {
                 {hero.primaryCTA.text}
               </Link>
             </Button>
-            <Button asChild size="lg" className="h-14 w-full min-w-0 rounded-xl bg-[#25D366] px-2 text-[13px] font-extrabold text-[#062B15] hover:bg-[#4AE487] sm:px-5 sm:text-base lg:w-auto lg:px-7">
+            <Button asChild size="lg" className="h-auto min-h-12 min-w-0 whitespace-normal rounded-lg border border-[#657173] bg-transparent px-3 py-2 text-center text-sm font-semibold text-[#f1f4f3] shadow-none transition-colors hover:border-[#b4bfc0] hover:bg-white/5 sm:px-5">
               <a
                 href={heroWhatsAppLink}
                 target="_blank"
@@ -67,53 +61,52 @@ export default function Hero() {
             </Button>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 lg:justify-start">
+          <div className="mt-2 flex flex-wrap items-center gap-x-5">
             <Link
               to={ar ? "/ar/computer-repair-kuwait" : "/ar"}
               lang="ar"
               dir="rtl"
               onClick={() => trackConversion('cta_click', { cta_name: trackName('hero_arabic_computer_repair'), button_position: 'hero' })}
-              className="inline-flex min-h-12 items-center text-sm font-bold text-[#D4DBDE] underline decoration-white/35 underline-offset-4 hover:text-white"
+              className="inline-flex min-h-12 items-center text-sm font-medium text-[#d4dbde] underline decoration-white/35 underline-offset-4 hover:text-white"
             >
               {ar ? 'تصليح كمبيوتر ولابتوب في الكويت' : 'الموقع بالعربي'}
             </Link>
-            {rating && googleProfileUrl && (
+            {googleProfileUrl && (
               <a
                 href={googleProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-1 text-sm font-semibold text-[#D4DBDE] underline decoration-white/35 underline-offset-4 hover:text-white"
+                className="inline-flex min-h-12 items-center text-sm font-medium text-[#d4dbde] underline decoration-white/35 underline-offset-4 hover:text-white"
               >
-                <bdi>{rating.ratingValue}/{rating.bestRating ?? 5}</bdi> {t('on Google', 'على Google')}
+                {t('Read Google reviews', 'اقرأ تقييمات Google')}
               </a>
             )}
           </div>
         </div>
 
-        <div className="min-w-0">
-          <figure className="kcroc-photo-frame kcroc-copper-glow aspect-[4/3] bg-slate-900">
-            <img
-              src={heroImage768}
-              srcSet={`${heroImage768} 768w, ${desktopImage} 1000w`}
-              sizes="(max-width: 1023px) calc(100vw - 2rem), 50vw"
-              alt={t('KCROC technicians working on a laptop in the Hawalli computer repair workshop', 'فنيو KCROC أثناء تصليح لابتوب في مختبر حولي')}
-              width="1000"
-              height="1000"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="h-full w-full object-cover object-center"
-            />
-            <figcaption className="absolute inset-x-3 bottom-3 z-10 flex flex-wrap justify-between gap-x-3 gap-y-1 rounded-xl bg-[#0b1113]/[0.88] px-3 py-2 text-xs font-semibold text-white lg:inset-x-5 lg:bottom-5 lg:p-4 lg:text-sm">
-              <span>{t('Hawalli workshop', 'مختبر حولي')}</span>
+        <figure className="min-w-0">
+          <img
+            src={heroImage768}
+            srcSet={`${heroImage768} 768w, ${desktopImage} 1000w`}
+            sizes="(max-width: 1023px) calc(100vw - 2rem), 50vw"
+            alt={t('KCROC technicians working on a laptop in the Hawalli computer repair workshop', 'فنيو KCROC أثناء تصليح لابتوب في مختبر حولي')}
+            width="1000"
+            height="1000"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="aspect-[4/3] w-full rounded-lg border border-white/10 bg-[#1c2426] object-cover object-[center_55%]"
+          />
+          <figcaption className="flex flex-wrap items-center justify-between gap-x-4 pt-2 text-sm text-[#c3cccd]">
+            <span className="flex flex-wrap items-baseline gap-x-2">
+              <span className="font-semibold text-white">{t('Hawalli workshop', 'مختبر حولي')}</span>
               <span>{t('Daily 10 AM–10 PM', 'يوميًا من 10 صباحًا إلى 10 مساءً')}</span>
-            </figcaption>
-          </figure>
-
-          <Link to="/gallery" className="mt-2 hidden min-h-12 items-center text-sm font-semibold text-[#D4DBDE] underline decoration-white/35 underline-offset-4 hover:text-white lg:inline-flex">
-            {t('Repair gallery', 'صور شغلنا بالمختبر (بالإنجليزي)')}
-          </Link>
-        </div>
+            </span>
+            <Link to="/gallery" className="inline-flex min-h-12 items-center font-medium underline decoration-white/35 underline-offset-4 hover:text-white">
+              {t('Repair gallery', 'صور شغلنا بالمختبر (بالإنجليزي)')}
+            </Link>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

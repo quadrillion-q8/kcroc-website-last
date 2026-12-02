@@ -18,12 +18,12 @@ export const BrandStrip = () => {
 
   return (
     <section
-      aria-label={t("Brands we service","الماركات اللي نصلحها")}
+      aria-label={t("Brands we repair","الماركات اللي نصلحها")}
       className="w-full border-b border-slate-800/50 bg-slate-900/20 py-3 sm:py-8"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <p className="text-center text-[10px] sm:text-xs font-bold text-[#dfa86f] uppercase tracking-wider mb-2 sm:mb-6">
-          {t("Trusted Repair Partner For Every Major Brand","نصلح أشهر ماركات الكمبيوتر واللابتوب")}
+        <p className="mb-2 text-center text-sm font-semibold text-[#D4DBDE] sm:mb-6">
+          {t("Brands we repair","الماركات اللي نصلحها")}
         </p>
         {/* Mobile: horizontal touch-scroll strip. Desktop (sm+): wrapped, centered pills. */}
         <div className="scroll-row gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:items-center sm:justify-center sm:overflow-visible">
@@ -33,9 +33,9 @@ export const BrandStrip = () => {
               to={path(`/${brand.slug}`)}
               aria-label={ar ? 'تصليح لابتوب '+brand.brandName : brand.title}
               onClick={() => trackConversion('cta_click', { cta_name: trackName('brand_strip_click'), button_position: 'brand_strip', brand: brand.brandName })}
-              className="scroll-row-item inline-flex min-h-12 items-center text-xs sm:text-sm font-semibold text-slate-400 hover:text-cyan-400 border border-slate-800 hover:border-cyan-500/30 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 transition-all whitespace-nowrap"
+              className="scroll-row-item inline-flex min-h-12 items-center text-xs sm:text-sm font-semibold text-slate-300 hover:text-[#dfa86f] border border-slate-700 hover:border-[#dfa86f]/50 rounded-lg px-3 sm:px-4 py-2 transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#dfa86f]"
             >
-              {ar ? brand.brandName : brand.title}
+              {brand.brandName}
             </Link>
           ))}
         </div>

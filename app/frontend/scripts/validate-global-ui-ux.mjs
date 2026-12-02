@@ -157,7 +157,7 @@ requireContains(hero, '{hero.subheadline}', 'components/home/Hero.tsx', 'the hom
 requireContains(graph, "subheadline: 'Free pickup and delivery across Kuwait'", 'data/graph.ts', 'the homepage pickup promise must cover all of Kuwait.');
 requireContains(servicesGrid, 'Free pick-up & drop across all Kuwait governorates', 'components/home/ServicesGrid.tsx', 'the service grid must expose the Kuwait-wide free pickup promise.');
 requireContains(servicesGrid, 'Arrange free pickup', 'components/home/ServicesGrid.tsx', 'the service-grid logistics banner must have a next step.');
-requireContains(servicesGrid, 'services.slice(0, 6)', 'components/home/ServicesGrid.tsx', 'the homepage must initially show six services.');
+requireContains(servicesGrid, 'orderedServices.slice(0, 6)', 'components/home/ServicesGrid.tsx', 'the homepage must initially show six services.');
 requireContains(servicesGrid, 'aria-expanded={showAllServices}', 'components/home/ServicesGrid.tsx', 'the show-all-services control must expose its expanded state.');
 requireContains(servicesGrid, 'aria-controls="homepage-services-grid"', 'components/home/ServicesGrid.tsx', 'the show-all-services control must identify the service grid it controls.');
 requireContains(servicesGrid, 'aspect-[16/9]', 'components/home/ServicesGrid.tsx', 'service thumbnails must reserve a consistent 16:9 aspect ratio.');

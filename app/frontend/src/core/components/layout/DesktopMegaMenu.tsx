@@ -125,13 +125,6 @@ const MENU_META: Record<string, {
     allHref: '/locations',
     featureLabel: 'Popular service areas',
   },
-  resources_mega: {
-    eyebrow: 'KCROC RESOURCES',
-    subtitle: 'Repair guides, practical tech articles and current news in one place.',
-    allLabel: 'Start with guides',
-    allHref: '/guides',
-    featureLabel: 'Useful starting points',
-  },
   about_mega: {
     eyebrow: 'KCROC',
     subtitle: 'Meet the team, see the workshop and find the right service area across Kuwait.',
@@ -177,13 +170,14 @@ const getIndexItem = (config: MegaMenuConfig) => {
 interface Props {
   isOpen: boolean;
   panelLeft: number;
+  headerHeight: number;
   config: MegaMenuConfig;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   onClose: () => void;
 }
 
-export default function DesktopMegaMenu({ isOpen, panelLeft, config, onMouseEnter, onMouseLeave, onClose }: Props) {
+export default function DesktopMegaMenu({ isOpen, panelLeft, headerHeight, config, onMouseEnter, onMouseLeave, onClose }: Props) {
   const { pathname } = useLocation();
   const route = (path: string) => localizedSitePath(path, isArabicPath(pathname) ? 'ar' : 'en');
   const panelRef = useRef<HTMLDivElement>(null);
@@ -197,10 +191,11 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, config, onMouseEnte
   const allLabel = indexItem ? meta.allLabel : meta.allLabel;
   const isServiceMenu = config.id === 'services_mega';
   const isServiceAreaMenu = config.id === 'locations_mega';
+  const isResourcesMenu = config.id === 'resources_mega';
   // Services, Blog and Guides list EVERY page in one compact, scrollbar-free grid.
   const isCompactMenu = ['services_mega', 'blog_mega', 'guides_mega'].includes(config.id);
   const isStructuredMenu = ['problems_mega', 'pricing_mega'].includes(config.id);
-  const panelWidth = isServiceMenu ? 940 : isServiceAreaMenu ? 1100 : isStructuredMenu || isCompactMenu ? 1120 : 1040;
+  const panelWidth = isResourcesMenu ? 240 : isServiceMenu ? 940 : isServiceAreaMenu ? 1100 : isStructuredMenu || isCompactMenu ? 1120 : 1040;
 
   const getClampedLeft = () => {
     if (typeof window === 'undefined') return '50%';
@@ -229,6 +224,8 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, config, onMouseEnte
     );
     const activeIndex = focusable.indexOf(document.activeElement as HTMLElement);
 
+    if (isResourcesMenu && activeIndex < 0 && document.activeElement?.getAttribute('aria-controls') !== `mega-menu-${config.id}`) return;
+
     if (e.key === 'Escape') {
       e.preventDefault();
       onClose();
@@ -251,7 +248,7 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, config, onMouseEnte
       const previousIndex = activeIndex > 0 ? activeIndex - 1 : focusable.length - 1;
       focusable[previousIndex]?.focus();
     }
-  }, [config.id, isOpen, onClose]);
+  }, [config.id, isOpen, isResourcesMenu, onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -279,6 +276,48 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, config, onMouseEnte
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [config.id, isOpen, onClose]);
+
+  if (isResourcesMenu) {
+    const ar = isArabicPath(pathname);
+
+    return (
+      <div
+        ref={panelRef}
+        data-premium-chrome="mega-menu"
+        id={`mega-menu-${config.id}`}
+        role="region"
+        aria-label={config.title}
+        aria-hidden={!isOpen}
+        dir={ar ? 'rtl' : undefined}
+        lang={ar ? 'ar-KW' : undefined}
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+        onBlur={(event) => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) onClose();
+        }}
+        style={{ top: headerHeight, left: getClampedLeft(), width: panelWidth }}
+        className="fixed z-[9999] -translate-x-1/2"
+      >
+        <div className="border border-slate-200 bg-white p-2">
+          {config.sections.flatMap((section) => section.items).map((item) => {
+            const Icon = getIcon(item.iconKey);
+            return (
+              <Link
+                key={item.id}
+                to={route(getEntityHref(item))}
+                hrefLang={ar ? 'en' : undefined}
+                onClick={onClose}
+                className="flex min-h-12 items-center gap-3 rounded-lg px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-[#f7f3ed] hover:text-[#814321]"
+              >
+                <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
+                {item.title}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
 
   if (isStructuredMenu) {
