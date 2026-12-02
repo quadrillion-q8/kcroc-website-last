@@ -10,7 +10,8 @@ const publicDir = path.resolve(process.cwd(), 'public');
 
 const required = new Set<string>([
   '/images/kcroc-pc-doctor-windows-repair-services.w768.webp',
-  '/images/kcroc-laptop-repair-technicians-hawalli-kuwait.w768.webp',
+  '/images/gallery/macbook-pro-retina-13-inch-opened-on-repair-bench.webp',
+  '/images/gallery/macbook-pro-retina-13-inch-opened-on-repair-bench.w640.webp',
   '/logo-mark.w96.webp',
 ]);
 
