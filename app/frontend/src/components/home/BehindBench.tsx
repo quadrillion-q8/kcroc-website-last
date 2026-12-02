@@ -40,7 +40,7 @@ export default function BehindBench() {
     >
       <div className="max-w-7xl mx-auto">
         <div className="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-white/[0.12] bg-white/[0.04] text-[#D4DBDE] text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 text-[#D4DBDE] text-sm font-medium mb-3">
             {t("Behind the Bench","من داخل المختبر")}
           </div>
           <h2 id="behind-bench-title" className="text-white text-3xl sm:text-4xl font-black tracking-tight">
@@ -55,7 +55,7 @@ export default function BehindBench() {
           {BENCH_STEPS.map(({ title, description, icon: Icon, image }, index) => (
             <article
               key={title}
-              className="overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-800 bg-slate-900/30 hover:border-cyan-500/30 transition-colors"
+              className="overflow-hidden rounded-xl border border-white/10 bg-[#141b1e]"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-slate-950">
                 <img
@@ -67,10 +67,10 @@ export default function BehindBench() {
                   decoding="async"
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute start-3 top-3 inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-dark/90 text-cyan-400 border border-slate-700/70">
+                <span className="absolute start-3 top-3 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-dark text-slate-200">
                   <Icon className="w-4 h-4" aria-hidden="true" />
                 </span>
-                <span className="absolute end-3 bottom-3 px-2 py-1 rounded-full bg-brand-dark/90 text-slate-200 text-[10px] font-bold uppercase tracking-wider">
+                <span className="absolute end-3 bottom-3 px-2 py-1 rounded-md bg-brand-dark text-slate-200 text-xs font-medium">
                   {t("Step","خطوة")} {index + 1}
                 </span>
               </div>
@@ -86,14 +86,14 @@ export default function BehindBench() {
         <div className="flex flex-wrap items-center justify-center gap-3 mt-8 sm:mt-10">
           <Link
             to="/gallery"
-            className="inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-700 text-slate-200 hover:border-cyan-500/40 hover:text-white transition-colors font-bold text-sm"
+            className="inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-700 text-slate-200 hover:border-white/40 hover:text-white transition-colors font-bold text-sm"
           >
             {t("View Workshop Gallery","شوف صور المختبر (بالإنجليزي)")}
             <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
           <Link
             to={path("/book")}
-            className="inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition-colors font-bold text-sm"
+            className="inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#dfa86f] text-[#17110c] hover:bg-[#efc697] transition-colors font-bold text-sm"
           >
             {t("Book Free Pickup","احجز استلام مجاني")}
             <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />

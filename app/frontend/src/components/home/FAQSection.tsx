@@ -13,7 +13,7 @@ import { ROUTES } from '../../constants/routes';
  * which FAQs appear here and for each question/answer's content.
  */
 export default function FAQSection() {
-  const { ar, t, trackName } = useHomeLocale();
+  const { ar, t, path, trackName } = useHomeLocale();
   const { trackConversion } = useAnalytics();
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -41,7 +41,7 @@ export default function FAQSection() {
         {t("Computer repair questions answered by KCROC","إجابات KCROC عن تصليح الكمبيوتر")}
       </h2>
       <p className="mx-auto mb-6 max-w-2xl text-center text-sm leading-6 text-slate-400 sm:mb-10 sm:text-base">
-        {t("Clear answers about repair costs, pickup and delivery, turnaround times,\n        and how we protect your device.","إجابات واضحة عن أسعار التصليح والاستلام والتوصيل والمدة وخصوصية جهازك.")}
+        {t("Repair costs, pickup, turnaround and data privacy.","إجابات واضحة عن أسعار التصليح والاستلام والتوصيل والمدة وخصوصية جهازك.")}
       </p>
 
       <div className="space-y-3 sm:space-y-4">
@@ -53,7 +53,7 @@ export default function FAQSection() {
             <article
               key={faq.id}
               data-kcroc-faq-item="true"
-              className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/80 transition-colors hover:border-slate-700 sm:rounded-2xl"
+              className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/80 transition-colors hover:border-slate-700 sm:rounded-xl"
             >
               <h3 className="m-0">
                 <button
@@ -62,14 +62,14 @@ export default function FAQSection() {
                   aria-expanded={isOpen}
                   aria-controls={answerId}
                   onClick={() => setOpenId(isOpen ? null : faq.id)}
-                  className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-4 text-start outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-400 sm:min-h-14 sm:px-6"
+                  className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-4 text-start outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#dfa86f] sm:min-h-14 sm:px-6"
                 >
                   <span className="text-sm font-semibold leading-6 text-white sm:text-base">
                     {faq.title}
                   </span>
                   <ChevronDown
                     aria-hidden="true"
-                    className={`h-5 w-5 shrink-0 text-cyan-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                    className={`h-5 w-5 shrink-0 text-[#dfa86f] transition-transform duration-200 motion-reduce:transition-none ${isOpen ? 'rotate-180' : ''}`}
                   />
                 </button>
               </h3>
@@ -91,14 +91,14 @@ export default function FAQSection() {
 
       <div className="mt-7 text-center sm:mt-10">
         <Link
-          to={ROUTES.FAQ}
+          to={path(ROUTES.FAQ)}
           onClick={() => trackConversion('cta_click', {
             cta_name: trackName('faq_view_all'),
             button_position: 'faq_section',
           })}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-cyan-400 underline decoration-cyan-400/50 underline-offset-4 transition-colors hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-[#dfa86f] underline decoration-[#dfa86f]/50 underline-offset-4 transition-colors hover:text-[#efc19c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfa86f] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
         >
-          {t("View all FAQs","كل الأسئلة الشائعة (بالإنجليزي)")}
+          {t("View all FAQs","كل الأسئلة الشائعة")}
           <ArrowRight aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
         </Link>
       </div>

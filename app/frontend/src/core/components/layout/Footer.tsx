@@ -9,7 +9,6 @@ import {
   CalendarClock,
   ShieldCheck,
   Clock,
-  Star,
   Facebook,
   Instagram,
   Truck,
@@ -23,7 +22,7 @@ import {
 // ~190KB knowledge graph. NAV_GRAPH is a generated slim projection of
 // graph.ts (see scripts/generate-nav-data.ts) kept in sync automatically.
 import { NAV_GRAPH } from '../../../data/navGraph.generated';
-import { isEnglishTechnicalGuideRoute } from '../../../constants/routes';
+import { isEnglishTechnicalGuideRoute, ROUTES } from '../../../constants/routes';
 import { openConsentPreferences } from '../../privacy/consent';
 
 const ARABIC_SERVICE_LABELS: Record<string, string> = {
@@ -226,17 +225,15 @@ export function Footer() {
               )}
             </Link>
 
-            {business.aggregateRating && (
-              <div className="flex items-center gap-2 mb-4">
-                <div className="flex" aria-hidden="true">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-current text-[#dfa86f]" />
-                  ))}
-                </div>
-                <span className="text-slate-400 text-xs font-medium">
-                  {isArabicRoute ? `تقييم Google ${business.aggregateRating.ratingValue} · عرض المراجعات الحالية` : `${business.aggregateRating.ratingValue} Google rating · view current reviews`}
-                </span>
-              </div>
+            {business.socialLinks?.googleMaps && (
+              <a
+                href={business.socialLinks.googleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mb-2 inline-flex min-h-12 items-center text-sm font-medium text-slate-300 underline underline-offset-4 hover:text-white"
+              >
+                {isArabicRoute ? 'اقرأ تقييمات Google' : 'Read Google reviews'}
+              </a>
             )}
 
             <h2 className="text-white text-lg sm:text-xl font-bold leading-tight mb-2">
@@ -364,16 +361,14 @@ export function Footer() {
                 </a>
               </li>
               <li className="pt-1">
-                <a
-                  href={WA_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#dfa86f] px-4 py-2.5 text-sm font-black text-[#101416] hover:bg-[#efc19c] transition-colors"
+                <Link
+                  to={localizedPath(ROUTES.BOOKING)}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#dfa86f] px-4 py-2.5 text-sm font-semibold text-[#101416] transition-colors hover:bg-[#efc19c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfa86f]"
                 >
-                  <CalendarClock className="w-4 h-4" aria-hidden="true" />
-                  {isArabicRoute ? "احجز استلام مجاني" : "BOOK FREE PICKUP"}
-                </a>
-                <span className="block text-[#aab7bb] text-xs mt-2 ml-1">{isArabicRoute ? "استلام وتوصيل مجاني في مناطق الكويت" : "Pick-up & drop across all Kuwait governorates"}</span>
+                  <CalendarClock className="h-4 w-4" aria-hidden="true" />
+                  {isArabicRoute ? "احجز استلام مجاني" : "Book Free Pickup"}
+                </Link>
+                <span className="block text-[#aab7bb] text-xs mt-2 ms-1">{isArabicRoute ? "استلام وتوصيل مجاني في مناطق الكويت" : "Free pickup and delivery across Kuwait"}</span>
               </li>
             </ul>
 

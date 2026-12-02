@@ -4,6 +4,7 @@ import { IMAGES } from '../../constants/images';
 // Allocate all service and pricing thumbnails deterministically, including expanded cards.
 const used = new Set<string>([
   IMAGES.brand.technicians.src,
+  '/images/kcroc-laptop-repair-technicians-hawalli-kuwait.webp',
   IMAGES.brand.shopExteriorDay.src,
   IMAGES.brand.laptopRepairShopWorkbenchLaptops.src,
   IMAGES.laptopHardware.laptopOpenRepairBench.src,

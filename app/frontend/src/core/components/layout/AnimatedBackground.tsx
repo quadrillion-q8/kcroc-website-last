@@ -1,10 +1,12 @@
 // File: app/frontend/src/core/components/layout/AnimatedBackground.tsx
 import React, { useState, useEffect } from 'react';
 
-export const AnimatedBackground: React.FC = () => {
+export const AnimatedBackground: React.FC<{ staticOnly?: boolean }> = ({ staticOnly = false }) => {
   const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
+    if (staticOnly) return;
+
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduceMotion(mediaQuery.matches);
     const listener = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
@@ -13,7 +15,7 @@ export const AnimatedBackground: React.FC = () => {
     return () => {
       mediaQuery.removeEventListener('change', listener);
     };
-  }, []);
+  }, [staticOnly]);
 
   // Authentic 45-degree routed PCB traces
   const traces = [
@@ -32,7 +34,7 @@ export const AnimatedBackground: React.FC = () => {
   ];
 
   return (
-    <div className="fixed inset-0 z-0 bg-brand-dark overflow-hidden pointer-events-none">
+    <div aria-hidden="true" className="fixed inset-0 z-0 bg-brand-dark overflow-hidden pointer-events-none">
       
       <style>{`
         /* Energy Packets traveling along the SVG paths */
@@ -76,10 +78,12 @@ export const AnimatedBackground: React.FC = () => {
       `}</style>
 
       {/* LAYER 1: Deep slate gradient background */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#14191d] via-brand-dark to-brand-dark" />
-
-      {/* LAYER 5: Hero Spotlight (Soft cyan glow behind text) */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[520px] bg-[#c9804d]/[0.065] blur-[120px] rounded-[50%]" />
+      {!staticOnly && (
+        <>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#14191d] via-brand-dark to-brand-dark" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[520px] bg-[#c9804d]/[0.065] blur-[120px] rounded-[50%]" />
+        </>
+      )}
 
       {/* LAYERS 2, 3, & 4: Custom Asymmetrical Vector Motherboard */}
       <svg 
@@ -94,7 +98,7 @@ export const AnimatedBackground: React.FC = () => {
         ))}
 
         {/* Layer 4: Cyan Energy Packets (Only animate if motion is allowed) */}
-        {!reduceMotion && traces.map((d, i) => (
+        {!staticOnly && !reduceMotion && traces.map((d, i) => (
           <path 
             key={`energy-${i}`} 
             d={d} 
@@ -109,19 +113,19 @@ export const AnimatedBackground: React.FC = () => {
             cx={via.cx} 
             cy={via.cy} 
             r="2.5" 
-            className={`node-via ${i % 2 === 0 ? 'node-pulse-slow' : 'node-pulse-fast'}`} 
-            style={{ animationPlayState: reduceMotion ? 'paused' : 'running' }}
+            className={staticOnly ? 'node-via opacity-40' : `node-via ${i % 2 === 0 ? 'node-pulse-slow' : 'node-pulse-fast'}`}
+            style={reduceMotion ? { animationPlayState: 'paused' } : undefined}
           />
         ))}
       </svg>
 
       {/* Vignette to focus the eye on the center content */}
-      <div 
+      {!staticOnly && <div
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background: 'radial-gradient(ellipse at center, transparent 40%, rgba(4,8,9,0.86) 100%)'
         }}
-      />
+      />}
     </div>
   );
 };

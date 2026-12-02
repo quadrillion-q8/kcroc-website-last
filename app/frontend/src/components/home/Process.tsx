@@ -14,13 +14,10 @@ export const Process = () => {
 
   return (
     <section className="py-12 sm:py-24 px-4 sm:px-6 bg-brand-dark/40 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-950/10 to-transparent pointer-events-none" />
-
       <div className="max-w-6xl mx-auto relative z-10">
         <SectionHeader
-          eyebrow={t("How It Works","شلون تتم الخدمة؟")}
-          title={t("How Our Repair Process Works","من الاستلام إلى التصليح والاختبار")}
-          description={t("From free door-to-door collection to precision board-level diagnostics and rigorous stress testing.","من الاستلام المجاني من البيت أو المكتب إلى فحص المذربورد واختبار الجهاز قبل تسليمه.")}
+          title={t("How repairs work","من الاستلام إلى التصليح والاختبار")}
+          description={t("We collect your device, diagnose the fault in Hawalli and test the approved repair before returning it.","من الاستلام المجاني من البيت أو المكتب إلى فحص المذربورد واختبار الجهاز قبل تسليمه.")}
           align="center"
         />
 
@@ -31,7 +28,7 @@ export const Process = () => {
           </div>
           <div className="inline-flex items-center gap-2 text-sm font-bold text-[#D4DBDE]">
             <ShieldCheck className="h-5 w-5 text-[#AAB5B9]" aria-hidden="true" />
-            <span>{t("Data Privacy Guaranteed","خصوصية بياناتك")}</span>
+            <span>{t("Personal files stay private during hardware checks","ما نتصفح ملفاتك الشخصية أثناء فحص العتاد")}</span>
           </div>
         </div>
 
@@ -56,7 +53,7 @@ export const Process = () => {
 
               <div className="flex gap-4 md:block rounded-2xl border border-slate-800/80 bg-slate-900/40 p-5 md:rounded-none md:border-0 md:bg-transparent md:p-4 md:text-center">
                 <div className="shrink-0 flex flex-col items-center md:mb-5 md:block">
-                  <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-cyan-500/40 bg-slate-900 text-sm font-bold text-cyan-400 md:h-11 md:w-11 md:mx-auto md:border-2 md:bg-brand-dark md:font-black">
+                  <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#dfa86f]/40 bg-slate-900 text-sm font-semibold tabular-nums text-[#dfa86f] md:h-10 md:w-10 md:mx-auto md:bg-brand-dark">
                     {item.step}
                   </span>
                   {idx < steps.length - 1 && (

@@ -56,6 +56,7 @@ const shouldShowAnimatedBackground = (pathname: string): boolean => {
   // Homepage and intentionally transparent visual hubs/templates.
   if (
     path === '/' ||
+    path === '/ar' ||
     path === '/blog' ||
     path.startsWith('/blog/') ||
     path === '/gallery' ||
@@ -109,6 +110,7 @@ export const RootLayout: React.FC = () => {
   const hideConversionActions = isGlobalEditorialArticle || isEnglishTechnicalGuideRoute(pathname);
   const isArabicRoute = isArabicPath(pathname);
   const visualPath = pathname.replace(/\/+$/, '') || '/';
+  const isHomepage = visualPath === '/' || visualPath === '/ar';
   const signatureService = signatureServiceVariant(visualPath);
   const showAnimatedBackground = !signatureService && shouldShowAnimatedBackground(pathname);
   const [decorativeBackgroundReady, setDecorativeBackgroundReady] = useState(false);
@@ -161,7 +163,7 @@ export const RootLayout: React.FC = () => {
               on every route: opaque/utility pages keep their own backgrounds. */}
           {showAnimatedBackground && decorativeBackgroundReady && (
             <Suspense fallback={<div className="fixed inset-0 z-0 bg-brand-dark" />}>
-              <AnimatedBackground />
+              <AnimatedBackground staticOnly={isHomepage} />
             </Suspense>
           )}
 
@@ -170,7 +172,7 @@ export const RootLayout: React.FC = () => {
           {/* Wrapper for all page content. Must remain transparent. */}
           <main
             id="main-content"
-            data-page-type={pathname === '/' || pathname === '/ar' ? 'home' : 'inner'}
+            data-page-type={isHomepage ? 'home' : 'inner'}
             data-site-locale={isArabicRoute ? 'ar' : 'en'}
             data-signature-service={signatureService}
             data-kcroc-premium="true"
@@ -197,9 +199,7 @@ export const RootLayout: React.FC = () => {
             </>
           )}
 
-          {/* Mount consent choices globally. The responsive CSS keeps the
-              panel compact, scrollable, and immediately above the safe-area-
-              aware sticky contact bar on mobile. */}
+          {/* The consent panel takes the place of the contact bar on mobile while visible. */}
           <CookieConsentBanner />
 
           <Footer />

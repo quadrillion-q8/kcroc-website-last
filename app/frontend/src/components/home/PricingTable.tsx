@@ -1,18 +1,30 @@
-import React from 'react';
 import { homepagePricingImage } from './homeImagePlan';
 import { useHomeLocale } from './homeLocale';
 import { KCROC_GRAPH } from '../../data/graph';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 import { SectionHeader } from '@/components/ui/section-header';
 import { Link } from 'react-router-dom';
-import { MessageCircle, Wrench } from 'lucide-react';
+import { ChevronDown, MessageCircle, Wrench } from 'lucide-react';
 import { buildWhatsAppLink } from '../../utils/whatsappIntent';
+import type { ServiceEntity } from '../../types/knowledgeGraph';
+
+const featuredPricingIds = [
+  'srv-laptop',
+  'srv-macbook',
+  'srv-screen',
+  'srv-battery',
+  'srv-charging-port',
+  'srv-motherboard',
+];
+
+const pricingGridClass = 'grid grid-cols-1 gap-4 min-[560px]:grid-cols-2 sm:gap-6 xl:grid-cols-3';
 
 const conciseTurnaround = (value?: string): string => {
-  const text = value?.trim();
-  if (!text) return 'Confirmed after diagnosis';
-  const firstClause = text.split(/[;]/)[0].trim();
-  return firstClause.length > 60 ? `${firstClause.slice(0, 57).trimEnd()}…` : firstClause;
+  const text = value?.split(';')[0].trim() || 'Confirmed after diagnosis';
+  return text
+    .replace(/Same Day \/ 24 Hours/i, 'Same day or within 24 hours')
+    .replace(/(\d+)-(\d+) Hours/i, '$1–$2 hours')
+    .replace(/Hours/g, 'hours');
 };
 
 export const PricingTable = () => {
@@ -20,9 +32,109 @@ export const PricingTable = () => {
   const services = [...KCROC_GRAPH.services].sort(
     (a, b) => (b.navigationPriority ?? 0) - (a.navigationPriority ?? 0)
   );
+  const featuredServices = featuredPricingIds
+    .map((id) => services.find((service) => service.id === id))
+    .filter((service): service is ServiceEntity => service !== undefined);
+  const additionalServices = services.filter((service) => !featuredPricingIds.includes(service.id));
   const { trackConversion } = useAnalytics();
 
   if (services.length === 0) return null;
+
+  const renderService = (service: ServiceEntity) => {
+    const thumb = homepagePricingImage(service.id);
+    const title = serviceCopy(service)?.title ?? service.title;
+    const whatsappLink = buildWhatsAppLink(
+      ar ? `هلا KCROC، أبي أسأل عن ${title}. شنو سعر البداية وشنو تحتاجون عشان تأكدون السعر النهائي؟` : `Hi KCROC, I'd like to ask about ${service.title}. What is the starting price and what do you need to confirm the exact quote?`
+    );
+    const priceLabel =
+      service.pricing?.displayLabel?.split(' — ')[0] ??
+      (service.pricing?.startingFrom != null && service.pricing?.currency
+        ? `From ${service.pricing.startingFrom} ${service.pricing.currency}`
+        : 'Contact for quote');
+
+    const isThermalService = service.id === 'srv-laptop-thermal-service';
+    const displayPrice = isThermalService
+      ? t('15–20 KWD', '15–20 د.ك')
+      : localizedPrice(service, priceLabel.replace(/\bKD\b/g, 'KWD').replace(/\bLabor\b/g, 'Labour'));
+
+    return (
+      <article
+        key={service.id}
+        data-home-pricing-service={service.id}
+        className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e3dace] bg-white"
+      >
+        <div className="flex aspect-[16/9] w-full shrink-0 items-center justify-center overflow-hidden border-b border-[#e8e0d6] bg-[#f4efe7]">
+          {thumb ? (
+            <img
+              src={thumb.src}
+              alt={ar ? `فحص وتصليح ${title}` : thumb.alt}
+              width={thumb.width || 640}
+              height={thumb.height || 360}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <Wrench className="h-8 w-8 text-[#8f4f2c]" aria-hidden="true" />
+          )}
+        </div>
+
+        <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
+          <h3 className="min-h-12 text-base font-bold leading-snug text-[#172022] sm:text-lg">
+            <Link
+              to={path(`/${service.slug}`)}
+              onClick={() =>
+                trackConversion('cta_click', {
+                  cta_name: trackName('pricing_service_card'),
+                  button_position: 'pricing_table',
+                  service_id: service.id,
+                })
+              }
+              className="inline-flex min-h-12 w-full items-center break-words underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfa86f]"
+            >
+              {title}
+            </Link>
+          </h3>
+
+          <div className="mt-3">
+            <p className="text-xs font-medium text-[#5b6669]">
+              {t("Typical turnaround","مدة التصليح المتوقعة")}
+            </p>
+            <p className="mt-1 text-sm leading-5 text-[#566467]">
+              {ar ? 'نأكد المدة بعد الفحص وتوفر القطع' : conciseTurnaround(service.estimatedTurnaround)}
+            </p>
+          </div>
+
+          <div className="mt-3">
+            <p className="text-xs font-medium text-[#5b6669]">
+              {t("Price guide","السعر التقريبي")}
+            </p>
+            <span className="mt-1 block text-base font-semibold leading-snug tabular-nums text-[#172022]">
+              {displayPrice}
+            </span>
+          </div>
+
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={ar ? `اسأل عن سعر ${title} على واتساب` : `Ask KCROC about pricing for ${service.title} on WhatsApp`}
+            onClick={() =>
+              trackConversion('whatsapp_click', {
+                cta_name: trackName('pricing_service_whatsapp'),
+                button_position: 'pricing_table',
+                service_id: service.id,
+              })
+            }
+            className="mt-3 inline-flex min-h-12 items-center gap-2 self-start rounded-md px-1 text-sm font-semibold text-[#8f4f2c] underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c]"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {t("Ask about pricing","اسأل عن السعر")}
+          </a>
+        </div>
+      </article>
+    );
+  };
 
   return (
     <section
@@ -31,108 +143,35 @@ export const PricingTable = () => {
     >
       <div className="mx-auto w-full max-w-6xl">
         <SectionHeader
-          eyebrow={t("No Hidden Fees","بدون رسوم مخفية")}
           tone="ink"
           title={t("Transparent Pricing","أسعار التصليح بكل وضوح")}
-          description={t("Free diagnostic. Fixed quote before we touch a tool. No Fix, No Fee.","الفحص مجاني، والسعر واضح قبل لا نبدأ. إذا ما صلحناه، ما تدفع.")}
+          description={t("Diagnosis is free. Approve the quote before paid work begins.","الفحص مجاني. نوضح لك السعر وتوافق عليه قبل بدء أي عمل مدفوع.")}
           align="center"
           className="mb-6 sm:mb-10"
         />
 
-        <div data-home-pricing-grid className="grid grid-cols-1 gap-4 min-[560px]:grid-cols-2 sm:gap-6 xl:grid-cols-3">
-          {services.map((service) => {
-            const thumb = homepagePricingImage(service.id);
-            const whatsappLink = buildWhatsAppLink(
-              ar ? `هلا KCROC، أبي أسأل عن ${serviceCopy(service)?.title ?? service.title}. شنو سعر البداية وشنو تحتاجون عشان تأكدون السعر النهائي؟` : `Hi KCROC, I'd like to ask about ${service.title}. What is the starting price and what do you need to confirm the exact quote?`
-            );
-            const priceLabel =
-              service.pricing?.displayLabel?.split(' — ')[0] ??
-              (service.pricing?.startingFrom != null && service.pricing?.currency
-                ? `From ${service.pricing.startingFrom} ${service.pricing.currency}`
-                : 'Contact for quote');
-
-            return (
-              <article
-                key={service.id}
-                data-home-pricing-service={service.id}
-                className="flex h-full min-h-[25rem] min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e3dace] bg-white shadow-sm transition-[border-color,box-shadow] hover:border-[#c9804d]/45 hover:shadow-md"
-              >
-                <div className="flex aspect-[16/9] w-full shrink-0 items-center justify-center overflow-hidden border-b border-[#e8e0d6] bg-[#f4efe7]">
-                  {thumb ? (
-                    <img
-                      src={thumb.src}
-                      alt={ar ? `فحص وتصليح ${serviceCopy(service)?.title ?? service.title}` : thumb.alt}
-                      width={thumb.width || 640}
-                      height={thumb.height || 360}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <Wrench className="h-8 w-8 text-[#8f4f2c]" aria-hidden="true" />
-                  )}
-                </div>
-
-                <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
-                  <h3 className="min-h-12 text-base font-bold leading-snug text-[#172022] sm:text-lg">
-                    <Link
-                      to={path(`/${service.slug}`)}
-                      onClick={() =>
-                        trackConversion('cta_click', {
-                          cta_name: trackName('pricing_service_card'),
-                          button_position: 'pricing_table',
-                          service_id: service.id,
-                        })
-                      }
-                      className="inline-flex min-h-12 w-full items-center break-words underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfa86f]"
-                    >
-                      {serviceCopy(service)?.title ?? service.title}
-                    </Link>
-                  </h3>
-
-                  <div className="mt-3">
-                    <p className="text-xs font-bold uppercase tracking-wide text-[#5b6669]">
-                      {t("Typical turnaround","مدة التصليح المتوقعة")}
-                    </p>
-                    <p className="mt-1 min-h-10 text-sm leading-5 text-[#566467] line-clamp-2">
-                      {ar ? 'نأكد المدة بعد الفحص وتوفر القطع' : conciseTurnaround(service.estimatedTurnaround)}
-                    </p>
-                  </div>
-
-                  <div className="mt-3">
-                    <p className="text-xs font-bold uppercase tracking-wide text-[#5b6669]">
-                      {t("Starting price","سعر البداية")}
-                    </p>
-                    <span className="mt-1 flex min-h-12 max-w-full items-center rounded-lg border border-[#e3dace] bg-[#f7f3ed] px-3 py-2 text-sm font-extrabold leading-snug text-[#172022]">
-                      {localizedPrice(service, priceLabel)}
-                    </span>
-                  </div>
-
-                  <a
-                    href={whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={ar ? `اسأل عن سعر ${serviceCopy(service)?.title ?? service.title} على واتساب` : `Ask KCROC about pricing for ${service.title} on WhatsApp`}
-                    onClick={() =>
-                      trackConversion('whatsapp_click', {
-                        cta_name: trackName('pricing_service_whatsapp'),
-                        button_position: 'pricing_table',
-                        service_id: service.id,
-                      })
-                    }
-                    className="mt-auto inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-3 text-sm font-extrabold text-[#062B15] transition-colors hover:bg-[#4AE487] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8BF0AD] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    {t("Ask about pricing","اسأل عن السعر")}
-                  </a>
-                </div>
-              </article>
-            );
-          })}
+        <div data-home-pricing-grid className={pricingGridClass}>
+          {featuredServices.map(renderService)}
+          {additionalServices.length > 0 && (
+            <details className="group col-span-full">
+              <summary className="mx-auto flex min-h-12 w-fit cursor-pointer list-none items-center gap-2 rounded-xl border border-[#d8cfc3] bg-white px-5 py-3 text-sm font-semibold text-[#263234] hover:border-[#8f4f2c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f4f2c] [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">
+                  {t(`Show ${additionalServices.length} more prices`, `عرض ${additionalServices.length} سعر إضافي`)}
+                </span>
+                <span className="hidden group-open:inline">
+                  {t("Hide additional prices","إخفاء الأسعار الإضافية")}
+                </span>
+                <ChevronDown className="h-4 w-4 group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <div className={`mt-4 ${pricingGridClass}`}>
+                {additionalServices.map(renderService)}
+              </div>
+            </details>
+          )}
         </div>
 
         <p className="mt-4 text-center text-sm leading-relaxed text-[#5b6669]">
-          {t("Prices shown are starting rates. The exact quote is confirmed after the free diagnosis, before any paid work.","الأسعار المعروضة أسعار بداية وليست السعر النهائي. نأكد السعر بعد الفحص المجاني وقبل أي عمل مدفوع.")}
+          {t("Prices are guides. We confirm your quote after diagnosis. No Fix, No Fee applies.","الأسعار المعروضة تقريبية. نأكد السعر بعد الفحص، وإذا ما صلحناه ما تدفع.")}
         </p>
 
         <div className="mt-6 text-center sm:mt-8">
@@ -149,7 +188,7 @@ export const PricingTable = () => {
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-center text-sm font-extrabold text-[#062B15] transition-colors hover:bg-[#4AE487] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8BF0AD] focus-visible:ring-offset-2 focus-visible:ring-offset-brand-dark sm:px-8 sm:text-base"
           >
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            {t("Get My Free Quote on WhatsApp","اطلب عرض سعر مجاني على واتساب")}
+            {t("Ask for a quote on WhatsApp","اطلب عرض سعر مجاني على واتساب")}
           </a>
         </div>
       </div>

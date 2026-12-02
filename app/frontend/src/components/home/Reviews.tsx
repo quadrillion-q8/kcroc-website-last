@@ -1,6 +1,6 @@
 import React from 'react';
 import { useHomeLocale } from './homeLocale';
-import { ExternalLink, Star } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { KCROC_GRAPH } from '../../data/graph';
 import { SectionHeader } from '@/components/ui/section-header';
 
@@ -24,9 +24,8 @@ export default function Reviews() {
             href={googleProfileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-cyan-500/40 px-6 py-3 text-sm font-bold text-cyan-300 transition-colors hover:border-cyan-400 hover:bg-cyan-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/25 px-5 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-white/50 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-[#dfa86f]"
           >
-            <Star className="h-4 w-4 fill-current" aria-hidden="true" />
             <span>{t("Read current Google reviews","اقرأ تقييمات Google الحالية")}</span>
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
