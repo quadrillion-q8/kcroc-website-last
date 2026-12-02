@@ -13,8 +13,8 @@ export default function Hero() {
   const business = KCROC_GRAPH.business;
   const heroWhatsAppLink = buildWhatsAppLink(t('Hi KCROC, I need computer repair in Kuwait. Can I get a free diagnosis and pickup?', 'هلا KCROC، عندي جهاز يحتاج تصليح. ممكن ترتبون فحص واستلام مجاني؟'));
   const googleProfileUrl = business?.socialLinks?.googleMaps;
-  const desktopImage = '/images/gallery/macbook-pro-retina-13-inch-opened-on-repair-bench.webp';
-  const heroImage640 = '/images/gallery/macbook-pro-retina-13-inch-opened-on-repair-bench.w640.webp';
+  const desktopImage = '/images/gallery/sony-vaio-laptops-screen-repair-workbench-kuwait.webp';
+  const heroImage640 = '/images/gallery/sony-vaio-laptops-screen-repair-workbench-kuwait.w640.webp';
 
   if (!hero) return null;
 
@@ -89,7 +89,7 @@ export default function Hero() {
             src={heroImage640}
             srcSet={`${heroImage640} 640w, ${desktopImage} 1400w`}
             sizes="(max-width: 1023px) calc(100vw - 2rem), 50vw"
-            alt={t('Opened MacBook Pro on the KCROC repair bench', 'ماك بوك برو مفتوح على طاولة التصليح في مختبر KCROC')}
+            alt={t('Sony VAIO laptops and display on the KCROC repair bench', 'لابتوبات سوني فايو وشاشة على طاولة التصليح في مختبر KCROC')}
             width="1400"
             height="1400"
             loading="eager"
