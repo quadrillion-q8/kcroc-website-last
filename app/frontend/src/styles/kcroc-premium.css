@@ -1,6 +1,6 @@
 /*
  * KCROC premium visual system — phase 7G
- * Scoped to opted-in main content; pricing pages deliberately excluded.
+ * Scoped to named surfaces and controls in opted-in main content.
  * Existing page geometry, semantic markup, diagnostics and safety colours remain intact.
  */
 [data-kcroc-premium="true"] {
@@ -30,8 +30,8 @@
 }
 
 /* 01 — Technical identity. Only the named homepage hero, service headers,
-   brand hero and location heroes opt into the new graphite finish. */
-[data-kcroc-premium="true"] :is([aria-labelledby="home-hero-heading"],[data-service-layout] > header,[data-kcroc-rollout="brand"] > section:first-of-type,[data-location-hero="true"]) {
+   brand, location and pricing heroes opt into the new graphite finish. */
+[data-kcroc-premium="true"] :is([aria-labelledby="home-hero-heading"],[data-service-layout] > header,[data-kcroc-rollout="brand"] > section:first-of-type,[data-location-hero="true"],[data-pricing-visual="hero"]) {
   background-color: var(--premium-graphite) !important;
   border-color: rgba(225, 177, 138, .18);
 }
@@ -46,7 +46,7 @@
   border-radius: var(--premium-radius);
   box-shadow: 0 20px 48px rgba(0,0,0,.22);
 }
-[data-kcroc-premium="true"] :is([aria-labelledby="home-hero-heading"],[data-service-layout] > header,[data-kcroc-rollout="brand"] > section:first-of-type,[data-location-hero="true"]) h1 {
+[data-kcroc-premium="true"] :is([aria-labelledby="home-hero-heading"],[data-service-layout] > header,[data-kcroc-rollout="brand"] > section:first-of-type,[data-location-hero="true"],[data-pricing-visual="hero"]) h1 {
   text-wrap: balance;
 }
 [data-kcroc-premium="true"][data-site-locale="ar"] :is(h1,h2,h3,h4) {
@@ -90,6 +90,23 @@
 [data-kcroc-premium="true"] :is([data-service-editorial-panel],[data-brand-content] > section,[data-problem-editorial-panel="faq"]) details[open]:where(:not([data-kcroc-faq-item])) {
   border-color: #b77952 !important;
   background-color: #fffaf5 !important;
+}
+
+/* Pricing uses the paper surface on repair terms and keeps the table styling. */
+[data-kcroc-premium="true"] [data-pricing-visual="terms"] {
+  background: var(--premium-paper);
+  border: 1px solid var(--premium-line);
+  border-radius: var(--premium-radius);
+  box-shadow: var(--premium-shadow);
+}
+[data-kcroc-premium="true"] [data-pricing-visual="terms"] :is(h2,dt) {
+  color: var(--premium-ink);
+}
+[data-kcroc-premium="true"] [data-pricing-visual="terms"] dd {
+  color: var(--premium-muted);
+}
+[data-kcroc-premium="true"] [data-pricing-visual="terms"] dl {
+  border-color: var(--premium-line);
 }
 
 /* 03 — Conversion. Explicit shared action attributes preserve link URLs,
@@ -356,6 +373,10 @@
   outline-offset: 3px;
 }
 
+
+#main-content[data-kcroc-premium="true"] [data-pricing-page] [data-premium-action]:focus-visible {
+  outline-color: var(--premium-copper-fill) !important;
+}
 
 /* Related repair cards and plain secondary links, explicitly on light panels. */
 #main-content[data-kcroc-premium="true"] [data-brand-content] [aria-labelledby="core-repair-pillars"] a > span,

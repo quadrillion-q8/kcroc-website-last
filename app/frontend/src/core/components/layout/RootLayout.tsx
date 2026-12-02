@@ -109,7 +109,6 @@ export const RootLayout: React.FC = () => {
   const hideConversionActions = isGlobalEditorialArticle || isEnglishTechnicalGuideRoute(pathname);
   const isArabicRoute = isArabicPath(pathname);
   const visualPath = pathname.replace(/\/+$/, '') || '/';
-  const premiumVisual = visualPath !== '/pricing' && visualPath !== '/ar/pricing';
   const signatureService = signatureServiceVariant(visualPath);
   const showAnimatedBackground = !signatureService && shouldShowAnimatedBackground(pathname);
   const [decorativeBackgroundReady, setDecorativeBackgroundReady] = useState(false);
@@ -174,7 +173,7 @@ export const RootLayout: React.FC = () => {
             data-page-type={pathname === '/' || pathname === '/ar' ? 'home' : 'inner'}
             data-site-locale={isArabicRoute ? 'ar' : 'en'}
             data-signature-service={signatureService}
-            data-kcroc-premium={premiumVisual ? 'true' : undefined}
+            data-kcroc-premium="true"
             lang={isArabicRoute ? 'ar-KW' : undefined}
             dir={isArabicRoute ? 'rtl' : undefined}
             className="relative z-10 flex-grow flex flex-col bg-transparent pt-0"

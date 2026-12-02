@@ -210,7 +210,7 @@ export default function Pricing() {
   );
 
   return (
-    <div className="w-full min-h-screen overflow-hidden bg-transparent font-sans text-slate-100 selection:bg-cyan-500/30">
+    <div data-pricing-page className="w-full min-h-screen overflow-hidden bg-transparent font-sans text-slate-100 selection:bg-cyan-500/30">
       <SEOEngine entityId="page-pricing" />
       <SchemaMarkup schema={{ '@graph': PRICING_SCHEMA }} />
 
@@ -259,7 +259,7 @@ export default function Pricing() {
           HERO
       ───────────────────────────────────────────────────────────────────── */}
 
-      <section className="relative px-4 pb-12 text-center sm:px-6 sm:pb-16">
+      <section data-pricing-visual="hero" className="relative px-4 pb-12 text-center sm:px-6 sm:pb-16">
         <div className="mx-auto max-w-4xl">
           <h1 className="text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Computer Repair Prices in Kuwait
@@ -277,7 +277,7 @@ export default function Pricing() {
               asChild
               className="h-12 rounded-xl bg-cyan-500 px-5 font-bold text-slate-950 hover:bg-cyan-400"
             >
-              <a href={whatsappUrl}>Request a quote on WhatsApp</a>
+              <a data-premium-action="whatsapp" href={whatsappUrl}>Request a quote on WhatsApp</a>
             </Button>
 
             <Button
@@ -285,7 +285,7 @@ export default function Pricing() {
               variant="outline"
               className="h-12 rounded-xl border-slate-600 bg-slate-900/50 px-5 font-bold text-white hover:border-cyan-500/50 hover:bg-slate-900"
             >
-              <Link to="/book">Request free pickup</Link>
+              <Link data-premium-action="booking" to="/book">Request free pickup</Link>
             </Button>
           </div>
 
@@ -465,7 +465,7 @@ export default function Pricing() {
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Button asChild className="h-12 rounded-xl bg-cyan-500 px-5 font-bold text-slate-950 hover:bg-cyan-400">
-              <a href={whatsappUrl}>Request a quote on WhatsApp</a>
+              <a data-premium-action="whatsapp" href={whatsappUrl}>Request a quote on WhatsApp</a>
             </Button>
             <Link to="/services" className={categoryLinkClass}>Browse all services</Link>
           </div>
@@ -543,7 +543,7 @@ export default function Pricing() {
       ───────────────────────────────────────────────────────────────────── */}
 
       <section aria-labelledby="customer-protection-heading" className="px-4 py-16 sm:px-6 sm:py-20">
-        <div className="mx-auto max-w-6xl">
+        <div data-pricing-visual="terms" data-kcroc-surface="light" className="mx-auto max-w-6xl p-5 sm:p-8">
           <h2 id="customer-protection-heading" className="text-3xl font-black tracking-tight text-white sm:text-4xl">Diagnostic and repair terms</h2>
           <dl className="mt-6 grid gap-6 border-y border-slate-800 py-5 sm:grid-cols-2 lg:grid-cols-4">
             <div>
@@ -590,7 +590,7 @@ export default function Pricing() {
                 asChild
                 className="h-12 rounded-xl bg-white px-6 font-black text-slate-950 hover:bg-slate-200"
               >
-                <Link to="/book">Request free pickup</Link>
+                <Link data-premium-action="booking" to="/book">Request free pickup</Link>
               </Button>
             </div>
           </div>
@@ -711,7 +711,7 @@ export default function Pricing() {
               asChild
               className="h-12 rounded-xl bg-cyan-500 px-7 font-black text-slate-950 hover:bg-cyan-400"
             >
-              <a href={whatsappUrl}>Request a quote on WhatsApp</a>
+              <a data-premium-action="whatsapp" href={whatsappUrl}>Request a quote on WhatsApp</a>
             </Button>
 
             <Button
@@ -729,7 +729,7 @@ export default function Pricing() {
               variant="outline"
               className="h-12 rounded-xl border-slate-700 bg-brand-dark/50 px-7 font-bold text-white hover:border-cyan-500/40 hover:bg-brand-dark"
             >
-              <Link to="/book">Request free pickup</Link>
+              <Link data-premium-action="booking" to="/book">Request free pickup</Link>
             </Button>
           </div>
         </div>

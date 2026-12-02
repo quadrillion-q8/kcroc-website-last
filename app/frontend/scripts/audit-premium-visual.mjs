@@ -159,7 +159,7 @@ try {
      }
      return [9,12,15];
     };
-    const targets=[...main.querySelectorAll('[data-premium-model-chip],[data-brand-model],[data-location-problem-link] > span:not([aria-hidden]),[data-location-brand-link] > span,[data-location-problem-link]:not(:has(span:not([aria-hidden]))),[data-location-brand-link]:not(:has(span)),[data-premium-light-card] > span,[data-premium-light-card] > h3,[data-premium-light-card] > p,[data-premium-conversion] [data-premium-action],[data-brand-content] [aria-labelledby="core-repair-pillars"] a > span')].filter(el=>el.getClientRects().length);
+    const targets=[...main.querySelectorAll('[data-premium-model-chip],[data-brand-model],[data-location-problem-link] > span:not([aria-hidden]),[data-location-brand-link] > span,[data-location-problem-link]:not(:has(span:not([aria-hidden]))),[data-location-brand-link]:not(:has(span)),[data-premium-light-card] > span,[data-premium-light-card] > h3,[data-premium-light-card] > p,[data-premium-conversion] [data-premium-action],[data-pricing-visual] :is([data-premium-action],h1,h2,dt,dd),[data-brand-content] [aria-labelledby="core-repair-pillars"] a > span')].filter(el=>el.getClientRects().length);
     const contrast=targets.map(el=>{
      const a=luminance(parse(getComputedStyle(el).color)),b=luminance(background(el));
      return {label:el.textContent.trim().slice(0,90),ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
@@ -168,10 +168,10 @@ try {
     return {premium:main.getAttribute('data-kcroc-premium'),contrast,gaps,overflow:document.documentElement.scrollWidth-innerWidth};
    });
    const pricing=route==='/pricing'||route==='/ar/pricing';
-   if(result.error||result.premium!==(pricing?null:'true'))failures.push({route,width,error:result.error||'Wrong premium scope'});
-   if(!pricing&&!result.error){
+   if(result.error||result.premium!=='true')failures.push({route,width,error:result.error||'Wrong premium scope'});
+   if(!result.error){
     if(result.contrast.length<2)failures.push({route,width,error:'Missing contrast targets'});
-    if(result.gaps.length<1)failures.push({route,width,error:'Missing adjacent section spacing targets'});
+    if(!pricing&&result.gaps.length<1)failures.push({route,width,error:'Missing adjacent section spacing targets'});
     for(const c of result.contrast)if(c.ratio<4.5)failures.push({route,width,contrast:c});
     for(const gap of result.gaps)if(gap<20)failures.push({route,width,gap});
     if(result.overflow>2)failures.push({route,width,overflow:result.overflow});

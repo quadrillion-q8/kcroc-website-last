@@ -175,14 +175,14 @@ const schema = {
 
 export default function ArabicPricingPage() {
   return (
-    <div dir="rtl" lang="ar-KW" className="min-h-screen bg-transparent text-slate-100">
+    <div data-pricing-page dir="rtl" lang="ar-KW" className="min-h-screen bg-transparent text-slate-100">
       <SEOEngine entityId="page-ar-pricing" />
       <SchemaMarkup schema={schema} />
 
-      <section className="relative overflow-hidden border-b border-slate-800 px-4 pb-12 pt-7 sm:px-6 sm:pb-16 sm:pt-10">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_0%,rgba(6,182,212,0.13),transparent_45%)]" />
+      <section data-pricing-visual="hero" className="relative overflow-hidden border-b border-slate-800 px-4 pb-12 pt-7 sm:px-6 sm:pb-16 sm:pt-10">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_0%,rgba(201,128,77,0.10),transparent_45%)]" />
         <div className="relative mx-auto max-w-6xl">
-          <nav aria-label="مسار التنقل" className="mb-7 text-sm text-slate-500">
+          <nav aria-label="مسار التنقل" className="mb-7 text-sm text-slate-300">
             <Link to="/ar" className="hover:text-cyan-300">الرئيسية</Link>
             <span className="mx-2" aria-hidden="true">/</span>
             <span aria-current="page" className="text-slate-300">أسعار التصليح</span>
@@ -196,10 +196,10 @@ export default function ArabicPricingPage() {
               شوف الأسعار الإرشادية لخدمات التصليح. الفحص الأولي مجاني، ونأكد لك السعر بعد الفحص وقبل أي شغل مدفوع.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 transition hover:bg-cyan-400">
+              <a data-premium-action="whatsapp" href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 transition hover:bg-cyan-400">
                 اطلب عرض سعر على واتساب
               </a>
-              <Link to="/ar/book" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-700 bg-slate-900/60 px-5 py-3 font-bold text-white transition hover:border-cyan-500/50 hover:text-cyan-200">
+              <Link data-premium-action="booking" to="/ar/book" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-700 bg-slate-900/60 px-5 py-3 font-bold text-white transition hover:border-cyan-500/50 hover:text-cyan-200">
                 اطلب استلام جهازك مجانًا
               </Link>
               <a href="#arabic-pricing-list" className="inline-flex min-h-12 items-center gap-2 rounded-md px-2 text-sm font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
@@ -354,7 +354,7 @@ export default function ArabicPricingPage() {
       </section>
 
       <section className="border-y border-slate-800 bg-slate-900/30 px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="arabic-pricing-trust">
-        <div className="mx-auto max-w-6xl">
+        <div data-pricing-visual="terms" data-kcroc-surface="light" className="mx-auto max-w-6xl p-5 sm:p-8">
           <h2 id="arabic-pricing-trust" className="text-2xl font-black text-white sm:text-3xl">شروط الفحص والتصليح</h2>
           <dl className="mt-6 grid gap-6 border-y border-slate-800 py-5 sm:grid-cols-2 lg:grid-cols-4">
             <div>
@@ -407,8 +407,8 @@ export default function ArabicPricingPage() {
             </div>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:min-w-56">
-            <a href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 hover:bg-cyan-400">اطلب عرض سعر على واتساب</a>
-            <Link to="/ar/book" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:border-cyan-500/50">اطلب استلام جهازك مجانًا</Link>
+            <a data-premium-action="whatsapp" href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 hover:bg-cyan-400">اطلب عرض سعر على واتساب</a>
+            <Link data-premium-action="booking" to="/ar/book" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:border-cyan-500/50">اطلب استلام جهازك مجانًا</Link>
             <a href={`tel:+${business.telephone}`} className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-slate-300 hover:text-white">اتصل بـ KCROC</a>
           </div>
         </div>
