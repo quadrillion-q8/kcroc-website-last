@@ -256,6 +256,9 @@
   html:has([data-kcroc-rollout^="contact"]) {
     scroll-padding-block-end: calc(6rem + env(safe-area-inset-bottom));
   }
+  html:has([data-kcroc-rollout^="contact"]) .kcroc-mobile-sticky-cta {
+    background-color: var(--brand-dark);
+  }
 }
 
 /* About/Gallery keep photography intact; surrounding story and CTA sections use paper. */
