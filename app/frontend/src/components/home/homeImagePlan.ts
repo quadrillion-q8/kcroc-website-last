@@ -4,7 +4,7 @@ import { IMAGES } from '../../constants/images';
 // Allocate all service and pricing thumbnails deterministically, including expanded cards.
 const used = new Set<string>([
   IMAGES.brand.technicians.src,
-  '/images/gallery/macbook-pro-retina-13-inch-opened-on-repair-bench.webp',
+  '/images/gallery/sony-vaio-laptops-screen-repair-workbench-kuwait.webp',
   IMAGES.brand.shopExteriorDay.src,
   IMAGES.brand.laptopRepairShopWorkbenchLaptops.src,
   IMAGES.laptopHardware.laptopOpenRepairBench.src,
