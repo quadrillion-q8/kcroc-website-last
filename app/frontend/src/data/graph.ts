@@ -84,7 +84,7 @@ export const rawGraphData: RawGraphData = {
       hero: {
         headline: 'Laptop and Computer Repair in Kuwait',
         subheadline: 'Free pickup and delivery across Kuwait',
-        description: 'We diagnose laptops, MacBooks and desktop PCs at our Hawalli workshop. You get a quote before any paid repair.',
+        description: 'Our Hawalli workshop diagnoses laptops, MacBooks and desktop PCs and repairs motherboard components where possible. You get a quote before any paid repair.',
         primaryCTA: { text: 'Book Free Pickup', route: '/book' },
         secondaryCTA: { text: 'Chat on WhatsApp', route: 'https://wa.me/96555301913' },
       },
@@ -127,7 +127,7 @@ export const rawGraphData: RawGraphData = {
       hero: {
         headline: 'فني كمبيوتر في الكويت',
         subheadline: 'استلام وتوصيل مجاني بكل الكويت',
-        description: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت من مختبر KCROC بحولي. نفحص جهازك ونعطيك السعر قبل أي تصليح مدفوع.',
+        description: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت من مختبر KCROC بحولي. نصلح مكونات المذربورد إذا أمكن، ونعطيك السعر قبل أي تصليح مدفوع.',
         primaryCTA: { text: 'احجز استلام مجاني', route: '/ar/book' },
         secondaryCTA: { text: 'راسلنا على واتساب', route: 'https://wa.me/96555301913' },
       },
