@@ -10,6 +10,33 @@ const browser = await puppeteer.launch({args:chromium.args,executablePath:proces
 const failures=[];
 await fs.mkdir('premium-visual-evidence',{recursive:true});
 try {
+ // Simulate an old HTML document whose Arabic route chunk has expired.
+ // Block automatic reload so a second attempt cannot hide a broken fallback.
+ const recovery = await browser.newPage();
+ try {
+   let failedChunks = 0;
+   await recovery.evaluateOnNewDocument(() => {
+     sessionStorage.setItem('kcroc:chunk-reload-attempted', '1');
+     sessionStorage.setItem('kcroc:route-error-reload-at', String(Date.now()));
+   });
+   await recovery.setRequestInterception(true);
+   recovery.on('request', request => {
+     if (/\/ArabicCommercialPage-[^/]+\.js(?:\?|$)/.test(request.url())) {
+       failedChunks++;
+       return void request.abort('failed');
+     }
+     void request.continue();
+   });
+   await recovery.goto(new URL('/ar/laptop-screen-repair-kuwait', base).href, {waitUntil:'networkidle2'});
+   assert.ok(failedChunks > 0, 'A real Arabic page chunk was blocked');
+   await recovery.waitForSelector('main [data-screen-cost-guide-ar] a[href^="https://wa.me/"]', {visible: true});
+   assert.match(await recovery.$eval('main h1', element => element.textContent), /شاشة/);
+   assert.equal(await recovery.$$eval('[role="alert"]', elements => elements.filter(element =>
+     /Updating the site|needs a refresh|Reload for the latest page/i.test(element.textContent) && !element.closest('[data-nosnippet]')
+   ).length), 0, 'Recovery messages must be excluded from snippets');
+ } finally {
+   await recovery.close();
+ }
  const page=await browser.newPage();
  for(const width of [390,768,1024,1440,1920]){
   await page.setViewport({width,height:900,deviceScaleFactor:1});

@@ -3923,7 +3923,7 @@ export const rawGraphData: RawGraphData = {
       },
 
       repairExamples: {
-        disclaimer: 'Illustrative screen repair scenario.',
+        disclaimer: 'These are representative repair scenarios illustrating common fault categories we service, not records of a specific named customer.',
         items: [
           {
             id: 'dell-mosfet-short',
@@ -4112,7 +4112,7 @@ export const rawGraphData: RawGraphData = {
       },
     
       repairExamples: {
-        disclaimer: 'Illustrative screen repair scenario.',
+        disclaimer: 'These are representative repair scenarios illustrating common fault categories we service, not records of a specific named customer.',
         items: [
           {
             id: 'flicker-not-panel',
@@ -4339,7 +4339,7 @@ export const rawGraphData: RawGraphData = {
       },
 
       repairExamples: {
-        disclaimer: 'Illustrative screen repair scenario.',
+        disclaimer: 'These are representative repair scenarios illustrating common fault categories we service, not records of a specific named customer.',
         items: [
           {
             id: 'swollen-battery-laptop-chassis',
