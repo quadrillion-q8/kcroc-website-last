@@ -54,6 +54,7 @@ const seoEngine = await read('core/components/SEOEngine.tsx');
 const locationTypeSchema = await read('types/knowledgeGraph.ts');
 const seoGenerator = await readFile(path.resolve('scripts/generate-seo-data.ts'), 'utf8');
 const arabicContact = await read('pages/ArabicContactPage.tsx');
+const [homeWorkshop, homePage] = await Promise.all([read('components/home/BehindBench.tsx'), read('pages/Home.tsx')]);
 const [blogPosts, blogPostTemplate, macbookWhatsappIntent, brandsIndex] = await Promise.all([
   read('constants/blogPosts.ts'),
   read('pages/BlogPostTemplate.tsx'),
@@ -918,12 +919,15 @@ add('Arabic contact card displays the Hawalli lab address and opening hours full
   arabicContact.includes('يوميًا من 10 صباحًا إلى 10 مساءً') &&
   !arabicContact.includes('{business.streetAddress}، {business.addressLocality}، الكويت') &&
   !arabicContact.includes('{business.openingHours}'));
-add('Arabic homepage metadata and hero now include native تصليح وصيانة intent without English category labels',
+add('Arabic homepage metadata, hero and workshop preserve native repair intent, quote-before-work and qualified board repair',
   has(graph, "title: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت | مختبر KCROC حولي'") &&
   seoProjection.includes('فني كمبيوتر في الكويت | فحص واستلام مجاني | KCROC') &&
   arabicHomeGraph.includes("headline: 'فني كمبيوتر في الكويت'") &&
   arabicHomeGraph.includes("description: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت من مختبر KCROC بحولي.") &&
-  arabicHomeGraph.includes('نصلح مكونات المذربورد إذا أمكن'));
+  arabicHomeGraph.includes('نفحص جهازك ونعطيك السعر قبل أي تصليح مدفوع.') &&
+  has(homeWorkshop, 'نصلح المذربورد') &&
+  has(homeWorkshop, 'نصلح المكوّن المتضرر متى ما كان إصلاح اللوحة ممكنًا فنيًا.') &&
+  homePage.includes('<BehindBench'));
 add('Dell and Lenovo laptop-repair snippets use independent positioning and qualified selected-repair starting prices',
   graph.includes("title: 'Dell Laptop Repair Kuwait | Independent Lab | KCROC'") &&
   seoProjection.includes('Dell Laptop Repair Kuwait | Independent Lab | KCROC') &&
