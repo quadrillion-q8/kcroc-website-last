@@ -1,3 +1,4 @@
+import { ScreenQuoteGuide } from '../../components/service/ScreenQuoteGuide';
 // File: app/frontend/src/pages/templates/ServiceTemplate.tsx
 import React from 'react';
 import './ServiceTemplateLaptopLayout.css';
@@ -310,6 +311,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
             className="mx-auto max-w-7xl px-6 pb-12"
             aria-labelledby="laptop-screen-cost-kuwait"
           >
+            <ScreenQuoteGuide locale="en" href={whatsappLink} />
             <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white text-slate-950 shadow-xl">
               <div className="grid gap-7 p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(250px,0.52fr)] lg:items-center">
                 <div>

@@ -1,3 +1,4 @@
+import { PrerenderedPageRecovery } from './PrerenderedPageRecovery';
 // File: app/frontend/src/core/components/RouteErrorBoundary.tsx
 import React from 'react';
 import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
@@ -93,11 +94,14 @@ export const RouteErrorBoundary: React.FC = () => {
       : 'We experienced a technical issue loading this page.';
 
   return (
+    <>
+    {stale && <PrerenderedPageRecovery />}
     <div
+      data-nosnippet=""
       role="alert"
-      className="flex flex-col items-center justify-center min-h-screen p-8 text-center bg-brand-dark text-slate-50"
+      className="flex flex-col items-center justify-center p-8 text-center bg-brand-dark text-slate-50"
     >
-      <h1 className="text-2xl font-extrabold text-cyan-400 mb-4">{heading}</h1>
+      <h2 className="text-2xl font-extrabold text-cyan-400 mb-4">{heading}</h2>
       <p className="text-slate-300 mb-6 max-w-md">{body}</p>
       <div className="flex flex-wrap justify-center gap-4">
         {stale && !reloading && (
@@ -122,6 +126,7 @@ export const RouteErrorBoundary: React.FC = () => {
         </a>
       </div>
     </div>
+    </>
   );
 };
 

@@ -5,8 +5,12 @@ import { load } from 'cheerio';
 const domain='https://www.computerrepairkuwait.com';
 const targets={
   "/laptop-screen-repair-kuwait": {
-    "title": "Laptop Screen Repair Cost Kuwait | Labor from 30 KWD | KCROC",
-    "description": "Windows laptop screen repair in Kuwait. Labor from 30 KWD + compatible panel, not the total price. Free diagnosis and pickup; quote before repair."
+    "title": "Laptop Screen Replacement & Repair Kuwait | Free Pickup | KCROC",
+    "description": "Cracked, flickering or black Windows laptop screen? Get free diagnosis at our Hawalli lab, free pickup across Kuwait and a model-matched repair quote."
+  },
+  "/ar/laptop-screen-repair-kuwait": {
+    "title": "تبديل وتصليح شاشة اللابتوب في الكويت | استلام مجاني | KCROC",
+    "description": "شاشة اللابتوب مكسورة أو فيها خطوط؟ نفحص الشاشة والكابل والإضاءة مجاناً في مختبر حولي. استلام وتوصيل مجاني بكل الكويت، ونعطيك السعر قبل التصليح."
   },
   "/battery-replacement-kuwait": {
     "title": "Laptop Battery Replacement Kuwait | From 15 KD | KCROC",
@@ -45,7 +49,6 @@ for (const [route, expected] of Object.entries(targets)) {
   assert.ok($('head link[hreflang="en-KW"]').length && $('head link[hreflang="ar-KW"]').length,route+' bilingual alternates');
   assert.ok(!/noindex/i.test($('head meta[name="robots"]').attr('content')||''), route+' remains indexable');
 }
-assert.match(targets['/laptop-screen-repair-kuwait'].description,/30 KWD \+ compatible panel, not the total price/);
 assert.match(targets['/battery-replacement-kuwait'].description,/external removable batteries from 15 KD, internal from 25 KD\. Free installation/);
 assert.match(targets['/hp-laptop-repair-kuwait'].description,/not HP-authorized/);
 assert.match(targets['/location/hawalli'].description,/Basement Shop 19.*10 AM–10 PM/);
@@ -72,7 +75,14 @@ assert.ok($screenAR('[data-screen-cost-guide-ar] a[href^="https://wa.me/"]').len
 assert.ok($screen('[data-screen-cost-guide] a[href="/macbook-screen-replacement-kuwait"]').length,'MacBook screen intent is routed separately');
 assert.equal($screen('head link[rel="canonical"]').attr('href'),domain+'/laptop-screen-repair-kuwait');
 assert.equal($screenAR('head link[rel="canonical"]').attr('href'),domain+'/ar/laptop-screen-repair-kuwait');
-assert.ok($screen('details[data-kcroc-faq-item]').length >= 14,'Expanded English screen FAQs are rendered');
+for (const $page of [$screen, $screenAR]) {
+  const items = $page('details[data-kcroc-faq-item]');
+  assert.equal(items.length, 8, 'Eight screen FAQs are prerendered');
+  for (const item of items.toArray()) {
+    assert.ok($page(item).text().trim().length > $page(item).find('summary').text().trim().length, 'FAQ answer is present before interaction');
+  }
+  assert.doesNotMatch($page('main').text(), /Updating the site|This page needs a refresh/i);
+}
 const faqText=$screen('details[data-kcroc-faq-item]').text();
 assert.match(faqText,/HP laptop screen replacement cost/i);
 assert.match(faqText,/Acer laptop cracked screen/i);
