@@ -205,8 +205,8 @@ const CONTENT: Record<string, Spec> = {
       "فحص أولي مجاني للإقلاع والتخزين، تثبيت ويندوز بموافقتك وتعريفات الشركة والتحديثات الأساسية، وفحص الإقلاع والتفعيل والوظائف المدعومة. لأجهزة Dell وHP وLenovo وASUS وAcer وMSI والبي سي المكتبي."
     ],
     "separate": [
-      "Licence fees, replacement SSD/RAM and unrelated hardware repairs are separately quoted. Data recovery, malware removal and activation bypasses are not offered.",
-      "تكلفة الترخيص وقطع SSD أو RAM وأعطال الهاردوير لها عرض منفصل. ما نقدم استرجاع بيانات أو إزالة فيروسات أو تجاوز التفعيل."
+      "We quote licence fees, replacement SSD or RAM and other hardware repairs separately. Windows setup requires a valid licence for the edition we install.",
+      "نعطيك عرض منفصل للترخيص أو تبديل SSD أو RAM أو تصليحات الهاردوير الثانية. تثبيت ويندوز يحتاج ترخيص صالح للنسخة اللي نثبتها."
     ],
     "prepare": [
       "Back up accessible files yourself, locate your BitLocker recovery key if encryption is active, and share your model, edition and error screen. Do not send passwords or recovery keys over WhatsApp.",
@@ -378,8 +378,8 @@ const CONTENT: Record<string, Spec> = {
       "فحص تبريد أولي مجاني وتنظيف الغبار المتاح وفحص مبرد المعالج والهواء والمعجون حسب الحالة واختبار آمن بحمل مشابه."
     ],
     "separate": [
-      "Replacement fans, sealed AIO units, PSUs, optional tuning and unrelated motherboard or OS faults require separate approval and quotation. This service is for existing complete gaming desktop towers only; standalone graphics-card repair and new PC assembly are outside its scope.",
-      "المراوح وAIO المغلق والباور والضبط الإضافي وأعطال المذربورد أو النظام لها موافقة وعرض منفصل. هالخدمة للبي سي المكتبي الكامل الموجود فقط؛ ما تشمل تصليح كرت شاشة منفصل أو تجميع جهاز جديد."
+      "This service covers complete gaming desktop towers. We quote replacement fans, sealed AIO units, power supplies, tuning and other motherboard or operating system work separately for your approval.",
+      "هالخدمة للبي سي القيمنق المكتبي الكامل. نعطيك عرض منفصل لتبديل المراوح أو مبرد AIO أو الباور أو للضبط وأي شغل ثاني على المذربورد أو النظام، ونبدأ عقب موافقتك."
     ],
     "prepare": [
       "Shut down and disconnect peripherals. Tell us the CPU, cooler, case, peak temperatures or noise and collection area. Before pickup, disclose loose glass panels, oversized unsupported components or leaks so handling can be agreed. Do not power on a leaking or burning-smelling system.",

@@ -347,7 +347,7 @@ export default function MacBookBatteryReplacementPage() {
               <Cpu className="h-7 w-7 text-cyan-300" aria-hidden="true" />
               <p className="mt-4 text-xs font-black uppercase tracking-[0.14em] text-cyan-400">Package 2</p>
               <h2 className="mt-2 text-xl font-black text-white">Charging-circuit diagnosis and board repair</h2>
-              <p className="mt-3 text-sm leading-7 text-slate-400">For a MacBook that will not charge, stays at 1%, disconnects intermittently or behaves the same with a known-good adapter. Where measurements point to the logic board, we investigate the model-specific USB-C power-delivery, charging-controller and power-rail stages before quoting a component-level repair.</p>
+              <p className="mt-3 text-sm leading-7 text-slate-400">For a MacBook that will not charge, stays at 1%, disconnects intermittently or behaves the same with a known-good adapter. Where measurements point to the motherboard, we investigate the model-specific USB-C power-delivery, charging-controller and power-rail stages before quoting a component-level repair.</p>
               <p className="mt-4 text-sm font-semibold text-cyan-200">A new battery is not recommended until the fault is identified.</p>
             </article>
             <article className="rounded-2xl border border-slate-800 bg-slate-900/45 p-6">

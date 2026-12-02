@@ -51,7 +51,7 @@ export const REPAIR_EXPANSION = [
       ],
       [
             "Are my files affected during laptop cleaning?",
-            "Cooling maintenance normally does not erase files, but no hardware service can guarantee data integrity. Back up important files first; KCROC does not offer data recovery."
+            "Cooling maintenance normally does not erase files, but no hardware service can guarantee data integrity. Back up accessible files before service."
       ],
       [
             "Do you clean gaming laptops and MacBooks too?",
@@ -116,7 +116,7 @@ export const REPAIR_EXPANSION = [
       ],
       [
             "ملفاتي تتأثر من التنظيف؟",
-            "الخدمة المعتادة ما تمسح الملفات، لكن أي صيانة هاردوير لها مخاطر على البيانات. احتفظ بنسخة احتياطية قبل الخدمة؛ ما نقدم استرجاع بيانات."
+            "الخدمة المعتادة ما تمسح الملفات، لكن أي صيانة هاردوير لها مخاطر على البيانات. خذ نسخة احتياطية من الملفات اللي تقدر تفتحها قبل الصيانة."
       ],
       [
             "تنظفون لابتوبات القيمنق والماك بوك؟",
@@ -241,12 +241,12 @@ export const REPAIR_EXPANSION = [
       "Identify the MacBook A-number, generation and supported input connectors",
       "Test a known-good compatible adapter and USB-C power-delivery negotiation",
       "Inspect port contacts and board-side charging components without forcing the connector",
-      "Quote connector, daughterboard or logic-board work only after the faulty stage is established"
+      "Quote connector, daughterboard or motherboard work only after the faulty stage is established"
     ],
     "faqs": [
       [
         "Is every USB-C charging failure a broken port?",
-        "No. The adapter, cable, controller and logic-board power rails can produce similar symptoms."
+        "No. The adapter, cable, controller and motherboard power rails can produce similar symptoms."
       ],
       [
         "Can you repair a MacBook USB-C port without replacing the whole board?",
@@ -270,7 +270,7 @@ export const REPAIR_EXPANSION = [
         "نحدد رقم موديل MacBook والجيل",
         "نختبر شاحن وكابل متوافقين وتفاوض USB-C PD",
         "نفحص سنون المنفذ ودائرة الشحن من غير ضغط على المدخل",
-        "نوضح إذا الإصلاح يحتاج منفذ أو لوحة صغيرة أو عمل على اللوجك بورد"
+        "نوضح إذا الإصلاح يحتاج منفذ أو لوحة صغيرة أو عمل على اللمذربورد"
       ],
       "faqs": [
         [
@@ -321,15 +321,15 @@ export const REPAIR_EXPANSION = [
         "No. RAM, power delivery, display, CPU and motherboard faults can all cause no-POST symptoms."
       ],
       [
-        "Will BIOS repair bypass BitLocker or restore files?",
-        "No. We do not offer file recovery, encryption bypass or data recovery. Preserve and verify your own BitLocker recovery key before approved firmware work."
+        "What should I prepare if my device uses BitLocker?",
+        "Keep and verify your own BitLocker recovery key before approving firmware work."
       ],
       [
         "Do you update every BIOS chip?",
         "No. Programming depends on model support, board condition and having a verified compatible firmware image."
       ]
     ],
-    "scope": "Firmware diagnosis and supported board-level recovery only; no encryption bypass or data recovery.",
+    "scope": "Firmware diagnosis and supported motherboard-level firmware repair.",
     "ar": {
       "intro": "الجهاز وقف بعد تحديث BIOS أو ما يوصل لشاشة الإقلاع؟ نفحص أول إذا المشكلة من الفيرموير فعلًا أو من مكوّن ثاني.",
       "symptoms": [
@@ -350,15 +350,15 @@ export const REPAIR_EXPANSION = [
           "لا. ممكن السبب الرام أو الطاقة أو الشاشة أو المذربورد، لذلك الفحص أول."
         ],
         [
-          "تسترجعون ملفات BitLocker؟",
-          "لا، ما نقدم استعادة بيانات أو تجاوز تشفير. احتفظ بمفتاح الاستعادة الخاص فيك قبل الموافقة."
+          "شنو أجهز إذا جهازي يستخدم BitLocker؟",
+          "احتفظ بمفتاح استعادة BitLocker وتأكد إنه صحيح قبل لا توافق على شغل الفيرموير."
         ],
         [
           "تبرمجون كل شرائح BIOS؟",
           "مو كل الموديلات مدعومة. لازم نتأكد من صورة الفيرموير الصحيحة وحالة اللوحة."
         ]
       ],
-      "scope": "تشخيص الفيرموير والاستعادة للأجهزة المدعومة فقط، بدون استعادة بيانات أو تجاوز تشفير."
+      "scope": "نفحص الفيرموير ونصلحه على مستوى المذربورد إذا كان الجهاز يدعم هالإصلاح."
     }
   },
   {
@@ -398,7 +398,7 @@ export const REPAIR_EXPANSION = [
       ],
       [
         "Can I bring a custom gaming PC?",
-        "Yes, for full-system diagnosis and compatible PSU replacement. Standalone graphics-card repair is not part of this service."
+        "Yes. Bring the complete desktop tower so we can test the system and confirm which power supply fits."
       ],
       ["How much does PC power supply replacement cost in Kuwait?","Initial diagnosis is free. The total quote includes the compatible sealed PSU and installation work, with pricing confirmed before paid work. No Fix, No Fee applies under our repair policy; covered completed repairs have a 30-day warranty."],
       ["Can you replace a PSU in Dell OptiPlex, HP or Lenovo office desktops?","We assess complete desktops and verify the exact model, proprietary power connectors, dimensions and electrical requirements before quoting a compatible unit. Availability is confirmed after sourcing."],
@@ -432,7 +432,7 @@ export const REPAIR_EXPANSION = [
         ],
         [
           "تقبلون كمبيوتر قيمنق كامل؟",
-          "نعم لفحص جهاز كامل وتبديل PSU المتوافق. ما نقدم تصليح كرت شاشة منفصل."
+          "إي، عطنا الجهاز كامل عشان نفحصه ونتأكد من الباور سبلاي المتوافق."
         ],
         ["بكم تبديل باور سبلاي الكمبيوتر بالكويت؟","الفحص الأولي مجاني. نعطيك عرض سعر شامل الباور المتوافق وشغل التركيب قبل أي عمل مدفوع. إذا ما صلحنا ما تدفع حسب سياسة التصليح، وضمان 30 يوم على الإصلاحات المكتملة المشمولة."],
         ["تبدلون باور سبلاي لأجهزة Dell OptiPlex وHP وLenovo المكتبية؟","إي نفحص الجهاز كامل ونتأكد من الموديل والتوصيلات الخاصة والمقاسات والمواصفات الكهربائية قبل عرض بديل متوافق. نأكد التوفر عقب البحث عن القطعة."],
@@ -461,12 +461,12 @@ export const REPAIR_EXPANSION = [
       "Coffee, tea or water was spilled on a MacBook",
       "MacBook stopped charging or powering on after a spill",
       "Keyboard, trackpad or ports behave erratically after liquid contact",
-      "Corrosion or moisture may have reached the logic board"
+      "Corrosion or moisture may have reached the motherboard"
     ],
     "checks": [
       "Advise immediate shutdown and disconnection from external power where safe",
       "Inspect the affected model, battery safety and visible liquid paths before applying power",
-      "Assess connectors, keyboard and logic-board corrosion under controlled conditions",
+      "Assess connectors, keyboard and motherboard corrosion under controlled conditions",
       "Offer a model-dependent repair quote only after confirming what can safely be repaired and tested"
     ],
     "faqs": [
@@ -479,23 +479,23 @@ export const REPAIR_EXPANSION = [
         "No. Corrosion, damaged multilayer boards and inaccessible assemblies can make a repair uneconomical or impossible. We diagnose before quoting."
       ],
       [
-        "Is this a data recovery service?",
-        "No. KCROC diagnoses and repairs the original device hardware where feasible; it does not offer data recovery, file extraction or recovery guarantees."
+        "What does the spill inspection cover?",
+        "We check for liquid residue and corrosion, then test which hardware can be repaired."
       ]
     ],
-    "scope": "Hardware-only liquid-damage assessment and compatible MacBook logic-board repair; no data recovery.",
+    "scope": "Liquid-damage inspection and MacBook motherboard repair where feasible.",
     "ar": {
       "intro": "انكب ماي أو قهوة على الماك بوك؟ خلّ الجهاز مطفي ولا تشحنه. نفحص آثار السوائل والمكونات المتضررة بالمختبر قبل أي تجربة تشغيل.",
       "symptoms": [
         "انكب ماي أو شاي أو قهوة على MacBook",
         "الجهاز وقف تشغيل أو شحن بعد الانسكاب",
         "الكيبورد أو التاتش باد أو المنافذ صار فيها خلل",
-        "احتمال وصل السائل للوجك بورد"
+        "احتمال وصل السائل للمذربورد"
       ],
       "checks": [
         "نوضح ضرورة إيقاف التشغيل وفصل الشاحن بأمان",
         "نفحص الموديل والبطارية ومسار دخول السائل قبل توصيل الكهرباء",
-        "نفحص الموصلات والكيبورد وآثار التآكل على اللوجك بورد",
+        "نفحص الموصلات والكيبورد وآثار التآكل على اللمذربورد",
         "نوضح إمكانية الإصلاح والتكلفة بعد التشخيص والاختبار"
       ],
       "faqs": [
@@ -508,11 +508,11 @@ export const REPAIR_EXPANSION = [
           "لا، بعض الأعطال أو التآكل تكون غير قابلة للإصلاح أو ما تسوى تكلفتها. نوضح النتيجة بعد الفحص."
         ],
         [
-          "تسترجعون الملفات من الماك؟",
-          "لا، الخدمة للهاردوير فقط، وما نقدم استعادة بيانات أو استخراج ملفات."
+          "شنو يشمل فحص الماك بعد الانسكاب؟",
+          "نفحص آثار السائل والتآكل، ونحدد أي قطع ممكن تنصلح."
         ]
       ],
-      "scope": "فحص وإصلاح هاردوير الماك بعد السوائل حسب الحالة، بدون استعادة بيانات."
+      "scope": "نفحص أضرار السوائل ونصلح مذربورد الماك إذا كان تصليحها ممكن."
     }
   },
 {

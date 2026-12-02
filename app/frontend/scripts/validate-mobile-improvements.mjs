@@ -30,11 +30,11 @@ if (serviceIndex < 0 || quoteSelectorIndex < 0 || serviceIndex > quoteSelectorIn
   issues.push('pages/Home.tsx: core service categories must render before the interactive quote selector.');
 }
 
-requireText('hero', '<h1 ', 'the mobile hero must expose a native H1 heading.');
+requireText('hero', '<h1', 'the mobile hero must expose a native H1 heading.');
 requireText('hero', 'fetchPriority="high"', 'the hero image must retain high fetch priority.');
 requireText('hero', 'sizes="(max-width: 1023px) calc(100vw - 2rem), 50vw"', 'the hero image sizes must reflect mobile container width.');
-requireText('hero', 'Get Free Quote', 'the mobile hero quote CTA is missing.');
-requireText('hero', 'Book Pickup', 'the mobile hero pickup CTA is missing.');
+requireText('hero', 'to={hero.primaryCTA.route}', 'the mobile hero pickup CTA must link to the localized booking route.');
+requireText('hero', 'href={heroWhatsAppLink}', 'the mobile hero WhatsApp CTA must link to the normalized WhatsApp URL.');
 
 requireText('sticky', 'kcroc-mobile-sticky-cta', 'the persistent contact bar must remain identifiable for mobile layout styling.');
 requireText('sticky', 'min-h-[48px]', 'sticky actions must meet the 48px minimum touch target height.');

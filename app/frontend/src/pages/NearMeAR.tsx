@@ -31,7 +31,7 @@ import { ArabicHeadTermLinks } from '@/components/content/ArabicHeadTermLinks';
 const SERVICES_AR: { path: string; icon: React.ElementType; title: string; description: string }[] = [
   { path: '/ar/laptop-repair-kuwait', icon: Laptop, title: 'تصليح لابتوب', description: 'تشخيص أعطال التشغيل والشحن والحرارة والشاشة والهاردوير للابتوبات من مختلف الماركات.' },
   { path: '/ar/macbook-repair-kuwait', icon: Apple, title: 'تصليح ماك بوك', description: 'تشخيص أعطال MacBook واللوحة الأم وإصلاح المكوّنات الدقيقة عند ملاءمة الحالة.' },
-  { path: '/ar/gaming-pc-repair-kuwait', icon: Gamepad2, title: 'تصليح كمبيوتر قيمنق', description: 'نفحص بي سي الألعاب المكتبي الكامل وأعطال الحرارة والطاقة والتبريد وهبوط FPS والاستقرار؛ لا نصلح كروت الشاشة المنفصلة.' },
+  { path: '/ar/gaming-pc-repair-kuwait', icon: Gamepad2, title: 'تصليح كمبيوتر قيمنق', description: 'نفحص بي سي الألعاب المكتبي الكامل وأعطال الحرارة والطاقة والتبريد وهبوط FPS والاستقرار.' },
   { path: '/ar/motherboard-repair-kuwait', icon: Cpu, title: 'تصليح اللوحة الأم', description: 'إصلاح اللوحة الأم على مستوى القطعة الإلكترونية بدل استبدال اللوحة بالكامل، متى ما كان ذلك ممكنًا.' },
   { path: '/ar/laptop-screen-repair-kuwait', icon: Monitor, title: 'تغيير شاشة اللابتوب', description: 'تغيير شاشات اللابتوب المكسورة أو المتضررة، وإصلاح مشاكل الخطوط أو الإضاءة حسب حالة الشاشة.' },
   { path: '/ar/laptop-battery-replacement-kuwait', icon: ShieldCheck, title: 'تغيير بطارية اللابتوب', description: 'فحص صحة البطارية أولًا ثم استبدالها عند التأكد من أن البطارية هي سبب المشكلة.' },
@@ -286,7 +286,7 @@ export default function NearMeAR() {
             ))}
           </div>
           <p className="mt-6 max-w-4xl text-sm leading-7 text-slate-400">
-            خدماتنا تخص فحص وصيانة هاردوير الكمبيوتر واللابتوب. ما نقدّم استرجاع بيانات، ولا إزالة فيروسات، ولا تصليح كروت الشاشة المنفصلة أو شاشات المونيتور الخارجية، ولا زيارات فني للإصلاح داخل البيت.
+            نفحص ونصلّح اللابتوب والماك بوك والكمبيوتر المكتبي وبي سي الألعاب الكامل في مختبرنا بحولي. الاستلام والتوصيل من البيت أو المكتب مجاني بكل الكويت.
           </p>
         </div>
       </section>

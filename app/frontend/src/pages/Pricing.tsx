@@ -2,24 +2,9 @@
 
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Check,
-  Truck,
-  Laptop,
-  Cpu,
-  Search,
-  ArrowRight,
-  ChevronDown,
-  ShieldCheck,
-  Wrench,
-  Activity,
-  FileCheck2,
-  BadgeCheck,
-  Sparkles,
-} from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { SEOEngine } from '../core/components/SEOEngine';
@@ -141,7 +126,6 @@ const serviceLinks = Object.freeze(
     .map((service) => ({
       title: service.title,
       path: `/${service.slug}`,
-      icon: service.id === 'srv-motherboard' ? Cpu : service.id === 'srv-gaming' ? Activity : Laptop,
       desc: service.shortDescription || service.description,
     }))
 );
@@ -499,10 +483,6 @@ export default function Pricing() {
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
             <div>
-              <Badge className="mb-4 border border-amber-500/20 bg-amber-500/10 px-3 py-1.5 text-[10px] uppercase tracking-widest text-amber-400">
-                No guesswork
-              </Badge>
-
               <h2
                 id="price-factors-heading"
                 className="text-3xl font-black tracking-tight text-white sm:text-4xl"
@@ -511,9 +491,7 @@ export default function Pricing() {
               </h2>
 
               <p className="mt-4 text-sm leading-7 text-slate-400 sm:text-base">
-                Two devices can show the same symptom but require completely
-                different repairs. That's why we diagnose before giving the
-                final quotation.
+                We check the device and the cause of the fault before confirming the total.
               </p>
             </div>
 
@@ -548,15 +526,7 @@ export default function Pricing() {
                   key={factor.title}
                   className="rounded-2xl border border-slate-800 bg-slate-900/45 p-5"
                 >
-                  <div className="flex items-center gap-2">
-                    <Sparkles
-                      className="h-4 w-4 text-cyan-400"
-                      aria-hidden="true"
-                    />
-                    <h3 className="text-sm font-black text-white">
-                      {factor.title}
-                    </h3>
-                  </div>
+                  <h3 className="text-sm font-black text-white">{factor.title}</h3>
 
                   <p className="mt-2 text-xs leading-6 text-slate-500">
                     {factor.desc}
@@ -574,13 +544,25 @@ export default function Pricing() {
 
       <section aria-labelledby="customer-protection-heading" className="px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-8 max-w-3xl"><Badge className="mb-4 border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-[10px] uppercase tracking-widest text-cyan-400">Customer protection</Badge><h2 id="customer-protection-heading" className="text-3xl font-black tracking-tight text-white sm:text-4xl">Four clear commitments before you approve a repair</h2><p className="mt-4 text-sm leading-7 text-slate-400 sm:text-base">We diagnose the actual fault, explain whether repair or replacement is sensible, and let you decide. Paid work starts only after you approve the quoted scope and total.</p></div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/45 p-5 sm:p-6"><Search className="h-6 w-6 text-cyan-400" aria-hidden="true" /><h3 className="mt-4 text-sm font-black text-white">Free initial diagnosis</h3><p className="mt-2 text-xs leading-6 text-slate-400">The initial diagnostic assessment is free and carries no obligation to proceed with a repair.</p></div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/45 p-5 sm:p-6"><FileCheck2 className="h-6 w-6 text-cyan-400" aria-hidden="true" /><h3 className="mt-4 text-sm font-black text-white">Written quote before work</h3><p className="mt-2 text-xs leading-6 text-slate-400">We explain the fault, parts and labour, then confirm the price before paid repair work begins.</p></div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/45 p-5 sm:p-6"><ShieldCheck className="h-6 w-6 text-emerald-400" aria-hidden="true" /><h3 className="mt-4 text-sm font-black text-white">No Fix, No Fee</h3><p className="mt-2 text-xs leading-6 text-slate-400">Where a device is catastrophically damaged and genuinely beyond economical repair under the stated policy, no labour or diagnostic fee is charged.</p></div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/45 p-5 sm:p-6"><BadgeCheck className="h-6 w-6 text-cyan-400" aria-hidden="true" /><h3 className="mt-4 text-sm font-black text-white">30-day parts &amp; labour warranty</h3><p className="mt-2 text-xs leading-6 text-slate-400">Covered completed repairs carry the stated 30-day warranty on parts and workmanship, subject to confirmed repair terms.</p></div>
-          </div>
+          <h2 id="customer-protection-heading" className="text-3xl font-black tracking-tight text-white sm:text-4xl">Diagnostic and repair terms</h2>
+          <dl className="mt-6 grid gap-6 border-y border-slate-800 py-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <dt className="text-sm font-black text-white">Free initial diagnosis</dt>
+              <dd className="mt-2 text-sm leading-6 text-slate-400">There’s no obligation to go ahead with a repair.</dd>
+            </div>
+            <div>
+              <dt className="text-sm font-black text-white">Written quote before work</dt>
+              <dd className="mt-2 text-sm leading-6 text-slate-400">We explain the fault, parts and labour. Paid work starts after you approve the quote.</dd>
+            </div>
+            <div>
+              <dt className="text-sm font-black text-white">No Fix, No Fee</dt>
+              <dd className="mt-2 text-sm leading-6 text-slate-400">If severe damage makes the device uneconomical to repair, the policy waives diagnostic and labour fees.</dd>
+            </div>
+            <div>
+              <dt className="text-sm font-black text-white">30-day parts &amp; labour warranty</dt>
+              <dd className="mt-2 text-sm leading-6 text-slate-400">Covers the work and replacement parts for the fault we repaired, under the agreed repair terms.</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -596,33 +578,11 @@ export default function Pricing() {
           <div className="rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-9">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10">
-                    <Truck
-                      className="h-5 w-5 text-cyan-400"
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-cyan-500">
-                      Kuwait-wide convenience
-                    </p>
-
-                    <h2
-                      id="pickup-heading"
-                      className="text-xl font-black text-white sm:text-2xl"
-                    >
-                      Free pickup & delivery
-                    </h2>
-                  </div>
-                </div>
-
-                <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-500">
-                  You don't have to transport a heavy gaming PC or fragile
-                  laptop across Kuwait yourself. KCROC provides free pickup
-                  and delivery across all Kuwait governorates for repair
-                  services.
+                <h2 id="pickup-heading" className="text-xl font-black text-white sm:text-2xl">
+                  Free pickup &amp; delivery across Kuwait
+                </h2>
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">
+                  Request pickup and we’ll confirm a time to collect your device for repair at our Hawalli lab.
                 </p>
               </div>
 
@@ -640,10 +600,9 @@ export default function Pricing() {
       {/* Commercial repair paths */}
       <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6" aria-labelledby="commercial-pricing-paths">
         <div className="rounded-3xl border border-slate-800 bg-slate-900/45 p-6 sm:p-8">
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-cyan-400">Choose by repair need</p>
-          <h2 id="commercial-pricing-paths" className="mt-2 text-2xl font-black text-white sm:text-3xl">Laptop, gaming and specialist repair pricing</h2>
+          <h2 id="commercial-pricing-paths" className="text-2xl font-black text-white sm:text-3xl">Laptop and gaming PC repair pricing</h2>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400">
-            Pricing gives the starting point. The service pages explain what is actually repaired, what changes the quote and how pickup works.
+            See what each service covers and what affects the quote.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Link to="/laptop-repair-kuwait" className="rounded-2xl border border-slate-800 bg-brand-dark/60 p-4 transition-colors hover:border-cyan-500/30">
@@ -652,7 +611,7 @@ export default function Pricing() {
             </Link>
             <Link to="/gaming-pc-repair-kuwait" className="rounded-2xl border border-slate-800 bg-brand-dark/60 p-4 transition-colors hover:border-cyan-500/30">
               <span className="font-bold text-white">Gaming PC Repair Kuwait</span>
-              <span className="mt-1 block text-xs leading-5 text-slate-400">GPU, thermal, VRM, BIOS/VBIOS and cooling diagnosis.</span>
+              <span className="mt-1 block text-xs leading-5 text-slate-400">Whole-system diagnosis for power, cooling and performance problems.</span>
             </Link>
             <Link to="/dell-laptop-repair-kuwait" className="rounded-2xl border border-slate-800 bg-brand-dark/60 p-4 transition-colors hover:border-cyan-500/30">
               <span className="font-bold text-white">Dell Laptop Repair</span>
@@ -672,7 +631,7 @@ export default function Pricing() {
 
       <section aria-labelledby="faq-heading" className="border-t border-slate-800/70 px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-4xl">
-          <div className="mb-8 text-center sm:mb-12"><Badge className="mb-4 border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-[10px] uppercase tracking-widest text-emerald-400">Pricing questions</Badge><h2 id="faq-heading" className="text-3xl font-black tracking-tight text-white sm:text-4xl">Pricing FAQs</h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-500">Clear answers before you hand over your device.</p></div>
+          <h2 id="faq-heading" className="mb-8 text-center text-3xl font-black tracking-tight text-white sm:mb-12 sm:text-4xl">Pricing FAQs</h2>
           <div className="space-y-3">
             {faqs.map((faq) => <details key={faq.q} data-kcroc-faq-item="true" className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/30">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 p-5 text-left text-sm font-bold text-white transition-colors hover:text-cyan-400 sm:p-6 [&::-webkit-details-marker]:hidden"><span>{faq.q}</span><ChevronDown className="h-5 w-5 shrink-0 text-slate-600 transition-transform duration-300 group-open:rotate-180 group-open:text-cyan-400" aria-hidden="true" /></summary>
@@ -691,59 +650,21 @@ export default function Pricing() {
         className="border-t border-slate-800/70 px-4 py-16 sm:px-6 sm:py-20"
       >
         <div className="mx-auto max-w-6xl">
-          <div className="mb-8 text-center sm:mb-10">
-            <Badge className="mb-4 border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-[10px] uppercase tracking-widest text-cyan-400">
-              Go deeper
-            </Badge>
-
-            <h2
-              id="services-heading"
-              className="text-3xl font-black tracking-tight text-white sm:text-4xl"
-            >
-              Specialist Services
-            </h2>
-
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
-              Explore the dedicated service pages for more detail about
-              component-level repair capabilities.
-            </p>
-          </div>
+          <h2 id="services-heading" className="mb-8 text-center text-3xl font-black tracking-tight text-white sm:mb-10 sm:text-4xl">
+            Specialist repair services
+          </h2>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {serviceLinks.map((link) => {
-              const Icon = link.icon;
-
-              return (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className="group rounded-2xl border border-slate-800 bg-slate-900/35 p-5 transition-all hover:-translate-y-1 hover:border-cyan-500/40 hover:bg-slate-900/60 sm:p-6"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-brand-dark">
-                    <Icon
-                      className="h-5 w-5 text-cyan-500"
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <h3 className="mt-5 text-sm font-black text-white sm:text-base">
-                    {link.title}
-                  </h3>
-
-                  <p className="mt-2 text-xs leading-6 text-slate-500">
-                    {link.desc}
-                  </p>
-
-                  <div className="mt-5 inline-flex items-center text-xs font-bold text-slate-500 transition-colors group-hover:text-cyan-400">
-                    Explore service
-                    <ArrowRight
-                      className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </Link>
-              );
-            })}
+            {serviceLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className="group rounded-2xl border border-slate-800 bg-slate-900/35 p-5 transition-colors hover:border-cyan-500/40 hover:bg-slate-900/60 sm:p-6"
+              >
+                <h3 className="text-sm font-black text-white underline underline-offset-4 group-hover:text-cyan-300 sm:text-base">{link.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-400">{link.desc}</p>
+              </Link>
+            ))}
           </div>
 
           <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/30 p-5 sm:p-6">
@@ -776,22 +697,13 @@ export default function Pricing() {
       ───────────────────────────────────────────────────────────────────── */}
 
       <section className="px-4 pb-16 pt-4 sm:px-6 sm:pb-24">
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-cyan-500/20 bg-gradient-to-br from-cyan-950/40 via-slate-900/70 to-blue-950/30 p-7 text-center shadow-2xl shadow-cyan-950/10 sm:p-12">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-500/20 bg-cyan-500/10">
-            <Wrench
-              className="h-7 w-7 text-cyan-400"
-              aria-hidden="true"
-            />
-          </div>
-
-          <h2 className="mt-6 text-3xl font-black tracking-tight text-white sm:text-4xl">
-            Not sure what your computer needs?
+        <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-cyan-500/20 bg-gradient-to-br from-cyan-950/40 via-slate-900/70 to-blue-950/30 p-7 text-center sm:p-12">
+          <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">
+            Get a repair quote
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-            You don't need to diagnose the problem yourself. Send us the
-            device model and symptoms, and we'll help you determine the right
-            next step.
+            Send us the device model and what’s going wrong. We’ll confirm the price after diagnosis.
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -814,27 +726,11 @@ export default function Pricing() {
 
             <Button
               asChild
-              className="h-12 rounded-xl bg-emerald-500 px-7 font-black text-slate-950 hover:bg-emerald-400"
+              variant="outline"
+              className="h-12 rounded-xl border-slate-700 bg-brand-dark/50 px-7 font-bold text-white hover:border-cyan-500/40 hover:bg-brand-dark"
             >
               <Link to="/book">Request free pickup</Link>
             </Button>
-          </div>
-
-          <div className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[11px] text-slate-500">
-            <span className="inline-flex items-center">
-              <Check className="mr-1.5 h-3.5 w-3.5 text-emerald-400" />
-              Free initial diagnostic
-            </span>
-
-            <span className="inline-flex items-center">
-              <Check className="mr-1.5 h-3.5 w-3.5 text-emerald-400" />
-              Quote before repair
-            </span>
-
-            <span className="inline-flex items-center">
-              <Check className="mr-1.5 h-3.5 w-3.5 text-emerald-400" />
-              Free Kuwait-wide pickup
-            </span>
           </div>
         </div>
       </section>

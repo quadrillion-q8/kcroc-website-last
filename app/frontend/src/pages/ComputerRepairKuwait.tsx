@@ -2,10 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  BadgeCheck,
   BatteryCharging,
-  CheckCircle2,
-  Clock3,
+  ChevronDown,
   Cpu,
   HardDrive,
   Laptop,
@@ -13,13 +11,13 @@ import {
   MessageCircle,
   MonitorCog,
   Power,
-  ShieldCheck,
   Thermometer,
   Truck,
   Wrench,
 } from 'lucide-react';
 import { KCROC_GRAPH } from '../data/graph';
 import { IMAGES } from '../constants/images';
+import { getWarrantyLabel } from '../constants/businessPolicy';
 import { SEOEngine } from '../core/components/SEOEngine';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
@@ -51,14 +49,14 @@ const SERVICES = [
     path: '/motherboard-repair-kuwait',
     icon: Wrench,
     image: IMAGES.services.motherboardRepair,
-    description: 'Component-level laptop, desktop PC and MacBook logic-board diagnosis for power, charging and board faults when repair is suitable.',
+    description: 'Component-level laptop, desktop PC and MacBook motherboard diagnosis for power, charging and board faults when repair is suitable.',
   },
   {
     label: 'MacBook Repair Kuwait',
     path: '/macbook-repair-kuwait',
     icon: Laptop,
     image: IMAGES.macbook.diagnostics,
-    description: 'MacBook hardware assessment for power, charging, display, battery and logic-board issues.',
+    description: 'MacBook hardware assessment for power, charging, display, battery and motherboard issues.',
   },
   {
     label: 'Laptop Screen Repair Kuwait',
@@ -133,8 +131,8 @@ const FAQ = [
     a: 'Yes. Pickup and return delivery can be arranged across Kuwait. The physical repair work is carried out at the KCROC workshop in Hawalli, then the device is tested before return.',
   },
   {
-    q: 'Can a technician repair my computer at home or at the office?',
-    a: 'We do not provide on-site repair visits. We arrange pickup from your home or office, diagnose and repair the device at our Hawalli workshop, and arrange its return.',
+    q: 'Where will you repair my computer after pickup?',
+    a: 'We collect your computer from your home or office, diagnose and repair it at our Hawalli workshop, and return it after testing.',
   },
   {
     q: 'How long will the repair take?',
@@ -215,37 +213,14 @@ export default function ComputerRepairKuwait() {
         </nav>
 
         <section aria-labelledby="computer-repair-hero-title" className="relative isolate overflow-hidden rounded-[2rem] border border-cyan-900/50 bg-slate-950/85 shadow-2xl shadow-black/20">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(6,182,212,0.13),transparent_45%),radial-gradient(ellipse_at_bottom_right,rgba(16,185,129,0.08),transparent_42%)]" aria-hidden="true" />
-          <div className="relative grid gap-8 p-5 sm:p-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10 lg:p-11">
+          <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10 lg:p-11">
             <div className="max-w-3xl">
-              <p className="inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3.5 py-2 text-xs font-black uppercase tracking-[0.12em] text-cyan-200 sm:text-sm">
-                <BadgeCheck className="h-4 w-4" aria-hidden="true" />
-                Hawalli repair workshop · Kuwait-wide pickup
-              </p>
-              <h1 id="computer-repair-hero-title" className="mt-5 text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Computer Repair Kuwait
-                <span className="mt-2 block text-2xl font-bold leading-snug text-cyan-200 sm:text-3xl">PC, laptop, gaming computer and MacBook diagnostics</span>
+              <h1 id="computer-repair-hero-title" className="text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Computer Repair in Kuwait
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-                Start with the fault, not a guessed replacement. KCROC diagnoses supported computers at our Hawalli workshop, explains the repair options and price before paid work, then tests the device before arranging its return.
+                We diagnose laptops, MacBooks, desktops and gaming PCs for free at our Hawalli workshop. We explain the fault and price before you approve the repair, then test the device before returning it. Pickup and delivery are free across Kuwait.
               </p>
-
-              <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                {[
-                  ['Diagnosis before repair', 'Understand the fault and quote before approving paid work.'],
-                  ['Component-level assessment', 'Board repair is considered when technically suitable.'],
-                  ['Pickup and return delivery', 'Arrange collection from home or office across Kuwait.'],
-                  ['30-day repair warranty', 'Applies to completed repairs under service terms.'],
-                ].map(([title, description]) => (
-                  <div key={title} className="flex items-start gap-3 rounded-xl border border-white/10 bg-slate-900/65 p-3.5">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-bold text-white">{title}</p>
-                      <p className="mt-1 text-sm leading-6 text-slate-400">{description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
@@ -271,48 +246,30 @@ export default function ComputerRepairKuwait() {
                   View repair pricing <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
-              <p className="mt-4 text-xs leading-6 text-slate-500">
-                The workshop is in Hawalli. We arrange pickup; we do not advertise this as an at-home repair service.
-              </p>
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-700 pt-4 text-sm font-semibold text-slate-200">
+                <li>{getWarrantyLabel()} on completed repairs</li>
+                <li>No Fix, No Fee</li>
+              </ul>
             </div>
 
             <figure className="relative min-w-0">
-              <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate-900 shadow-xl">
-                <img
-                  src={heroImage.src}
-                  alt={heroImage.alt}
-                  width={heroImage.width}
-                  height={heroImage.height}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover object-center sm:aspect-[5/4] lg:aspect-[4/5]"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/5" aria-hidden="true" />
-                <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-200">Inside the KCROC workshop</p>
-                  <p className="mt-1 max-w-sm text-lg font-extrabold leading-snug text-white">Diagnosis, repair and testing in one place</p>
-                </figcaption>
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-white/10 bg-slate-900/80 p-4">
-                  <Clock3 className="h-5 w-5 text-cyan-300" aria-hidden="true" />
-                  <p className="mt-2 text-sm font-bold text-white">Quote before work</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-400">Approve the proposed repair first.</p>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-slate-900/80 p-4">
-                  <ShieldCheck className="h-5 w-5 text-emerald-400" aria-hidden="true" />
-                  <p className="mt-2 text-sm font-bold text-white">Tested before return</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-400">Post-repair checks before delivery.</p>
-                </div>
-              </div>
+              <img
+                src={heroImage.src}
+                alt={heroImage.alt}
+                width={heroImage.width}
+                height={heroImage.height}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-[4/3] w-full rounded-[1.5rem] border border-white/10 bg-slate-900 object-cover object-center sm:aspect-[5/4] lg:aspect-[4/5]"
+              />
+              <figcaption className="mt-3 text-sm text-slate-300">Inside the KCROC workshop in Hawalli</figcaption>
             </figure>
           </div>
         </section>
 
         <section className="mt-14" aria-labelledby="repair-services-heading">
           <div className="mb-7 max-w-3xl">
-            <p className="text-sm font-black uppercase tracking-[0.15em] text-cyan-300">Choose the right repair path</p>
             <h2 id="repair-services-heading" className="mt-2 text-3xl font-black text-white sm:text-4xl">
               Computer repair services in Kuwait
             </h2>
@@ -463,7 +420,7 @@ export default function ComputerRepairKuwait() {
               <details key={item.q} data-kcroc-faq-item="true" className="group border-b border-white/10 last:border-b-0">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 px-5 py-4 font-bold text-white transition hover:bg-white/[0.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-400 sm:px-6 [&::-webkit-details-marker]:hidden">
                   <span>{item.q}</span>
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/20 text-lg font-normal text-cyan-200 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
                 <p className="px-5 pb-5 leading-7 text-slate-300 sm:px-6">{item.a}</p>
               </details>

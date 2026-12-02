@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './KCROCEditorialRollout.css';
 import { Link } from 'react-router-dom';
-import { ChevronDown, MessageCircle, Navigation, Phone } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { KCROC_GRAPH } from '../data/graph';
 import { SEOEngine } from '../core/components/SEOEngine';
 import MapComponent from '../components/MapComponent';
@@ -138,13 +138,13 @@ export default function ArabicContactPage() {
         </p>
         <div className="mx-auto mt-5 flex max-w-4xl flex-col justify-center gap-3 sm:mt-7 sm:flex-row">
           <a href={phoneHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 font-black text-slate-950 transition-colors hover:bg-cyan-400">
-            <Phone size={19} aria-hidden="true" /> اتصل على <bdi dir="ltr">{phoneDisplay}</bdi>
+            اتصل على <bdi dir="ltr">{phoneDisplay}</bdi>
           </a>
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-6 py-3 font-bold text-emerald-300 transition-colors hover:bg-emerald-500/20">
-            <MessageCircle size={19} aria-hidden="true" /> راسلنا على واتساب
+            راسلنا على واتساب
           </a>
           <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/60 px-6 py-3 font-bold text-white transition-colors hover:border-cyan-500/50 hover:text-cyan-300">
-            <Navigation size={19} aria-hidden="true" /> الاتجاهات إلى المختبر
+            الاتجاهات إلى المختبر
           </a>
         </div>
       </section>
@@ -247,8 +247,7 @@ export default function ArabicContactPage() {
 
       <section className="border-t border-slate-800/50 px-6 py-14" aria-labelledby="ar-contact-photos" data-kcroc-editorial-panel="contact-photos">
         <div className="mx-auto max-w-6xl">
-          <h2 id="ar-contact-photos" className="mb-3 text-center text-2xl font-black text-white sm:text-3xl">مدخل مجمع الملا ومختبر KCROC</h2>
-          <p className="mx-auto mb-8 max-w-3xl text-center leading-7 text-slate-300">هالصور تساعدك تتعرف على المبنى وتلقى مدخل السرداب ومحل 19.</p>
+          <h2 id="ar-contact-photos" className="mb-8 text-center text-2xl font-black text-white sm:text-3xl">صور مجمع الملا ومدخل محل 19</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {locationPhotos.map((photo) => (
               <figure key={photo.src} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50">
@@ -260,18 +259,15 @@ export default function ArabicContactPage() {
         </div>
       </section>
 
-      <section className="border-t border-slate-800/50 px-6 py-14">
+      <section className="border-t border-slate-800/50 px-6 py-14" aria-labelledby="ar-contact-directions">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-6 text-center">
-            <h2 className="text-2xl font-black text-white">موقع مختبر KCROC في حولي</h2>
-            <p className="mx-auto mt-3 max-w-3xl leading-7 text-slate-300">لما توصل مجمع الملا، انزل السرداب لمحل 19.</p>
-          </div>
+          <h2 id="ar-contact-directions" className="mb-6 text-center text-2xl font-black text-white">الطريق لمختبرنا بحولي</h2>
           <div className="overflow-hidden rounded-3xl border border-slate-800 shadow-2xl">
             <MapComponent title="موقع مختبر KCROC في مجمع الملا بحولي" />
           </div>
           <div className="mt-5 flex justify-center">
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-700 px-5 py-3 font-bold text-cyan-300 hover:border-cyan-500/50">
-              <Navigation size={18} aria-hidden="true" /> افتح الاتجاهات في خرائط Google
+              افتح الاتجاهات في خرائط Google
             </a>
           </div>
         </div>

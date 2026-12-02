@@ -49,7 +49,7 @@ const copy:Record<string,{question:string;answer:string}>={
   },
   "keep-files": {
     "question": "ملفاتي تبقى على الجهاز؟",
-    "answer": "معظم إصلاحات الهاردوير ما تؤثر على الملفات، لكن ننصح بالنسخ الاحتياطي قبل أي إصلاح. ما نقدم استعادة بيانات."
+    "answer": "أغلب تصليحات الهاردوير ما تغيّر ملفاتك، لكن هذا يعتمد على العطل والتصليح المطلوب. خذ نسخة من الملفات اللي تقدر توصل لها قبل لا توافق على الشغل."
   },
   "warranty": {
     "question": "هل التصليح عليه ضمان؟",
@@ -96,8 +96,8 @@ const copy:Record<string,{question:string;answer:string}>={
     "answer": "إي، نثبت ويندوز تثبيتًا نظيفًا مع التعريفات والتحديثات بعد توضيح أثر العملية على الملفات والبرامج وموافقتك."
   },
   "virus-removal": {
-    "question": "تزيلون الفيروسات؟",
-    "answer": "لا، ما نقدّم إزالة فيروسات أو برامج ضارة. خدمات KCROC تركّز على تصليح هاردوير الكمبيوتر واللابتوب والترقيات والتثبيت المعتمد لويندوز. إذا تشك بوجود إصابة، راجع مختص بالأمن السيبراني."
+    "question": "شنو الأجهزة اللي أقدر أجيبها للتصليح؟",
+    "answer": "نصلّح لابتوبات ويندوز والماك بوك والكمبيوتر المكتبي وأجهزة كمبيوتر الألعاب الكاملة في مختبرنا بحولي."
   },
   "slow-computer": {
     "question": "تصلحون الكمبيوتر البطيء؟",
@@ -105,7 +105,7 @@ const copy:Record<string,{question:string;answer:string}>={
   },
   "gaming-pc": {
     "question": "تصلحون أو ترقون كمبيوتر الألعاب؟",
-    "answer": "نفحص ونرقي أجهزة الألعاب الكاملة حسب التوافق، بما فيها التبريد والتخزين والذاكرة. لا نقدم إصلاح كروت شاشة مستقلة."
+    "answer": "إي، نفحص كمبيوتر الألعاب كامل ونقترح التصليح أو ترقية التبريد أو التخزين أو الذاكرة حسب العطل وتوافق القطع."
   },
   "brands": {
     "question": "شنو الماركات اللي تصلحونها؟",
@@ -117,14 +117,14 @@ const copy:Record<string,{question:string;answer:string}>={
   },
   "business-support": {
     "question": "تصلحون أجهزة الشركات؟",
-    "answer": "إي، نقدم إصلاح الهاردوير للابتوبات والكمبيوتر المكتبي والماك بوك للمكاتب والمدارس والشركات، وليس خدمة إدارة تقنية المعلومات أو الشبكات."
+    "answer": "إي، نصلّح هاردوير اللابتوب والكمبيوتر المكتبي والماك بوك للمكاتب والمدارس والشركات."
   },
   "bulk-repair": {
     "question": "تصلحون أكثر من جهاز للشركة؟",
     "answer": "إي، ننسق إصلاح وترقية عدة أجهزة حسب الأعطال والتوافق والجدول."
   }
 };
-const categories:Record<string,string>={'Pickup & Delivery':'الاستلام والتوصيل',Pricing:'الأسعار','Computer Repair':'تصليح الكمبيوتر',Security:'الخصوصية والأمان',Warranty:'الضمان','Laptop Repair':'تصليح اللابتوب','Hardware Upgrades':'ترقية الهاردوير',Software:'البرامج','Gaming PCs':'كمبيوتر الألعاب',General:'عام','MacBook Repair':'تصليح ماك بوك','Business IT':'أجهزة الشركات'};
+const categories:Record<string,string>={'Pickup & Delivery':'الاستلام والتوصيل',Pricing:'الأسعار','Computer Repair':'تصليح الكمبيوتر',Security:'الخصوصية والأمان',Warranty:'الضمان','Laptop Repair':'تصليح اللابتوب','Hardware Upgrades':'ترقية الهاردوير',Software:'البرامج','Gaming PCs':'كمبيوتر الألعاب',General:'عام','MacBook Repair':'تصليح ماك بوك','Office Computers':'أجهزة الشركات'};
 const faqs=GLOBAL_FAQS.map(f=>({id:f.id,category:categories[f.category],...copy[f.id]}));
 export default function ArabicFAQ(){
  const [query,setQuery]=useState('');

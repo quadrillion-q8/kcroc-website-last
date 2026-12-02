@@ -1,9 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ChevronDown, Clock3, MessageCircle,
-  Truck, ClipboardCheck, Wrench, Phone, CircleHelp,
-} from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { SEOEngine } from '../core/components/SEOEngine';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { KCROC_GRAPH } from '../data/graph';
@@ -199,11 +196,11 @@ export default function ArabicPricingPage() {
               شوف الأسعار الإرشادية لخدمات التصليح. الفحص الأولي مجاني، ونأكد لك السعر بعد الفحص وقبل أي شغل مدفوع.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 transition hover:bg-cyan-400">
-                <MessageCircle className="h-5 w-5" aria-hidden="true" /> اطلب عرض سعر على واتساب
+              <a href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 transition hover:bg-cyan-400">
+                اطلب عرض سعر على واتساب
               </a>
-              <Link to="/ar/book" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/60 px-5 py-3 font-bold text-white transition hover:border-cyan-500/50 hover:text-cyan-200">
-                <Truck className="h-5 w-5" aria-hidden="true" /> اطلب استلام جهازك مجانًا
+              <Link to="/ar/book" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-700 bg-slate-900/60 px-5 py-3 font-bold text-white transition hover:border-cyan-500/50 hover:text-cyan-200">
+                اطلب استلام جهازك مجانًا
               </Link>
               <a href="#arabic-pricing-list" className="inline-flex min-h-12 items-center gap-2 rounded-md px-2 text-sm font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
                 شوف قائمة الأسعار <ChevronDown className="h-4 w-4" aria-hidden="true" />
@@ -231,10 +228,9 @@ export default function ArabicPricingPage() {
           <div className="mb-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {PRICE_HIGHLIGHTS.map((item) => (
               <Link key={item.href} to={item.href} className="group rounded-2xl border border-cyan-500/20 bg-slate-900/70 p-5 transition hover:border-cyan-400/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
-                <span className="block text-sm font-bold text-slate-300">{item.label}</span>
+                <span className="block text-sm font-bold text-slate-300 underline underline-offset-4 group-hover:text-cyan-200">{item.label}</span>
                 <span className="mt-2 block text-xl font-black text-cyan-300">{item.price}</span>
                 <span className="mt-2 block text-xs leading-6 text-slate-400">{item.note}</span>
-                <span className="mt-3 block text-xs font-bold text-white group-hover:text-cyan-200">تفاصيل الخدمة ←</span>
               </Link>
             ))}
           </div>
@@ -243,13 +239,8 @@ export default function ArabicPricingPage() {
             {PRICE_GROUPS.map((group) => (
               <section key={group.id} id={group.id} tabIndex={-1} aria-labelledby={`${group.id}-heading`} className="scroll-mt-32 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/45">
                 <div className="border-b border-slate-800 bg-slate-900/70 p-5 sm:p-6">
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-300"><Wrench className="h-5 w-5" aria-hidden="true" /></div>
-                    <div>
-                      <h3 id={`${group.id}-heading`} className="text-lg font-black text-white sm:text-xl">{group.title}</h3>
-                      <p className="mt-1 text-sm text-slate-400">{group.subtitle}</p>
-                    </div>
-                  </div>
+                  <h3 id={`${group.id}-heading`} className="text-lg font-black text-white sm:text-xl">{group.title}</h3>
+                  <p className="mt-1 text-sm text-slate-400">{group.subtitle}</p>
                 </div>
                 <ul className="divide-y divide-slate-800/80">
                   {group.items.map((item) => {
@@ -278,19 +269,14 @@ export default function ArabicPricingPage() {
             ))}
           </div>
 
-          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4 sm:p-5">
-            <CircleHelp className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
-            <p className="text-sm leading-7 text-slate-300">إذا ما لقيت العطل أو نوع جهازك في القائمة، راسلنا بالموديل وصورة العطل إن أمكن. نوضح لك الخطوة التالية والتكلفة المتوقعة قبل أي إصلاح مدفوع. لأجهزة آبل، راجع <Link to="/ar/macbook-battery-replacement-kuwait" className="font-bold text-cyan-300 underline underline-offset-2 hover:text-cyan-200">سعر تبديل بطارية ماك بوك شامل التركيب</Link>.</p>
-          </div>
+          <p className="mt-6 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm leading-7 text-slate-300 sm:p-5">إذا ما لقيت العطل أو نوع جهازك بالقائمة، أرسل لنا الموديل وصورة العطل إذا تقدر. لأجهزة آبل، شوف <Link to="/ar/macbook-battery-replacement-kuwait" className="font-bold text-cyan-300 underline underline-offset-2 hover:text-cyan-200">سعر تبديل بطارية ماك بوك شامل التركيب</Link>.</p>
         </div>
       </section>
 
 
       <section className="border-y border-slate-800 bg-slate-900/30 px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="arabic-pricing-visual-guide">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs font-black uppercase tracking-widest text-cyan-400">دليل بصري</p>
-          <h2 id="arabic-pricing-visual-guide" className="mt-2 text-2xl font-black text-white sm:text-3xl">صور توضيحية لقطع وأعمال تؤثر في سعر الإصلاح</h2>
-          <p className="mt-3 max-w-3xl leading-7 text-slate-400">تساعدك هذه الصور على فهم نوع العمل والقطعة التي قد تدخل في عرض السعر. هي أمثلة توضيحية وليست وعدًا بأن كل جهاز يحتاج إلى تبديل القطعة نفسها.</p>
+          <h2 id="arabic-pricing-visual-guide" className="text-2xl font-black text-white sm:text-3xl">أمثلة على قطع وأعمال التصليح</h2>
           <div className="mt-7 grid gap-5 md:grid-cols-3">
             {[
               {
@@ -336,9 +322,8 @@ export default function ArabicPricingPage() {
       <section className="px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="arabic-pricing-cost-factors">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-black uppercase tracking-widest text-cyan-400">كيف نحسب التكلفة؟</p>
-            <h2 id="arabic-pricing-cost-factors" className="mt-2 text-2xl font-black text-white sm:text-3xl">ما الذي يحدد سعر تصليح الكمبيوتر في الكويت؟</h2>
-            <p className="mt-4 leading-7 text-slate-300">لا يكفي اسم الخدمة وحده لتحديد السعر. بعد معرفة موديل الجهاز والعَرَض، نحدد هل المشكلة تحتاج ضبطًا برمجيًا أو أجرة تركيب قطعة أو إصلاحًا على مستوى المكونات.</p>
+            <h2 id="arabic-pricing-cost-factors" className="text-2xl font-black text-white sm:text-3xl">شنو يحدد سعر التصليح؟</h2>
+            <p className="mt-4 leading-7 text-slate-300">نفحص الجهاز ونحدد سبب العطل قبل لا نأكد لك السعر النهائي.</p>
             <ul className="mt-5 space-y-3 text-sm leading-7 text-slate-300">
               <li><strong className="text-white">الموديل والجيل:</strong> قد تختلف القطع وطريقة الفك بين جهازين من السلسلة نفسها.</li>
               <li><strong className="text-white">نوع القطعة ومواصفاتها:</strong> مثل شاشة لمس أو OLED أو معدل تحديث مرتفع، أو بطارية ذات رقم قطعة محدد.</li>
@@ -370,18 +355,25 @@ export default function ArabicPricingPage() {
 
       <section className="border-y border-slate-800 bg-slate-900/30 px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="arabic-pricing-trust">
         <div className="mx-auto max-w-6xl">
-          <h2 id="arabic-pricing-trust" className="text-2xl font-black text-white sm:text-3xl">ليش تختار KCROC؟</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { icon: ClipboardCheck, title: 'عرض سعر واضح', desc: 'تعرف التكلفة وتوافق عليها قبل بدء العمل المدفوع.' },
-              { icon: Wrench, title: 'تشخيص على مستوى المكونات', desc: 'نفحص سبب العطل ونقيّم إمكانية إصلاح المكوّن بدل تبديل اللوحة كاملة متى كان ذلك ممكنًا.' },
-              { icon: Truck, title: 'خدمة استلام من منطقتك', desc: 'نرتب استلام الجهاز وإعادته بعد الإصلاح والاختبار، من دون الحاجة لزيارة المختبر أولًا.' },
-              { icon: Clock3, title: 'تقدير واقعي للوقت', desc: 'نوضح المدة المتوقعة بعد معرفة نوع العطل وتوفر القطع.' },
-            ].map((item) => {
-              const Icon = item.icon;
-              return <article key={item.title} className="rounded-2xl border border-slate-800 bg-slate-950/50 p-5"><Icon className="h-6 w-6 text-cyan-300" aria-hidden="true" /><h3 className="mt-4 font-black text-white">{item.title}</h3><p className="mt-2 text-sm leading-7 text-slate-400">{item.desc}</p></article>;
-            })}
-          </div>
+          <h2 id="arabic-pricing-trust" className="text-2xl font-black text-white sm:text-3xl">شروط الفحص والتصليح</h2>
+          <dl className="mt-6 grid gap-6 border-y border-slate-800 py-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <dt className="text-sm font-black text-white">فحص أولي مجاني</dt>
+              <dd className="mt-2 text-sm leading-7 text-slate-400">تقدر تقرر بعد الفحص إذا تبي تكمل التصليح.</dd>
+            </div>
+            <div>
+              <dt className="text-sm font-black text-white">عرض سعر مكتوب قبل الشغل</dt>
+              <dd className="mt-2 text-sm leading-7 text-slate-400">نوضح لك العطل وتكلفة القطع والشغل. نبدأ بعد موافقتك على العرض.</dd>
+            </div>
+            <div>
+              <dt className="text-sm font-black text-white">إذا ما صلحناه، ما تدفع</dt>
+              <dd className="mt-2 text-sm leading-7 text-slate-400">إذا كان الضرر شديد وتبيّن إن تصليح الجهاز مو مجدي، ما نحسب أجرة فحص أو شغل.</dd>
+            </div>
+            <div>
+              <dt className="text-sm font-black text-white">ضمان 30 يوم على القطع والشغل</dt>
+              <dd className="mt-2 text-sm leading-7 text-slate-400">يشمل الشغل على العطل اللي صلحناه والقطع اللي بدّلناها، حسب شروط التصليح اللي نتفق عليها معاك.</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -405,8 +397,8 @@ export default function ArabicPricingPage() {
       <section className="px-4 pb-16 sm:px-6 sm:pb-20">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 rounded-3xl border border-cyan-500/20 bg-gradient-to-l from-cyan-500/10 to-slate-900/70 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-9">
           <div className="max-w-2xl">
-            <h2 className="text-2xl font-black text-white sm:text-3xl">تبي تعرف سعر جهازك بالتحديد؟</h2>
-            <p className="mt-3 leading-7 text-slate-300">أرسل نوع الجهاز والموديل والعطل. نبدأ بالتشخيص ونوضح لك السعر قبل ما نبدأ الإصلاح.</p>
+            <h2 className="text-2xl font-black text-white sm:text-3xl">اطلب عرض سعر للتصليح</h2>
+            <p className="mt-3 leading-7 text-slate-300">أرسل موديل الجهاز واشرح المشكلة. نأكد لك السعر بعد الفحص.</p>
             <div className="mt-4 flex flex-wrap gap-3 text-sm">
               <Link to="/ar/computer-repair-kuwait" className="font-bold text-cyan-300 hover:text-cyan-200">تصليح الكمبيوتر في الكويت</Link>
               <Link to="/ar/laptop-repair-kuwait" className="font-bold text-cyan-300 hover:text-cyan-200">تصليح اللابتوب</Link>
@@ -415,9 +407,9 @@ export default function ArabicPricingPage() {
             </div>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:min-w-56">
-            <a href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 hover:bg-cyan-400"><MessageCircle className="h-5 w-5" aria-hidden="true" /> اطلب عرض سعر على واتساب</a>
-            <Link to="/ar/book" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:border-cyan-500/50"><Truck className="h-5 w-5" aria-hidden="true" /> اطلب استلام جهازك مجانًا</Link>
-            <a href={`tel:+${business.telephone}`} className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-slate-300 hover:text-white"><Phone className="h-4 w-4" aria-hidden="true" /> اتصل بـ KCROC</a>
+            <a href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 hover:bg-cyan-400">اطلب عرض سعر على واتساب</a>
+            <Link to="/ar/book" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:border-cyan-500/50">اطلب استلام جهازك مجانًا</Link>
+            <a href={`tel:+${business.telephone}`} className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-slate-300 hover:text-white">اتصل بـ KCROC</a>
           </div>
         </div>
       </section>
