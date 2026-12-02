@@ -64,7 +64,7 @@ export const IMAGES = {
     service: { src: "/images/macbook-internal-battery-replacement-service.webp", alt: "MacBook battery service", width: 800, height: 600 },
     macbookProBatteryRamInstalled: { src: "/images/macbook-pro-battery-ram-installed.webp", alt: "MacBook Pro Battery RAM Installed", width: 800, height: 600 },
     macbookProBatteryRemovalRepair: { src: "/images/macbook-pro-battery-removal-repair.webp", alt: "MacBook Pro Battery Removal Repair", width: 800, height: 600 },
-    macbookProOpenMacosScreen: { src: "/images/macbook-pro-open-macos-screen.webp", alt: "MacBook Pro Open Macos Screen", width: 800, height: 600 },
+    macbookProOpenMacosScreen: { src: "/images/macbook-pro-open-macos-screen.webp", alt: "MacBook Pro Open Macos Screen", width: 1000, height: 1000 },
     macbookUnboxingRepairWorkshop: { src: "/images/macbook-unboxing-repair-workshop.webp", alt: "MacBook Unboxing Repair Workshop", width: 800, height: 600 },
   },
 

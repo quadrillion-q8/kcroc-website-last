@@ -1,8 +1,10 @@
 // File: app/frontend/src/constants/blogPosts.ts
 import { KCROC_GRAPH } from '../data/graph';
+import { IMAGES } from './images';
 
 const businessPhone = KCROC_GRAPH.business!.telephone;
 const businessPhoneDisplay = `+${businessPhone.slice(0, 3)} ${businessPhone.slice(3)}`;
+const appleM6Image = IMAGES.macbook.macbookProOpenMacosScreen;
 
 /* ═══════════════════════════════════════════════════════════════════
    RICH CONTENT BLOCK SYSTEM
@@ -140,6 +142,8 @@ export interface BlogPost {
   content: string[];          // legacy simple format — always kept for back-compat
   richContent?: ContentBlock[]; // optional rich format — used when present
   image: string;
+  /** Intrinsic pixel dimensions of the lead image when known. */
+  imageDimensions?: { width: number; height: number };
   /** Optional descriptive alternative text for the article's lead image. */
   imageAlt?: string;
   /** Optional visible image credit/caption for the article's lead image. */
@@ -10844,7 +10848,8 @@ export const BLOG_POSTS: BlogPost[] = [
         ]
       }
     ],
-    image: "/images/macbook-pro-open-macos-screen.webp",
+    image: appleM6Image.src,
+    imageDimensions: { width: appleM6Image.width, height: appleM6Image.height },
     imageAlt: "Close-up of a MacBook Pro keyboard and macOS display",
     date: "2026-11-14",
     technicalReviewDate: "November 14, 2026",

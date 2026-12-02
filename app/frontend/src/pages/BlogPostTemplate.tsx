@@ -1527,7 +1527,7 @@ export default function BlogPostTemplate() {
   const isMicrosoftSurfaceEventNews = post.slug === 'microsoft-windows-surface-event-october-7-2026';
   const format = editorialFormat(post, isGuide);
   const socialImage = toAbsoluteAssetUrl(post.discoverImage || post.image);
-  const discoverReady = Boolean(post.discoverImage);
+  const socialImageDimensions = post.discoverImage ? { width: 1200, height: 675 } : post.imageDimensions;
 
   return (
     <div className="w-full min-h-screen bg-transparent text-slate-200 pt-8 sm:pt-16 lg:pt-32 pb-8 sm:pb-16 lg:pb-24" data-kcroc-rollout="article" data-kcroc-editorial-format={format} data-kcroc-editorial-audience={isGlobalEditorialArticle ? "international" : "local"}>
@@ -1549,8 +1549,8 @@ export default function BlogPostTemplate() {
       {!isGlobalNewsArticle && <meta property="og:site_name" content={isGlobalEditorialArticle ? "KCROC Hardware Engineering Lab" : business.legalName} />}
       {!isGlobalEditorialArticle && <meta property="og:locale" content="en_KW" />}
       <meta property="og:image" content={socialImage} />
-      {discoverReady && <meta property="og:image:width" content="1200" />}
-      {discoverReady && <meta property="og:image:height" content="675" />}
+      {socialImageDimensions && <meta property="og:image:width" content={String(socialImageDimensions.width)} />}
+      {socialImageDimensions && <meta property="og:image:height" content={String(socialImageDimensions.height)} />}
       <meta property="og:image:alt" content={post.title} />
       <meta property="og:image:type" content="image/webp" />
       <meta property="article:published_time" content={post.date} />
