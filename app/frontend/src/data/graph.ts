@@ -377,8 +377,8 @@ export const rawGraphData: RawGraphData = {
       title: 'تصليح وتبديل شاشة اللابتوب في الكويت',
       description: 'تصليح شاشة لابتوب في الكويت لأجهزة HP وDell وLenovo وASUS وAcer وMSI. أجرة تبديل الشاشة من 30 د.ك + سعر الشاشة حسب الموديل؛ فحص أولي واستلام وتوصيل مجاني.',
       seo: {
-        title: 'تصليح شاشة لابتوب الكويت | أجرة من 30 د.ك + الشاشة',
-        description: 'تصليح وتبديل شاشة اللابتوب في الكويت. أجرة العمل من 30 د.ك + سعر LCD أو OLED أو شاشة اللمس حسب الموديل. فحص أولي واستلام وتوصيل مجاني.',
+        title: 'تبديل وتصليح شاشة اللابتوب في الكويت | استلام مجاني | KCROC',
+        description: 'شاشة اللابتوب مكسورة أو فيها خطوط؟ نفحص الشاشة والكابل والإضاءة مجاناً في مختبر حولي. استلام وتوصيل مجاني بكل الكويت، ونعطيك السعر قبل التصليح.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/laptop-screen-repair-kuwait',
         locale: 'ar_KW',
         alternates: {
@@ -388,7 +388,7 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'website',
         schemaTypes: ['WebPage', 'BreadcrumbList', 'FAQPage', 'Service', 'OfferCatalog', 'ImageObject'],
-        lastModified: '2026-11-23T18:00:00+03:00',
+        lastModified: '2026-12-02T12:00:00+03:00',
         breadcrumbs: [
           { name: 'الرئيسية', url: '/' },
           { name: 'تصليح شاشة اللابتوب', url: '/ar/laptop-screen-repair-kuwait' }
@@ -3923,7 +3923,7 @@ export const rawGraphData: RawGraphData = {
       },
 
       repairExamples: {
-        disclaimer: 'These are representative repair scenarios illustrating common fault categories we service, not records of a specific named customer.',
+        disclaimer: 'Illustrative screen repair scenario.',
         items: [
           {
             id: 'dell-mosfet-short',
@@ -4086,7 +4086,7 @@ export const rawGraphData: RawGraphData = {
         { id: 'cracked-screen', title: 'Cracked or Shattered Screen', severity: 'high', description: 'Physical impact from a drop or closing the lid on an object. The panel itself is replaced; the surrounding bezel and hinge are checked for related damage at the same time.' },
         { id: 'screen-flicker', title: 'Screen Flickering', severity: 'medium', description: 'Flicker may be linked to the panel, cable or connector, especially if it changes when the lid moves. We test the display path before recommending a part.' },
         { id: 'vertical-lines', title: 'Vertical or Horizontal Lines on Display', severity: 'high', description: 'Lines may come from a damaged panel, cable or connector. We check the connection and display path before quoting a panel replacement.' },
-        { id: 'black-screen-external-works', title: 'Black Screen, But External Monitor Works', severity: 'high', description: 'An external display working helps narrow the diagnosis toward the internal panel, cable, connector or backlight path, but it does not by itself prove that every graphics or mainboard circuit is fault-free.' },
+        { id: 'black-screen-external-works', title: 'Black Screen, But External Monitor Works', severity: 'high', description: 'An external display working helps narrow the diagnosis toward the internal panel, cable, connector or backlight path, but it does not by itself prove that every graphics or motherboard circuit is fault-free.' },
         { id: 'backlight-dim', title: 'Screen Very Dim or Backlight Not Working', severity: 'medium', description: 'A faint image can point to a backlight, fuse, driver or panel fault. We test the display path before recommending replacement.' },
         { id: 'discoloration', title: 'Discoloration or Uneven Tint', severity: 'low', description: 'Can be early-stage backlight degradation or a panel manufacturing fault appearing over time; we confirm which before quoting a replacement.' },
         { id: 'touchscreen-unresponsive', title: 'Touchscreen Not Responding', severity: 'medium', description: 'On 2-in-1 and convertible models, the touch digitizer layer can fail independently of the display panel underneath it.' },
@@ -4103,7 +4103,7 @@ export const rawGraphData: RawGraphData = {
       ],
     
       performanceOutcomes: {
-        disclaimer: 'The outcomes below describe typical results for this repair category, not a guarantee for any specific device — every repair is quoted after its own diagnostic.',
+        disclaimer: 'We confirm the repair, parts and timing after checking your laptop.',
         items: [
           { metric: 'Turnaround', outcome: 'Standard panel replacements may be completed the same day when the correct part is available and collection and diagnosis timing allow. We confirm timing for your model.' },
           { metric: 'Panel vs. Cable Diagnosis', outcome: 'Flickering, lines and black-display symptoms can originate from the cable, connector, backlight or panel. Diagnosis helps avoid replacing a panel when another repair is appropriate.' },
@@ -4112,13 +4112,13 @@ export const rawGraphData: RawGraphData = {
       },
     
       repairExamples: {
-        disclaimer: 'These are representative repair scenarios illustrating common fault categories we service, not records of a specific named customer.',
+        disclaimer: 'Illustrative screen repair scenario.',
         items: [
           {
             id: 'flicker-not-panel',
             title: 'Business Laptop: "Cracked Screen" That Was Actually a Cable',
             symptoms: 'Vertical lines and flickering appeared gradually, worsening whenever the lid was opened or closed, with no visible physical damage to the panel.',
-            diagnosis: 'Testing an external monitor confirmed the graphics hardware was fine; reseating the display cable temporarily resolved the flicker, confirming a worn cable near the hinge.',
+            diagnosis: 'The external display was stable. Inspection and testing identified a worn display cable near the hinge.',
             repair: 'The display cable was replaced rather than the panel.',
             outcome: 'The display returned to normal after the cable was replaced. This illustrates why the fault should be confirmed before pricing a replacement panel.'
           }
@@ -4135,22 +4135,14 @@ export const rawGraphData: RawGraphData = {
       ],
     
       faqs: [
-        { id: 'faq-screen-same-day', title: 'Can screen replacement be done the same day?', answer: 'It may be possible if the correct panel is available and collection, diagnosis and fitting timing allow. We confirm part availability and the expected turnaround for your exact model before you approve the quote.' },
-        { id: 'faq-flicker-not-crack', title: 'My screen is flickering but not cracked — is that still a screen problem?', answer: 'Often, yes, but not always the panel itself. Flickering that worsens when opening or closing the lid usually points to a worn display cable near the hinge, which we test for before quoting a full panel replacement.' },
-        { id: 'faq-external-monitor-works', title: 'The screen is black but an external monitor works fine — what does that mean?', answer: 'If an external monitor works, the internal panel, eDP display cable, connector or backlight becomes more likely, but this test alone cannot confirm the failed part or rule out every board fault. We check before quoting.' },
-        { id: 'faq-touchscreen-replace', title: 'Can you replace a touchscreen on a 2-in-1 laptop?', answer: 'Yes. The touch digitizer can fail independently of the display panel beneath it, and we diagnose and replace whichever layer is actually at fault.' },
-        { id: 'faq-screen-cost', title: 'How much does laptop screen replacement cost?', answer: 'In Kuwait, laptop screen replacement labour starts from 30 KWD. That is not a complete screen price: the compatible LCD, IPS, OLED or touch display panel is extra. The final itemized quote depends on laptop model, panel size, resolution, refresh rate, connector and stock. Initial diagnosis and Kuwait-wide pickup are free; we confirm the full cost before paid repair.' },
-        { id: 'faq-high-refresh-panels', title: 'Can you replace a 144Hz, 165Hz or 240Hz gaming laptop screen?', answer: 'Potentially, if a compatible panel is available for the exact laptop model. We verify the original panel label, resolution, refresh rate, connector and cable layout before confirming compatibility and price.' },
-        { id: 'faq-screen-oem', title: 'Do you offer original-manufacturer or compatible screens?', answer: 'Available options depend on the exact laptop model. We explain the quoted part type and price, including the difference between an original-manufacturer part and a compatible replacement, before you approve the work.' },
-        { id: 'faq-screen-hp-price', title: 'How much does an HP laptop screen replacement cost in Kuwait?', answer: 'HP Pavilion, ProBook, EliteBook, Envy, Spectre, OMEN and Victus models can use different screen assemblies. HP laptop screen replacement labour starts from 30 KWD plus the correctly matched panel, not a fixed all-in price. Send the exact HP product number and a screen photo for a quote.' },
+        { id: 'faq-screen-cost', title: 'How much does laptop screen replacement cost?', answer: 'In Kuwait, laptop screen replacement labour starts from 30 KWD. That is not a complete screen price: the compatible LCD, IPS, OLED or touch display panel is extra. The final itemized quote depends on laptop model, panel size, resolution, refresh rate, connector and stock. For an HP laptop screen replacement cost estimate, send the HP product number. Initial diagnosis and Kuwait-wide pickup are free; we confirm the full cost before paid repair.' },
         { id: 'faq-screen-acer-crack', title: 'Can you fix an Acer laptop cracked screen or a broken Dell or Lenovo display?', answer: 'We assess Acer Aspire, Swift, Nitro, Predator and supported Dell, Lenovo, ASUS and MSI Windows laptops for model-matched cracked screen replacement. A physically broken LCD normally needs panel replacement rather than glass-only fixing. Availability, panel compatibility and total price are confirmed first.' },
+        { id: 'faq-external-monitor-works', title: 'The screen is black but an external monitor works fine — what does that mean?', answer: 'If an external monitor works, the internal panel, eDP display cable, connector or backlight becomes more likely, but this test alone cannot confirm the failed part or rule out every board fault. Flicker that changes with lid angle can indicate cable wear. A faint image on an LCD calls for backlight testing.' },
         { id: 'faq-screen-oled-touch-cost', title: 'Do OLED, Full HD and laptop touch screens have different replacement prices?', answer: 'Yes. A standard Full HD LCD/IPS panel, OLED laptop display, gaming high-refresh screen and integrated touch assembly may have different part costs. The 30 KWD starting screen-fitting labour does not include the panel. We verify part number, connector, resolution and touch functions before quoting.' },
+        { id: 'faq-screen-oem', title: 'Do you offer original-manufacturer or compatible screens?', answer: 'Available options depend on the exact laptop model. We explain the quoted part type and price, including the difference between an original-manufacturer part and a compatible replacement, before you approve the work.' },
+        { id: 'faq-screen-same-day', title: 'Can screen replacement be done the same day?', answer: 'It may be possible if the correct panel is available and collection, diagnosis and fitting timing allow. We confirm part availability and the expected turnaround for your exact model before you approve the quote.' },
         { id: 'faq-screen-near-me', title: 'Where can I get laptop screen repair near me in Kuwait?', answer: 'KCROC serves Kuwait with free laptop pickup and delivery to its Hawalli workshop at Al Mullah Complex, Ibn Khaldoun Street, Basement Shop 19. We are not claiming separate storefront branches in each service area. Share your area, laptop model and screen symptoms for a confirmed quote.' },
-        { id: 'faq-screen-macbook-route', title: 'Is MacBook screen repair included in this Windows laptop display service?', answer: 'MacBook Air and MacBook Pro display assemblies have their own model-specific requirements. For MacBook screen replacement prices and options, see our separate MacBook screen replacement service page instead of using a Windows laptop part quote.' },
-        { id: 'faq-screen-data-safety', title: 'Is my data safe during a screen replacement?', answer: 'A screen replacement normally does not require accessing the storage drive. We focus on the display repair; let us know before collection if you have specific data-handling preferences.' },
-        { id: 'faq-screen-warranty', title: 'Is there a warranty on screen replacements?', answer: 'The quoted screen replacement includes the applicable 30-day repair warranty; KCROC explains coverage for the fitted panel and labour before you approve the work.' },
-        { id: 'faq-edp-connector', title: 'Do 30-pin and 40-pin display connectors fit every laptop?', answer: 'No. Connector pin count alone does not establish compatibility. We verify the exact laptop model, panel part number, cable and supported specifications before confirming a replacement.' },
-        { id: 'faq-backlight-vs-panel', title: 'My screen is very dim — do I need a new panel?', answer: 'Not necessarily. A faint image can involve the backlight, fuse, driver or panel. We test the display path before quoting the part or repair that is actually needed.' }
+        { id: 'faq-screen-warranty', title: 'Is there a warranty on screen replacements?', answer: 'The quoted screen replacement includes the applicable 30-day repair warranty; KCROC explains coverage for the fitted panel and labour before you approve the work.' }
       ],
     
       warranty: { duration: '30 Days', coverage: 'Screen panel and labor.', noFixNoFee: false },
@@ -4181,12 +4173,12 @@ export const rawGraphData: RawGraphData = {
         }
       ],
       seo: {
-        title: 'Laptop Screen Repair Cost Kuwait | Labor from 30 KWD | KCROC',
-        description: 'Windows laptop screen repair in Kuwait. Labor from 30 KWD + compatible panel, not the total price. Free diagnosis and pickup; quote before repair.',
+        title: 'Laptop Screen Replacement & Repair Kuwait | Free Pickup | KCROC',
+        description: 'Cracked, flickering or black Windows laptop screen? Get free diagnosis at our Hawalli lab, free pickup across Kuwait and a model-matched repair quote.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/laptop-screen-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/laptop-screen-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/laptop-screen-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/laptop-screen-repair-kuwait' },
         ogType: 'article',
         schemaTypes: ['Service', 'FAQPage'],
-        lastModified: '2026-11-23T18:00:00+03:00'
+        lastModified: '2026-12-02T12:00:00+03:00'
       },
       navigationPriority: 60,
       isFeatured: false,
@@ -4347,7 +4339,7 @@ export const rawGraphData: RawGraphData = {
       },
 
       repairExamples: {
-        disclaimer: 'These are representative repair scenarios illustrating common fault categories we service, not records of a specific named customer.',
+        disclaimer: 'Illustrative screen repair scenario.',
         items: [
           {
             id: 'swollen-battery-laptop-chassis',
@@ -9221,9 +9213,9 @@ export const rawGraphData: RawGraphData = {
       id: 'problem-cracked-screen', slug: 'laptop-screen-cracked-kuwait', entityType: 'Problem', isActive: true,
       title: 'Laptop Screen Cracked or Shattered', primaryKeyword: "cracked laptop screen repair Kuwait", secondaryKeywords: ["laptop screen replacement Kuwait","laptop display lines repair","laptop screen black after drop"],
       description: 'Diagnostic guide for laptops with a cracked, shattered, or spider-webbed display after a drop or impact.',
-      symptom: 'The screen shows spiderweb cracks, dark ink-like bleeding, discoloured patches, or areas with no picture at all after a drop, knock, or something pressing on the closed lid. An external monitor usually displays a perfect picture.',
+      symptom: 'The screen shows spiderweb cracks, dark ink-like bleeding, discoloured patches, or areas with no picture at all after a drop, knock, or something pressing on the closed lid. If an external display works, tell the technician.',
       causes: ['Dropping the laptop or closing it on an object left on the keyboard', 'Impact or pressure on the closed lid while packed in a bag', 'Pre-existing hinge damage allowing the lid to close unevenly onto the bezel'],
-      doNotDo: 'Do not keep using the laptop with a cracked panel — flexing or pressing on a shattered screen can push liquid crystal further into the bezel and, on some models, damage the display cable connector underneath.',
+      doNotDo: 'Switch off before moving the laptop. Avoid pressing the dark patches or forcing a stiff hinge. If the lid and casing are stable, an external display can help you check whether the laptop still produces a picture.',
       solution: 'We check whether the fault is limited to the display panel by testing an external monitor when appropriate. We verify the laptop model, panel specifications, hinge condition and display cable, then explain compatible repair or replacement options, part availability and the total quote before work.',
       urgency: 'high',
       relatedServiceIds: ['srv-screen', 'srv-laptop'],
@@ -9238,7 +9230,7 @@ export const rawGraphData: RawGraphData = {
       },
         { src: IMAGES.laptopHardware.laptopLcdPanelReplacementPart.src, alt: IMAGES.laptopHardware.laptopLcdPanelReplacementPart.alt, width: IMAGES.laptopHardware.laptopLcdPanelReplacementPart.width, height: IMAGES.laptopHardware.laptopLcdPanelReplacementPart.height, placement: 'solution', caption: 'A replacement panel example; the compatible specification and availability are checked against the exact laptop model before quoting.' },
       ],
-      seo: { title: 'Cracked Laptop Screen in Kuwait? Diagnosis & Repair | KCROC', description: 'Cracked or shattered laptop screen after a drop? Learn what to avoid and how we check the panel, cable and hinge before confirming model-compatible repair options. Free pickup in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/laptop-screen-cracked-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/laptop-screen-cracked-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/laptop-screen-cracked-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/laptop-screen-cracked-kuwait' }, ogType: 'article', schemaTypes: ['Article', 'FAQPage'], lastModified: '2026-11-03T00:00:00+03:00' },
+      seo: { title: 'Cracked Laptop Screen After a Drop? What to Do | KCROC', description: 'Cracked or shattered laptop screen after a drop? Learn what to avoid and how we check the panel, cable and hinge before confirming model-compatible repair options. Free pickup in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/laptop-screen-cracked-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/laptop-screen-cracked-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/laptop-screen-cracked-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/laptop-screen-cracked-kuwait' }, ogType: 'article', schemaTypes: ['Article', 'FAQPage'], lastModified: '2026-11-03T00:00:00+03:00' },
       navigationPriority: 75, popular: true
     } as ProblemEntity,
 

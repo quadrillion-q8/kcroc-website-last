@@ -2,6 +2,7 @@
 import { ViteReactSSG } from 'vite-react-ssg';
 import { routes } from './App.tsx';
 import './index.css';
+import { rememberPrerenderedPage } from './core/components/PrerenderedPageRecovery';
 import { initializeGoogleConsent } from './core/privacy/consent';
 
 // Consent defaults must be queued before the React app mounts so future
@@ -33,6 +34,7 @@ initializeGoogleConsent();
 // even after a fresh reload) reloads once and then falls through to the
 // ErrorBoundary instead of reload-looping the visitor forever.
 if (typeof window !== 'undefined') {
+  rememberPrerenderedPage();
   const CHUNK_RELOAD_GUARD_KEY = 'kcroc:chunk-reload-attempted';
   const SSG_MANIFEST_RELOAD_GUARD_KEY = 'kcroc:ssg-manifest-reload-attempted';
 

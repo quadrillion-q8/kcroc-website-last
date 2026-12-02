@@ -1,3 +1,4 @@
+import { PrerenderedPageRecovery } from './PrerenderedPageRecovery';
 import React from 'react';
 import { buildWhatsAppLink } from '../../utils/whatsappIntent';
 
@@ -46,10 +47,12 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
     if (this.state.isChunkError && typeof window !== 'undefined') {
       const RELOAD_GUARD_KEY = 'kcroc:chunk-reload-attempted';
-      if (!sessionStorage.getItem(RELOAD_GUARD_KEY)) {
-        sessionStorage.setItem(RELOAD_GUARD_KEY, '1');
-        window.location.reload();
-      }
+      try {
+        if (!sessionStorage.getItem(RELOAD_GUARD_KEY)) {
+          sessionStorage.setItem(RELOAD_GUARD_KEY, '1');
+          window.location.reload();
+        }
+      } catch { /* Keep the static page available when storage is blocked. */ }
       // If the guard is already set, a reload already didn't fix it this
       // session — fall through and render the normal crash UI below rather
       // than looping.
@@ -59,16 +62,19 @@ export class ErrorBoundary extends React.Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="flex flex-col items-center justify-center min-h-[60vh] p-8 text-center bg-brand-dark text-slate-50">
+        <>
+        {this.state.isChunkError && <PrerenderedPageRecovery />}
+        <div data-nosnippet="" role="alert" className="flex flex-col items-center justify-center p-8 text-center bg-brand-dark text-slate-50">
           <h2 className="text-2xl font-extrabold text-cyan-400 mb-4">
-            {this.state.isChunkError ? 'Updating the site…' : 'Something went wrong.'}
+            {this.state.isChunkError ? 'Reload for the latest page' : 'Something went wrong.'}
           </h2>
           <p className="text-slate-300 mb-6 max-w-md">
             {this.state.isChunkError
-              ? "We've just shipped an update and this page needs a quick refresh to load it."
+              ? "Reload to restore interactive features."
               : 'We experienced a technical issue loading this page.'}
           </p>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
+            {this.state.isChunkError && <button type="button" onClick={() => window.location.reload()} className="rounded-lg border border-slate-700 px-6 py-3">Reload page</button>}
             <a href="/" className="px-6 py-3 border border-slate-700 rounded-lg hover:bg-slate-800 transition-colors">
               Return Home
             </a>
@@ -77,6 +83,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
             </a>
           </div>
         </div>
+        </>
       );
     }
 

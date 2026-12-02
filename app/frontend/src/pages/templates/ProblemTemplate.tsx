@@ -149,6 +149,11 @@ const ProblemTemplate: React.FC = () => {
           <h1 className="text-4xl md:text-5xl font-black text-white mb-6">
             {problem.title}
           </h1>
+          {problem.id === 'problem-cracked-screen' && (
+            <Link to="/laptop-screen-repair-kuwait" className="mb-6 inline-flex rounded-full bg-cyan-400 px-6 py-3 font-bold text-slate-950">
+              Windows laptop screen replacement in Kuwait
+            </Link>
+          )}
           {isSlowPerformance && problem.intro && (
             <p className="mx-auto mb-6 max-w-3xl text-base leading-7 text-slate-300 md:text-lg">
               {problem.intro}
