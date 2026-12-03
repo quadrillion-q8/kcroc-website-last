@@ -38,6 +38,42 @@ try {
    await recovery.close();
  }
  const page=await browser.newPage();
+ // Atlas smoke: exercise the hydrated filters as well as the initial layout.
+ for(const width of [360,768,1440]){
+  await page.setViewport({width,height:900,deviceScaleFactor:1});
+  for(const route of ['/locations','/ar/locations']){
+   const locale=route.startsWith('/ar')?'ar':'en';
+   try {
+    await page.goto(new URL(route,base).href,{waitUntil:'networkidle2',timeout:60000});
+    await page.waitForSelector('[data-atlas-locale="'+locale+'"]');
+    const layout=await page.evaluate(()=>{
+     const root=document.querySelector('[data-atlas-locale]');
+     const links=[...root.querySelectorAll('[data-directory-item]')];
+     const photo=root.querySelector('[data-atlas-workshop] img');
+     return {count:links.length,physical:links.filter(e=>e.dataset.atlasPhysical==='true').length,
+       dir:getComputedStyle(root).direction,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+       shortLinks:links.filter(e=>e.getBoundingClientRect().height<44).length,
+       photo:!!photo,photoFit:photo?getComputedStyle(photo).objectFit:null};
+    });
+    if(layout.count!==26||layout.physical!==1||layout.dir!==(locale==='ar'?'rtl':'ltr')||layout.overflow>2||layout.shortLinks||!layout.photo||layout.photoFit!=='contain')failures.push({route,width,error:'Atlas layout regression',layout});
+    await page.screenshot({path:'premium-visual-evidence/atlas-'+locale+'-'+width+'.png',fullPage:true});
+    await page.type('#atlas-query',locale==='ar'?'شرق':'Sharq');
+    await page.waitForFunction(()=>document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count')==='1',{timeout:10000});
+    const matched=await page.$eval('[data-directory-item]',els=>els.filter(e=>e.getClientRects().length>0).map(e=>e.getAttribute('data-directory-item')));
+    if(matched.length!==1||matched[0]!=='kuwait-city')failures.push({route,width,error:'Atlas search alias',matched});
+    await page.click('.atlas-reset');
+    await page.waitForFunction(()=>document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count')==='26',{timeout:10000});
+    await page.select('#atlas-governorate','ahmadi');
+    await page.waitForFunction(()=>document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count')==='5',{timeout:10000});
+    await page.type('#atlas-query','zz-no-match-zz');
+    await page.waitForSelector('[data-atlas-empty]',{visible:true,timeout:10000});
+    await page.click('.atlas-reset');
+    await page.waitForFunction(()=>document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count')==='26',{timeout:10000});
+    console.log(JSON.stringify({route,width,atlas:layout,search:'passed',filter:'passed',reset:'passed',empty:'passed'}));
+   }catch(error){failures.push({route,width,error:'Atlas interaction test: '+String(error)});}
+  }
+ }
+
  for(const width of [360,390,768,1024,1440,1920]){
   await page.setViewport({width,height:900,deviceScaleFactor:1});
   for(const [route,expected] of [['/blog/laptop-temperatures-kuwait-safe-cpu-gpu-temperatures',10],['/blog/why-is-my-laptop-so-slow',10],['/blog/intel-core-ultra-vs-amd-ryzen-ai',7]]){

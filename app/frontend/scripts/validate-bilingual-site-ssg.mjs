@@ -116,6 +116,37 @@ for(const el of locationDirectory('main [data-directory-item]').toArray()){
  read(route);
 }
 console.log('Phase 6.5C: all 26 Arabic location destinations verified.');
+ 
+// Geographic Service Atlas: both language directories must expose the entire
+// active location inventory in the initial HTML, independently of hydration.
+const atlasPairs=pairs.filter(([en])=>en.startsWith('/location/'));
+for(const [route,lang] of [['/locations','en'],['/ar/locations','ar']]){
+ const $=read(route), atlas=$('main [data-atlas-locale="'+lang+'"]');
+ assert.equal(atlas.length,1,route+' atlas root');
+ assert.equal(atlas.find('h1').length,1,route+' H1');
+ assert.equal(atlas.find('[data-atlas-workshop]').length,1,route+' flagship workshop');
+ assert.equal(atlas.find('[data-atlas-physical="true"]').length,1,route+' single physical location');
+ assert.equal(atlas.find('[data-atlas-group]').length,6,route+' six geographic groups');
+ assert.equal(atlas.find('[data-atlas-group="other"]').length,0,route+' unclassified active location');
+ const links=atlas.find('a[data-directory-item]').toArray().map(el=>$(el).attr('href'));
+ const expected=atlasPairs.map(pair=>pair[lang==='ar'?1:0]);
+ assert.deepEqual(links.slice().sort(),expected.slice().sort(),route+' complete crawlable link inventory');
+ assert.equal(atlas.find('[data-atlas-group][hidden], [data-atlas-group] li[hidden]').length,0,route+' unfiltered initial HTML');
+ assert.equal(atlas.find('label[for="atlas-query"] input[type="search"]').length,1,route+' accessible search');
+ assert.equal(atlas.find('select#atlas-governorate option').length,7,route+' governorate filters');
+ assert.equal(atlas.find('[data-atlas-result-count]').attr('data-atlas-result-count'),String(expected.length),route+' initial count');
+ assert.ok(atlas.find('a[href="'+(lang==='ar'?'/ar/book':'/book')+'"]').length>=2,route+' booking actions');
+ assert.equal(atlas.find('[data-atlas-workshop] img[width][height]').length,1,route+' genuine workshop photo');
+ const schemas=$('script[type="application/ld+json"]').toArray().flatMap(el=>{const v=JSON.parse($(el).text());return Array.isArray(v)?v:(v['@graph']??[v]);});
+ const list=schemas.find(n=>n['@type']==='ItemList'&&n['@id']===host+route+'#locations');
+ const collection=schemas.find(n=>n['@type']==='CollectionPage'&&n['@id']===host+route+'#webpage');
+ assert.equal(collection?.inLanguage,lang==='ar'?'ar-KW':'en-KW',route+' collection language');
+ assert.equal(collection?.mainEntity?.['@id'],list?.['@id'],route+' collection relationship');
+ assert.equal(list?.numberOfItems,expected.length,route+' ItemList count');
+ assert.deepEqual(list?.itemListElement.map(n=>n.url),links.map(href=>host+href),route+' structured list matches rendered order');
+}
+console.log('Geographic Service Atlas: complete bilingual crawlable inventory, workshop identity, filters, and structured list verified.');
+
 
 const businessPages=['about','gallery','faq','privacy-policy','terms-of-service','privacy-security-kuwait'];
 for(const slug of businessPages){
