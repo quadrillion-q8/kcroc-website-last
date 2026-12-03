@@ -1183,8 +1183,8 @@ add('Location navigation avoids stale counts and distinguishes the Hawalli lab f
   && !caseStudyRemovalMobileMenu.includes('31 pickup and delivery service areas')
   && !caseStudyRemovalNavigation.includes('All 31 Service Areas')
   && caseStudyRemovalNavigation.includes('Locations & Service Areas')
-  && locationIndex.includes('pickup & delivery areas')
-  && locationIndex.includes('location.isPhysicalLocation'));
+  && locationIndex.includes('data-atlas-physical') && locationIndex.includes('Physical workshop')
+  && locationIndex.includes('location.isPhysicalLocation') && locationIndex.includes('data-atlas-workshop'));
 
 add('Legacy case-study URLs are excluded from the sitemap and prerender manifest',
   !caseStudyRemovalSitemap.includes('/case-studies/')
