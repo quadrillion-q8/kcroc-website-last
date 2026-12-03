@@ -29,7 +29,7 @@
     {
       "id": "ar-technician",
       "priority": "P0",
-      "owner": "/ar",
+      "owner": "/ar/computer-repair-kuwait",
       "aliases": [
         "فني كمبيوتر",
         "فني كمبيوتر الكويت",
@@ -37,7 +37,7 @@
         "فني حاسوب",
         "مهندس كمبيوتر"
       ],
-      "ownership": "candidate; verify query-page evidence before changing live SEO"
+      "ownership": "approved 2026-12-03 national repair and technician intent consolidation; monitor Kuwait query-page performance after recrawl"
     },
     {
       "id": "ar-repair",
