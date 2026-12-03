@@ -39,3 +39,19 @@
 [data-kcroc-signature-editorial] [data-signature-toc] summary > span:not([data-signature-current]){font-variant-numeric:tabular-nums}
 [data-kcroc-signature-editorial] [data-signature-toc] :is(summary,a):lang(ar){letter-spacing:normal;text-align:start}
 @media(max-width:380px){[data-kcroc-signature-editorial] [data-signature-toc] summary{gap:.25rem;padding-inline:.5rem}[data-signature-current]{padding-inline-start:.25rem}}
+
+/* Long standalone guide sections use centered inline figures rather than empty rails. */
+@media(min-width:1024px){
+  [data-signature-pair]:has([data-signature-copy] :is(table,pre)),
+  [data-signature-pair]:has([data-signature-copy] p:nth-of-type(4)),
+  [data-signature-pair]:has([data-signature-copy] h3:nth-of-type(3)){
+    grid-template-columns:minmax(0,1fr);
+  }
+  [data-signature-pair]:has([data-signature-copy] :is(table,pre)) > [data-signature-visual],
+  [data-signature-pair]:has([data-signature-copy] p:nth-of-type(4)) > [data-signature-visual],
+  [data-signature-pair]:has([data-signature-copy] h3:nth-of-type(3)) > [data-signature-visual]{
+    grid-column:1;grid-row:2;max-inline-size:40rem;width:100%;margin-inline:auto!important;
+  }
+}
+[data-signature-visual] img{object-fit:contain;}
+@media(max-height:420px){[data-signature-toc][open] ol{position:static;max-height:none;}}
