@@ -1069,12 +1069,14 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
     for (let i = schemaGraph.length - 1; i >= 0; i--) {
       if (['WebPage', 'CollectionPage', 'BreadcrumbList'].includes(schemaGraph[i]['@type'])) schemaGraph.splice(i, 1);
     }
-    const listId = fullCanonicalUrl + '#guides';
+    const locationsHub = entityId === 'page-locations' || entityId === 'page-ar-locations';
+    const arLocations = entityId === 'page-ar-locations';
+    const listId = fullCanonicalUrl + (locationsHub ? '#locations' : '#guides');
     const breadcrumbId = fullCanonicalUrl + '#breadcrumb';
     schemaGraph.push({
       '@type': 'CollectionPage', '@id': fullCanonicalUrl + '#webpage',
       url: fullCanonicalUrl, name: collection.name, description,
-      inLanguage: 'en', publisher: { '@id': business.websiteUrl + '/#business' },
+      inLanguage: locationsHub ? (arLocations ? 'ar-KW' : 'en-KW') : 'en', publisher: { '@id': business.websiteUrl + '/#business' },
       isPartOf: { '@id': business.websiteUrl + '/#website' },
       mainEntity: { '@id': listId }, breadcrumb: { '@id': breadcrumbId }
     }, {
@@ -1087,8 +1089,8 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
     }, {
       '@type': 'BreadcrumbList', '@id': breadcrumbId,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: business.websiteUrl + '/' },
-        { '@type': 'ListItem', position: 2, name: 'Guides', item: fullCanonicalUrl }
+        { '@type': 'ListItem', position: 1, name: arLocations ? 'الرئيسية' : 'Home', item: business.websiteUrl + (arLocations ? '/ar' : '/') },
+        { '@type': 'ListItem', position: 2, name: locationsHub ? (arLocations ? 'مناطق الخدمة' : 'Service Areas') : 'Guides', item: fullCanonicalUrl }
       ]
     });
   }
