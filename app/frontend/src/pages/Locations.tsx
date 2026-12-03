@@ -179,7 +179,7 @@ export function GeographicServiceAtlas({ locale = 'en' }: { locale?: 'en' | 'ar'
           <ol>{t.steps.map(([title,description],i)=><li key={title}><span className="atlas-step">{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{description}</p></li>)}</ol>
         </section>
         <section className="atlas-support" data-kcroc-editorial-panel="locations-support" data-kcroc-surface="dark" aria-labelledby="atlas-support-title">
-          <div><h2>{t.assurances}</h2><ul className="atlas-policies">{t.policies.map(p=><li key={p}>{p}</li>)}</ul><Link to={repair} className="atlas-text-link">{t.service}<ArrowRight className="atlas-arrow" aria-hidden="true"/></Link></div>
+          <div><h2>{t.assurances}</h2><ul className="atlas-policies">{t.policies.map(p=><li key={p}>{p}</li>)}</ul><Link to={repair} className="atlas-text-link">{t.service}<ArrowRight className="atlas-arrow" aria-hidden="true"/></Link>{ar && <p>تعرف على <Link to="/ar" data-authority-pilot="technician" className="atlas-text-link">مختبر KCROC لتصليح الكمبيوتر واللابتوب في الكويت</Link> وطريقة خدمتنا.</p>}</div>
           <div><h2 id="atlas-support-title">{t.support}</h2><p>{t.supportText}</p><div className="atlas-actions"><Link to={booking} className="atlas-primary">{t.book}</Link><a href={waLink} target="_blank" rel="noopener noreferrer" className="atlas-secondary"><MessageCircle size={18} strokeWidth={1.5} aria-hidden="true"/>{t.whatsapp}</a></div><Link to={ar?'/ar/contact':'/contact'} className="atlas-text-link">{t.contact}</Link></div>
         </section>
       </div>
