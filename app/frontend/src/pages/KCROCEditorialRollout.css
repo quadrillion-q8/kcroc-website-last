@@ -627,7 +627,8 @@
 }
 [data-kcroc-rollout="brand"] [data-brand-content] table[data-brand-price-table] tbody td:nth-child(2) {
   color: #216344 !important;
-  font-weight: 800;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 [data-kcroc-rollout="brand"] [data-brand-content] [data-thermal-inbound="brand"] {
   background: #fffdf9 !important;
@@ -1015,4 +1016,24 @@
 @media (min-width:1024px) {
   [data-flagship-workshop="5"] :is([data-hawalli-grid="3"],[data-hawalli-grid="9"]) > :last-child { grid-column: auto; }
   [data-flagship-workshop="5"] [data-hawalli-grid="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* Signature 5.0 brand commercial refinement — retain established light/dark table contrast. */
+[data-kcroc-rollout="brand"][data-signature-brand="4"] [data-brand-content] > section:not([data-premium-conversion]) {
+  margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: clamp(1rem, 2.5vw, 2rem);
+}
+[data-signature-brand="4"] [data-brand-content] table[data-kcroc-readable-table] :is(th,td) {
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+[data-signature-brand="4"] [data-brand-content] [data-brand-hardware-evidence] > img {
+  align-self: start;
+}
+[data-signature-brand="4"] [data-brand-content] [data-brand-hardware-evidence] > div {
+  min-width: 0;
+}
+[data-signature-brand="4"] [data-brand-content] :is(h2,h3,h4):lang(ar) {
+  letter-spacing: normal;
 }
