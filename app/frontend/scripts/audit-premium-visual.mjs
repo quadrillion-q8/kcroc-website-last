@@ -38,7 +38,7 @@ try {
    await recovery.close();
  }
  const page=await browser.newPage();
- for(const width of [390,768,1024,1440,1920]){
+ for(const width of [360,390,768,1024,1440,1920]){
   await page.setViewport({width,height:900,deviceScaleFactor:1});
   for(const [route,expected] of [['/blog/laptop-temperatures-kuwait-safe-cpu-gpu-temperatures',10],['/blog/why-is-my-laptop-so-slow',10],['/blog/intel-core-ultra-vs-amd-ryzen-ai',7]]){
    await page.goto(new URL(route,base).href,{waitUntil:'networkidle2',timeout:60000});
@@ -106,7 +106,7 @@ try {
     }));
    });
    for(const image of imageFrames){
-    if(!image.loaded||image.padding>1||image.heroGap>4||image.fit!=='cover'||(image.diagram&&image.mismatch>.03))failures.push({route,width,error:'Editorial image frame regression',image});
+    if(!image.loaded||image.padding>1||image.heroGap>4||!['cover','contain'].includes(image.fit)||!Number.isFinite(image.mismatch)||image.mismatch>(image.diagram ? .03 : .04))failures.push({route,width,error:'Editorial image frame regression',image});
    }
    const pairs=await page.$$('[data-kcroc-contextual-pair="true"]');
    if(pairs.length!==expected)failures.push({route,width,error:'Wrong contextual image count',actual:pairs.length,expected});
@@ -118,9 +118,9 @@ try {
      const image=figure.querySelector('img');
      await image.decode().catch(()=>{});
      const c=copy.getBoundingClientRect(),f=figure.getBoundingClientRect();
-     return {id:el.getAttribute('data-kcroc-editorial-section'),loaded:image.naturalWidth>0,side:f.left>=c.right-2,stack:f.top>=c.bottom-2,imageWidth:f.width,overflow:document.documentElement.scrollWidth-innerWidth};
+     return {id:el.getAttribute('data-kcroc-editorial-section'),layout:el.getAttribute('data-kcroc-visual-layout'),loaded:image.naturalWidth>0,side:f.left>=c.right-2||f.right<=c.left+2,stack:f.top>=c.bottom-2,centered:Math.abs(f.left+f.width/2-(el.getBoundingClientRect().left+el.getBoundingClientRect().width/2))<=4,imageWidth:f.width,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
     });
-    if(!result.loaded||result.overflow>2||(width>=1024?!result.side:!result.stack)||(width>=1440&&result.imageWidth<300))failures.push({route,width,result});
+    if(!result.loaded||result.overflow>2||!['inline','rail'].includes(result.layout)||(width>=1024&&result.layout==='rail'?!result.side:!result.stack)||(result.layout==='inline'&&!result.centered)||(width>=1440&&result.imageWidth<300))failures.push({route,width,result});
     await page.screenshot({path:'premium-visual-evidence/contextual-'+route.split('/').pop()+'-'+width+'-'+result.id+'.png'});
    }
   }
@@ -139,7 +139,7 @@ try {
     const geometry=await Promise.all([...root.querySelectorAll('[data-signature-visual] img, [data-signature-hero-image] img, img[data-signature-hero-image]')].map(async img=>{img.loading='eager';await img.decode().catch(()=>{});const b=img.getBoundingClientRect(),style=getComputedStyle(img);return {src:img.getAttribute('src'),loaded:img.naturalWidth>0,fit:style.objectFit,ratio:Math.abs((b.width/b.height)/(img.naturalWidth/img.naturalHeight)-1)};}));
     return {open,closed:!toc.open,position:getComputedStyle(toc).position,top:toc.getBoundingClientRect().top,header:document.querySelector('header[data-premium-chrome="header"]')?.getBoundingClientRect().bottom,overflow:document.documentElement.scrollWidth-innerWidth,geometry};
    });
-   if(result.error||!result.open||!result.closed||result.position!=='sticky'||Math.abs(result.top-result.header-8)>5||result.overflow>2||result.geometry.some(x=>!x.loaded||x.fit!=='cover'||x.ratio>.04))failures.push({route,width,signature:result});
+   if(result.error||!result.open||!result.closed||result.position!=='sticky'||Math.abs(result.top-result.header-8)>5||result.overflow>2||result.geometry.some(x=>!x.loaded||!['cover','contain'].includes(x.fit)||!Number.isFinite(x.ratio)||x.ratio>.04))failures.push({route,width,signature:result});
    await page.screenshot({path:'premium-visual-evidence/signature-'+route.slice(1).replaceAll('/','-')+'-'+width+'.png'});
   }
  }
