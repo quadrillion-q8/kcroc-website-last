@@ -17,7 +17,7 @@ const featuredPricingIds = [
   'srv-motherboard',
 ];
 
-const pricingGridClass = 'grid grid-cols-1 gap-4 min-[560px]:grid-cols-2 sm:gap-6 xl:grid-cols-3';
+const pricingGridClass = 'grid grid-cols-1 gap-4 min-[560px]:grid-cols-2 sm:gap-5 lg:grid-cols-3';
 
 const conciseTurnaround = (value?: string): string => {
   const text = value?.split(';')[0].trim() || 'Confirmed after diagnosis';
@@ -61,7 +61,7 @@ export const PricingTable = () => {
       <article
         key={service.id}
         data-home-pricing-service={service.id}
-        className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e3dace] bg-white"
+        className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#e3dace] bg-white"
       >
         <div className="flex aspect-[16/9] w-full shrink-0 items-center justify-center overflow-hidden border-b border-[#e8e0d6] bg-[#f4efe7]">
           {thumb ? (
@@ -80,7 +80,7 @@ export const PricingTable = () => {
         </div>
 
         <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
-          <h3 className="min-h-12 text-base font-bold leading-snug text-[#172022] sm:text-lg">
+          <h3 className="text-base font-semibold leading-snug text-[#172022] sm:min-h-12 sm:text-lg">
             <Link
               to={path(`/${service.slug}`)}
               onClick={() =>
@@ -90,7 +90,7 @@ export const PricingTable = () => {
                   service_id: service.id,
                 })
               }
-              className="inline-flex min-h-12 w-full items-center break-words underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfa86f]"
+              className="inline-flex min-h-12 w-full items-center break-words underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c]"
             >
               {title}
             </Link>
@@ -105,11 +105,11 @@ export const PricingTable = () => {
             </p>
           </div>
 
-          <div className="mt-3">
+          <div className="mt-4 border-t border-[#e3dace] pt-3">
             <p className="text-xs font-medium text-[#5b6669]">
               {t("Price guide","السعر التقريبي")}
             </p>
-            <span className="mt-1 block text-base font-semibold leading-snug tabular-nums text-[#172022]">
+            <span className="mt-1 block break-words text-lg font-semibold leading-snug tabular-nums text-[#172022]">
               {displayPrice}
             </span>
           </div>
@@ -126,7 +126,7 @@ export const PricingTable = () => {
                 service_id: service.id,
               })
             }
-            className="mt-3 inline-flex min-h-12 items-center gap-2 self-start rounded-md px-1 text-sm font-semibold text-[#8f4f2c] underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c]"
+            className="mt-auto inline-flex min-h-12 items-center gap-2 self-start rounded-md px-1 pt-2 text-sm font-semibold text-[#8f4f2c] underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c]"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             {t("Ask about pricing","اسأل عن السعر")}
@@ -185,7 +185,7 @@ export const PricingTable = () => {
                 button_position: 'pricing_table',
               })
             }
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-center text-sm font-extrabold text-[#062B15] transition-colors hover:bg-[#4AE487] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8BF0AD] focus-visible:ring-offset-2 focus-visible:ring-offset-brand-dark sm:px-8 sm:text-base"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-center text-sm font-extrabold text-[#062B15] transition-colors hover:bg-[#4AE487] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4efe7] sm:px-8 sm:text-base"
           >
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
             {t("Ask for a quote on WhatsApp","اطلب عرض سعر مجاني على واتساب")}

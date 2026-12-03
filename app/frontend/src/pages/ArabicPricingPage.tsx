@@ -180,7 +180,6 @@ export default function ArabicPricingPage() {
       <SchemaMarkup schema={schema} />
 
       <section data-pricing-visual="hero" className="relative overflow-hidden border-b border-slate-800 px-4 pb-12 pt-7 sm:px-6 sm:pb-16 sm:pt-10">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_0%,rgba(201,128,77,0.10),transparent_45%)]" />
         <div className="relative mx-auto max-w-6xl">
           <nav aria-label="مسار التنقل" className="mb-7 text-sm text-slate-300">
             <Link to="/ar" className="hover:text-cyan-300">الرئيسية</Link>
@@ -189,7 +188,7 @@ export default function ArabicPricingPage() {
           </nav>
 
           <div className="max-w-4xl">
-            <h1 className="text-3xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-3xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
               أسعار تصليح الكمبيوتر واللابتوب في الكويت
             </h1>
             <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
@@ -229,8 +228,8 @@ export default function ArabicPricingPage() {
             {PRICE_HIGHLIGHTS.map((item) => (
               <Link key={item.href} to={item.href} className="group rounded-2xl border border-cyan-500/20 bg-slate-900/70 p-5 transition hover:border-cyan-400/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
                 <span className="block text-sm font-bold text-slate-300 underline underline-offset-4 group-hover:text-cyan-200">{item.label}</span>
-                <span className="mt-2 block text-xl font-black text-cyan-300">{item.price}</span>
-                <span className="mt-2 block text-xs leading-6 text-slate-400">{item.note}</span>
+                <span className="mt-2 block text-xl font-semibold tabular-nums text-[#efc697]">{item.price}</span>
+                <span className="mt-2 block text-sm leading-6 text-slate-400">{item.note}</span>
               </Link>
             ))}
           </div>

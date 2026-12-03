@@ -27,11 +27,11 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const isCenter = align === 'center';
   return (
-    <div className={cn('mb-8 sm:mb-12', isCenter && 'text-center', className)}>
+    <div className={cn('mb-8 sm:mb-12', isCenter ? 'text-center' : 'text-start', className)}>
       {eyebrow && (
         <p
           className={cn(
-            'text-[11px] font-bold uppercase tracking-[1px] mb-2 sm:mb-3',
+            'text-xs font-semibold mb-2 sm:mb-3',
             tone === 'ink' ? 'text-[#8f4f2c]' : tone === 'gold' ? 'text-[#dfa86f]' : 'text-[#c9804d]'
           )}
         >
@@ -40,7 +40,7 @@ export function SectionHeader({
       )}
       <h2>{title}</h2>
       {description && (
-        <p className={cn('mt-3 text-slate-400 text-sm sm:text-base leading-relaxed', isCenter && 'max-w-xl mx-auto')}>
+        <p className={cn('mt-3 max-w-[68ch] text-slate-400 text-sm sm:text-base leading-relaxed', isCenter && 'max-w-xl mx-auto')}>
           {description}
         </p>
       )}

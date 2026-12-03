@@ -27,7 +27,7 @@ export default function Hero() {
         <div className="min-w-0 text-start">
           <h1
             id="home-hero-heading"
-            className="kcroc-display max-w-xl text-[2rem] font-bold leading-[1.12] text-white sm:text-[2.5rem] lg:text-[2.875rem] xl:text-[3.125rem]"
+            className="kcroc-display max-w-xl text-[2rem] font-semibold leading-[1.12] text-white sm:text-[2.5rem] lg:text-[2.875rem] xl:text-[3.125rem]"
           >
             {hero.headline}
           </h1>
@@ -40,7 +40,7 @@ export default function Hero() {
             {hero.description}
           </p>
 
-          <div className="mt-6 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3 min-[520px]:flex min-[520px]:flex-wrap">
+          <div className="mt-6 grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 min-[520px]:flex min-[520px]:flex-wrap">
             <Button asChild size="lg" className="h-auto min-h-12 min-w-0 whitespace-normal rounded-lg border border-transparent bg-[#dfa86f] px-3 py-2 text-center text-sm font-semibold text-[#17110c] shadow-none transition-colors hover:bg-[#efc697] sm:px-5">
               <Link
                 to={hero.primaryCTA.route}
@@ -95,7 +95,7 @@ export default function Hero() {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="aspect-[4/3] w-full rounded-lg border border-white/10 bg-[#1c2426] object-cover object-[center_55%]"
+            className="aspect-square w-full rounded-xl border border-white/10 bg-[#1c2426] object-cover"
           />
           <figcaption className="flex flex-wrap items-center justify-between gap-x-4 pt-2 text-sm text-[#c3cccd]">
             <span className="flex flex-wrap items-baseline gap-x-2">

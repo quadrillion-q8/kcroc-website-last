@@ -16,8 +16,8 @@ const business = KCROC_GRAPH.business!;
 const categoryLinkClass = 'inline-flex min-h-11 items-center py-1 text-sm font-semibold text-cyan-200 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300';
 
 const filterButtonClass = (selected: boolean) =>
-  'min-h-11 rounded-lg border px-2.5 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 ' +
-  (selected ? 'border-cyan-300 bg-cyan-500/15 text-cyan-100' : 'border-slate-600 bg-slate-950/70 text-slate-200 hover:border-cyan-400');
+  'min-h-11 rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efc697] ' +
+  (selected ? 'border-[#c9804d] bg-[#c9804d] text-[#17110c]' : 'border-slate-500 bg-[#172329] text-slate-200 hover:border-[#efc697]');
 
 /* ─────────────────────────────────────────────────────────────────────────────
    PRICING DATA
@@ -215,19 +215,6 @@ export default function Pricing() {
       <SchemaMarkup schema={{ '@graph': PRICING_SCHEMA }} />
 
       {/* ─────────────────────────────────────────────────────────────────────
-          BACKGROUND
-      ───────────────────────────────────────────────────────────────────── */}
-
-      <div
-        className="pointer-events-none fixed inset-0 -z-10"
-        aria-hidden="true"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(6,182,212,0.10),transparent_38%)]" />
-        <div className="absolute right-0 top-[30%] h-[500px] w-[500px] rounded-full bg-blue-500/[0.035] blur-3xl" />
-        <div className="absolute left-0 top-[55%] h-[450px] w-[450px] rounded-full bg-cyan-500/[0.025] blur-3xl" />
-      </div>
-
-      {/* ─────────────────────────────────────────────────────────────────────
           BREADCRUMBS
       ───────────────────────────────────────────────────────────────────── */}
 
@@ -261,7 +248,7 @@ export default function Pricing() {
 
       <section data-pricing-visual="hero" className="relative px-4 pb-12 text-center sm:px-6 sm:pb-16">
         <div className="mx-auto max-w-4xl">
-          <h1 className="text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Computer Repair Prices in Kuwait
           </h1>
 
@@ -294,17 +281,17 @@ export default function Pricing() {
             <div className="grid gap-3 sm:grid-cols-3">
               <Link to="/laptop-screen-repair-kuwait" className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition-colors hover:border-cyan-500/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
                 <span className="text-xs font-bold text-slate-400">Laptop screen labor</span>
-                <span className="mt-1 block text-xl font-black text-white">From 30 KWD + panel</span>
+                <span className="mt-1 block text-xl font-semibold tabular-nums text-white">From 30 KWD + panel</span>
                 <span className="mt-1 block text-xs leading-5 text-slate-400">The replacement display panel is priced separately.</span>
               </Link>
               <Link to="/battery-replacement-kuwait" className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition-colors hover:border-cyan-500/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
                 <span className="text-xs font-bold text-slate-400">Laptop battery replacement</span>
-                <span className="mt-1 block text-xl font-black text-white">External from 15 KD / internal from 25 KD</span>
+                <span className="mt-1 block text-xl font-semibold tabular-nums text-white">External from 15 KD / internal from 25 KD</span>
                 <span className="mt-1 block text-xs leading-5 text-slate-400">Free installation; battery price depends on model and availability.</span>
               </Link>
               <Link to="/ssd-ram-upgrade-kuwait" className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition-colors hover:border-cyan-500/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
                 <span className="text-xs font-bold text-slate-400">SSD / RAM installation labor</span>
-                <span className="mt-1 block text-xl font-black text-white">From 5 KWD</span>
+                <span className="mt-1 block text-xl font-semibold tabular-nums text-white">From 5 KWD</span>
                 <span className="mt-1 block text-xs leading-5 text-slate-400">Upgrade parts and data migration are separate where required.</span>
               </Link>
             </div>
@@ -319,7 +306,7 @@ export default function Pricing() {
       <section id="price-list" aria-labelledby="pricing-heading" tabIndex={-1} className="scroll-mt-24 px-4 pb-16 sm:px-6 sm:pb-24">
         <div className="mx-auto max-w-6xl">
           <div className="mb-6 max-w-3xl">
-            <h2 id="pricing-heading" className="text-3xl font-black tracking-tight text-white sm:text-4xl">Laptop, MacBook, Gaming PC &amp; Motherboard Repair Price List (KWD)</h2>
+            <h2 id="pricing-heading" className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Laptop, MacBook, Gaming PC &amp; Motherboard Repair Price List (KWD)</h2>
             <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
               These are starting prices or guide ranges. Parts are quoted separately where noted. We confirm the total after diagnosis and start paid work after you approve it.
             </p>
