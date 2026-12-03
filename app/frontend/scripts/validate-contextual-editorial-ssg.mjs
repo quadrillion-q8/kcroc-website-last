@@ -86,3 +86,20 @@ for (const [slug, format] of Object.entries(newsFormats)) {
 assert.equal($('[data-kcroc-editorial-audience]').attr('data-kcroc-editorial-audience'), 'local', 'Preserve explicit local editorial exception');
 assert.equal($('[data-kcroc-editorial-disclosure]').length, 0, 'International disclosure must not change local article');
 console.log('International editorial 5.2: format, publisher disclosure, preserved canonical and audience separation passed.');
+
+// Signature 5.0 adaptive layout contract: retain every curated visual and
+// use full-width reading geometry for tables and code in paired sections.
+for (const page of [route, ...Object.keys(phase2).map(slug => 'blog/' + slug)]) {
+  const doc = load(readFileSync('dist/' + page + '.html', 'utf8'));
+  doc('[data-kcroc-contextual-pair="true"]').each((_, element) => {
+    const pair = doc(element);
+    const layout = pair.attr('data-kcroc-visual-layout');
+    assert.ok(layout === 'inline' || layout === 'rail', page + ' missing adaptive visual layout');
+    assert.equal(pair.children('[data-kcroc-section-copy]').length, 1, page + ' section copy');
+    assert.equal(pair.children('[data-kcroc-contextual-visual]').length, 1, page + ' section figure');
+    if (pair.children('[data-kcroc-section-copy]').find('[data-kcroc-editorial-table], pre').length) {
+      assert.equal(layout, 'inline', page + ' complex content must not be squeezed into a rail');
+    }
+  });
+}
+console.log('Signature 5.0 adaptive editorial composition contract passed.');
