@@ -18,11 +18,11 @@ const buttonVariants = cva(
         // KCROC CTA hierarchy — copper/gold first, neutral second,
         // functional green reserved for WhatsApp and status messaging.
         ctaPrimary:
-          'bg-[linear-gradient(135deg,#dfa86f_0%,#c9804d_58%,#a85f34_100%)] hover:brightness-105 text-[#17110c] font-extrabold rounded-xl shadow-kcroc-brand min-h-[46px] transition-[transform,filter,box-shadow] hover:-translate-y-px',
+          'bg-[#c9804d] hover:bg-[#dfa86f] text-[#17110c] font-semibold rounded-xl min-h-[46px] transition-colors',
         ctaSecondary:
-          'border border-[#c9804d]/55 text-[#efc19c] hover:border-[#c9804d]/80 hover:bg-[#c9804d]/[0.08] font-extrabold rounded-xl bg-transparent min-h-[46px] transition-[transform,background-color,border-color] hover:-translate-y-px',
+          'border border-[#c9804d]/55 text-[#efc19c] hover:border-[#c9804d]/80 hover:bg-[#c9804d]/[0.08] font-semibold rounded-xl bg-transparent min-h-[46px] transition-colors',
         ctaTertiary:
-          'text-[#dfa86f] hover:text-[#efc19c] font-bold underline underline-offset-4 bg-transparent p-0 h-auto',
+          'text-[#dfa86f] hover:text-[#efc19c] font-semibold underline underline-offset-4 bg-transparent p-0 h-auto',
       },
       size: {
         default: 'h-11 px-4 py-2',

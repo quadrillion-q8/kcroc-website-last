@@ -73,7 +73,7 @@
     box-sizing: border-box;
     font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
     background-color: var(--brand-dark);
-    color: var(--foreground);
+    color: hsl(var(--foreground));
     min-height: 100vh;
     color-scheme: dark;
     
@@ -99,8 +99,8 @@
 }
 
 .whatsapp-pulse {
-  animation: whatsapp-pulse 2.8s ease-in-out infinite;
-  will-change: transform;
+  /* Keep the contact action prominent without persistent distraction. */
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -147,7 +147,7 @@
   content: '';
   width: 1.9rem;
   height: 1px;
-  background: linear-gradient(90deg, #c9804d, #dfa86f);
+  background: var(--brand-primary);
 }
 
 .kcroc-section-light {
@@ -189,7 +189,7 @@
 }
 
 .kcroc-copper-glow {
-  box-shadow: 0 0 0 1px rgba(201, 128, 77, 0.08), 0 20px 50px rgba(201, 128, 77, 0.12);
+  box-shadow: 0 0 0 1px rgba(201, 128, 77, 0.24);
 }
 
 .kcroc-grid-texture {
@@ -439,11 +439,9 @@ body {
 
 /* Consistent premium surface primitives available to all pages. */
 .kcroc-surface {
-  background: linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,.012));
+  background: var(--surface-default);
   border: 1px solid var(--line-subtle);
-  box-shadow: 0 18px 48px rgba(0,0,0,.18);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 4px 16px rgba(0,0,0,.14);
 }
 
 .kcroc-surface:hover {
@@ -927,7 +925,7 @@ select {
 /* Service cards retain their photography, with a cleaner and more even frame. */
 #main-content[data-page-type="home"] a.group.relative.flex.h-full.bg-kcroc-card {
   border-color: var(--kcroc-home-card-border);
-  background: linear-gradient(180deg, rgba(23, 29, 31, 0.94), rgba(17, 23, 27, 0.90));
+  background: var(--surface-default);
   border-radius: 1rem;
 }
 
