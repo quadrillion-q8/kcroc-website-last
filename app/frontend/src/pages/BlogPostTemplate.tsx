@@ -1747,7 +1747,7 @@ export default function BlogPostTemplate() {
                 <details ref={tocRef} data-kcroc-article-toc="true" data-kcroc-intelligent-sticky="true" className="mb-10 border rounded-2xl" onKeyDown={event => { if (event.key === "Escape" && event.currentTarget.open) { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); } }}>
                   <summary className="flex items-center gap-3 p-4 font-bold text-white cursor-pointer list-none">
                     <List size={18} className="shrink-0" aria-hidden="true" />
-                    <span className="shrink-0 font-semibold">On this page</span>
+                    <span className="shrink-0 font-semibold">On This Page</span>
                     <span data-kcroc-current-section="true" aria-hidden="true">{headings.find(h => h.id === activeHeadingId)?.tocLabel ?? 'Article navigation'}</span>
                     <span data-kcroc-reading-percent="true" aria-hidden="true">{progress}%</span>
                     <ChevronDown size={18} className="shrink-0" aria-hidden="true" />
