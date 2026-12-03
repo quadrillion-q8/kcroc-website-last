@@ -73,3 +73,13 @@
 @media (prefers-reduced-motion: reduce) {
   [data-premium-chrome] :is(a,button) { transition: none !important; }
 }
+
+/* Signature 5.0 RTL chrome: only Arabic navigation changes. */
+[data-premium-chrome="header"][dir="rtl"] nav > a,
+[data-premium-chrome="header"][dir="rtl"] nav > div > button {font-weight:600;line-height:1.5;letter-spacing:normal;}
+[data-premium-chrome="mobile-menu"][dir="rtl"] :is(.text-\\[10px\\],.text-\\[11px\\]) {font-size:.8125rem;line-height:1.5;}
+[data-premium-chrome="mobile-menu"][dir="rtl"] .truncate {white-space:normal;overflow:visible;text-overflow:clip;}
+[data-premium-chrome="mega-menu"][dir="rtl"] :is(a,button) {line-height:1.5;overflow-wrap:break-word;}
+[data-premium-chrome="mega-menu"][dir="rtl"] :is(.font-black,.font-extrabold),
+[data-premium-chrome="mobile-menu"][dir="rtl"] :is(.font-black,.font-extrabold) {font-weight:700;}
+[data-premium-chrome="footer"][dir="rtl"] :is(h2,h3) {line-height:1.5;}
