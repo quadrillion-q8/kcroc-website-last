@@ -38,6 +38,17 @@ assert.match(stylesheet, /font-display:\s*swap/, 'Use non-blocking webfont loadi
 assert.doesNotMatch(stylesheet, /fonts\.googleapis\.com|fonts\.gstatic\.com/, 'No third-party font dependency');
 assert.match(read('src/index.css'), /font-family: 'Plus Jakarta Sans'/, 'Existing English typography must remain unchanged');
 
+// Signature 5.0: prevent synthetic Arabic faces and preserve directional navigation.
+assert.match(stylesheet, /:lang\(ar\)\s*\{[^}]*font-synthesis:\s*none;/, 'Arabic typography must use genuine faces');
+const premium = read('src/styles/kcroc-premium.css');
+assert.ok(premium.includes('#main-content[data-site-locale="ar"] :is(h1,h2,h3,h4):lang(ar)'), 'Scoped Arabic heading refinement missing');
+const mobileMenu = read('src/core/components/layout/MobileMenu.tsx');
+const desktopMenu = read('src/core/components/layout/DesktopMegaMenu.tsx');
+assert.ok(mobileMenu.includes('localizeMenuCopy(link.megaMenuId, getMenuCopy(link.megaMenuId), isArabicRoute)'), 'Mobile menu Arabic copy must use shared localization');
+assert.ok(desktopMenu.includes('localizeMenuCopy(config.id, getMeta(config.id), isArabicPath(pathname))'), 'Desktop menu Arabic copy must use shared localization');
+assert.ok(mobileMenu.includes('<bdi dir="ltr">{phoneDisplay}</bdi>'), 'International phone number must retain LTR order');
+assert.ok(mobileMenu.includes('rtl:rotate-180') && desktopMenu.includes('rtl:rotate-180'), 'RTL directional navigation icons must mirror');
+
 const license = read('public/fonts/IBM-Plex-Sans-Arabic-OFL.txt');
 assert.match(license, /SIL OPEN FONT LICENSE Version 1\.1/, 'Keep the upstream redistribution license');
 
