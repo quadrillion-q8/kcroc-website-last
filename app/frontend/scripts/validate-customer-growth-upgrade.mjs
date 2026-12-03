@@ -880,10 +880,10 @@ add('Computer Repair Kuwait title, description, image and update date stay in th
 add('Unverified customer/repair totals removed from sales copy', !about.includes("number: '500+'") && !booking.includes('500+ professionals') && !arabicCommercial.includes("['500+', 'جهاز تم إصلاحه']"));
 
 // Arabic computer-repair intent: keep the national repair destination distinct from proximity and technician-visit intent.
-const arTitle = 'تصليح وصيانة كمبيوتر ولابتوب في الكويت | KCROC';
-const arH1 = 'تصليح وصيانة كمبيوتر ولابتوب في الكويت مع استلام مجاني';
+const arTitle = 'تصليح كمبيوتر في الكويت | فحص واستلام مجاني | KCROC';
+const arH1 = 'تصليح كمبيوتر في الكويت';
 add('Arabic commercial page title targets technician and repair intent in Kuwait', has(graph, `title: '${arTitle}'`) && seoProjection.includes(arTitle));
-add('Arabic commercial metadata describes lab repair, free intake and customer approval', has(graph, `title: 'تصليح وصيانة كمبيوتر ولابتوب في الكويت'`) && has(graph, `تصليح وصيانة كمبيوتر ولابتوب في الكويت داخل مختبر KCROC بحولي. فحص أولي مجاني، استلام وتوصيل مجاني، عرض سعر قبل الإصلاح وضمان 30 يومًا.`) && seoProjection.includes(arTitle));
+add('Arabic commercial metadata describes lab repair, free intake and customer approval', has(graph, `title: 'تصليح كمبيوتر في الكويت'`) && has(graph, `تدور على فني كمبيوتر بالكويت؟ نصلح الكمبيوتر واللابتوب في مختبرنا بحولي. فحص أولي واستلام وتوصيل مجاني، سعر قبل التصليح وضمان 30 يومًا على الإصلاح.`) && seoProjection.includes(arTitle));
 add('Arabic computer-repair H1 names repair and pickup rather than an in-home technician visit', has(arabicCommercial, `h1: '${arH1}'`) && arabicCommercial.includes(`                ${arH1}\n              </h1>`));
 add('Arabic computer-repair hero clearly explains workshop-only repair and pickup from home or office', arabicCommercial.includes('نستلم جهازك من البيت أو المكتب ونفحصه مجانًا في مختبرنا بحولي') && arabicCommercial.includes('ونرجعه لك مجانًا بكل الكويت'));
 add('Arabic computer repair pricing distinguishes laptop starting prices from all desktop repairs', arabicCommercial.includes('ما فيه سعر بداية موحّد لكل كمبيوتر مكتبي') && arabicCommercial.includes('الأسعار المعروضة تخص خدمات محددة'));
