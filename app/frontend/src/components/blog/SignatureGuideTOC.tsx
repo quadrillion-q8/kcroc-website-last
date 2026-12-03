@@ -14,7 +14,7 @@ export default function SignatureGuideTOC({ toc, arabic = false }: { toc: Item[]
   const update = () => {
    frame = 0;
    const top = Math.ceil(header?.getBoundingClientRect().height ?? 80) + 8;
-   const line = top + Math.ceil(summary?.getBoundingClientRect().height ?? 48) + 20;
+   const line = top + (window.matchMedia('(max-height: 420px)').matches ? 0 : Math.ceil(summary?.getBoundingClientRect().height ?? 48)) + 20;
    root.style.setProperty('--signature-sticky-top', top + 'px');
    root.style.setProperty('--signature-reading-line', line + 'px');
    let current = toc[0]?.id ?? '';
