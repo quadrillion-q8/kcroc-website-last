@@ -262,6 +262,7 @@
 ) :is(h2,h3) {
   line-height: 1.45 !important;
   letter-spacing: normal !important;
+  font-weight: 700;
 }
 
 /* Brand model chips and divider, including the exact MSI screenshot. */
@@ -385,4 +386,32 @@
 }
 @media (max-width:639px) {
   #main-content[data-kcroc-premium="true"] [data-premium-conversion] a { flex: 1 1 100%; }
+}
+
+/* Signature 5.0 Arabic reading system — preserve real 400/500/600/700 faces.
+   Keep semantic surfaces and intentional LTR technical fields intact. */
+#main-content[data-site-locale="ar"] :is(h1,h2,h3,h4):lang(ar) {
+  font-weight:700 !important;
+  letter-spacing:normal !important;
+  text-wrap:balance;
+  overflow-wrap:break-word;
+}
+#main-content[data-site-locale="ar"] :is(h1,h2):lang(ar){line-height:1.4 !important;}
+#main-content[data-site-locale="ar"] :is(h3,h4):lang(ar){line-height:1.5 !important;}
+#main-content[data-site-locale="ar"] :is([data-service-action],[data-location-action],[data-problem-action],[data-premium-action]) {
+  font-weight:600;
+  min-inline-size:0;
+  max-inline-size:100%;
+  white-space:normal;
+  line-height:1.55;
+}
+#main-content[data-site-locale="ar"] :is([data-kcroc-form],form) :is(input[type="tel"],input[type="email"],input[type="url"]) {
+  direction:ltr;
+  text-align:left;
+  unicode-bidi:isolate;
+}
+#main-content[data-site-locale="ar"] :is([data-brand-table-scroll],[data-kcroc-editorial-table]){max-inline-size:100%;overscroll-behavior-inline:contain;}
+#main-content[data-site-locale="ar"] :is([data-kcroc-readable-table],[data-kcroc-editorial-table] table) :is(th,td){text-align:start;vertical-align:top;}
+@media(max-width:479px){
+  #main-content[data-site-locale="ar"] :is([data-service-conversion],[data-location-hero-actions],[data-problem-cta]) > :is(a,button){flex:1 1 100%;}
 }
