@@ -34,6 +34,7 @@ import { useAnalytics } from '../../analytics/AnalyticsProvider';
 import { NAV_GRAPH } from '../../../data/navGraph.generated';
 import StructuredMegaMenuContent from './StructuredMegaMenuContent';
 import CompactMegaMenuContent from './CompactMegaMenuContent';
+import { localizeMenuCopy } from './arabicMenuCopy';
 
 const ICON_REGISTRY: Record<string, React.ElementType> = {
   apple: Apple,
@@ -184,7 +185,7 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, headerHeight, confi
   const { trackConversion } = useAnalytics();
   const phoneDigits = NAV_GRAPH.business!.telephone.replace(/\D/g, '');
   const phoneDisplay = phoneDigits.startsWith('965') ? `+965 ${phoneDigits.slice(3)}` : `+${phoneDigits}`;
-  const meta = getMeta(config.id);
+  const meta = localizeMenuCopy(config.id, getMeta(config.id), isArabicPath(pathname));
   const moreItems = getMoreItems(config);
   const indexItem = getIndexItem(config);
   const allHref = indexItem ? getEntityHref(indexItem) : meta.allHref;
@@ -237,18 +238,18 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, headerHeight, confi
 
     if (focusable.length === 0) return;
 
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    if (e.key === 'ArrowDown' || e.key === (isArabicPath(pathname) ? 'ArrowLeft' : 'ArrowRight')) {
       e.preventDefault();
       const nextIndex = activeIndex >= 0 ? (activeIndex + 1) % focusable.length : 0;
       focusable[nextIndex]?.focus();
     }
 
-    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    if (e.key === 'ArrowUp' || e.key === (isArabicPath(pathname) ? 'ArrowRight' : 'ArrowLeft')) {
       e.preventDefault();
       const previousIndex = activeIndex > 0 ? activeIndex - 1 : focusable.length - 1;
       focusable[previousIndex]?.focus();
     }
-  }, [config.id, isOpen, isResourcesMenu, onClose]);
+  }, [config.id, isOpen, isResourcesMenu, onClose, pathname]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -440,7 +441,7 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, headerHeight, confi
 
         {isServiceAreaMenu ? (
           <div className="relative grid min-h-0 grid-cols-1 lg:grid-cols-[1.55fr_1fr]">
-            <section className="border-b border-slate-200 p-5 lg:border-b-0 lg:border-r lg:p-6" aria-labelledby={`${config.id}-featured`}>
+            <section className="border-b border-slate-200 p-5 lg:border-b-0 lg:border-e lg:p-6" aria-labelledby={`${config.id}-featured`}>
               <div className="mb-3 flex items-center justify-between gap-3 px-1">
                 <div>
                   <p id={`${config.id}-featured`} className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">{meta.featureLabel}</p>
@@ -469,7 +470,7 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, headerHeight, confi
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">
                           <p className="pr-2 text-sm font-bold leading-5 text-slate-800 transition-colors group-hover:text-[#8f4f2c]">{entity.title}</p>
-                          <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#8f4f2c]" aria-hidden="true" />
+                          <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 rtl:group-hover:translate-x-0 group-hover:text-[#8f4f2c] rtl:rotate-180" aria-hidden="true" />
                         </div>
                         <p className="mt-1 text-xs leading-5 text-slate-600">{truncate(entity.description, 94)}</p>
                       </div>
@@ -482,7 +483,7 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, headerHeight, confi
             <section className="min-h-0 bg-slate-50/70 p-5 lg:p-6" aria-labelledby={`${config.id}-areas`}>
               <div className="mb-3 flex items-end justify-between gap-3">
                 <div>
-                  <p id={`${config.id}-areas`} className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">{config.sections[0]?.title ?? 'Service areas'}</p>
+                  <p id={`${config.id}-areas`} className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">{config.sections[0]?.title ?? (isArabicPath(pathname) ? 'مناطق الخدمة' : 'Service areas')}</p>
                   <p className="mt-1 text-xs text-slate-600">Pickup and delivery coverage across Kuwait.</p>
                 </div>
                 <MapPin className="h-4 w-4 text-[#8f4f2c]" aria-hidden="true" />
@@ -502,7 +503,7 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, headerHeight, confi
                     className="group flex min-h-11 items-center justify-between gap-2 rounded-xl border border-transparent px-3 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-200 hover:bg-white hover:text-[#8f4f2c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c]"
                   >
                     <span className="truncate">{entity.title}</span>
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-700 transition-transform group-hover:translate-x-0.5 group-hover:text-[#8f4f2c]" aria-hidden="true" />
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-700 transition-transform group-hover:translate-x-0.5 rtl:group-hover:translate-x-0 group-hover:text-[#8f4f2c] rtl:rotate-180" aria-hidden="true" />
                   </Link>
                 ))}
               </div>
@@ -542,7 +543,7 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, headerHeight, confi
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between gap-2">
                             <p className="pr-2 text-sm font-bold leading-5 text-slate-800 transition-colors group-hover:text-[#8f4f2c]">{entity.title}</p>
-                            <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#8f4f2c]" aria-hidden="true" />
+                            <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 rtl:group-hover:translate-x-0 group-hover:text-[#8f4f2c] rtl:rotate-180" aria-hidden="true" />
                           </div>
                           <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-slate-600">{truncate(entity.description, 110)}</p>
                         </div>
@@ -557,7 +558,7 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, headerHeight, confi
               <section className="mt-6 border-t border-slate-200 pt-5" aria-labelledby={`${config.id}-more`}>
                 <div className="mb-3 flex items-center justify-between gap-3 px-1">
                   <div>
-                    <p id={`${config.id}-more`} className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">Explore more</p>
+                    <p id={`${config.id}-more`} className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">{isArabicPath(pathname) ? 'شوف المزيد' : 'Explore more'}</p>
                     <p className="mt-1 text-xs text-slate-600">All the other pages in this section, in one compact index.</p>
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">{moreItems.length} links</span>
@@ -580,7 +581,7 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, headerHeight, confi
                       >
                         <Icon className={`h-3.5 w-3.5 shrink-0 ${isIndex ? 'text-[#8f4f2c]' : 'text-slate-400 group-hover:text-[#8f4f2c]'}`} aria-hidden="true" />
                         <span className="min-w-0 flex-1 truncate">{entity.title}</span>
-                        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-700 transition-transform group-hover:translate-x-0.5 group-hover:text-[#8f4f2c]" aria-hidden="true" />
+                        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-700 transition-transform group-hover:translate-x-0.5 rtl:group-hover:translate-x-0 group-hover:text-[#8f4f2c] rtl:rotate-180" aria-hidden="true" />
                       </Link>
                     );
                   })}
@@ -607,7 +608,7 @@ export default function DesktopMegaMenu({ isOpen, panelLeft, headerHeight, confi
             onClick={() => trackConversion('cta_click', { cta_name: 'mega_menu_whatsapp', button_position: 'header' })}
             className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-black text-[#062b16] transition-all hover:brightness-105 hover:shadow-[0_0_24px_rgba(37,211,102,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
           >
-            WhatsApp a technician
+            {isArabicPath(pathname) ? 'راسل فني على واتساب' : 'WhatsApp a technician'}
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
