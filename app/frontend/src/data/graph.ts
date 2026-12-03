@@ -123,17 +123,17 @@ export const rawGraphData: RawGraphData = {
     'page-ar-home': {
       id: 'page-ar-home', slug: 'ar', entityType: 'WebPage', isActive: true,
       title: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت | مختبر KCROC حولي',
-      description: 'تحتاج فني كمبيوتر في الكويت؟ مختبر KCROC بحولي لتصليح الكمبيوتر واللابتوب. فحص أولي واستلام وتوصيل مجاني، وضمان 30 يومًا على الإصلاح المكتمل.',
+      description: 'مختبر KCROC المستقل في حولي، الكويت. فحص وتصليح الكمبيوتر واللابتوب، استلام وتوصيل مجاني، سعر قبل العمل وضمان 30 يومًا على الإصلاح المكتمل.',
       hero: {
-        headline: 'فني كمبيوتر في الكويت',
+        headline: 'مختبر KCROC لتصليح الكمبيوتر واللابتوب',
         subheadline: 'استلام وتوصيل مجاني بكل الكويت',
         description: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت من مختبر KCROC بحولي. نفحص جهازك ونعطيك السعر قبل أي تصليح مدفوع. نصلح مكونات المذربورد إذا أمكن.',
         primaryCTA: { text: 'احجز استلام مجاني', route: '/ar/book' },
         secondaryCTA: { text: 'راسلنا على واتساب', route: 'https://wa.me/96555301913' },
       },
       seo: {
-        title: 'فني كمبيوتر في الكويت | فحص واستلام مجاني | KCROC',
-        description: 'تحتاج فني كمبيوتر في الكويت؟ مختبر KCROC بحولي لتصليح الكمبيوتر واللابتوب. فحص أولي واستلام وتوصيل مجاني، وضمان 30 يومًا على الإصلاح المكتمل.',
+        title: 'KCROC الكويت | مختبر تصليح الكمبيوتر واللابتوب في حولي',
+        description: 'مختبر KCROC المستقل في حولي، الكويت. فحص وتصليح الكمبيوتر واللابتوب، استلام وتوصيل مجاني، سعر قبل العمل وضمان 30 يومًا على الإصلاح المكتمل.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar',
         locale: 'ar_KW',
         alternates: {
@@ -143,7 +143,7 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'website',
         schemaTypes: ['LocalBusiness', 'WebPage', 'FAQPage', 'BreadcrumbList'],
-        lastModified: '2026-11-13T00:00:00+03:00',
+        lastModified: '2026-12-03T00:00:00+03:00',
         breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }]
       },
       featuredFAQIds: [
@@ -303,11 +303,11 @@ export const rawGraphData: RawGraphData = {
 
     'page-ar-computer-repair': {
       id: 'page-ar-computer-repair', slug: 'ar/computer-repair-kuwait', entityType: 'WebPage', isActive: true,
-      title: 'تصليح وصيانة كمبيوتر ولابتوب في الكويت',
+      title: 'تصليح كمبيوتر في الكويت',
       description: 'تصليح وصيانة الكمبيوتر المكتبي واللابتوب وGaming PC وMacBook في الكويت؛ فحص أولي مجاني واستلام وتوصيل إلى مختبر KCROC في حولي، ونشرح التكلفة قبل بدء الإصلاح.',
       seo: {
-        title: 'تصليح وصيانة كمبيوتر ولابتوب في الكويت | KCROC',
-        description: 'تصليح وصيانة كمبيوتر ولابتوب في الكويت داخل مختبر KCROC بحولي. فحص أولي مجاني، استلام وتوصيل مجاني، عرض سعر قبل الإصلاح وضمان 30 يومًا.',
+        title: 'تصليح كمبيوتر في الكويت | فحص واستلام مجاني | KCROC',
+        description: 'تدور على فني كمبيوتر بالكويت؟ نصلح الكمبيوتر واللابتوب في مختبرنا بحولي. فحص أولي واستلام وتوصيل مجاني، سعر قبل التصليح وضمان 30 يومًا على الإصلاح.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/computer-repair-kuwait',
         locale: 'ar_KW',
         alternates: {
@@ -316,8 +316,8 @@ export const rawGraphData: RawGraphData = {
           'x-default': 'https://www.computerrepairkuwait.com/computer-repair-kuwait'
         },
         ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList', 'FAQPage', 'Service'],
-        lastModified: '2026-11-22T00:00:00+03:00',
-        breadcrumbs: [{ name: 'الرئيسية', url: '/' }, { name: 'تصليح كمبيوتر في الكويت', url: '/ar/computer-repair-kuwait' }]
+        lastModified: '2026-12-03T00:00:00+03:00',
+        breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'تصليح كمبيوتر في الكويت', url: '/ar/computer-repair-kuwait' }]
       },
       relatedServiceIds: ['srv-laptop', 'srv-motherboard', 'srv-gaming', 'srv-macbook', 'srv-screen']
     } as WebPageEntity,
