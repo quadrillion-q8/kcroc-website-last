@@ -252,7 +252,7 @@ export default function Blog() {
             Tech Insights
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-black text-white mb-6">
+          <h1 className="text-4xl md:text-6xl font-semibold text-white mb-6">
             KCROC Tech{' '}
             <span className="text-cyan-400">
               Blog
@@ -307,7 +307,7 @@ export default function Blog() {
           {displayPosts.map((post, index) => (
             <article
               key={post.key}
-              className="bg-slate-900/40 backdrop-blur-xl border border-slate-700/50 rounded-3xl overflow-hidden hover:border-cyan-500/50 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] transition-all duration-500 hover:-translate-y-1 flex flex-col"
+              className="bg-slate-900/40 border border-slate-700/50 rounded-xl overflow-hidden hover:border-[#c9804d] transition-colors duration-150 motion-reduce:transition-none flex flex-col"
             >
               {/* IMAGE */}
               <Link
@@ -322,7 +322,7 @@ export default function Blog() {
                   alt={post.title}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500 opacity-90 hover:opacity-100"
+                  className="w-full h-full object-cover"
                 />}
               </Link>
 
@@ -374,7 +374,7 @@ export default function Blog() {
 
                   <Link
                     to={post.href}
-                    className="text-sm font-bold text-cyan-400 flex items-center gap-1 hover:gap-2 transition-all"
+                    className="text-sm font-semibold text-cyan-400 flex items-center gap-1 underline-offset-4 hover:underline"
                     rel="bookmark"
                   >
                     Read Post{' '}

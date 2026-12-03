@@ -1089,7 +1089,7 @@ export default function BlogPostTemplate() {
       const headerHeight = Math.ceil(header?.getBoundingClientRect().height ?? 80);
       const summaryHeight = Math.ceil(summary?.getBoundingClientRect().height ?? 52);
       article.style.setProperty('--kcroc-editorial-sticky-top', `${headerHeight + 8}px`);
-      readingLine = headerHeight + summaryHeight + 28;
+      readingLine = headerHeight + (window.matchMedia('(max-height: 420px)').matches ? 0 : summaryHeight) + 28;
       article.style.setProperty('--kcroc-editorial-reading-line', `${readingLine}px`);
     };
     const update = () => {
@@ -1632,7 +1632,7 @@ export default function BlogPostTemplate() {
               {post.image && (
                 <figure className="mb-6">
                   <div data-kcroc-editorial-hero-image="true" className="rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl">
-                    <img src={post.image} alt={post.imageAlt || post.title} className="block w-full h-auto object-cover" loading="eager" decoding="async" />
+                    <img src={post.image} alt={post.imageAlt || post.title} width={post.imageDimensions?.width} height={post.imageDimensions?.height} className="block w-full h-auto object-cover" loading="eager" decoding="async" fetchPriority="high" />
                   </div>
                   {post.imageCaption && (
                     <figcaption className="mt-2 text-center text-xs leading-5 text-slate-500">
@@ -1747,7 +1747,7 @@ export default function BlogPostTemplate() {
                 <details ref={tocRef} data-kcroc-article-toc="true" data-kcroc-intelligent-sticky="true" className="mb-10 border rounded-2xl" onKeyDown={event => { if (event.key === "Escape" && event.currentTarget.open) { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); } }}>
                   <summary className="flex items-center gap-3 p-4 font-bold text-white cursor-pointer list-none">
                     <List size={18} className="shrink-0" aria-hidden="true" />
-                    <span className="shrink-0">On This Page</span>
+                    <span className="shrink-0 font-semibold">On this page</span>
                     <span data-kcroc-current-section="true" aria-hidden="true">{headings.find(h => h.id === activeHeadingId)?.tocLabel ?? 'Article navigation'}</span>
                     <span data-kcroc-reading-percent="true" aria-hidden="true">{progress}%</span>
                     <ChevronDown size={18} className="shrink-0" aria-hidden="true" />
@@ -1765,6 +1765,7 @@ export default function BlogPostTemplate() {
               {post.richContent && post.richContent.length > 0 ? (
                 <div>
                   {contextualSections(post).map((section, index) => {
+                    const inlineVisual = section.blocks.some(block => block.type === 'comparisonTable' || block.type === 'code' || block.type === 'benchmarkExplorer' || block.type === 'debugLedSelector') || section.blocks.length >= 7 || JSON.stringify(section.blocks).length > 2400;
                     const renderBlock = (block: ContentBlock, key: number) => (
                       <RichBlock
                         key={key}
@@ -1775,7 +1776,7 @@ export default function BlogPostTemplate() {
                       />
                     );
                     return (
-                      <div key={index} data-kcroc-editorial-section={section.headingId || 'intro'} data-kcroc-contextual-pair={section.visual ? 'true' : undefined}>
+                      <div key={index} data-kcroc-editorial-section={section.headingId || 'intro'} data-kcroc-contextual-pair={section.visual ? 'true' : undefined} data-kcroc-visual-layout={section.visual ? (inlineVisual ? 'inline' : 'rail') : undefined}>
                         <div data-kcroc-section-copy="true">
                           {section.blocks.map(renderBlock)}
                         </div>

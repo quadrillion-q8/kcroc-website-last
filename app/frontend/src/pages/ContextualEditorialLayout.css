@@ -58,14 +58,14 @@
 }
 [data-kcroc-contextual-editorial] [data-kcroc-editorial-section]:not([data-kcroc-contextual-pair]) > [data-kcroc-section-copy] {
   width: 100%;
-  max-inline-size: 92ch;
+  max-inline-size: 74ch;
   margin-inline: auto;
 }
 [data-kcroc-contextual-editorial] [data-kcroc-editorial-section]:not([data-kcroc-contextual-pair]) > [data-kcroc-section-copy]:has([data-kcroc-editorial-table]) {
   max-inline-size: none;
 }
 [data-kcroc-contextual-editorial] [data-kcroc-section-copy]:has([data-kcroc-editorial-table]) > :is(p,ul,ol,blockquote,h2,h3) {
-  max-inline-size: 92ch;
+  max-inline-size: 74ch;
   margin-inline: auto;
 }
 [data-kcroc-contextual-editorial] [data-kcroc-contextual-visual] {
@@ -129,7 +129,7 @@
   color: #172022 !important;
 }
 [data-kcroc-contextual-editorial] [data-kcroc-article-toc] a[aria-current="location"] {
-  font-weight: 800;
+  font-weight: 600;
   text-decoration: underline;
 }
 @media (min-width: 1024px) {
@@ -216,38 +216,24 @@
   background: #fff;
   border: 1px solid #c8c1b7;
   border-radius: 0 0 1rem 1rem;
-  padding: 1rem 1.5rem 1rem 2.5rem;
+  padding: 1rem;
+  padding-inline-start: 2rem;
   box-shadow: 0 10px 24px rgba(30,40,40,.14);
 }
 [data-kcroc-contextual-editorial] [data-kcroc-intelligent-sticky="true"] a {
   display: block;
-  padding: .35rem .45rem;
-  border-radius: .35rem;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
 }
 [data-kcroc-rollout="article"] [data-kcroc-intelligent-sticky="true"] a[aria-current="location"] {
   color: #172022 !important;
-  background: #e9f2ed;
-  box-shadow: inset 3px 0 #397f77;
+  background: #f4efe7;
+  border-inline-start: 3px solid #8f4f2c;
 }
 [data-kcroc-contextual-editorial] [data-kcroc-section-copy] :is(h2[id],h3[id]) {
   scroll-margin-block-start: var(--kcroc-editorial-reading-line, 148px);
 }
-@media (min-width: 1024px) and (min-height: 760px) {
-  /* Visuals follow the reader only inside their own relevant section. */
-  [data-kcroc-contextual-editorial] [data-kcroc-contextual-pair="true"] > [data-kcroc-contextual-visual] {
-    position: sticky;
-    inset-block-start: calc(var(--kcroc-editorial-reading-line, 148px) + 12px);
-    max-block-size: none;
-  }
-  /* Keep large photographs within the reading viewport without white bars.
-     Vector diagrams use intrinsic dimensions and scroll normally so no label is cropped. */
-  [data-kcroc-contextual-editorial] [data-kcroc-contextual-visual] img:not([src$=".svg"]):not([data-kcroc-visual-kind="diagram"]) {
-    max-block-size: max(180px, calc(100vh - var(--kcroc-editorial-reading-line, 148px) - 145px));
-  }
-  [data-kcroc-contextual-editorial] [data-kcroc-contextual-visual]:has(img:is([src$=".svg"],[data-kcroc-visual-kind="diagram"])) {
-    position: static;
-  }
-}
+/* Keep photographs in normal document flow; only article navigation sticks. */
 @media (max-width: 639px) {
   [data-kcroc-contextual-editorial] [data-kcroc-intelligent-sticky="true"] > summary {
     gap: .5rem;
@@ -264,4 +250,42 @@
     position: relative;
     inset-block-start: auto;
   }
+}
+
+/* Signature 5.0: use the rail only where the content can support it.
+   Long sections and complex blocks keep their full reading/table measure. */
+[data-kcroc-contextual-editorial] [data-kcroc-visual-layout="inline"] {
+  display: block;
+}
+[data-kcroc-contextual-editorial] [data-kcroc-visual-layout="inline"] > [data-kcroc-section-copy] {
+  max-inline-size: 74ch;
+  margin-inline: auto;
+}
+[data-kcroc-contextual-editorial] [data-kcroc-visual-layout="inline"] > [data-kcroc-section-copy]:has([data-kcroc-editorial-table],pre) {
+  max-inline-size: none;
+}
+[data-kcroc-contextual-editorial] [data-kcroc-visual-layout="inline"] > [data-kcroc-contextual-visual] {
+  position: static;
+  max-inline-size: 40rem;
+  margin: 1.5rem auto 0;
+}
+[data-kcroc-contextual-editorial] [data-kcroc-contextual-visual] img {
+  max-block-size: none;
+  block-size: auto;
+  object-fit: contain;
+}
+[data-kcroc-contextual-editorial] [data-kcroc-article-toc] a {
+  color: #34464a !important;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+[data-kcroc-contextual-editorial] [data-kcroc-article-toc] :is(a,summary):focus-visible {
+  outline: 3px solid #8f4f2c;
+  outline-offset: 2px;
+}
+@media (max-height:420px){
+  [data-kcroc-contextual-editorial] [data-kcroc-intelligent-sticky="true"][open] > ol {position:static;max-block-size:none;}
+}
+@media (max-width:380px){
+  [data-kcroc-contextual-editorial] [data-kcroc-intelligent-sticky="true"] > summary {gap:.25rem;padding-inline:.5rem;}
 }
