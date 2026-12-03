@@ -1858,9 +1858,9 @@ const kuwaitCityEnd = graph.indexOf("} as LocationEntity", kuwaitCityStart);
 const kuwaitCityEntity = kuwaitCityStart >= 0 && kuwaitCityEnd > kuwaitCityStart
   ? graph.slice(kuwaitCityStart, kuwaitCityEnd)
   : '';
-add('Kuwait City is a distinct corporate office-collection page with four canonical service links and verified area-code references',
+add('Kuwait City is a distinct home and office collection page with four canonical service links and verified area-code references',
   kuwaitCityEntity.includes("heroBadge: 'Kuwait City Office & Home Collection'") &&
-  kuwaitCityEntity.includes("heroHeadline: 'Corporate Laptop & Computer Repair in Kuwait City'") &&
+  kuwaitCityEntity.includes("heroHeadline: 'Computer & Laptop Repair in Kuwait City'") &&
   ['srv-laptop', 'srv-screen', 'srv-motherboard', 'srv-macbook'].every((id) => kuwaitCityEntity.includes(id)) &&
   ['15300', '14000', '10002', '15000', '15400', '35020'].every((code) => kuwaitCityEntity.includes(code)) &&
   !kuwaitCityEntity.includes('36200') &&
@@ -1876,9 +1876,9 @@ add('Kuwait City has ten dedicated FAQs shared by the visible page and FAQPage s
   !kuwaitCityEntity.includes('serialized chain-of-custody tag'));
 add('Kuwait City search-intent content targets relevant hardware repair without claiming a downtown shop or authorized brand center',
   locations.includes('data-kuwait-city-search-intent="hardware-only"') &&
-  locations.includes('Looking for Laptop or Computer Repair Near You in Kuwait City?') &&
-  locations.includes('computer repair near me') &&
-  locations.includes('laptop repair near me') &&
+  locations.includes('Computer Repair Pickup from Kuwait City Homes & Offices') &&
+  locations.includes('If your laptop in Sharq, desktop PC in Qibla (Jibla), or MacBook in Mirqab needs') &&
+  locations.includes('No separate Kuwait City walk-in branch.') &&
   locations.includes('to="/desktop-pc-repair-kuwait"') &&
   locations.includes('to="/macbook-repair-kuwait"') &&
   locations.includes('not an') &&

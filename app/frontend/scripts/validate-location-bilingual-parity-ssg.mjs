@@ -39,6 +39,15 @@ for (const [en,ar] of pairs) {
     }
     assert.equal(main.find('[data-location-scope="'+(physical?'physical-lab':'pickup-only')+'"]').length,1,route+' business scope');
     assert.equal(main.find('h1').length,1,route+' one H1');
+    if (slug==='kuwait-city') {
+      const expectedTitle=language==='ar'?'تصليح كمبيوتر في مدينة الكويت | استلام مجاني | KCROC':'Computer & Laptop Repair Kuwait City | Free Pickup | KCROC';
+      const expectedH1=language==='ar'?'تصليح كمبيوتر ولابتوب في مدينة الكويت':'Computer & Laptop Repair in Kuwait City';
+      assert.equal($('title').text().trim(),expectedTitle,route+' local commercial title');
+      assert.equal(main.find('h1').text().trim(),expectedH1,route+' local repair heading');
+      assert.ok($('meta[name="description"]').attr('content')?.includes(language==='ar'?'استلام وتوصيل مجاني':'pickup and delivery'),route+' pickup benefit');
+      const schemas=$('script[type="application/ld+json"]').toArray().flatMap(el=>{const value=JSON.parse($(el).text());return Array.isArray(value)?value:(value['@graph']??[value]);});
+      assert.ok(schemas.some(n=>n['@type']==='Service'&&n.provider?.['@id']===host+'/#business'),route+' service-area canonical provider');
+    }
     assert.equal($('link[rel="canonical"]').attr('href'),host+route,route+' preserved canonical');
     assert.ok(main.find('[data-kcroc-editorial-panel]').length>0,route+' editorial surface');
   }

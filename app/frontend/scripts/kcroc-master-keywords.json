@@ -534,18 +534,35 @@
       "priority": "P1",
       "owner": "/ar/computer-repair-kuwait-city",
       "aliases": [
-        "تصليح كمبيوترات العاصمه الكويت"
+        "تصليح كمبيوترات العاصمه الكويت",
+        "تصليح كمبيوتر مدينة الكويت",
+        "تصليح لابتوب مدينة الكويت",
+        "تصليح كمبيوتر شرق",
+        "تصليح كمبيوتر المرقاب",
+        "تصليح كمبيوتر القبلة",
+        "تصليح كمبيوتر دسمان"
       ],
-      "ownership": "candidate; verify query-page evidence before changing live SEO"
+      "ownership": "approved 2026-12-03 geographic intent refinement; proposed aliases, not verified demand; monitor finalized Kuwait data"
     },
     {
       "id": "loc-en-kuwait-city",
       "priority": "P1",
       "owner": "/location/kuwait-city",
       "aliases": [
-        "laptop repair in kuwait city"
+        "laptop repair in kuwait city",
+        "computer repair kuwait city",
+        "computer repair in kuwait city",
+        "laptop repair kuwait city",
+        "pc repair kuwait city",
+        "macbook repair kuwait city",
+        "computer repair sharq",
+        "laptop repair sharq",
+        "computer repair mirqab",
+        "computer repair qibla",
+        "laptop repair dasman",
+        "computer repair bneid al gar"
       ],
-      "ownership": "candidate; verify query-page evidence before changing live SEO"
+      "ownership": "approved 2026-12-03 geographic intent refinement; proposed aliases, not verified demand; monitor finalized Kuwait data"
     },
     {
       "id": "loc-ar-riggae",
