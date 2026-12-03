@@ -53,6 +53,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Production build
+        id: production_build
         run: pnpm run build
 
       - name: Premium visual browser smoke test
@@ -68,10 +69,26 @@ jobs:
           set -o pipefail
           node scripts/audit-premium-visual.mjs http://127.0.0.1:4173 2>&1 | tee premium-visual-audit.log
 
+      - name: Sitemap-wide visual smoke audit
+        if: ${{ !cancelled() && steps.production_build.outcome == 'success' }}
+        run: |
+          pnpm exec vite preview --host 127.0.0.1 --port 4173 --strictPort > sitemap-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/ > /dev/null
+          set -o pipefail
+          node scripts/audit-sitemap-visual.mjs http://127.0.0.1:4173 2>&1 | tee sitemap-visual-audit.log
+
       - name: SEO certification audit
+        if: ${{ !cancelled() && steps.production_build.outcome == 'success' }}
         run: pnpm run audit:seo 2>&1 | tee seo-audit.log
 
       - name: Lint source
+        if: ${{ !cancelled() && steps.production_build.outcome == 'success' }}
         run: pnpm run lint
 
       - name: Upload certification evidence
@@ -85,6 +102,9 @@ jobs:
             app/frontend/seo-audit.log
             app/frontend/premium-preview.log
             app/frontend/premium-visual-audit.log
+            app/frontend/sitemap-preview.log
+            app/frontend/sitemap-visual-audit.log
+            app/frontend/sitemap-visual-audit.json
             app/frontend/premium-visual-evidence/*.png
             app/frontend/dist/sitemap.xml
             app/frontend/dist/robots.txt
