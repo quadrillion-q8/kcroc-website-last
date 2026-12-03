@@ -275,7 +275,7 @@ export default function Header() {
                 <>
                 <a href={`tel:+${cleanTel}`} aria-label={isArabicRoute ? `اتصل بـ KCROC ${phoneDisplay}` : `Call KCROC at ${phoneDisplay}`} onClick={() => trackConversion('phone_call_click', { cta_name: 'header_phone', button_position: 'header' })} className="flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-md text-sm font-medium text-slate-700 transition-colors hover:text-[#8f4f2c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c]">
                   <Phone size={18} strokeWidth={1.5} className="text-[#8f4f2c]" aria-hidden="true" />
-                  <span className="hidden kcroc-header-phone-number 2xl:block">{phoneDisplay}</span>
+                  <span dir="ltr" className="hidden kcroc-header-phone-number 2xl:block">{phoneDisplay}</span>
                 </a>
                 <Button
                   asChild

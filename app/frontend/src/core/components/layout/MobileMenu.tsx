@@ -28,6 +28,7 @@ import { CompiledNavigationModel, MegaMenuConfig } from '../../navigation/types'
 import { useAnalytics } from '../../analytics/AnalyticsProvider';
 import { getLanguageSwitchPath, isArabicPath, localizedSitePath } from '../../../utils/locale';
 import { buildWhatsAppLink } from '../../../utils/whatsappIntent';
+import { localizeMenuCopy } from './arabicMenuCopy';
 
 const ICON_REGISTRY: Record<string, React.ElementType> = {
   apple: Apple,
@@ -86,7 +87,7 @@ export default function MobileMenu({ isOpen, onClose, mobileRef, navModel, clean
   const languageSwitch = getLanguageSwitchPath(location.pathname);
   const { trackConversion } = useAnalytics();
   const mobileMenuWhatsAppLink = buildWhatsAppLink(
-    'Hi KCROC, I need help with a computer or laptop repair and would like to arrange free pickup.',
+    isArabicRoute ? 'هلا KCROC، عندي كمبيوتر أو لابتوب يحتاج تصليح وأبي أرتب استلام مجاني.' : 'Hi KCROC, I need help with a computer or laptop repair and would like to arrange free pickup.',
     cleanTel,
   );
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -234,7 +235,7 @@ export default function MobileMenu({ isOpen, onClose, mobileRef, navModel, clean
                 if (!megaConfig) return null;
 
                 const isExpanded = openAccordion === link.id;
-                const copy = getMenuCopy(link.megaMenuId);
+                const copy = localizeMenuCopy(link.megaMenuId, getMenuCopy(link.megaMenuId), isArabicRoute);
                 const indexEntity = getIndexEntity(megaConfig);
                 const allHref = indexEntity ? `/${indexEntity.slug}` : copy.allHref;
                 const moreItems = getMoreItems(megaConfig);
@@ -282,7 +283,7 @@ export default function MobileMenu({ isOpen, onClose, mobileRef, navModel, clean
                           {megaConfig.featured?.length ? (
                             <div>
                               <div className="mb-2 flex items-center justify-between px-1">
-                                <p className="text-[10px] font-black uppercase tracking-[0.15em] text-[#aebabe]">Featured</p>
+                                <p className="text-[10px] font-black uppercase tracking-[0.15em] text-[#aebabe]">{isArabicRoute ? 'مختارات' : 'Featured'}</p>
                                 <span className="text-[10px] font-bold text-slate-700">{megaConfig.featured.length}</span>
                               </div>
                               <div className="space-y-2">
@@ -300,7 +301,7 @@ export default function MobileMenu({ isOpen, onClose, mobileRef, navModel, clean
                                         <Icon className="h-4 w-4" aria-hidden="true" />
                                       </div>
                                       <span className="min-w-0 flex-1 text-sm font-bold leading-5 text-slate-100 group-hover:text-[#efc19c]">{entity.title}</span>
-                                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-700 group-hover:text-[#dfa86f]" aria-hidden="true" />
+                                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-700 group-hover:text-[#dfa86f] rtl:rotate-180" aria-hidden="true" />
                                     </Link>
                                   );
                                 })}
@@ -311,7 +312,7 @@ export default function MobileMenu({ isOpen, onClose, mobileRef, navModel, clean
                           {moreItems.length ? (
                             <div>
                               <div className="mb-2 flex items-center justify-between px-1">
-                                <p className="text-[10px] font-black uppercase tracking-[0.15em] text-[#aebabe]">Explore more</p>
+                                <p className="text-[10px] font-black uppercase tracking-[0.15em] text-[#aebabe]">{isArabicRoute ? 'شوف المزيد' : 'Explore more'}</p>
                                 <span className="text-[10px] font-bold text-slate-700">{moreItems.length} links</span>
                               </div>
                               <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
@@ -327,7 +328,7 @@ export default function MobileMenu({ isOpen, onClose, mobileRef, navModel, clean
                                     >
                                       <Icon className="h-3.5 w-3.5 shrink-0 text-[#9ba9ae] group-hover:text-[#dfa86f]" aria-hidden="true" />
                                       <span className="min-w-0 flex-1 truncate">{entity.title}</span>
-                                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-800 group-hover:text-[#dfa86f]" aria-hidden="true" />
+                                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-800 group-hover:text-[#dfa86f] rtl:rotate-180" aria-hidden="true" />
                                     </Link>
                                   );
                                 })}
@@ -349,7 +350,7 @@ export default function MobileMenu({ isOpen, onClose, mobileRef, navModel, clean
                   className={`flex min-h-14 items-center justify-between gap-3 rounded-2xl border px-4 py-3 font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dfa86f] ${activelyHighlighted ? 'border-[#c9804d]/30 bg-[#c9804d]/[0.06] text-[#efc19c]' : 'border-white/[0.07] bg-white/[0.018] text-slate-200 hover:border-white/[0.11] hover:bg-white/[0.035]'}`}
                 >
                   <span>{link.label}</span>
-                  <ChevronRight className="h-4 w-4 text-[#9ba9ae]" aria-hidden="true" />
+                  <ChevronRight className="h-4 w-4 text-[#9ba9ae] rtl:rotate-180" aria-hidden="true" />
                 </Link>
               );
             })}
@@ -370,7 +371,7 @@ export default function MobileMenu({ isOpen, onClose, mobileRef, navModel, clean
             {isArabicRoute ? "راسل فنيًا عبر واتساب" : "WhatsApp a technician"}
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
-          <p className="mt-2 text-center text-[10px] font-medium text-[#9ba9ae]" dir={isArabicRoute ? "rtl" : undefined}>{phoneDisplay} · {isArabicRoute ? "استلام وتوصيل مجاني في الكويت" : "Free pickup & delivery across Kuwait"}</p>
+          <p className="mt-2 text-center text-[10px] font-medium text-[#9ba9ae]" dir={isArabicRoute ? "rtl" : undefined}><bdi dir="ltr">{phoneDisplay}</bdi> · {isArabicRoute ? "استلام وتوصيل مجاني في الكويت" : "Free pickup & delivery across Kuwait"}</p>
         </div>
         )}
       </div>
