@@ -1105,6 +1105,7 @@ select {
 :lang(ar) {
   font-family: var(--kcroc-arabic-font);
   letter-spacing: normal;
+  font-synthesis: none;
 }
 
 h1:lang(ar),
