@@ -322,7 +322,7 @@ export function Footer() {
               ))}
               <li className="pt-1">
                 <Link to={localizedPath("/services")} className="inline-flex min-h-12 items-center gap-1.5 text-[#dfa86f] hover:text-white transition-colors text-sm font-bold">
-                  {isArabicRoute ? "عرض جميع الخدمات" : "View all services"} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  {isArabicRoute ? "عرض جميع الخدمات" : "View all services"} <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                 </Link>
               </li>
             </ul>
@@ -395,7 +395,7 @@ export function Footer() {
                   </ul>
                 </nav>
                 <Link to={localizedPath("/locations")} className="inline-flex min-h-12 items-center gap-1.5 mt-4 text-[#dfa86f] hover:text-white transition-colors text-sm font-bold">
-                  {isArabicRoute ? `عرض كل ${totalAreas} منطقة خدمة` : `View all ${totalAreas} service areas`} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  {isArabicRoute ? `عرض كل ${totalAreas} منطقة خدمة` : `View all ${totalAreas} service areas`} <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -404,7 +404,7 @@ export function Footer() {
 
         {/* Legal */}
         <div className="border-t border-white/[0.10] pt-7 mt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-[#aab7bb] text-xs sm:text-sm text-center md:text-left">
+          <p className="text-[#aab7bb] text-xs sm:text-sm text-center md:text-start">
             {isArabicRoute ? `© ${new Date().getFullYear()} ${business.legalName}. جميع الحقوق محفوظة.` : `© ${new Date().getFullYear()} ${business.legalName}. All rights reserved.`}
           </p>
           <div role="group" aria-label={isArabicRoute ? "سياسات وإعدادات الموقع" : "Site policies and settings"} className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
