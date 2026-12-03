@@ -112,7 +112,7 @@ const AREAS = [
   ['Hawalli', '/location/hawalli'],
   ['Salmiya', '/location/salmiya'],
   ['Farwaniya', '/location/farwaniya'],
-  ['Kuwait City', '/location/kuwait-city'],
+  ['Computer repair pickup in Kuwait City', '/location/kuwait-city'],
   ['Jahra', '/location/jahra'],
   ['Ahmadi', '/location/ahmadi'],
 ];
