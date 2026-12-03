@@ -82,7 +82,7 @@ const ServiceCard = React.memo(({ service }: { service: ServiceEntity }) => {
   return (
     <Link
       to={path(`/${service.slug}`)}
-      className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#e4dbd0] bg-white transition-colors hover:border-[#8f4f2c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4efe7] motion-reduce:transition-none"
+      className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#e4dbd0] bg-white transition-colors hover:border-[#8f4f2c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4efe7] motion-reduce:transition-none"
     >
       {cardImage && (
         <div className="aspect-[16/9] w-full shrink-0 overflow-hidden">
@@ -100,11 +100,12 @@ const ServiceCard = React.memo(({ service }: { service: ServiceEntity }) => {
           />
         </div>
       )}
-      <div className="p-4 sm:p-5">
-        <h3 className="text-base font-semibold leading-snug text-[#172022] underline decoration-[#8f4f2c] underline-offset-4">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <h3 className="text-base font-semibold leading-snug text-[#172022] break-words underline decoration-[#8f4f2c] underline-offset-4">
           {cardTitle}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-[#566467]">{cardText}</p>
+        <span aria-hidden="true" className="mt-auto flex justify-end pt-3 text-[#8f4f2c]"><ArrowRight className="h-4 w-4 rtl:rotate-180" /></span>
       </div>
     </Link>
   );
@@ -193,7 +194,7 @@ export default function ServicesGrid() {
           </div>
           <Link
             to={path("/book")}
-            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#dfa86f] px-4 py-2.5 text-sm font-extrabold text-[#17110c] transition-colors hover:bg-[#efc697] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efc697] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4efe7] sm:w-auto"
+            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#dfa86f] px-4 py-3 text-sm font-semibold text-[#17110c] transition-colors hover:bg-[#efc697] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4efe7] motion-reduce:transition-none sm:w-auto"
           >
             {t("Arrange free pickup","احجز استلام مجاني")} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
