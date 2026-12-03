@@ -1630,7 +1630,7 @@ function ArabicComputerRepairPage({
     },
     {
       q: 'كم سعر تصليح الكمبيوتر واللابتوب في الكويت؟',
-      a: 'الفحص الأولي مجاني. بعض إصلاحات اللابتوب الشائعة تبدأ من 15 د.ك، وتبديل شاشة اللابتوب من 30 د.ك، وإصلاح اللوحة الأم على مستوى المكونات من 25 د.ك عندما تنطبق الخدمة. ما فيه سعر بداية موحّد لكل كمبيوتر مكتبي؛ يعتمد السعر النهائي على الموديل والعطل والقطعة المطلوبة، ونؤكده قبل بدء العمل المدفوع.',
+      a: 'الفحص الأولي مجاني. بعض إصلاحات اللابتوب الشائعة تبدأ من 15 د.ك، وتبديل شاشة اللابتوب من 30 د.ك، وإصلاح اللوحة الأم على مستوى المكونات من 25 د.ك عندما تنطبق الخدمة. ما فيه سعر بداية موحّد لكل كمبيوتر مكتبي؛ يعتمد السعر النهائي على الموديل والعطل والقطعة المطلوبة، ونؤكده قبل بدء العمل المدفوع، وما نبدأ إلا بعد موافقتك.',
     },
     {
       q: 'وين يتم الفحص والتصليح؟',
@@ -1638,11 +1638,7 @@ function ArabicComputerRepairPage({
     },
     {
       q: 'هل تستلمون الجهاز من البيت أو المكتب؟',
-      a: 'نعم. أرسل لنا منطقتك وموديل الجهاز ووصف المشكلة عبر واتساب، ونرتب خدمة الاستلام والتوصيل حسب منطقتك.',
-    },
-    {
-      q: 'هل لازم أروح إلى حولي؟',
-      a: 'لا. مختبر KCROC في حولي، لكن يمكنك طلب الاستلام من موقعك داخل مناطق الخدمة ثم نرجع الجهاز لك بعد الفحص والإصلاح والاختبار.',
+      a: 'إي، نرتب استلام وتوصيل مجاني من البيت أو المكتب داخل مناطق الخدمة. ما تحتاج تروح إلى حولي بنفسك؛ أرسل منطقتك وموديل الجهاز ووصف المشكلة على واتساب.',
     },
     {
       q: 'أبحث عن محل صيانة كمبيوتر قريب مني أو محل تصليح لابتوب قريب مني؛ وين أروح؟',
@@ -1651,14 +1647,6 @@ function ArabicComputerRepairPage({
     {
       q: 'هل تبدلون المذربورد كاملة مباشرة؟',
       a: 'ليس بالضرورة. نشخّص العطل أولًا، وإذا كان إصلاح المكوّنات ممكنًا ومناسبًا للجهاز نشرح لك خيار الإصلاح قبل استبدال اللوحة كاملة.',
-    },
-    {
-      q: 'هل تعطوني السعر قبل الإصلاح؟',
-      a: 'نعم. بعد التشخيص نوضح المشكلة وخيارات الإصلاح والتكلفة، ولا نبدأ الإصلاح بدون موافقتك.',
-    },
-    {
-      q: 'تستلمون لابتوب أو كمبيوتر من المكتب؟',
-      a: 'إي، ننسق الاستلام من المكتب ونفحص أعطال اللابتوب أو الكمبيوتر المكتبي في مختبرنا بحولي.',
     },
     {
       q: 'كم يستغرق تصليح الكمبيوتر؟',
@@ -1784,23 +1772,23 @@ function ArabicComputerRepairPage({
 
       <div className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
         <nav aria-label="مسار التنقل" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-500">
-          <Link to="/" className="transition-colors hover:text-cyan-300">الرئيسية</Link>
+          <Link to="/ar" className="transition-colors hover:text-cyan-300">الرئيسية</Link>
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="font-medium text-slate-300">تصليح كمبيوتر في الكويت</span>
         </nav>
 
-        <section className="relative overflow-hidden rounded-[2rem] border border-cyan-500/20 bg-slate-950/65 shadow-2xl shadow-black/30 backdrop-blur-xl">
+        <section data-ar-money-hero="true" className="relative overflow-hidden rounded-2xl border border-slate-700 bg-slate-950/65">
           <div className="relative grid items-stretch lg:grid-cols-[1.12fr_0.88fr]">
             <div className="p-6 sm:p-10 lg:p-12 xl:p-14">
-              <h1 className="max-w-4xl text-4xl font-black leading-[1.15] text-white sm:text-5xl lg:text-6xl">
-                تصليح وصيانة كمبيوتر ولابتوب في الكويت مع استلام مجاني
+              <h1 className="max-w-4xl text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+                تصليح كمبيوتر في الكويت
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-                نستلم جهازك من البيت أو المكتب ونفحصه مجانًا في مختبرنا بحولي. نوضح لك العطل والسعر قبل لا نبدأ، وبعد التصليح نختبر الجهاز ونرجعه لك مجانًا بكل الكويت.
+                تدور على فني كمبيوتر بالكويت؟ في مختبر KCROC بحولي نفحص ونصلح الكمبيوتر المكتبي واللابتوب والماك بوك وبي سي الألعاب. الفحص الأولي مجاني، ونستلم جهازك من البيت أو المكتب ونوصله لك مجانًا بكل الكويت. نوضح لك العطل والسعر قبل لا نبدأ، ونختبر الجهاز بعد التصليح.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <ServiceConversionActions locale="ar" entityId={page.id} whatsappHref={wa} whatsappLabel="راسل فني KCROC على واتساب" bookingLabel="احجز استلام الجهاز" showPricing className="flex flex-wrap gap-3" />
+                <ServiceConversionActions locale="ar" entityId={page.id} whatsappHref={wa} whatsappLabel="كلم فني كمبيوتر على واتساب" bookingLabel="احجز استلام مجاني" showPricing className="flex flex-wrap gap-3" />
                 <a href={`tel:+${business.telephone}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-800 px-6 py-3.5 font-bold text-slate-300 transition hover:border-slate-600 hover:text-white">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                   <bdi dir="ltr">+965 {business.telephone.replace(/^\+?965\s?/, '')}</bdi>
@@ -1813,7 +1801,7 @@ function ArabicComputerRepairPage({
               </ul>
             </div>
 
-            <div className="relative min-h-[340px] overflow-hidden border-t border-slate-800 lg:min-h-full lg:border-r lg:border-t-0">
+            <div className="relative min-w-0 self-center overflow-hidden border-t border-slate-800 lg:border-s lg:border-t-0">
               <img
                 src={IMAGES.brand.technicians.src}
                 alt="فنيون من KCROC يعملون على أجهزة الكمبيوتر واللابتوب داخل الورشة في حولي"
@@ -1821,10 +1809,10 @@ function ArabicComputerRepairPage({
                 height={IMAGES.brand.technicians.height}
                 fetchPriority="high"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="block h-auto w-full object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
-              <div className="absolute bottom-5 right-5 left-5 rounded-2xl border border-white/10 bg-slate-950/75 p-5 backdrop-blur-md">
+              
+              <div className="border-t border-slate-800 bg-slate-950 p-4">
                 <div className="flex items-center gap-2 text-sm font-black text-white">
                   <MapPin className="h-4 w-4 text-cyan-400" aria-hidden="true" />
                   مختبر KCROC — حولي
@@ -1852,7 +1840,7 @@ function ArabicComputerRepairPage({
               شنو المشكلة اللي تواجهك؟
             </h2>
             <p className="mt-4 leading-8 text-slate-400">
-              سواء تدور على مصلح كمبيوتر أو محل تصليح كمبيوترات في الكويت، ابدأ من الأعراض الظاهرة. نحدد نوع صيانة الكمبيوتر المطلوبة قبل ما نفترض أن قطعة معينة لازم تتبدل. أما شاشات المونيتور المنفصلة فمو ضمن خدماتنا.
+              سواء تدور على مصلح كمبيوتر أو محل تصليح كمبيوترات في الكويت، ابدأ من الأعراض الظاهرة. نحدد نوع صيانة الكمبيوتر المطلوبة قبل ما نفترض أن قطعة معينة لازم تتبدل. خدمتنا لشاشات اللابتوب المدمجة، مو المونيتور المنفصل.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -1927,7 +1915,7 @@ function ArabicComputerRepairPage({
                 width={IMAGES.services.motherboardRepair.width}
                 height={IMAGES.services.motherboardRepair.height}
                 loading="lazy"
-                className="h-full min-h-[300px] w-full object-cover"
+                className="block h-auto w-full object-contain"
               />
               <figcaption className="border-t border-slate-800 px-5 py-4 text-sm text-slate-400">صورة من مجموعة صور الإصلاح في KCROC — أعمال اللوحات والمكونات.</figcaption>
             </figure>
@@ -1965,7 +1953,7 @@ function ArabicComputerRepairPage({
             <h2 id="arabic-services-premium" className="mt-2 text-3xl font-black text-white sm:text-4xl">الخدمة تبدأ من العطل الذي عندك</h2>
             <p className="mt-3 max-w-3xl leading-7 text-slate-400">ما تحتاج تعرف اسم القطعة. قل لنا شنو يصير لجهازك، واختر الصفحة الأقرب للمشكلة.</p>
             <p className="mt-3 max-w-4xl leading-8 text-slate-400">
-              نساعدك في صيانة أجهزة الكمبيوتر وتصليح بي سي والكمبيوترات المكتبية بعد فحص العطل. وإذا تبي صيانة لابتوب أو تصليح لاب توب أو تصليح لابتوبات، شوف <Link to="/ar/laptop-repair-kuwait" className="font-bold text-cyan-300 hover:text-cyan-200">تصليح لابتوب الكويت</Link> للتشخيص حسب المشكلة. وعندك HP؟ راجع <Link to="/ar/brands/hp-laptop-repair-kuwait" className="font-bold text-cyan-300 hover:text-cyan-200">تصليح لاب توب HP</Link> للموديلات والأعطال الشائعة.
+              نقدم صيانة أجهزة الكمبيوتر وتصليح بي سي بعد فحص العطل. للكمبيوتر المكتبي شوف <Link to="/ar/desktop-pc-repair-kuwait" className="font-semibold text-cyan-300 hover:text-cyan-200">تصليح الكمبيوتر المكتبي</Link>. وإذا تبي صيانة لابتوب، شوف <Link to="/ar/laptop-repair-kuwait" className="font-bold text-cyan-300 hover:text-cyan-200">تصليح لابتوب الكويت</Link> للتشخيص حسب المشكلة. وعندك HP؟ راجع <Link to="/ar/brands/hp-laptop-repair-kuwait" className="font-bold text-cyan-300 hover:text-cyan-200">تصليح لاب توب HP</Link> للموديلات والأعطال الشائعة.
             </p>
           </div>
           <div className="mb-6 rounded-2xl border border-slate-800 bg-slate-900/35 p-5" aria-labelledby="arabic-repair-supported-brands">
@@ -1979,9 +1967,9 @@ function ArabicComputerRepairPage({
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {AR_COMPUTER_SERVICE_CARDS.map((item) => (
-              <Link key={item.path} to={item.path} className="group overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/45 transition duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:bg-slate-900/70">
+              <Link key={item.path} to={item.path} className="group overflow-hidden rounded-xl border border-slate-800 bg-slate-900/45 transition-colors hover:border-cyan-500/40 hover:bg-slate-900/70">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <img src={item.image.src} alt={item.title} width={item.image.width} height={item.image.height} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <img src={item.image.src} alt={item.title} width={item.image.width} height={item.image.height} loading="lazy" className="h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
                   <div className="absolute bottom-3 right-3 rounded-full border border-white/10 bg-slate-950/75 px-3 py-1 text-[11px] font-bold text-cyan-200 backdrop-blur">خدمة KCROC</div>
                 </div>
@@ -2010,7 +1998,7 @@ function ArabicComputerRepairPage({
             <div className="grid grid-cols-2 gap-px bg-slate-800 sm:grid-cols-3">
               {AR_COMPUTER_PROOF_IMAGES.map((item) => (
                 <Link to="/ar/gallery" key={item.title} className="group relative aspect-square overflow-hidden bg-slate-950">
-                  <img src={item.image.src} alt={item.title} width={item.image.width} height={item.image.height} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105 group-hover:opacity-80" />
+                  <img src={item.image.src} alt={item.title} width={item.image.width} height={item.image.height} loading="lazy" className="h-full w-full object-cover transition-opacity group-hover:opacity-90" />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 to-transparent p-4 pt-10">
                     <p className="text-xs font-bold text-white">{item.title}</p>
                   </div>
@@ -2039,7 +2027,7 @@ function ArabicComputerRepairPage({
               </Link>
             </div>
             <figure className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/45">
-              <img src={IMAGES.brand.shopEntrance.src} alt="مدخل مختبر KCROC في مجمع المُلّا بحولي" width={IMAGES.brand.shopEntrance.width} height={IMAGES.brand.shopEntrance.height} loading="lazy" className="h-full min-h-[320px] w-full object-cover" />
+              <img src={IMAGES.brand.shopEntrance.src} alt="مدخل مختبر KCROC في مجمع المُلّا بحولي" width={IMAGES.brand.shopEntrance.width} height={IMAGES.brand.shopEntrance.height} loading="lazy" className="block h-auto w-full object-contain" />
               <figcaption className="border-t border-slate-800 px-5 py-4 text-sm leading-6 text-slate-400">مختبر KCROC في حولي — استلام الجهاز وفحصه وإصلاحه ثم اختباره قبل الإرجاع.</figcaption>
             </figure>
           </div>
@@ -2096,7 +2084,7 @@ function ArabicComputerRepairPage({
           </div>
         </section>
 
-        <section className="mt-16 overflow-hidden rounded-[2rem] border border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 via-slate-950/90 to-slate-950 p-7 shadow-2xl sm:p-10 lg:p-12" aria-labelledby="final-cta">
+        <section className="mt-16 overflow-hidden rounded-[2rem] border border-cyan-500/20 bg-slate-950 p-7 shadow-2xl sm:p-10 lg:p-12" aria-labelledby="final-cta">
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div>
               <div className="flex items-center gap-2 text-sm font-black text-cyan-300">

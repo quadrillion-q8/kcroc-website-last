@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { load } from 'cheerio';
 const expectations = {
-  "/ar": "فني كمبيوتر في الكويت | فحص واستلام مجاني | KCROC",
-  "/ar/computer-repair-kuwait": "تصليح وصيانة كمبيوتر ولابتوب في الكويت | KCROC",
+  "/ar": "KCROC الكويت | مختبر تصليح الكمبيوتر واللابتوب في حولي",
+  "/ar/computer-repair-kuwait": "تصليح كمبيوتر في الكويت | فحص واستلام مجاني | KCROC",
   "/laptop-repair-kuwait": "Laptop Repair Kuwait | Board-Level Lab & Free Pickup | KCROC",
   "/ar/computer-repair-hawalli": "تصليح كمبيوتر حولي | فني كمبيوتر ولابتوب | KCROC"
 };
@@ -19,7 +19,8 @@ for(const [route,title] of Object.entries(expectations)){
   assert.equal($('main h1').length,1,route+' main H1');
   assert.ok($('head meta[name="description"]').attr('content')?.length,route+' description');
   assert.ok($('head link[hreflang="ar-KW"]').length && $('head link[hreflang="en-KW"]').length,route+' reciprocal alternate entries');
-  if(route==='/ar')assert.ok($('main h1').text().includes('فني كمبيوتر في الكويت'));
+  if(route==='/ar')assert.ok($('main h1').text().includes('مختبر KCROC لتصليح الكمبيوتر واللابتوب'));
+  if(route==='/ar/computer-repair-kuwait')assert.match($('main h1').text(), /تصليح كمبيوتر في الكويت/);
 }
 const config=JSON.parse(fs.readFileSync('vercel.json','utf8'));
 assert.ok(config.redirects.some(r=>r.source==='/&'&&r.destination==='/'&&r.permanent===true),'Missing exact malformed homepage redirect');

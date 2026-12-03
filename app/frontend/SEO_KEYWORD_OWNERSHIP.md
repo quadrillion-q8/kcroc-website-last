@@ -5,8 +5,8 @@ Baseline: GSC Kuwait web results, Oct 21–Nov 17, 2026. Property impressions 8,
 ## Primary routing
 - / — national English computer repair and brand trust.
 - /computer-repair-kuwait — repair-service selection, PC/laptop/MacBook repair hub.
-- /ar — national Arabic technician intent: فني كمبيوتر في الكويت.
-- /ar/computer-repair-kuwait — national Arabic repair services: تصليح كمبيوتر ولابتوب.
+- /ar — Arabic branded KCROC homepage and business trust.
+- /ar/computer-repair-kuwait — national Arabic repair and technician intent: تصليح كمبيوتر، صيانة كمبيوتر، فني كمبيوتر.
 - /ar/computer-repair-hawalli — local Hawalli intent, walk-in lab and pickup.
 - /ar/near-me — proximity/pickup intent (never imply on-site repair).
 - /laptop-repair-kuwait and /ar/laptop-repair-kuwait — laptop repair intent.
@@ -51,3 +51,7 @@ Google URL Inspection on November 24 found all ten tested key URLs indexed, craw
 - Following official completion plus one full week, review against November 3–9, separately segment Kuwait commercial pages and international editorial URLs, check Google-selected canonicals and record recommended corrective changes before implementation. No ranking or recovery guarantee.
 
 Sources: GSC via the KCROC OpenSEO project, finalized Web data for the stated windows; URL Inspection (November 24); GitHub PRs #268, #271, #273, #286 and #329. The rollout overlaps the decline but does not prove its cause.
+
+## December 3, 2026 — approved Arabic commercial recovery experiment
+
+This owner-approved change supersedes the November stabilization freeze only for the Arabic homepage and national hub. Kuwait web data (Aug 30–Nov 30): national hub 337 impressions, 0 clicks, average position 12.2; last 28 days 75 impressions, 0 clicks, position 17.0. Exact technician query: English homepage 1,274 impressions at 2.3, Hawalli Arabic 652 at 7.5, national Arabic hub 131 at 12.4, Arabic homepage 14 at 11.3. Multiple URLs do not prove harmful cannibalization; consolidation is a monitored experiment, not a ranking guarantee. Preserve English and Hawalli titles and location/proximity ownership; no redirects or noindex. Compare Kuwait-only finalized query/page data after recrawl, with equal windows and conversion evidence. Roll back the title/owner changes if sustained performance worsens.

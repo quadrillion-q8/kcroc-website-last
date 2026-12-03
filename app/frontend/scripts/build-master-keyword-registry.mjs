@@ -44,7 +44,7 @@ function combine(gsc,gbp){
   return [...rows.values()];
 }
 if(process.argv.includes('--test')){
-  assert.equal(classify('فني كمبيوتر').owner,'/ar');
+  assert.equal(classify('فني كمبيوتر').owner,'/ar/computer-repair-kuwait');
   assert.equal(classify('تصليح كمبيوتر').owner,'/ar/computer-repair-kuwait');
   assert.equal(classify('thermal paste').status,'review');
   assert.equal(classify('فني كمبيوتر الكويت ٢٤ ساعة').status,'exclude');
