@@ -233,22 +233,7 @@
 [data-kcroc-contextual-editorial] [data-kcroc-section-copy] :is(h2[id],h3[id]) {
   scroll-margin-block-start: var(--kcroc-editorial-reading-line, 148px);
 }
-@media (min-width: 1024px) and (min-height: 760px) {
-  /* Visuals follow the reader only inside their own relevant section. */
-  [data-kcroc-contextual-editorial] [data-kcroc-contextual-pair="true"] > [data-kcroc-contextual-visual] {
-    position: sticky;
-    inset-block-start: calc(var(--kcroc-editorial-reading-line, 148px) + 12px);
-    max-block-size: none;
-  }
-  /* Keep large photographs within the reading viewport without white bars.
-     Vector diagrams use intrinsic dimensions and scroll normally so no label is cropped. */
-  [data-kcroc-contextual-editorial] [data-kcroc-contextual-visual] img:not([src$=".svg"]):not([data-kcroc-visual-kind="diagram"]) {
-    max-block-size: none;
-  }
-  [data-kcroc-contextual-editorial] [data-kcroc-contextual-visual]:has(img:is([src$=".svg"],[data-kcroc-visual-kind="diagram"])) {
-    position: static;
-  }
-}
+/* Keep photographs in normal document flow; only article navigation sticks. */
 @media (max-width: 639px) {
   [data-kcroc-contextual-editorial] [data-kcroc-intelligent-sticky="true"] > summary {
     gap: .5rem;
