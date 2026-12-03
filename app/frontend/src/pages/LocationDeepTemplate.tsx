@@ -395,16 +395,6 @@ export default function LocationDeepTemplate() {
 
       {/* ─── HERO ─── */}
       <section className={'relative pt-6 sm:pt-12 pb-10 sm:pb-20 px-4 sm:px-6 overflow-hidden' + (isKuwaitCityPage ? ' bg-slate-950' : '')}>
-        {isKuwaitCityPage && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-70"
-            style={{
-              backgroundImage: 'linear-gradient(rgba(34,211,238,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.045) 1px, transparent 1px)',
-              backgroundSize: '36px 36px',
-            }}
-          />
-        )}
         <div className="container relative z-10 mx-auto max-w-6xl">
           <div className="grid lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
             <div className="max-w-2xl space-y-5">
@@ -413,7 +403,7 @@ export default function LocationDeepTemplate() {
                 {location.heroBadge || `Now Serving ${location.title}`}
               </Badge>
 
-              <h1 className="text-3xl sm:text-5xl font-black text-white leading-[1.1] tracking-tight">
+              <h1 className={isKuwaitCityPage ? 'text-3xl sm:text-5xl font-bold text-white leading-tight tracking-tight' : 'text-3xl sm:text-5xl font-black text-white leading-[1.1] tracking-tight'}>
                 {location.heroHeadline || <>Computer Repair in <span className="text-cyan-400">{location.title}, Kuwait</span></>}
               </h1>
 
@@ -422,10 +412,9 @@ export default function LocationDeepTemplate() {
               </p>
               {isKuwaitCityPage && (
                 <p className="text-sm leading-6 text-slate-400">
-                  KCROC (Kuwait Computer Repair On Call) provides laptop repair, PC repair and
-                  hardware-focused computer service for Kuwait City customers. Your device is
-                  collected from an agreed office or home pickup point and repaired at our
-                  Hawalli workshop.
+                  Book free pickup from your residence, office or agreed building reception.
+                  We confirm collection availability, diagnose the fault at our Hawalli workshop,
+                  and provide the price before repair. No separate Kuwait City walk-in branch.
                 </p>
               )}
               {['mishref', 'qortuba'].includes(location.slug) && (
@@ -463,10 +452,10 @@ export default function LocationDeepTemplate() {
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="w-full h-56 sm:h-72 lg:h-[420px] object-cover"
+                  className={isKuwaitCityPage ? 'block w-full h-auto object-contain' : 'w-full h-56 sm:h-72 lg:h-[420px] object-cover'}
                 />
                 {location.contentImage.caption && (
-                  <p className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-brand-dark/90 to-transparent text-xs text-slate-200 px-4 py-3">
+                  <p className={isKuwaitCityPage ? 'border-t border-slate-800 bg-slate-950 px-4 py-3 text-sm text-slate-300' : 'absolute bottom-0 left-0 right-0 bg-gradient-to-t from-brand-dark/90 to-transparent text-xs text-slate-200 px-4 py-3'}>
                     {location.contentImage.caption}
                   </p>
                 )}
@@ -475,7 +464,7 @@ export default function LocationDeepTemplate() {
           </div>
 
           {/* ─── HERO LOCAL TRUST PANEL ─── */}
-          <div data-kuwait-city-proof-ribbon={isKuwaitCityPage ? 'true' : undefined} className={'mt-8 sm:mt-12 bg-slate-900/40 backdrop-blur-md border rounded-2xl p-5 sm:p-6' + (isKuwaitCityPage ? ' border-cyan-400/20 shadow-[0_18px_60px_rgba(8,47,73,0.24)]' : ' border-slate-800')}>
+          <div data-kuwait-city-proof-ribbon={isKuwaitCityPage ? 'true' : undefined} className={'mt-8 sm:mt-12 bg-slate-900/40 backdrop-blur-md border rounded-2xl p-5 sm:p-6' + (isKuwaitCityPage ? ' border-slate-700' : ' border-slate-800')}>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
               <div>
                 <h2 className="text-white font-bold text-lg">KCROC — Serving {location.title}</h2>
@@ -862,7 +851,7 @@ export default function LocationDeepTemplate() {
           <div className="container mx-auto max-w-6xl">
             <div className="mb-5 max-w-3xl">
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-300">COST / RISK / WORKFLOW</span>
-              <h2 id="kuwait-city-repair-economics-heading" className="mt-2 text-2xl font-black text-white sm:text-3xl">Executive Repair Economics Matrix</h2>
+              <h2 id="kuwait-city-repair-economics-heading" className="mt-2 text-2xl font-black text-white sm:text-3xl">Repair Costs & Approval: What to Compare</h2>
               <p className="mt-2 text-sm leading-6 text-slate-400">Compare the complete repair path—not only the headline price—before approving work.</p>
             </div>
             <div className="overflow-x-auto rounded-2xl border border-slate-800">
@@ -922,14 +911,14 @@ export default function LocationDeepTemplate() {
                 Local hardware repair · Kuwait City
               </span>
               <h2 id="kuwait-city-repair-options-heading" className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
-                Looking for Laptop or Computer Repair Near You in Kuwait City?
+                Computer Repair Pickup from Kuwait City Homes & Offices
               </h2>
               <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
-                Searching for <strong className="font-semibold text-white">computer repair near me</strong> or
-                <strong className="font-semibold text-white"> laptop repair near me</strong> in Sharq,
-                Qibla, Mirqab, Dasman or Bneid Al-Gar? KCROC offers an alternative to taking your
-                device to a computer repair shop: free pickup from your office or home, a hardware
-                diagnosis and quote at our Hawalli lab, and free return delivery after the approved repair.
+                If your laptop in Sharq, desktop PC in Qibla (Jibla), or MacBook in Mirqab needs
+                repair, arrange free pickup rather than making a workshop trip. We also serve Dasman,
+                Safat, Al-Sawaber and Bneid Al-Gar. Diagnosis and approved repair take place at our
+                Hawalli lab, with free return delivery. Send your building name and location pin for
+                a confirmed collection window.
               </p>
             </div>
             <div className="mt-7 grid gap-4 md:grid-cols-3">

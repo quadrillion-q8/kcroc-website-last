@@ -565,8 +565,8 @@ export const rawGraphData: RawGraphData = {
       title: 'تصليح كمبيوتر ولابتوب وماك بوك في مدينة الكويت ومحافظة العاصمة',
       description: 'تصليح كمبيوتر ولابتوب وماك بوك (MacBook) وكمبيوتر قيمنق في مدينة الكويت ومحافظة العاصمة، مع استلام وتوصيل مجاني من المكتب أو المنزل إلى مختبر KCROC في حولي.',
       seo: {
-        title: 'تصليح كمبيوتر وماك بوك في مدينة الكويت والعاصمة | KCROC',
-        description: 'تصليح كمبيوتر ولابتوب وماك بوك وكمبيوتر قيمنق في مدينة الكويت والعاصمة. استلام وتوصيل مجاني من المكتب أو المنزل في شرق والمرقاب والقبلة ومناطق العاصمة، مع الإصلاح في مختبر حولي وعرض سعر واضح وضمان 30 يومًا.',
+        title: 'تصليح كمبيوتر في مدينة الكويت | استلام مجاني | KCROC',
+        description: 'تصليح كمبيوتر ولابتوب وماك بوك في مدينة الكويت. فحص أولي واستلام وتوصيل مجاني من البيت أو المكتب في شرق والمرقاب والقبلة ودسمان. التصليح بمختبر حولي.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/computer-repair-kuwait-city',
         locale: 'ar_KW',
         alternates: {
@@ -576,7 +576,7 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'website',
         schemaTypes: ['WebPage', 'BreadcrumbList'],
-        lastModified: '2026-10-29T00:00:00+03:00',
+        lastModified: '2026-12-03T00:00:00+03:00',
         breadcrumbs: [
           { name: 'الرئيسية', url: '/' },
           { name: 'تصليح كمبيوتر ولابتوب وماك بوك في مدينة الكويت ومحافظة العاصمة', url: '/ar/computer-repair-kuwait-city' }
@@ -4493,9 +4493,9 @@ export const rawGraphData: RawGraphData = {
       isActive: true,
       isPhysicalLocation: false,
       heroBadge: 'Kuwait City Office & Home Collection',
-      heroHeadline: 'Corporate Laptop & Computer Repair in Kuwait City',
+      heroHeadline: 'Computer & Laptop Repair in Kuwait City',
       localServicesHeading: 'Laptop, Screen, Motherboard & MacBook Repair in Kuwait City',
-      localIntro: "When a laptop fails in the middle of a workday, leaving a tower office or arranging a trip across downtown is not always practical. KCROC arranges free collection from offices, residences and agreed reception or lobby handover points across Sharq, Qibla, Mirqab, Dasman, Al-Sawaber and Bneid Al-Gar. We record the device at collection, carry out hardware diagnosis and approved repair at our ESD-safe Hawalli workshop, then arrange free return delivery. Share the building name, street, block, floor or suite, contact person and location pin so the collection point and time can be confirmed.",
+      localIntro: "Whether your home PC will not start or your work laptop fails during the day, you do not need to travel across town for a diagnosis. KCROC arranges free collection from offices, residences and agreed reception or lobby handover points across Sharq, Qibla, Mirqab, Dasman, Al-Sawaber and Bneid Al-Gar. We record the device at collection, carry out hardware diagnosis and approved repair at our ESD-safe Hawalli workshop, then arrange free return delivery. Share the building name, street, block, floor or suite, contact person and location pin so the collection point and time can be confirmed.",
       localHighlights: [
         {
           title: 'Office-tower and reception collection by arrangement',
@@ -4520,7 +4520,7 @@ export const rawGraphData: RawGraphData = {
       ],
       localServiceCards: [
         {
-          title: 'Business & Executive Laptop Repair',
+          title: 'Home & Business Laptop Repair',
           problem: 'A ThinkPad, Dell Latitude or XPS, HP EliteBook or other work laptop will not start, loses USB-C charging, overheats or develops a loose hinge during a busy workday.',
           expertise: 'We inspect the power and charging path, connectors, display and board symptoms to identify whether the fault is a replaceable part, a damaged connector or a component-level motherboard issue.',
           solution: 'Arrange free office or home collection in Kuwait City. We diagnose at the Hawalli lab, provide a clear quote before paid work and return the tested device with a 30-day warranty on completed repairs.',
@@ -4601,7 +4601,7 @@ export const rawGraphData: RawGraphData = {
         }
       ],
       title: 'Kuwait City',
-      description: 'Corporate laptop, computer and MacBook repair for Kuwait City offices and residents, with free office and home pickup and component-level diagnostics at KCROC’s Hawalli lab.',
+      description: 'Need laptop, desktop PC or MacBook repair in Kuwait City? Free initial diagnosis, pickup and return delivery from your home or office in Sharq, Qibla, Mirqab, Dasman and nearby districts. All repairs take place at our Hawalli lab, with a quote before paid work.',
       landmark: 'Kuwait City pickup and delivery service area; all physical repairs are completed at KCROC’s Hawalli workshop: Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19',
       coords: { lat: 29.3759, lng: 47.9774 },
       serviceRadiusKm: 15,
@@ -4617,8 +4617,8 @@ export const rawGraphData: RawGraphData = {
         { name: 'Bneid Al-Gar', postalCode: '35020' }
       ],
       serviceTypes: [
-        'Corporate laptop repair',
-        'Laptop and MacBook repair',
+        'Home and business computer repair',
+        'Desktop PC, laptop and MacBook repair',
         'Laptop screen and charging repair',
         'Component-level motherboard repair'
       ],
@@ -4631,8 +4631,8 @@ export const rawGraphData: RawGraphData = {
         caption: 'KCROC technicians performing component-level laptop repair for Kuwait City customers.'
       },
       seo: {
-        title: 'Computer Repair Kuwait City | Laptop & MacBook | KCROC',
-        description: 'Laptop, MacBook and motherboard repair for Kuwait City offices and homes. Free pickup in Sharq, Qibla, Mirqab, Dasman and Bneid Al-Gar; repaired at our Hawalli lab.',
+        title: 'Computer & Laptop Repair Kuwait City | Free Pickup | KCROC',
+        description: 'Computer and laptop repair in Kuwait City. Free diagnosis, pickup and delivery in Sharq, Qibla, Mirqab and Dasman. Hawalli lab. 30-day repair warranty.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/location/kuwait-city',
         alternates: {
           'en-KW': 'https://www.computerrepairkuwait.com/location/kuwait-city',
@@ -4641,7 +4641,7 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'website',
         schemaTypes: ['LocalBusiness'],
-        lastModified: '2026-11-05T00:00:00+03:00'
+        lastModified: '2026-12-03T00:00:00+03:00'
       },
       relatedServiceIds: ['srv-laptop', 'srv-screen', 'srv-motherboard', 'srv-macbook'],
       navigationPriority: 95
