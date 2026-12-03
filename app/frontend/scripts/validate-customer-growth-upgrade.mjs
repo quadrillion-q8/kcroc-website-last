@@ -899,8 +899,8 @@ add('Homepage metadata positions KCROC as the Hawalli repair lab while the dedic
   seoProjection.includes('Computer and laptop repair at KCROC’s Hawalli component-level lab') &&
   graph.includes("title: 'Computer Repair Kuwait | PC, Laptop & MacBook | KCROC'"));
 add('Arabic homepage metadata keeps broad repair intent and states Hawalli lab, free pickup and 30-day warranty',
-  graph.includes('تحتاج فني كمبيوتر في الكويت؟ مختبر KCROC بحولي لتصليح الكمبيوتر واللابتوب. فحص أولي واستلام وتوصيل مجاني') &&
-  seoProjection.includes('مختبر KCROC بحولي لتصليح الكمبيوتر واللابتوب') &&
+  graph.includes('مختبر KCROC المستقل في حولي، الكويت. فحص وتصليح الكمبيوتر واللابتوب، استلام وتوصيل مجاني') &&
+  seoProjection.includes('مختبر KCROC المستقل في حولي، الكويت') &&
   seoProjection.includes('ضمان 30 يومًا على الإصلاح المكتمل'));
 add('Arabic computer and laptop pages expose a qualified from-price without implying every repair costs 15 KWD',
   graph.includes('بعض الإصلاحات تبدأ من 15 د.ك حسب الموديل والعطل') &&
@@ -921,8 +921,8 @@ add('Arabic contact card displays the Hawalli lab address and opening hours full
   !arabicContact.includes('{business.openingHours}'));
 add('Arabic homepage metadata, hero and workshop preserve native repair intent, quote-before-work and qualified board repair',
   has(graph, "title: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت | مختبر KCROC حولي'") &&
-  seoProjection.includes('فني كمبيوتر في الكويت | فحص واستلام مجاني | KCROC') &&
-  arabicHomeGraph.includes("headline: 'فني كمبيوتر في الكويت'") &&
+  seoProjection.includes('KCROC الكويت | مختبر تصليح الكمبيوتر واللابتوب في حولي') &&
+  arabicHomeGraph.includes("headline: 'مختبر KCROC لتصليح الكمبيوتر واللابتوب'") &&
   arabicHomeGraph.includes("description: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت من مختبر KCROC بحولي.") &&
   arabicHomeGraph.includes('نفحص جهازك ونعطيك السعر قبل أي تصليح مدفوع.') &&
   has(homeWorkshop, 'نصلح المذربورد') &&
