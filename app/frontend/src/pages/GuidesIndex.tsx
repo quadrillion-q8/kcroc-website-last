@@ -21,6 +21,36 @@ interface GuideLink {
   readTime?: string;
 }
 
+const GUIDE_COVERS: Record<string, string> = {
+  'guides/laptop-wont-turn-on': '/images/laptop-motherboard-diagnostic-bench-repair.webp',
+  'guides/laptop-battery-warning-signs': '/images/swollen-apple-macbook-battery-replacement.webp',
+  'guides/gaming-pc-not-turning-on-kuwait': '/images/custom-gaming-pc-teardown-and-diagnostics-workbench.webp',
+  'guides/gaming-pc-random-shutdown-kuwait': '/images/gaming-pc-deepcool-aio-liquid-cooler-installation.webp',
+  'guides/gaming-pc-black-screen-no-display-kuwait': '/images/technician-holding-zotac-gaming-graphics-card.webp',
+  'guides/why-is-my-laptop-so-hot': '/images/laptop-fan-copper-heatpipe-closeup.webp',
+  'guides/dell-laptop-overheating': '/images/dusty-laptop-cooling-fans-replacement.webp',
+  'guides/bios-uefi-recovery-kuwait': '/images/guides/bios-recovery/bios-hero-motherboard.webp',
+  'guides/bitlocker-recovery-key-after-bios-update': '/images/laptop-bios-diagnostic-screen-repair.webp',
+  'guides/ssd-not-detected-windows-11': '/images/lexar-nvme-ssd-upgrade-pc-repair-kuwait-1000.webp',
+  'guides/windows-troubleshooting-complete-guide': '/images/windows-os-software-repair-and-installation-kuwait.webp',
+  'guides/windows-11-100-cpu-usage': '/images/asus-strix-z890f-cpu-installation-gaming-pc-kuwait-1000.webp',
+  'guides/windows-11-update-problems': '/images/dell-laptop-windows-update-repair-stack.webp',
+  'guides/windows-11-wifi-keeps-disconnecting': '/images/laptop-wireless-network-card-replacement.webp',
+  'guides/windows-11-connected-to-wifi-but-no-internet': '/images/laptop-wifi-network-card.webp',
+  'guides/windows-11-background-services-audit': '/images/blog/windows-11-background-services-audit-2026.png',
+  'guides/windows-11-settings-tweaks': '/images/windows-11-operating-system-installation-gaming-pc.webp',
+  'guides/windows-10-end-of-support': '/images/thinkpad-laptop-installing-windows-11.webp',
+  'guides/gaming-pc-optimization-2026': '/images/rgb-gaming-pc-build-interior.webp',
+  'guides/windows-gaming-performance-stutter-fix': '/images/gaming-laptop-dual-fan-motherboard-diagnostics.webp',
+  'guides/windows-gaming-frame-time-stutter': '/images/geforce-rtx-gaming-pc-rgb-lighting.webp',
+  'guides/shader-compilation-stutter-windows': '/images/gaming-pc-rgb-installing-windows-11.webp',
+  'guides/dpc-latency-gaming-stutter': '/images/desktop-pc-tower-repair-kuwait.webp',
+  'guides/gamebar-presence-writer-fix': '/images/blog/windows-11-laptop-multitasking.webp',
+  'guides/gaming-gpu-artifacts-repair-kuwait': '/images/geforce-rtx-gpu-gaming-pc-rgb-fans.webp',
+  'guides/ar/bios-uefi-recovery-kuwait': '/images/guides/bios-recovery/ch341a-spi-programmer.webp',
+  'guides/ar/dell-laptop-overheating': '/images/dell-laptop-ram-fan-battery-chassis-open.webp',
+};
+
 const GUIDE_ORDER = [
   'guides/windows-troubleshooting-complete-guide',
   'guides/why-is-my-laptop-so-hot',
@@ -184,21 +214,13 @@ export default function GuidesIndex() {
         <div className="gh-container">
           <nav aria-label="Breadcrumb" className="gh-breadcrumb"><Link to="/">Home</Link><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">Guides</span></nav>
           <header className="gh-hero">
-            <div className="gh-hero-copy">
-              <p className="gh-kicker">KCROC / Diagnostic knowledge base</p>
-              <h1>Technical Troubleshooting Guides</h1>
-              <p className="gh-lead">Step-by-step hardware, firmware, and Windows diagnostics written from the KCROC engineering bench.</p>
-              <p>Find a symptom, follow safe checks, and identify the likely cause before replacing hardware or changing critical settings.</p>
-              <div className="gh-stats"><span><strong>{GUIDES.length}</strong> guides</span><span><strong>{groups.filter(track => !['arabic','other'].includes(track.id)).length}</strong> diagnostic tracks</span><span><strong>EN / AR</strong> resources</span></div>
-            </div>
-            <figure className="gh-hero-image">
-              <img src="/images/laptop-motherboard-diagnostic-bench-repair.webp" alt="Laptop motherboard on the diagnostics bench" loading="eager" decoding="async" fetchPriority="high" />
-              <figcaption>KCROC diagnostic bench · Hawalli, Kuwait</figcaption>
-            </figure>
+            <p className="gh-kicker"><BookOpen size={15} aria-hidden="true" /> KCROC field guides</p>
+            <h1>Technical Troubleshooting <span>Guides</span></h1>
+            <p>Laptop won’t start? Windows keeps dropping Wi-Fi? Find your symptom below and follow the checks our Hawalli technicians use to narrow down the cause.</p>
           </header>
 
           <section className="gh-search" aria-labelledby="guide-search-title">
-            <h2 id="guide-search-title">Find your diagnostic path</h2>
+            <h2 id="guide-search-title">Find your guide</h2>
             <label htmlFor="guide-symptom">Search by symptom, error or topic</label>
             <div className="gh-search-field">
               <Search size={21} aria-hidden="true" />
@@ -215,7 +237,7 @@ export default function GuidesIndex() {
 
           <section className="gh-featured" aria-labelledby="guide-featured-title" hidden={isFiltered}>
             <p className="gh-kicker">Start here</p>
-            <h2 id="guide-featured-title">Featured diagnostic bench</h2>
+            <h2 id="guide-featured-title">Three common starting points</h2>
             <div className="gh-feature-grid">
               {featured.map(({guide,label,intro}) => <article key={guide.slug} className="gh-feature-card">
                 <p className="gh-kicker">{label}</p>
@@ -236,6 +258,7 @@ export default function GuidesIndex() {
                 </div></header>
                 <div className="gh-card-grid">
                   {track.guides.map(guide => <article key={guide.slug} data-guide-card={guide.slug} className="gh-card" hidden={!matches(guide,track)}>
+                    {GUIDE_COVERS[guide.slug] && <img className="gh-cover" src={GUIDE_COVERS[guide.slug]} alt="" loading="lazy" decoding="async" width={640} height={360} />}
                     <div className="gh-card-meta"><span>{arabic ? 'دليل تشخيص' : track.label}</span>{guide.readTime && <span>{guide.readTime}</span>}</div>
                     <h3><Link to={'/' + guide.slug}>{guide.title}</Link></h3>
                     <p>{guide.description}</p>

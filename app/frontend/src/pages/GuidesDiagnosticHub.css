@@ -3,7 +3,7 @@
 .kcroc-guide-hub{background:#f4efe7;color:#0f2a44;line-height:1.65}
 .kcroc-guide-hub *{box-sizing:border-box}
 .kcroc-guide-hub [hidden]{display:none!important}
-.kcroc-guide-hub .gh-container{max-width:80rem;margin-inline:auto;padding-inline:clamp(1rem,3vw,2rem)}
+.kcroc-guide-hub .gh-container{max-width:72rem;margin-inline:auto;padding-inline:clamp(1rem,3vw,2rem)}
 .kcroc-guide-hub h1,.kcroc-guide-hub h2,.kcroc-guide-hub h3{color:#0f2a44;line-height:1.22;letter-spacing:-.015em;font-weight:600;overflow-wrap:anywhere}
 .kcroc-guide-hub h1{font-size:clamp(2.1rem,4.4vw,3.65rem);margin:.55rem 0 1rem;max-width:17ch}
 .kcroc-guide-hub h2{font-size:clamp(1.45rem,2.6vw,2rem);margin:0 0 .6rem}
@@ -14,14 +14,7 @@
 .kcroc-guide-hub :is(a,button,input):focus-visible{outline:3px solid #8f4f2c;outline-offset:3px}
 .kcroc-guide-hub .gh-breadcrumb{display:flex;gap:.5rem;align-items:center;font-size:.875rem;margin:0 0 1.2rem;color:#465967}
 .kcroc-guide-hub .gh-breadcrumb a{text-decoration:underline}
-.kcroc-guide-hub .gh-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;background:#fffdf9;border:1px solid #d8cfc2;border-radius:1.5rem;padding:clamp(1.25rem,3vw,2.6rem)}
 .kcroc-guide-hub .gh-kicker{font-size:.875rem;font-weight:600;letter-spacing:normal;color:#8f4f2c;margin:0 0 .5rem}
-.kcroc-guide-hub .gh-lead{font-size:clamp(1.05rem,2vw,1.3rem);font-weight:600;color:#0f2a44}
-.kcroc-guide-hub .gh-stats{display:flex;flex-wrap:wrap;gap:.65rem 1.3rem;margin-top:1.5rem;font-size:.9rem;color:#465967}
-.kcroc-guide-hub .gh-stats strong{color:#0f2a44;font-size:1.12rem;font-variant-numeric:tabular-nums}
-.kcroc-guide-hub .gh-hero-image{margin:0;min-width:0;overflow:hidden;border-radius:1rem;background:#e9dfd3}
-.kcroc-guide-hub .gh-hero-image img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
-.kcroc-guide-hub .gh-hero-image figcaption{font-size:.8rem;color:#465967;padding:.65rem .9rem}
 .kcroc-guide-hub .gh-search,.kcroc-guide-hub .gh-method{background:#fffdf9;border:1px solid #d8cfc2;border-radius:1.25rem;padding:clamp(1.1rem,2.6vw,2rem);margin-top:1.5rem}
 .kcroc-guide-hub .gh-search label{display:block;font-weight:600;margin:.75rem 0 .35rem}
 .kcroc-guide-hub .gh-search-field{display:flex;align-items:center;gap:.65rem;background:#fff;border:1px solid #687b89;border-radius:.75rem;padding:.3rem .6rem}
@@ -62,7 +55,28 @@
 .kcroc-guide-hub .gh-actions .gh-secondary{border:1px solid #fff;color:#fff}
 .kcroc-guide-hub .gh-service-links a{font-size:.9rem;text-decoration:underline}
 .kcroc-guide-hub .gh-conversion a:focus-visible{outline-color:#f4c49f}
-@media(max-width:760px){.kcroc-guide-hub .gh-hero,.kcroc-guide-hub .gh-card-grid,.kcroc-guide-hub .gh-feature-grid{grid-template-columns:minmax(0,1fr)}.kcroc-guide-hub .gh-track-head{gap:.7rem}.kcroc-guide-hub .gh-actions a{width:100%}}
+@media(max-width:760px){.kcroc-guide-hub .gh-card-grid,.kcroc-guide-hub .gh-feature-grid{grid-template-columns:minmax(0,1fr)}.kcroc-guide-hub .gh-track-head{gap:.7rem}.kcroc-guide-hub .gh-actions a{width:100%}}
 
 .kcroc-guide-hub [lang=ar] :is(h2,h3,.gh-kicker){letter-spacing:normal;line-height:1.5;}
 .kcroc-guide-hub .gh-card-meta{font-variant-numeric:tabular-nums;}
+
+.kcroc-guide-hub .gh-hero {
+  text-align:center;
+  padding:clamp(1.5rem,4vw,3.5rem) 1rem;
+  background:#14252c;
+  border-radius:1.25rem;
+}
+.kcroc-guide-hub .gh-hero h1 {max-width:none;color:#fffdf9;text-wrap:balance}
+.kcroc-guide-hub .gh-hero p {max-width:40rem;margin:0 auto;color:#e2e8ed;font-size:1.06rem}
+.kcroc-guide-hub .gh-hero .gh-kicker {display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem}
+.kcroc-guide-hub .gh-hero :is(h1 span,.gh-kicker) {color:#8de4ec}
+.kcroc-guide-hub .gh-card {overflow:hidden;border-radius:1.25rem;box-shadow:0 8px 24px rgba(25,29,28,.055)}
+.kcroc-guide-hub .gh-card .gh-cover {
+  display:block;width:calc(100% + 2.5rem);max-width:none;height:auto;
+  aspect-ratio:16/9;object-fit:cover;margin:-1.25rem -1.25rem 1.25rem;
+}
+.kcroc-guide-hub .gh-card h3 a {text-decoration:none}
+.kcroc-guide-hub .gh-card:hover h3 a {text-decoration:underline}
+@media(min-width:1024px) {
+  .kcroc-guide-hub .gh-card-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+}
