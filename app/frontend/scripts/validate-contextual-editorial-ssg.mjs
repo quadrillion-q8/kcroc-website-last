@@ -119,3 +119,26 @@ console.log('Signature 5.0 adaptive editorial composition contract passed.');
   assert.equal(article('h1').length,1,path+' headline');
  }
 }
+
+{
+  const article = load(readFileSync('dist/news/micron-mobile-nand-laptop-ssd-upgrade.html', 'utf8'));
+  const anchors = article('[data-kcroc-article-toc] a[href^="#"]').toArray();
+  assert.ok(anchors.length >= 8, 'Micron article contents cover the original and new sections');
+  for (const anchor of anchors) {
+    const target = article(article(anchor).attr('href'));
+    assert.equal(target.length, 1);
+    assert.equal(article(anchor).text().trim(), target.text().trim());
+  }
+  const visible = article('details[data-kcroc-faq-item]').toArray().map(item => [
+    article(item).find('summary').text().trim(),
+    article(item).children('div').text().trim()
+  ]);
+  const nodes = article('script[type="application/ld+json"]').toArray().flatMap(script => {
+    const data = JSON.parse(article(script).text());
+    return data['@graph'] ?? [data];
+  });
+  const faq = nodes.filter(node => node['@type'] === 'FAQPage');
+  assert.equal(visible.length, 6);
+  assert.equal(faq.length, 1);
+  assert.deepEqual(faq[0].mainEntity.map(item => [item.name, item.acceptedAnswer.text]), visible);
+}

@@ -860,8 +860,8 @@ export const rawGraphData: RawGraphData = {
       "title": "Micron Has Shifted Away From Mobile NAND. Should You Buy a Laptop SSD Now?",
       "description": "Micron is prioritizing SSDs. A Kuwait price comparison shows why matching the exact drive matters more to an upgrade budget than a supply forecast.",
       "seo": {
-        "title": "Micron’s NAND Shift and the Cost of a Laptop SSD Upgrade",
-        "description": "Micron is prioritizing SSDs. A Kuwait price comparison shows why matching the exact drive matters more to an upgrade budget than a supply forecast.",
+        "title": "Micron’s Mobile NAND Shift: Buy a Laptop SSD Now or Wait for 2027?",
+        "description": "Compare the 2027 NAND price forecast, Crucial warranty support, Kingston NV3 sizes and five laptop M.2 compatibility checks before buying an SSD.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/news/micron-mobile-nand-laptop-ssd-upgrade",
         "ogImage": "https://www.computerrepairkuwait.com/images/lexar-nm620-m2-nvme-ssd-installation.webp",
         "ogType": "article",
