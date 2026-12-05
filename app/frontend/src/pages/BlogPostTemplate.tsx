@@ -1418,7 +1418,9 @@ export default function BlogPostTemplate() {
           "image": toAbsoluteAssetUrl(post.discoverImage || post.image),
           "datePublished": post.date,
           "dateModified": getModifiedDate(post),
-          "author": post.slug === "pc-gaming-graphics-settings-better-visuals-fps"
+          "author": post.author === "KCROC Editorial Desk"
+            ? { "@type": "Organization", "name": post.author }
+            : post.slug === "pc-gaming-graphics-settings-better-visuals-fps"
             ? {
                 "@type": "Person",
                 "@id": `${AUTHOR_URL}#person`,
