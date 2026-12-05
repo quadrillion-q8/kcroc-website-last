@@ -15,6 +15,32 @@ import './KCROCEditorialRollout.css';
 const serviceLabels: Record<string,string> = {
  'srv-laptop':'تصليح لابتوب','srv-motherboard':'تصليح مذربورد','srv-charging-port':'تصليح مدخل الشحن','srv-liquid-damage':'تصليح أضرار السوائل','srv-gaming-laptop':'تصليح لابتوب ألعاب','srv-gaming-laptop-cleaning':'تنظيف لابتوب الألعاب والتبريد','srv-screen':'تبديل شاشة اللابتوب','srv-macbook':'تصليح ماك بوك','srv-keyboard':'تبديل كيبورد اللابتوب','srv-battery':'تبديل بطارية اللابتوب','srv-gaming':'تصليح كمبيوتر ألعاب','srv-ssd-ram':'ترقية SSD وRAM','srv-hinge':'تصليح المفصلات',
 };
+// Contextual next steps: only where the symptom and diagnosis justify a distinct service.
+// Keep symptom pages diagnostic-first and do not imply that a part must be replaced.
+const diagnosticServiceLinks: Record<string, { path: string; label: string; condition: string }[]> = {
+ 'laptop-wont-turn-on': [
+  {path:'/ar/laptop-charger-replacement-kuwait', label:'فحص وتبديل شاحن اللابتوب', condition:'إذا تبيّن أن المحول ما يعطي الطاقة المطلوبة، نفحص الشاحن المتوافق قبل الحكم على الجهاز.'},
+ ],
+ 'laptop-overheating-kuwait': [
+  {path:'/ar/laptop-fan-replacement-kuwait', label:'فحص وتبديل مروحة اللابتوب', condition:'إذا المروحة ما تدور أو صوتها غير طبيعي، نفحصها قبل اقتراح تبديلها.'},
+ ],
+ 'windows-wont-boot-kuwait': [
+  {path:'/ar/bios-repair-kuwait', label:'فحص وإصلاح BIOS', condition:'إذا العطل بدأ بعد تحديث الفيرموير والجهاز ما يكمل مرحلة التشغيل الأولية، نفحص BIOS حسب الموديل. تعطل ويندوز بروحه ما يعني أن BIOS تالف.'},
+ ],
+ 'blue-screen-of-death-bsod-fix-kuwait': [
+  {path:'/ar/windows-installation-kuwait', label:'إصلاح نظام ويندوز وتنزيله', condition:'إذا الفحص أكد أن المشكلة من النظام وليس الرام أو التخزين أو الهاردوير، نناقش إصلاح ويندوز أولاً. الفورمات فقط بموافقتك بعد توضيح مخاطر الملفات.'},
+ ],
+ 'spilled-water-on-laptop': [
+  {path:'/ar/macbook-liquid-damage-repair-kuwait', label:'فحص أضرار السوائل على MacBook', condition:'إذا الجهاز ماك بوك Air أو Pro، له مسار فحص مخصص للموديل. خله مطفي ولا تعيد توصيل الشاحن قبل الفحص.'},
+ ],
+ 'laptop-keyboard-not-working': [
+  {path:'/ar/macbook-keyboard-trackpad-replacement-kuwait', label:'فحص وتبديل كيبورد وتراك باد MacBook', condition:'إذا الجهاز ماك بوك، نفحص الكيبورد والتراك باد والتوصيلات حسب الموديل قبل تحديد القطعة.'},
+ ],
+ 'computer-freezing-crashing-kuwait': [
+  {path:'/ar/pc-power-supply-replacement-kuwait', label:'فحص وتبديل باور سبلاي الكمبيوتر المكتبي', condition:'إذا الكمبيوتر المكتبي يطفي فجأة تحت الحمل، نفحص استقرار الطاقة أولاً. التعليق وحده ما يثبت عطل الباور سبلاي.'},
+  {path:'/ar/gaming-pc-cleaning-kuwait', label:'تنظيف وتبريد بي سي قيمنق', condition:'إذا الفحص أظهر تراكم الغبار أو ضعف التهوية، نحدد شغل التنظيف والتبريد المناسب قبل التسعير.'},
+ ],
+};
 const diagnosticIntake: Record<string,string> = {
  'laptop-wont-turn-on':'حالة لمبات التشغيل والشاحن والمراوح: ____.',
  'laptop-overheating-kuwait':'متى ترتفع الحرارة؟ خمول / لعب / شحن: ____. هل يطفي الجهاز؟ ____.',
@@ -61,6 +87,7 @@ export default function ArabicProblemPage() {
    <section className={panel} data-problem-editorial-panel="safe-checks"><h2 className="text-2xl font-black mb-4 text-white">خطوات فحص آمنة قبل التصليح</h2><ol className="list-decimal ps-6 space-y-3 leading-loose">{copy.checks.map(c=><li key={c}>{c}</li>)}</ol><p className="mt-5 rounded-xl border border-rose-500/50 bg-rose-950/40 p-4 leading-loose">{copy.caution}</p></section>
    <section className={panel} data-problem-editorial-panel="lab"><h2 className="text-2xl font-black mb-4 text-white">شلون نفحص العطل في مختبر حولي؟</h2><p className="leading-loose">{copy.lab}</p><div className="grid sm:grid-cols-2 gap-5 mt-6">{problem.contentImages?.map((img,i)=><figure key={img.src} className="overflow-hidden rounded-xl border border-slate-700"><img src={img.src} width={img.width} height={img.height} alt={copy.photos[i]??copy.title} loading="lazy" className="w-full h-56 object-contain bg-slate-950"/><figcaption className="p-3 text-sm">{copy.photos[i]??copy.title}</figcaption></figure>)}</div></section>
    <section className={panel} data-problem-editorial-panel="services"><h2 className="text-2xl font-black mb-4 text-white">خدمات التصليح المرتبطة بالعطل</h2><div className="flex flex-wrap gap-3">{services.map(s=><Link key={s.id} to={localizedSitePath('/'+s.slug,'ar')} className="rounded-xl border border-slate-700 p-3 text-cyan-300 font-bold">{serviceLabels[s.id]??'خدمة تصليح الكمبيوتر'}</Link>)}</div><p className="mt-4 leading-loose">الفحص الأولي مجاني، ونحدد التكلفة حسب الموديل والقطعة ونتيجة الفحص قبل أي شغل مدفوع. <Link to="/ar/pricing" className="text-cyan-300 underline">راجع تفاصيل الأسعار</Link>.</p></section>
+   {diagnosticServiceLinks[slug]?.length > 0 && <aside className={panel} aria-label="خدمات حسب نتيجة الفحص" data-diagnostic-service-links={slug}><h2 className="text-xl font-black text-white">خدمات حسب نتيجة الفحص</h2><ul className="mt-4 space-y-4">{diagnosticServiceLinks[slug].map(item=><li key={item.path}><p className="leading-loose">{item.condition}</p><Link to={item.path} className="mt-1 inline-flex min-h-11 items-center font-bold text-cyan-300 underline underline-offset-4">{item.label}</Link></li>)}</ul></aside>}
    {slug==='laptop-overheating-kuwait'&&<aside data-thermal-inbound="arabic-overheating" className={panel}><h2 className="text-xl font-black text-white">إذا المشكلة من الغبار ومجرى الهواء</h2><p className="mt-3 leading-loose">لابتوبات الدوام والدراسة لها خدمة تنظيف وتبريد مستقلة بسعر إرشادي 15–20 د.ك، والمعجون نبدّله حسب نتيجة الفحص مو تلقائياً.</p><Link to="/ar/laptop-cleaning-thermal-paste-kuwait" className="mt-3 inline-flex min-h-11 items-center font-bold text-cyan-300 underline underline-offset-4">تنظيف اللابتوب العادي وخدمة المعجون الحراري بالكويت</Link></aside>}
    {brands.length>0&&<section className={panel} data-problem-editorial-panel="brands-covered"><h2 className="text-2xl font-black mb-4 text-white">الماركات المرتبطة بهذا العطل</h2><div className="flex flex-wrap gap-3">{brands.map(b=><Link key={b.id} to={localizedSitePath('/'+b.slug,'ar')} className="rounded-xl border border-slate-700 p-3 text-cyan-300">{b.brandName}</Link>)}</div><p className="mt-4">نحدد إمكانية الفحص والإصلاح حسب الموديل والعطل الفعلي.</p></section>}
    <section className={panel} data-problem-editorial-panel="related-resources"><h2 className="text-2xl font-black mb-4 text-white">أدلة ومصادر إضافية</h2><div className="flex flex-wrap gap-4">{guide&&<Link to={guide} lang={isArabicPath(guide)?'ar':'en'} className="text-cyan-300 underline">دليل تقني مرتبط{!isArabicPath(guide)?' (بالإنجليزي)':''}</Link>}<Link to="/ar/gallery" className="text-cyan-300 underline">صور المختبر</Link><Link to="/ar/faq" className="text-cyan-300 underline">الأسئلة الشائعة</Link><Link to="/ar/privacy-security-kuwait" className="text-cyan-300 underline">خصوصية البيانات</Link></div></section>

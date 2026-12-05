@@ -61,6 +61,27 @@ for(const [from,targets] of Object.entries(required)){
     assert.ok(data.get(from).some(x=>x.dest===to),from+' missing required main-content link '+to);
   }
 }
+// December 2026 visibility recovery: preserve diagnostic-to-specialist pathways
+// in prerendered HTML, with descriptive visible anchors and canonical targets.
+const diagnosticRecoveryEdges={
+ '/ar/laptop-wont-turn-on':['/ar/laptop-charger-replacement-kuwait'],
+ '/ar/laptop-plugged-in-not-charging':['/ar/laptop-charger-replacement-kuwait'],
+ '/ar/laptop-overheating-kuwait':['/ar/laptop-fan-replacement-kuwait'],
+ '/ar/windows-wont-boot-kuwait':['/ar/bios-repair-kuwait'],
+ '/ar/blue-screen-of-death-bsod-fix-kuwait':['/ar/windows-installation-kuwait'],
+ '/ar/spilled-water-on-laptop':['/ar/macbook-liquid-damage-repair-kuwait'],
+ '/ar/laptop-keyboard-not-working':['/ar/macbook-keyboard-trackpad-replacement-kuwait'],
+ '/ar/computer-freezing-crashing-kuwait':['/ar/pc-power-supply-replacement-kuwait','/ar/gaming-pc-cleaning-kuwait'],
+};
+for(const [from,targets] of Object.entries(diagnosticRecoveryEdges)){
+ assert.ok(known.has(from),'Missing diagnostic recovery source '+from);
+ for(const to of targets){
+  assert.ok(known.has(to)&&!redirectSources.has(to),'Invalid diagnostic recovery target '+to);
+  assert.ok(data.get(from)?.some(x=>x.dest===to&&x.placement==='body'&&/[\u0600-\u06ff]/.test(x.label)), 'Missing descriptive Arabic diagnostic body link '+from+' -> '+to);
+ }
+}
+console.log('Arabic diagnostic recovery: '+Object.values(diagnosticRecoveryEdges).flat().length+' canonical body edges verified.');
+
 // Phase 4C pilot: confirm the exact contextual links on the selected pages.
 // Preserve the original required-main-link checks and keep navigation distinct.
 const pilot = {
