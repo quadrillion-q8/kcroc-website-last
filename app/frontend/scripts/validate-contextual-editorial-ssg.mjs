@@ -120,10 +120,10 @@ console.log('Signature 5.0 adaptive editorial composition contract passed.');
  }
 }
 
-{
-  const article = load(readFileSync('dist/news/micron-mobile-nand-laptop-ssd-upgrade.html', 'utf8'));
+for (const slug of ['micron-mobile-nand-laptop-ssd-upgrade', 'windows-11-boot-loop-after-update-pxhlpa64']) {
+  const article = load(readFileSync('dist/news/' + slug + '.html', 'utf8'));
   const anchors = article('[data-kcroc-article-toc] a[href^="#"]').toArray();
-  assert.ok(anchors.length >= 8, 'Micron article contents cover the original and new sections');
+  assert.ok(anchors.length >= 8, slug + ' contents cover the original and new sections');
   for (const anchor of anchors) {
     const target = article(article(anchor).attr('href'));
     assert.equal(target.length, 1);
