@@ -290,10 +290,10 @@ export const BLOG_POSTS: BlogPost[] = [
   "id": "news-micron-mobile-nand-laptop-ssd-upgrade",
   "slug": "micron-mobile-nand-laptop-ssd-upgrade",
   "title": "Micron Has Shifted Away From Mobile NAND. Should You Buy a Laptop SSD Now?",
-  "seoTitle": "Micron’s NAND Shift and the Cost of a Laptop SSD Upgrade",
+  "seoTitle": "Micron’s Mobile NAND Shift: Buy a Laptop SSD Now or Wait for 2027?",
   "excerpt": "Micron is prioritizing SSDs. A Kuwait price comparison shows why matching the exact drive matters more to an upgrade budget than a supply forecast.",
   "description": "Micron is prioritizing SSDs. A Kuwait price comparison shows why matching the exact drive matters more to an upgrade budget than a supply forecast.",
-  "seoDescription": "Micron is prioritizing SSDs. A Kuwait price comparison shows why matching the exact drive matters more to an upgrade budget than a supply forecast.",
+  "seoDescription": "Compare the 2027 NAND price forecast, Crucial warranty support, Kingston NV3 sizes and five laptop M.2 compatibility checks before buying an SSD.",
   "category": "AI & PC Technology",
   "image": "/images/lexar-nm620-m2-nvme-ssd-installation.webp",
   "imageAlt": "Lexar NM620 M.2 NVMe drive during installation",
@@ -327,6 +327,37 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     {
       "type": "h2",
+      "id": "enterprise-ssds",
+      "text": "Why AI servers change Micron’s storage priorities"
+    },
+    {
+      "type": "paragraph",
+      "text": "A phone maker buys embedded flash to build into a handset. A server operator buys SSDs to keep large datasets close to its processors. A laptop owner usually buys one replaceable drive. All three use NAND flash, but their ordering cycles, interfaces and performance requirements differ. A shift in Micron’s customers can change which products it develops long before a retailer changes a price tag."
+    },
+    {
+      "type": "paragraph",
+      "text": "At UBS, Mehrotra described directing investment toward more profitable products. For a laptop buyer, two distinctions matter. UFS is embedded storage used in phones. LPDDR is working memory, a separate business that the CEO explicitly distinguished from mobile NAND. Neither term tells you which SSD fits the socket inside your laptop."
+    },
+    {
+      "type": "h2",
+      "id": "price-outlook",
+      "text": "Will laptop SSD prices fall in 2027?"
+    },
+    {
+      "type": "paragraph",
+      "text": "TrendForce’s November 19 outlook put fourth-quarter 2026 NAND contract-price growth at 8–13%. For the first quarter of 2027 it forecast a change ranging from flat to a 5% decline against the previous quarter. Its reasoning depended on weaker enterprise orders from Chinese cloud providers and growth in available supply. A forecast can change when those orders change."
+    },
+    {
+      "type": "editorialReference",
+      "label": "Read TrendForce’s November 19 NAND contract-price outlook",
+      "href": "https://www.trendforce.com/presscenter/news/20261119-13314.html"
+    },
+    {
+      "type": "paragraph",
+      "text": "Contract prices describe what large buyers negotiate upstream. The SSD in a shop also includes a controller, an assembled board, distribution costs and a warranty. A shop may still be selling inventory it bought last quarter. To decide whether waiting makes sense, write down the full model number and today’s installed price. Compare that same part when you next see a promotion."
+    },
+    {
+      "type": "h2",
       "id": "kuwait",
       "text": "One drive, five shops, an 11 KWD difference"
     },
@@ -338,6 +369,24 @@ export const BLOG_POSTS: BlogPost[] = [
       "type": "editorialReference",
       "label": "Compare the Kingston NV3 1 TB listings on PriceTeq Kuwait",
       "href": "https://priceteq.com/kw/product/5c69828d-b815-45fd-a12c-b4238b91b808"
+    },
+    {
+      "type": "h2",
+      "id": "crucial-warranty",
+      "text": "Crucial warranty support and replacement drive choices"
+    },
+    {
+      "type": "paragraph",
+      "text": "Micron pledged continued warranty service and support when it announced the Crucial consumer exit. If you already own a Crucial SSD, keep the receipt, serial number and model-specific warranty terms. Ask support what remedy is available for that model before budgeting for a replacement. Back up accessible files before sending a drive away."
+    },
+    {
+      "type": "paragraph",
+      "text": "The Kingston NV3 illustrates how easily two listings can look equivalent. At 1 TB, SNV3S/1000G is an 80 mm M.2 2280 drive. SNV3SM3/1T0 is a 30 mm M.2 2230 drive. Kingston rates both at up to 6,000 MB/s sequential reads and 4,000 MB/s writes, with 320 TB of rated writes. Matching the advertised speed or capacity would still leave you with the wrong part if the mounting point differs."
+    },
+    {
+      "type": "editorialReference",
+      "label": "Check Kingston’s NV3 part numbers, dimensions and endurance ratings",
+      "href": "https://www.kingston.com/datasheets/SNV3S_en.pdf"
     },
     {
       "type": "h2",
@@ -354,10 +403,65 @@ export const BLOG_POSTS: BlogPost[] = [
       ]
     },
     {
+      "type": "h2",
+      "id": "compatibility",
+      "text": "Five checks before buying a laptop M.2 SSD"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Physical fit. Find the exact laptop model in the service manual. Confirm that storage is replaceable, then check the screw position and available clearance on both sides. An 80 mm 2280 board cannot fit a bay built only for a 30 mm 2230 board.",
+        "Electrical interface. M.2 describes the shape. The socket must also support the drive’s protocol. A PCIe 4.0 NVMe drive in a compatible PCIe 3.0 NVMe slot negotiates the older link speed. A SATA-only socket requires a SATA drive.",
+        "Heat and battery use. Check measurements for the particular drive and capacity, including idle power and sustained writes. A thick desktop heatsink can prevent a laptop cover from closing. Use the cooling arrangement specified in the laptop manual.",
+        "Write workload. Compare endurance in terabytes written (TBW) at your chosen capacity. For long video exports or virtual machines, also look at sustained write speed after the fast cache fills. A short peak-speed benchmark can hide that slowdown.",
+        "Migration. If the machine has one slot, plan how to restore your files and start Windows on the replacement. Verify a separate backup and access to your BitLocker recovery key before removing the boot drive."
+      ]
+    },
+    {
+      "type": "editorialReference",
+      "label": "KCROC’s SSD and RAM upgrade service in Kuwait",
+      "href": "https://www.computerrepairkuwait.com/ssd-ram-upgrade-kuwait"
+    },
+    {
       "type": "callout",
       "variant": "info",
       "title": "Ask for a comparable quote",
       "text": "Request the exact part number, capacity, warranty and installed total from each shop. Compare that total with the cost of a replacement laptop only after accounting for other repairs your current machine needs."
+    },
+    {
+      "type": "h2",
+      "id": "ssd-questions",
+      "text": "Laptop SSD upgrade questions"
+    },
+    {
+      "type": "faq",
+      "items": [
+        {
+          "question": "Does Micron’s move mean laptop SSDs will run out?",
+          "answer": "The announcement alone cannot predict retail availability. It concerns embedded mobile NAND. Check stock of the exact M.2 model and capacity your laptop accepts."
+        },
+        {
+          "question": "Should I buy 1 TB or 2 TB now, or wait until 2027?",
+          "answer": "Count the space used by your files, apps and next large project. Buy when a capacity limit is interrupting your work. If both sizes fit, compare their total installed prices. The NAND contract forecast gives no guaranteed retail discount for waiting."
+        },
+        {
+          "question": "Can I still claim warranty service for a Crucial SSD?",
+          "answer": "Micron said warranty service and support would continue. Eligibility depends on your drive and its warranty terms. Keep proof of purchase and ask support which remedy applies."
+        },
+        {
+          "question": "Is PCIe 5.0 worth buying for a laptop?",
+          "answer": "Check the host slot first. A Gen 4 host cannot use Gen 5 link speeds. For a compatible Gen 5 laptop, compare sustained performance on your workload, cooling clearance, idle power and price before paying a premium."
+        },
+        {
+          "question": "Can a PCIe 4.0 NVMe drive work in a PCIe 3.0 laptop?",
+          "answer": "Yes, when the laptop supports NVMe and the drive fits the bay. The link operates at the supported older speed. Check the service manual for model-specific restrictions."
+        },
+        {
+          "question": "Does my slow laptop need RAM or an SSD?",
+          "answer": "Repeat the slowdown while monitoring memory pressure, paging and disk activity. Persistent memory pressure suggests investigating RAM. Running out of file space points to capacity. High disk activity alone cannot diagnose a failing SSD."
+        }
+      ]
     }
   ],
   "content": [
@@ -368,7 +472,7 @@ export const BLOG_POSTS: BlogPost[] = [
   ],
   "date": "2026-12-05",
   "author": "KCROC Editorial Desk",
-  "readTime": "2 min read",
+  "readTime": "7 min read",
   "contentType": "news",
   "isGlobalGuide": true,
   "tags": [
