@@ -3,7 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import {
-  Check, CheckCircle2, ChevronRight, CircleHelp, Copy, Gamepad2,
+  Check, CheckCircle2, ChevronRight, CircleHelp, Copy,
   Gauge, MonitorCog, Power, RotateCcw, ShieldAlert, Terminal, Thermometer
 } from 'lucide-react';
 import { SEOEngine } from '../core/components/SEOEngine';
@@ -242,66 +242,43 @@ export default function GameBarPresenceWriterGuide() {
       <SchemaMarkup schema={STRUCTURED_DATA} />
       
 
-      <section className="relative overflow-hidden border-b border-slate-800/80 px-4 pb-10 pt-24 sm:px-6 sm:pb-16">
-        <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-violet-500/10" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(6,182,212,0.14),transparent_42%)]" />
-        <div className="container relative z-10 mx-auto max-w-5xl">
-          <div className="grid gap-8 lg:grid-cols-[1.35fr_.65fr] lg:items-center">
-            <div>
-              <Badge className="mb-4 border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-cyan-300">
-                <Gamepad2 className="mr-2 h-4 w-4" />
-                Windows Gaming Performance & Frame-Time Diagnostics
-              </Badge>
-              <h1 className="max-w-4xl text-3xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-                GameBarPresenceWriter.exe:{' '}
-                <span className="block bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
-                  Test Gaming Stutter Safely
-                </span>
-              </h1>
-              <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-lg">
-                High FPS does not rule out frame-time spikes. GameBarPresenceWriter.exe is one component you can isolate without editing the registry. Start with a repeatable test, compare frame-time rather than relying on average FPS, and change only one Game Bar setting at a time.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-slate-400">
-                <span>Published: {PUBLISHED_DATE}</span>
-                <span>Technical review: {LAST_REVIEWED}</span>
-                <span>12–14 min read</span>
-                <span>Global Windows troubleshooting guide</span>
-              </div>
+      <section className="border-b border-slate-700 bg-slate-900 px-4 pb-8 pt-24 text-white sm:px-6">
+        <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2 lg:gap-10">
+          <header className="min-w-0">
+            <h1 style={{ overflowWrap: 'anywhere', fontSize: 'clamp(1.35rem, 3vw, 2.25rem)' }} className="font-bold leading-tight text-white">
+              GameBarPresenceWriter.exe: Test Gaming Stutter Safely
+            </h1>
+            <p className="mt-3 text-sm text-slate-300">Reviewed by <Link className="underline underline-offset-4" to="/author/imran">Imran Natiq</Link> · KCROC</p>
+            <p className="mt-1 text-xs text-slate-400">Published {PUBLISHED_DATE} · Reviewed {LAST_REVIEWED}</p>
+            <p className="mt-4 text-base leading-7 text-slate-200">A high FPS counter can hide a slow frame. Pick a spot where the game reliably hitches and play through it once before you run the test.</p>
+          </header>
+          <div className="min-w-0 border-t border-slate-600 pt-4">
+            <h2 className="text-xl font-semibold text-white">Test the same scene twice</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Save your game, then run this in Command Prompt. It stops the current process without changing the registry. Windows may start it again.</p>
+            <div className="mt-4 flex min-w-0 items-stretch overflow-hidden rounded-md border border-slate-700 bg-slate-950">
+              <code style={{ overflowWrap: 'anywhere' }} className="min-w-0 flex-1 whitespace-normal px-3 py-4 text-xs leading-5 text-sky-300 sm:text-sm">{ISOLATION_TEST_COMMAND}</code>
+              <button
+                type="button"
+                onClick={handleCopyTestCommand}
+                aria-label={copyState === 'copied' ? 'Command copied' : 'Copy isolation test command'}
+                className="inline-flex shrink-0 items-center gap-2 border-l border-slate-700 bg-slate-800 px-3 text-sm font-semibold text-white transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+              >
+                {copyState === 'copied' ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
+                {copyState === 'copied' ? 'Copied' : 'Copy'}
+              </button>
             </div>
-
-            <div className="rounded-2xl border border-sky-500/30 bg-slate-950/90 p-5 shadow-2xl shadow-sky-950/30 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs font-bold uppercase tracking-widest text-sky-300">Quick process-isolation test</p>
-                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">No registry edits</span>
-              </div>
-              <h2 className="mt-3 text-xl font-bold text-white">Test GameBarPresenceWriter.exe</h2>
-              <p className="mt-3 text-sm leading-6 text-slate-300">
-                Save your game. Run this command, return to the same scene, and compare whether the stutter changes.
-              </p>
-              <div className="mt-4 flex min-w-0 items-stretch overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
-                <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap px-3 py-4 text-xs leading-5 text-sky-300 sm:text-sm">{ISOLATION_TEST_COMMAND}</code>
-                <button
-                  type="button"
-                  onClick={handleCopyTestCommand}
-                  aria-label={copyState === 'copied' ? 'Command copied' : 'Copy isolation test command'}
-                  className="inline-flex shrink-0 items-center gap-2 border-l border-slate-700 bg-slate-800 px-3 text-sm font-semibold text-white transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
-                >
-                  {copyState === 'copied' ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
-                  {copyState === 'copied' ? 'Copied' : 'Copy'}
-                </button>
-              </div>
-              <p aria-live="polite" className="mt-2 min-h-5 text-xs leading-5 text-slate-400">
-                {copyState === 'copied'
-                  ? 'Command copied. Paste it into Command Prompt or Windows Terminal.'
-                  : copyState === 'error'
-                    ? 'Clipboard access was blocked. Select the command and copy it manually.'
-                    : 'Copy the command or select it manually.'}
-              </p>
-              <p className="mt-2 text-xs leading-5 text-slate-500">
-                This ends only the current process instance. Windows may start it again; this is not a permanent disable.
-              </p>
-              <a href="#10-second-test" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sky-300 hover:text-sky-200">See the comparison steps <ChevronRight className="h-4 w-4" /></a>
-            </div>
+            <p aria-live="polite" className="mt-2 min-h-5 text-xs leading-5 text-slate-400">
+              {copyState === 'copied'
+                ? 'Command copied. Paste it into Command Prompt or Windows Terminal.'
+                : copyState === 'error'
+                  ? 'Clipboard access was blocked. Select the command and copy it manually.'
+                  : 'Copy the command or select it manually.'}
+            </p>
+            <p className="mt-4 text-base font-semibold">Return to the spot where the game hitched. Does it still happen?</p>
+            <ul className="mt-2 text-sm leading-6 text-slate-200">
+              <li>Smoother? <a className="text-sky-300 underline underline-offset-4" href="#10-second-test">Repeat the comparison</a> before changing any settings.</li>
+              <li>Still hitching? If the process stayed stopped, <a className="text-sky-300 underline underline-offset-4" href="#other-causes">check other causes</a>.</li>
+            </ul>
           </div>
         </div>
       </section>
