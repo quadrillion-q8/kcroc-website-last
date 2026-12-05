@@ -107,7 +107,8 @@ const shouldShowAnimatedBackground = (pathname: string): boolean => {
 export const RootLayout: React.FC = () => {
   const { pathname } = useLocation();
   const isGlobalEditorialArticle = pathname === '/blog/why-8gb-ram-is-no-longer-enough-for-windows-11' || pathname === '/blog/why-is-my-laptop-so-slow';
-  const hideConversionActions = isGlobalEditorialArticle || isEnglishTechnicalGuideRoute(pathname);
+  const isNewsRoute = /^\/news(?:\/|$)/.test(pathname);
+  const hideConversionActions = isNewsRoute || isGlobalEditorialArticle || isEnglishTechnicalGuideRoute(pathname);
   const isArabicRoute = isArabicPath(pathname);
   const visualPath = pathname.replace(/\/+$/, '') || '/';
   const isHomepage = visualPath === '/' || visualPath === '/ar';
@@ -167,7 +168,9 @@ export const RootLayout: React.FC = () => {
             </Suspense>
           )}
 
-          <Header />
+          {isNewsRoute ? (
+            <header className="border-b border-slate-700 px-6 py-4"><a href="/news" className="text-lg font-bold text-white">Technology News</a></header>
+          ) : <Header />}
 
           {/* Wrapper for all page content. Must remain transparent. */}
           <main
@@ -183,7 +186,7 @@ export const RootLayout: React.FC = () => {
             {/* 🚀 Protects the entire routing tree from white-screen crashes */}
             <ErrorBoundary>
               <Outlet />
-              <ExpansionContextLinks pathname={pathname} ar={isArabicRoute} />
+              {!isNewsRoute && <ExpansionContextLinks pathname={pathname} ar={isArabicRoute} />}
             </ErrorBoundary>
           </main>
 
@@ -202,7 +205,9 @@ export const RootLayout: React.FC = () => {
           {/* The consent panel takes the place of the contact bar on mobile while visible. */}
           <CookieConsentBanner />
 
-          <Footer />
+          {isNewsRoute ? (
+            <footer className="border-t border-slate-700 px-6 py-5 text-sm"><nav aria-label="News footer" className="flex flex-wrap gap-5"><a href="/news">All news</a><a href="/privacy-policy">Privacy policy</a></nav></footer>
+          ) : <Footer />}
         </div>
     </>
   );

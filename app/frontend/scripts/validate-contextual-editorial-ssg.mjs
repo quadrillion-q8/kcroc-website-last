@@ -79,7 +79,7 @@ for (const [slug, format] of Object.entries(newsFormats)) {
   assert.equal(doc('[data-kcroc-editorial-format]').attr('data-kcroc-editorial-format'), format, route + ' honest format');
   assert.equal(doc('[data-kcroc-editorial-audience]').attr('data-kcroc-editorial-audience'), 'international', route + ' international audience');
   assert.equal(doc('[data-kcroc-format-label]').length, 1, route + ' visible format label');
-  assert.equal(doc('[data-kcroc-editorial-disclosure]').length, 1, route + ' transparent publisher disclosure');
+  assert.equal(doc('[data-kcroc-editorial-disclosure]').length, 0, route + ' no repair-business disclosure in news copy');
   assert.equal(doc('link[rel="canonical"]').attr('href'), 'https://www.computerrepairkuwait.com/' + route, route + ' canonical');
   assert.equal(doc('#graph-related-services').length, 0, route + ' no local service module');
 }
@@ -141,4 +141,16 @@ for (const slug of ['micron-mobile-nand-laptop-ssd-upgrade', 'windows-11-boot-lo
   assert.equal(visible.length, 6);
   assert.equal(faq.length, 1);
   assert.deepEqual(faq[0].mainEntity.map(item => [item.name, item.acceptedAnswer.text]), visible);
+}
+
+// The hub and every published news story use the editorial navigation.
+{
+  const hub = load(readFileSync('dist/news.html', 'utf8'));
+  const paths = new Set(hub('a[href^="/news/"]').toArray().map(link => hub(link).attr('href')));
+  assert.ok(paths.size >= 7, 'Expected the full published news inventory');
+  for (const path of ['/news', ...paths]) {
+    const page = load(readFileSync('dist' + path + '.html', 'utf8'));
+    assert.equal(page('nav[aria-label="News footer"]').length, 1, path + ' editorial navigation');
+    assert.equal(page('a[href="/book"], a[href^="tel:"], a[href*="wa.me/"], a[href="/ssd-ram-upgrade-kuwait"], #graph-related-services').length, 0, path + ' commercial elements');
+  }
 }

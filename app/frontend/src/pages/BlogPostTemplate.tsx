@@ -797,7 +797,7 @@ const GlobalLaptopDiagnosticScorecard: React.FC = () => {
    RICH CONTENT BLOCK RENDERER
 ═══════════════════════════════════════════════════════════════════ */
 
-const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement | null) => void; currentEntityId?: string; excludeEntityIds?: string[] }> = ({ block, headingRef, currentEntityId, excludeEntityIds }) => {
+const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement | null) => void; currentEntityId?: string; excludeEntityIds?: string[]; plainText?: boolean }> = ({ block, headingRef, currentEntityId, excludeEntityIds, plainText }) => {
   switch (block.type) {
     case 'h2':
       return (
@@ -816,7 +816,7 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
     case 'paragraph':
       return (
         <p className="text-slate-300 leading-relaxed mb-6">
-          {block.text.includes('https://') ? linkTechnicalSources(block.text) : <AutoLink text={block.text} currentEntityId={currentEntityId} excludeEntityIds={excludeEntityIds} />}
+          {block.text.includes('https://') ? linkTechnicalSources(block.text) : plainText ? block.text : <AutoLink text={block.text} currentEntityId={currentEntityId} excludeEntityIds={excludeEntityIds} />}
         </p>
       );
     case 'list': {
@@ -838,7 +838,7 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
           <div>
             <p className={`text-xs font-black uppercase tracking-wider mb-1.5 ${style.text}`}>{block.title || style.label}</p>
             <p className="text-slate-300 text-sm leading-relaxed">
-              {block.text.includes('https://') ? linkTechnicalSources(block.text) : <AutoLink text={block.text} currentEntityId={currentEntityId} excludeEntityIds={excludeEntityIds} />}
+              {block.text.includes('https://') ? linkTechnicalSources(block.text) : plainText ? block.text : <AutoLink text={block.text} currentEntityId={currentEntityId} excludeEntityIds={excludeEntityIds} />}
             </p>
           </div>
         </div>
@@ -849,7 +849,7 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
         <blockquote className="my-10 border-l-4 border-cyan-500 pl-6 py-2">
           <QuoteIcon className="w-6 h-6 text-cyan-500/50 mb-2" aria-hidden="true" />
           {/* Added AutoLink for consistency within Quotes */}
-          <p className="text-xl md:text-2xl text-white font-medium leading-relaxed italic"><AutoLink text={block.text} currentEntityId={currentEntityId} excludeEntityIds={excludeEntityIds} /></p>
+          <p className="text-xl md:text-2xl text-white font-medium leading-relaxed italic">{plainText ? block.text : <AutoLink text={block.text} currentEntityId={currentEntityId} excludeEntityIds={excludeEntityIds} />}</p>
           {block.attribution && <cite className="block mt-3 text-sm text-slate-500 not-italic">— {block.attribution}</cite>}
         </blockquote>
       );
@@ -1259,9 +1259,9 @@ export default function BlogPostTemplate() {
   const isGlobalEditorialArticle = Boolean(
     post &&
     !KUWAIT_EDITORIAL_EXCEPTION_SLUGS.has(post.slug) &&
-    (isGuide || post.isGlobalGuide === true || post.contentType !== 'news')
+    (isNews || isGuide || post.isGlobalGuide === true || post.contentType !== 'news')
   );
-  const isGlobalNewsArticle = Boolean(isNews && isGlobalEditorialArticle && post?.isGlobalGuide === true);
+  const isGlobalNewsArticle = isNews;
 
   // ─── SEO SCHEMA: WebPage + Article/TechArticle + optional FAQPage + Breadcrumb ───
   const SCHEMA_DATA = useMemo(() => {
@@ -1614,7 +1614,7 @@ export default function BlogPostTemplate() {
                       {post.author}
                     </Link>
                   ) : (
-                    post.author
+                    (isNews && post.author === "KCROC Editorial Desk" ? "Editorial Desk" : post.author)
                   )}
                 </span>
               </div>
@@ -1718,7 +1718,7 @@ export default function BlogPostTemplate() {
                 </aside>
               )}
 
-              {isGlobalEditorialArticle && (
+              {isGlobalEditorialArticle && !isNews && (
                 <p data-kcroc-editorial-disclosure="true" className="mb-6 text-sm leading-relaxed text-slate-400">Published by KCROC, a computer repair business. This article is intended as informational technology coverage, not a repair-service offer. Source-based analysis and practical advice are distinguished from original testing where applicable.</p>
               )}
 
@@ -1772,6 +1772,7 @@ export default function BlogPostTemplate() {
                     const inlineVisual = section.blocks.some(block => block.type === 'comparisonTable' || block.type === 'code' || block.type === 'benchmarkExplorer' || block.type === 'debugLedSelector') || section.blocks.length >= 7 || JSON.stringify(section.blocks).length > 2400;
                     const renderBlock = (block: ContentBlock, key: number) => (
                       <RichBlock
+                        plainText={isNews}
                         key={key}
                         block={block}
                         headingRef={block.type === 'h2' ? setHeadingRef(block.id) : undefined}
@@ -1797,7 +1798,7 @@ export default function BlogPostTemplate() {
               ) : post.content?.length > 0 ? (
                 <div className="space-y-6">
                   {post.content.map((paragraph, index) => (
-                    <p key={index}><AutoLink text={paragraph} currentEntityId={currentGraphEntityId} excludeEntityIds={isGlobalEditorialArticle ? GLOBAL_EDITORIAL_AUTOLINK_EXCLUSIONS : undefined} /></p>
+                    <p key={index}>{isNews ? paragraph : <AutoLink text={paragraph} currentEntityId={currentGraphEntityId} excludeEntityIds={isGlobalEditorialArticle ? GLOBAL_EDITORIAL_AUTOLINK_EXCLUSIONS : undefined} />}</p>
                   ))}
                 </div>
               ) : (
@@ -1951,7 +1952,7 @@ export default function BlogPostTemplate() {
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <div className="bg-slate-900/40 border border-slate-800 rounded-2xl p-5">
               <p className="text-xs font-black uppercase tracking-wider text-slate-400 mb-3">Author</p>
-              <p className="font-bold text-white">{post.author}</p>
+              <p className="font-bold text-white">{isNews && post.author === "KCROC Editorial Desk" ? "Editorial Desk" : post.author}</p>
               <p className="text-xs text-slate-500 mt-1">{isGlobalNewsArticle ? 'Global technology coverage' : post.slug === 'why-is-my-laptop-so-slow' || post.slug === 'gaming-pc-not-turning-on-kuwait' ? 'KCROC Hardware Engineering Lab · Hawalli, Kuwait' : isGlobalEditorialArticle ? 'KCROC Technical Editorial' : 'Kuwait Computer Repair On Call'}</p>
             </div>
 
