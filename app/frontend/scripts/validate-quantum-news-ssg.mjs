@@ -60,7 +60,7 @@ for (const route of [
   '/gaming-pc-repair-kuwait',
   '/gaming-laptop-cleaning-kuwait',
 ]) {
-  assert.ok(html.includes(`href="${route}"`), `KCROC internal service link missing: ${route}`);
+  assert.ok(!html.includes(`href="${route}"`), `Unexpected repair link: ${route}`);
 }
 
 for (const label of [
@@ -141,8 +141,8 @@ assert.ok(dlssHtml.includes('max-image-preview:large'), 'Discover preview robots
 assert.ok(dlssHtml.includes('og:image:width') && dlssHtml.includes('content="1200"'), '1200px social image width metadata is missing');
 assert.ok(dlssHtml.includes('og:image:height') && dlssHtml.includes('content="675"'), '675px social image height metadata is missing');
 assert.ok(dlssHtml.includes('Gaming Technology'), 'Gaming Technology news category is missing');
-assert.ok(dlssHtml.includes('href="/gaming-pc-repair-kuwait"'), 'KCROC gaming PC/GPU internal link is missing');
-assert.ok(dlssHtml.includes('href="/contact"'), 'KCROC Contact internal link is missing');
+assert.ok(!dlssHtml.includes('href="/gaming-pc-repair-kuwait"'), 'Unexpected gaming repair link');
+assert.ok(!dlssHtml.includes('href="/contact"'), 'Unexpected contact link');
 
 for (const label of [
   'NVIDIA — DLSS 5 rollout, October model and Hogwarts Legacy benchmarks',

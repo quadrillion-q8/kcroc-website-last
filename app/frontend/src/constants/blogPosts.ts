@@ -262,7 +262,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     {
       "type": "editorialReference",
-      "label": "KCROC’s Windows 11 26H2 release and ISO guide",
+      "label": "Windows 11 26H2 release and ISO guide",
       "href": "https://www.computerrepairkuwait.com/news/windows-11-26h2-iso-released"
     },
     {
@@ -415,11 +415,6 @@ export const BLOG_POSTS: BlogPost[] = [
           ]
         }
       ]
-    },
-    {
-      "type": "editorialReference",
-      "label": "KCROC startup diagnostics for a laptop that will not turn on",
-      "href": "https://www.computerrepairkuwait.com/laptop-wont-turn-on"
     },
     {
       "type": "paragraph",
@@ -611,11 +606,6 @@ export const BLOG_POSTS: BlogPost[] = [
         "Write workload. Compare endurance in terabytes written (TBW) at your chosen capacity. For long video exports or virtual machines, also look at sustained write speed after the fast cache fills. A short peak-speed benchmark can hide that slowdown.",
         "Migration. If the machine has one slot, plan how to restore your files and start Windows on the replacement. Verify a separate backup and access to your BitLocker recovery key before removing the boot drive."
       ]
-    },
-    {
-      "type": "editorialReference",
-      "label": "KCROC’s SSD and RAM upgrade service in Kuwait",
-      "href": "https://www.computerrepairkuwait.com/ssd-ram-upgrade-kuwait"
     },
     {
       "type": "callout",
@@ -1258,12 +1248,12 @@ export const BLOG_POSTS: BlogPost[] = [
       "type": "callout",
       "variant": "info",
       "title": "Benchmark provenance and technical review",
-      "text": "The RTX 5090 FPS figures and Hogwarts Legacy visual observations in this article are attributed to ComputerBase's November 5, 2026 independent review; KCROC has not independently reproduced that benchmark. DLSS 5 feature behaviour, the Hogwarts Legacy patch requirements and NVIDIA's Driver 621.14 WHQL fix were cross-checked against NVIDIA and Warner Bros. / Portkey Games documentation. Written and technically reviewed by Imran Natiq at KCROC's Hawalli laboratory on November 9, 2026."
+      "text": "The RTX 5090 FPS figures and Hogwarts Legacy visual observations in this article are attributed to ComputerBase's November 5, 2026 independent review; The author has not independently reproduced that benchmark. DLSS 5 feature behaviour, the Hogwarts Legacy patch requirements and NVIDIA's Driver 621.14 WHQL fix were cross-checked against NVIDIA and Warner Bros. / Portkey Games documentation. Written and technically reviewed by Imran Natiq on November 9, 2026."
     }
   ],
   "image": "/images/geforce-rtx-gpu-gaming-pc-rgb-fans.webp",
-  "imageAlt": "Gaming PC hardware being inspected on a technician's workbench at the KCROC workshop; illustrative hardware photo, not a DLSS 5 game screenshot.",
-  "imageCaption": "KCROC workshop photo showing gaming-PC hardware under inspection. This is an illustrative hardware image, not an in-game DLSS 5 comparison.",
+  "imageAlt": "Gaming PC hardware being inspected on a technician's workbench; illustrative hardware photo, not a DLSS 5 game screenshot.",
+  "imageCaption": "Workshop photograph showing gaming-PC hardware under inspection. This is an illustrative hardware image, not an in-game DLSS 5 comparison.",
   "discoverImage": "/images/discover/custom-gaming-pc-teardown-and-diagnostics-workbench-1200x675.webp",
   "date": "2026-11-09T00:00:00+03:00",
   "technicalReviewDate": "2026-11-09T21:00:00+03:00",
@@ -1300,7 +1290,7 @@ export const BLOG_POSTS: BlogPost[] = [
     "content": [
       "IBM unveiled an IBM Quantum System Two at the University of Chicago's Hyde Park Labs on November 6, 2026. The system is now operational and is powered by IBM Quantum Nighthawk r2, the company's most advanced quantum processor platform currently deployed.",
       "The important story is not simply the qubit count. Nighthawk r2 combines 120 programmable qubits with a denser connectivity layout and independent reset hardware, while the Chicago installation gives researchers and industry partners a working system inside a growing quantum-research ecosystem.",
-      "This KCROC analysis separates IBM's published specifications from what the announcement proves, explains the potential research uses, and clarifies why this does not mean ordinary PCs or laptops are about to be replaced."
+      "This analysis separates IBM's published specifications from what the announcement proves, explains the potential research uses, and clarifies why this does not mean ordinary PCs or laptops are about to be replaced."
     ],
     "richContent": [
       {
@@ -1416,7 +1406,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Nighthawk r2 adds 120 independent reset elements, one for each programmable qubit. IBM's engineering explanation is precise: when the dissipative reset gadget is activated, the qubit's effective T1 falls from a median of about 200 microseconds to roughly 25 nanoseconds. That 25-nanosecond figure is not a 25-microsecond reset latency. IBM's platform documentation separately reports that the default repetition delay falls from 250 microseconds to 1 microsecond. Together, the reset architecture supports more than 100,000 circuits per second—up to 25 times Heron's roughly 4,000 circuits per second—and IBM reports around 25 times lower initialization error while maintaining Heron-class gate fidelity. These are IBM-published processor metrics, not independent KCROC benchmarks or a promise that every algorithm runs 25 times faster. https://www.ibm.com/quantum/blog/nighthawk-r2 https://quantum.cloud.ibm.com/docs/en/guides/changelog-quantum-compute-service"
+        "text": "Nighthawk r2 adds 120 independent reset elements, one for each programmable qubit. IBM's engineering explanation is precise: when the dissipative reset gadget is activated, the qubit's effective T1 falls from a median of about 200 microseconds to roughly 25 nanoseconds. That 25-nanosecond figure is not a 25-microsecond reset latency. IBM's platform documentation separately reports that the default repetition delay falls from 250 microseconds to 1 microsecond. Together, the reset architecture supports more than 100,000 circuits per second—up to 25 times Heron's roughly 4,000 circuits per second—and IBM reports around 25 times lower initialization error while maintaining Heron-class gate fidelity. These are IBM-published processor metrics, not independent benchmarks or a promise that every algorithm runs 25 times faster. https://www.ibm.com/quantum/blog/nighthawk-r2 https://quantum.cloud.ibm.com/docs/en/guides/changelog-quantum-compute-service"
       },
       {
         "type": "paragraph",
@@ -1598,8 +1588,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "type": "callout",
         "variant": "info",
-        "title": "KCROC editorial note",
-        "text": "Written and technically reviewed by Imran Natiq, Hardware Repair Engineer at KCROC. This article separates the Chicago System Two deployment, IBM's published Nighthawk r2 platform specifications, the separate July 2026 logical-qubit research result, and the SC26 demonstration scheduled for November 17–19. IBM performance figures are attributed to IBM and its documentation. KCROC has not operated or independently benchmarked the quantum system."
+        "title": "Editorial note",
+        "text": "Written and technically reviewed by Imran Natiq, hardware repair engineer. This article separates the Chicago System Two deployment, IBM's published Nighthawk r2 platform specifications, the separate July 2026 logical-qubit research result, and the SC26 demonstration scheduled for November 17–19. IBM performance figures are attributed to IBM and its documentation. The author has not operated or independently benchmarked the quantum system."
       }
     ],
     "image": "https://www.ibm.com/quantum/_next/image?q=75&url=https%3A%2F%2Fresearch-website-prod-cms-uploads.s3.us.cloud-object-storage.appdomain.cloud%2FChicago_blog_5d3b95a9b0.png&w=3840",
@@ -1827,7 +1817,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "items": [
           "Best reason to consider it: you actually use supported local AI development, large-memory workloads or GPU-accelerated creative software.",
           "Main limitations to test first: battery life, fan noise, app support, driver maturity and the cost of the memory configuration you need.",
-          "Do not treat an independent review as KCROC's own laboratory measurement; compare the review unit's specifications and test method with your intended purchase."
+          "Do not treat an independent review as a measurement by the author; compare the review unit's specifications and test method with your intended purchase."
         ]
       },
       {
@@ -2147,7 +2137,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "type": "callout",
         "variant": "info",
         "title": "Editorial update history",
-        "text": "Originally published October 3, 2026 as a preview. Revised and technically reviewed November 23, 2026 to distinguish official event announcements, staged software availability, published third-party review findings and unverified country-specific sales claims. No KCROC hands-on benchmark is claimed. Expanded November 24, 2026 with official desktop launch and firmware/lifecycle documentation, additional independent review references and workload comparisons."
+        "text": "Originally published October 3, 2026 as a preview. Revised and technically reviewed November 23, 2026 to distinguish official event announcements, staged software availability, published third-party review findings and unverified country-specific sales claims. No hands-on benchmark by the author is claimed. Expanded November 24, 2026 with official desktop launch and firmware/lifecycle documentation, additional independent review references and workload comparisons."
       }
     ],
     "image": "/images/news-microsoft-windows-surface-event-2026-kcroc.webp",
@@ -2426,7 +2416,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "featureLabel": "Component",
         "columns": [
           "Microsoft minimum",
-          "What KCROC would check before installation"
+          "What to check before installation"
         ],
         "rows": [
           {
@@ -3005,7 +2995,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "For broader Windows update troubleshooting already published by KCROC, see: https://www.computerrepairkuwait.com/guides/windows-11-update-problems"
+        "text": "For broader Windows update troubleshooting, see: https://www.computerrepairkuwait.com/guides/windows-11-update-problems"
       },
       {
         "type": "paragraph",
@@ -3118,7 +3108,7 @@ export const BLOG_POSTS: BlogPost[] = [
           },
           {
             "question": "How much free disk space should I have before installing Windows 11 26H2?",
-            "answer": "Microsoft's 64 GB figure is the minimum total storage-device capacity, not a recommended amount of free space. For an in-place feature update or repair install, KCROC recommends aiming for about 25–35 GB free on C: as a practical working buffer; the actual requirement varies with the device, update path and rollback files. A clean install has different target-drive requirements."
+            "answer": "Microsoft's 64 GB figure is the minimum total storage-device capacity, not a recommended amount of free space. For an in-place feature update or repair install, aim for about 25–35 GB free on C: as a practical working buffer; the actual requirement varies with the device, update path and rollback files. A clean install has different target-drive requirements."
           },
           {
             "question": "What does error 0xC1900101 mean during a Windows 11 26H2 upgrade?",

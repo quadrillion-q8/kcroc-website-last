@@ -41,7 +41,7 @@ export default function News() {
     <>
       <SEOEngine entityId={pageEntity?.id ?? 'page-news'} />
 
-      <div className="min-h-screen bg-transparent text-white pt-32 pb-24" data-kcroc-rollout="news-index">
+      <div className="min-h-screen bg-transparent text-white pt-10 pb-24" data-kcroc-rollout="news-index">
         <div className="max-w-7xl mx-auto px-6">
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex items-center gap-2 text-sm text-slate-400">
@@ -54,13 +54,13 @@ export default function News() {
           <header className="mb-12 max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-cyan-400">
               <Newspaper className="h-4 w-4" aria-hidden="true" />
-              KCROC Tech News
+              Technology News
             </div>
             <h1 className="mt-6 text-4xl font-semibold tracking-tight text-white md:text-6xl">
               Computer, Windows &amp; Hardware <span className="text-cyan-400">News</span>
             </h1>
             <p className="mt-6 text-lg leading-8 text-slate-400">
-              Technology news, engineering analysis and technical guides: what changed, why it matters and what readers can verify. Published by KCROC with a practical engineering perspective.
+              Reporting and analysis on Windows, computing hardware, gaming and AI.
             </p>
           </header>
 
@@ -129,7 +129,7 @@ export default function News() {
             ) : (
               <div className="rounded-3xl border border-dashed border-slate-700 bg-slate-900/30 p-10 text-center">
                 <Newspaper className="mx-auto h-9 w-9 text-cyan-400/70" aria-hidden="true" />
-                <h3 className="mt-4 text-2xl font-black text-white">The KCROC News desk is ready.</h3>
+                <h3 className="mt-4 text-2xl font-black text-white">No stories in this topic yet.</h3>
                 <p className="mx-auto mt-3 max-w-2xl text-slate-400 leading-7">
                   No published news stories are assigned to {activeCategory ? activeCategory.label : 'News'} yet.
                   New coverage will appear here when published.
