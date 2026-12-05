@@ -74,7 +74,7 @@ for (const label of [
 assert.ok(!html.includes('External source</a>'), 'A generic External source anchor remains');
 assert.ok(!/hreflang="ar-KW"/i.test(html), 'Arabic hreflang points to a missing translation route');
 
-console.log('✅ Quantum news SSG validation passed: comparison table, six visible FAQ answers, NewsArticle/FAQPage schema, descriptive citations, internal service links and Discover metadata are present in prerendered HTML.');
+console.log('✅ Quantum news SSG validation passed: comparison table, six visible FAQ answers, NewsArticle/FAQPage schema, descriptive citations, absence of repair-service links and Discover metadata are present in prerendered HTML.');
 
 // DLSS 5 Gaming Technology news: verify the complete article is present in initial SSG HTML.
 const dlssArticlePath = path.join(
@@ -109,7 +109,7 @@ assert.ok(dlssHtml.includes('TechArticle') && dlssHtml.includes('reviewedBy'), '
 assert.ok(dlssHtml.includes('"@type":"HowTo"'), 'DLSS 5 HowTo schema is missing');
 assert.equal((dlssHtml.match(/"@type":"HowToStep"/g) ?? []).length, 7, 'DLSS 5 HowTo schema must contain seven setup steps');
 assert.ok(dlssHtml.includes('2026-11-09T18:00:00.000Z'), 'DLSS 5 dateModified is not synchronized to the November 9 technical review');
-assert.ok(dlssHtml.includes('November 9, 2026') && dlssHtml.includes('Hawalli, Kuwait'), 'Visible technical review byline does not show the November 9 Hawalli review');
+assert.ok(dlssHtml.includes('November 9, 2026') && dlssHtml.includes('Imran Natiq'), 'Visible technical review byline does not show the November 9 review date and reviewer');
 assert.ok(dlssHtml.includes('Benchmark provenance and technical review'), 'Benchmark source provenance/editorial method note is missing');
 
 for (const fps of [
