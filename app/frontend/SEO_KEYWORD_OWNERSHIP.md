@@ -2,7 +2,7 @@
 
 Baseline: GSC Kuwait web results, Oct 21–Nov 17, 2026. Property impressions 8,229, clicks 238, CTR 2.89%; Arabic query فني كمبيوتر 862 impressions and 2 clicks. Page/query dimensions do not sum to property totals.
 
-## Primary routing
+## Primary routing (current; December 3 approved experiment supersedes older November instructions)
 - / — national English computer repair and brand trust.
 - /computer-repair-kuwait — repair-service selection, PC/laptop/MacBook repair hub.
 - /ar — Arabic branded KCROC homepage and business trust.
@@ -51,6 +51,8 @@ Google URL Inspection on November 24 found all ten tested key URLs indexed, craw
 - Following official completion plus one full week, review against November 3–9, separately segment Kuwait commercial pages and international editorial URLs, check Google-selected canonicals and record recommended corrective changes before implementation. No ranking or recovery guarantee.
 
 Sources: GSC via the KCROC OpenSEO project, finalized Web data for the stated windows; URL Inspection (November 24); GitHub PRs #268, #271, #273, #286 and #329. The rollout overlaps the decline but does not prove its cause.
+
+The November 24 baseline and freeze above are retained for historical context. The December 3 experiment below supersedes its Arabic technician/homepage ownership wording only; the current Primary routing section and the master registry describe the intended owners.
 
 ## December 3, 2026 — approved Arabic commercial recovery experiment
 
