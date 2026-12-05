@@ -246,7 +246,7 @@ export default function GameBarPresenceWriterGuide() {
         <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2 lg:gap-10">
           <header className="min-w-0">
             <h1 style={{ overflowWrap: 'anywhere', fontSize: 'clamp(1.35rem, 3vw, 2.25rem)' }} className="font-bold leading-tight text-white">
-              GameBarPresenceWriter.exe: Test Gaming Stutter Safely
+              <span style={{ display: 'block', fontSize: 'clamp(1.1rem, 2vw, 1.5rem)', marginBottom: '0.25rem' }}>GameBarPresenceWriter.exe:</span>{' '}Test Gaming Stutter Safely
             </h1>
             <p className="mt-3 text-sm text-slate-300">Reviewed by <Link className="underline underline-offset-4" to="/author/imran">Imran Natiq</Link> · KCROC</p>
             <p className="mt-1 text-xs text-slate-400">Published {PUBLISHED_DATE} · Reviewed {LAST_REVIEWED}</p>
