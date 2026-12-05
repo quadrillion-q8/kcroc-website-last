@@ -115,6 +115,7 @@ export interface ImageBlock {
 }
 
 export type ContentBlock =
+  | { type: 'editorialReference'; label: string; href: string }
   | HeadingBlock
   | ParagraphBlock
   | ListBlock
@@ -177,6 +178,205 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+{
+  "id": "news-windows-11-boot-loop-after-update-pxhlpa64",
+  "slug": "windows-11-boot-loop-after-update-pxhlpa64",
+  "title": "Windows 11 Stuck in Automatic Repair After an Update? Microsoft Identifies an Old Driver",
+  "seoTitle": "Windows 11 Boot Loop After an Update? Check PxHlpa64.sys",
+  "excerpt": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
+  "description": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
+  "seoDescription": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
+  "category": "Windows & Microsoft",
+  "image": "/images/discover/dell-laptop-windows-update-repair-stack-1200x675.webp",
+  "imageAlt": "Dell laptop during a Windows update",
+  "richContent": [
+    {
+      "type": "h2",
+      "id": "affected",
+      "text": "Does Microsoft’s warning apply to my PC?"
+    },
+    {
+      "type": "paragraph",
+      "text": "A copy of Photoshop Elements 9 installed years ago could explain why a PC stopped at the Windows logo this week. That program and some older Roxio, Corel and Sonic applications installed a disc-writing driver called PxHlpa64.sys. The file version matters more than whether you still use the application."
+    },
+    {
+      "type": "paragraph",
+      "text": "Microsoft lists Windows 11 24H2, 25H2, 26H1 and 26H2. After an update released October 28, 2026 or later, a PC with virtualization-based security enabled can fail to load the older driver during startup. Some machines restart repeatedly. Others freeze at the logo or enter Automatic Repair. Those symptoms alone cannot identify the file responsible."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "The stopping point",
+      "text": "If PxHlpa64.sys is absent from the affected Windows installation, or its file version is 3.1.17 or newer, this workaround does not apply. Version 3.1.16 or earlier warrants checking the other conditions."
+    },
+    {
+      "type": "h2",
+      "id": "desktop",
+      "text": "If you can reach the desktop, read the file version"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open File Explorer and enter %windir%\\System32\\drivers in the address bar. Locate PxHlpa64.sys.",
+        "Right-click the file, choose Properties, then Details. Read File version. The modification date cannot tell you whether the driver is affected.",
+        "For an affected version, Microsoft recommends updating the application that installed it, or uninstalling the application through Installed apps if you no longer use it. Restart, check the file again, then check Windows Update."
+      ]
+    },
+    {
+      "type": "h2",
+      "id": "recovery",
+      "text": "If you are reading this on your phone beside a stalled PC"
+    },
+    {
+      "type": "paragraph",
+      "text": "Photograph the exact message and record where startup stops. If Windows Recovery opens, use the Microsoft page for your release below and find PxHlpa64.sys. Recovery can assign Windows a different drive letter. If the volume is locked or you cannot identify the installation, pause. Keep any BitLocker recovery key private. On a managed PC, contact its administrator."
+    },
+    {
+      "type": "editorialReference",
+      "label": "Microsoft recovery instructions for Windows 11 24H2",
+      "href": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2"
+    },
+    {
+      "type": "editorialReference",
+      "label": "Microsoft recovery instructions for Windows 11 25H2",
+      "href": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2"
+    },
+    {
+      "type": "editorialReference",
+      "label": "Microsoft recovery instructions for Windows 11 26H1",
+      "href": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h1"
+    },
+    {
+      "type": "editorialReference",
+      "label": "Microsoft recovery instructions for Windows 11 26H2",
+      "href": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2"
+    },
+    {
+      "type": "h2",
+      "id": "diagnosis",
+      "text": "What would change the diagnosis?"
+    },
+    {
+      "type": "paragraph",
+      "text": "A laptop that never powers on fails before Windows can load this driver. If firmware intermittently loses sight of the SSD, investigate storage detection separately. A visible SSD establishes detection only. It cannot prove the drive is healthy. Avoid a reset, firmware flash or replacement purchase based solely on the Automatic Repair screen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Status checked December 5, 2026. Microsoft opened the issue December 2 Pacific time, December 3 in Kuwait. Its advisory provides a workaround and says a resolution is in development. No release date is confirmed."
+    }
+  ],
+  "content": [
+    "A copy of Photoshop Elements 9 installed years ago could explain why a PC stopped at the Windows logo this week. That program and some older Roxio, Corel and Sonic applications installed a disc-writing driver called PxHlpa64.sys. The file version matters more than whether you still use the application.",
+    "Microsoft lists Windows 11 24H2, 25H2, 26H1 and 26H2. After an update released October 28, 2026 or later, a PC with virtualization-based security enabled can fail to load the older driver during startup. Some machines restart repeatedly. Others freeze at the logo or enter Automatic Repair. Those symptoms alone cannot identify the file responsible.",
+    "Photograph the exact message and record where startup stops. If Windows Recovery opens, use the Microsoft page for your release below and find PxHlpa64.sys. Recovery can assign Windows a different drive letter. If the volume is locked or you cannot identify the installation, pause. Keep any BitLocker recovery key private. On a managed PC, contact its administrator.",
+    "A laptop that never powers on fails before Windows can load this driver. If firmware intermittently loses sight of the SSD, investigate storage detection separately. A visible SSD establishes detection only. It cannot prove the drive is healthy. Avoid a reset, firmware flash or replacement purchase based solely on the Automatic Repair screen.",
+    "Status checked December 5, 2026. Microsoft opened the issue December 2 Pacific time, December 3 in Kuwait. Its advisory provides a workaround and says a resolution is in development. No release date is confirmed."
+  ],
+  "date": "2026-12-05",
+  "author": "KCROC Editorial Desk",
+  "readTime": "2 min read",
+  "contentType": "news",
+  "isGlobalGuide": true,
+  "tags": [
+    "Windows & Microsoft"
+  ],
+  "imageCaption": "Illustrative workshop image. The update screen alone cannot establish a driver conflict.",
+  "relatedPostSlugs": [
+    "windows-11-26h2-iso-released"
+  ]
+},
+{
+  "id": "news-micron-mobile-nand-laptop-ssd-upgrade",
+  "slug": "micron-mobile-nand-laptop-ssd-upgrade",
+  "title": "Micron Has Shifted Away From Mobile NAND. Should You Buy a Laptop SSD Now?",
+  "seoTitle": "Micron’s NAND Shift and the Cost of a Laptop SSD Upgrade",
+  "excerpt": "Micron is prioritizing SSDs. A Kuwait price comparison shows why matching the exact drive matters more to an upgrade budget than a supply forecast.",
+  "description": "Micron is prioritizing SSDs. A Kuwait price comparison shows why matching the exact drive matters more to an upgrade budget than a supply forecast.",
+  "seoDescription": "Micron is prioritizing SSDs. A Kuwait price comparison shows why matching the exact drive matters more to an upgrade budget than a supply forecast.",
+  "category": "AI & PC Technology",
+  "image": "/images/lexar-nm620-m2-nvme-ssd-installation.webp",
+  "imageAlt": "Lexar NM620 M.2 NVMe drive during installation",
+  "richContent": [
+    {
+      "type": "paragraph",
+      "text": "If your laptop has room for your files and runs your usual workload comfortably, Micron’s announcement gives you little reason to rush. If you are deleting a project every time you need to save another one, you already have a reason to price a larger drive. The useful number is the installed cost for your particular laptop."
+    },
+    {
+      "type": "h2",
+      "id": "statement",
+      "text": "What Micron actually said"
+    },
+    {
+      "type": "paragraph",
+      "text": "At the UBS technology and AI conference on December 1, Micron CEO Sanjay Mehrotra said the company had largely moved away from mobile NAND after reducing its emphasis on that business last year. He corrected himself during the answer. The product he meant was mobile NAND, the flash storage used in phones. Mobile DRAM is working memory. Micron described a shift toward SSDs, including drives for data centers."
+    },
+    {
+      "type": "editorialReference",
+      "label": "Read the CEO’s answer in the UBS conference transcript",
+      "href": "https://stockanalysis.com/stocks/mu/transcripts/801563-30th-annual-ubs-global-technology-and-ai-conference/"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Crucial consumer business decision dates to December 3, 2025. Micron cited demand from AI infrastructure customers and said it would continue warranty support. Neither announcement sets a retail price for the next 1 TB laptop drive in Kuwait."
+    },
+    {
+      "type": "editorialReference",
+      "label": "Micron’s original Crucial announcement and warranty commitment",
+      "href": "https://investors.micron.com/news/press-release/2025/Micron-Announces-Exit-from-Crucial-Consumer-Business-12-03-2025/default.aspx"
+    },
+    {
+      "type": "h2",
+      "id": "kuwait",
+      "text": "One drive, five shops, an 11 KWD difference"
+    },
+    {
+      "type": "paragraph",
+      "text": "On November 25, 2026, PriceTeq listed the Kingston NV3 1 TB at 44 KWD at Stckwt and PC Kuwait and 55 KWD at W22PC, across five Kuwait listings. The difference between shops on that date was 11 KWD. This snapshot predates the conference. It measures the spread among advertised prices for one drive and tells us nothing about a price change caused by Micron. Recheck stock, delivery and warranty before budgeting."
+    },
+    {
+      "type": "editorialReference",
+      "label": "Compare the Kingston NV3 1 TB listings on PriceTeq Kuwait",
+      "href": "https://priceteq.com/kw/product/5c69828d-b815-45fd-a12c-b4238b91b808"
+    },
+    {
+      "type": "h2",
+      "id": "decision",
+      "text": "Which upgrade would solve your problem?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Running out of space? Check the service manual for the supported interface, drive length and spare slots. With one occupied slot, include installation and the time to restore your backed-up files in the quote.",
+        "Slow only with several apps open? Reproduce the slowdown and check memory pressure in Task Manager. A larger SSD adds storage capacity. Check whether the laptop has replaceable RAM before pricing memory.",
+        "Drive disappearing or reporting errors? Back up accessible files and diagnose the fault before shopping. Capacity and reliability are separate questions."
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Ask for a comparable quote",
+      "text": "Request the exact part number, capacity, warranty and installed total from each shop. Compare that total with the cost of a replacement laptop only after accounting for other repairs your current machine needs."
+    }
+  ],
+  "content": [
+    "If your laptop has room for your files and runs your usual workload comfortably, Micron’s announcement gives you little reason to rush. If you are deleting a project every time you need to save another one, you already have a reason to price a larger drive. The useful number is the installed cost for your particular laptop.",
+    "At the UBS technology and AI conference on December 1, Micron CEO Sanjay Mehrotra said the company had largely moved away from mobile NAND after reducing its emphasis on that business last year. He corrected himself during the answer. The product he meant was mobile NAND, the flash storage used in phones. Mobile DRAM is working memory. Micron described a shift toward SSDs, including drives for data centers.",
+    "The Crucial consumer business decision dates to December 3, 2025. Micron cited demand from AI infrastructure customers and said it would continue warranty support. Neither announcement sets a retail price for the next 1 TB laptop drive in Kuwait.",
+    "On November 25, 2026, PriceTeq listed the Kingston NV3 1 TB at 44 KWD at Stckwt and PC Kuwait and 55 KWD at W22PC, across five Kuwait listings. The difference between shops on that date was 11 KWD. This snapshot predates the conference. It measures the spread among advertised prices for one drive and tells us nothing about a price change caused by Micron. Recheck stock, delivery and warranty before budgeting."
+  ],
+  "date": "2026-12-05",
+  "author": "KCROC Editorial Desk",
+  "readTime": "2 min read",
+  "contentType": "news",
+  "isGlobalGuide": true,
+  "tags": [
+    "AI & PC Technology"
+  ],
+  "editorialFormat": "engineering-analysis",
+  "imageCaption": "A Lexar M.2 installation illustrates the form factor. The Kuwait price example covers the Kingston NV3."
+},
 {
   "id": "news-nvidia-dlss-5-neural-rendering-explained-2026",
   "slug": "nvidia-dlss-5-neural-rendering-explained",

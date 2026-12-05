@@ -103,3 +103,19 @@ for (const page of [route, ...Object.keys(phase2).map(slug => 'blog/' + slug)]) 
   });
 }
 console.log('Signature 5.0 adaptive editorial composition contract passed.');
+
+// Verify the December dispatches in the HTML readers and crawlers receive.
+{
+ const hub = load(readFileSync('dist/news.html','utf8'));
+ for (const [slug, source] of [
+  ['windows-11-boot-loop-after-update-pxhlpa64','https://learn.microsoft.com/en-us/windows/release-health/'],
+  ['micron-mobile-nand-laptop-ssd-upgrade','https://investors.micron.com/']
+ ]) {
+  const path = '/news/' + slug;
+  const article = load(readFileSync('dist'+path+'.html','utf8'));
+  assert.ok(hub('a[href="'+path+'"]').length, path+' hub discovery');
+  assert.equal(article('link[rel="canonical"]').attr('href'),'https://www.computerrepairkuwait.com'+path);
+  assert.ok(article('a[href^="'+source+'"]').length, path+' primary source');
+  assert.equal(article('h1').length,1,path+' headline');
+ }
+}

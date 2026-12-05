@@ -811,6 +811,8 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
           {block.text}
         </h3>
       );
+    case 'editorialReference':
+      return <p className="mb-4"><a className="underline underline-offset-4" href={block.href}>{block.label}</a></p>;
     case 'paragraph':
       return (
         <p className="text-slate-300 leading-relaxed mb-6">
@@ -1416,7 +1418,9 @@ export default function BlogPostTemplate() {
           "image": toAbsoluteAssetUrl(post.discoverImage || post.image),
           "datePublished": post.date,
           "dateModified": getModifiedDate(post),
-          "author": post.slug === "pc-gaming-graphics-settings-better-visuals-fps"
+          "author": post.author === "KCROC Editorial Desk"
+            ? { "@type": "Organization", "name": post.author }
+            : post.slug === "pc-gaming-graphics-settings-better-visuals-fps"
             ? {
                 "@type": "Person",
                 "@id": `${AUTHOR_URL}#person`,
