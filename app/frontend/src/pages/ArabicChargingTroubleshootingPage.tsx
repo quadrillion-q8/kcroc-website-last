@@ -161,6 +161,7 @@ const labChecks = [
 
 const priceRows = [
   { route: 'فحص وتشخيص مبدئي', scope: 'تحديد ما إذا كان السبب من الشاحن أو المنفذ أو البطارية أو دائرة الطاقة.', price: 'مجاناً (0 د.ك)', href: '/ar/contact', label: 'التواصل مع KCROC' },
+  { route: 'فحص أو تبديل الشاحن', scope: 'عند ثبوت ضعف خرج الشاحن أو عدم توافقه مع متطلبات الموديل؛ نختبر المحول والكابل قبل اقتراح البديل.', price: 'حسب الموديل والتوفر', href: '/ar/laptop-charger-replacement-kuwait', label: 'فحص وتبديل الشاحن' },
   { route: 'إصلاح أو تبديل مدخل الشحن', scope: 'عند ثبوت تلف DC Jack أو USB-C أو نقاط تثبيته ولحامه.', price: 'يبدأ من 20 د.ك', href: '/ar/laptop-charging-port-repair-kuwait', label: 'خدمة مدخل الشحن' },
   { route: 'بطارية اللابتوب', scope: 'عند ثبوت تدهور البطارية وسلامة دائرة الشحن؛ التركيب مجاني والسعر حسب الموديل والتوفر.', price: 'خارجية من 15 د.ك / داخلية من 25 د.ك', href: '/ar/laptop-battery-replacement-kuwait', label: 'تبديل بطارية اللابتوب' },
   { route: 'بطارية MacBook', scope: 'لأجهزة MacBook Air وPro بعد التحقق من رقم الموديل وتوفر البطارية المناسبة.', price: 'أجرة من 8 د.ك + البطارية', href: '/ar/macbook-battery-replacement-kuwait', label: 'تبديل بطارية MacBook' },
