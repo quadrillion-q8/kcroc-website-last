@@ -818,6 +818,74 @@ export const rawGraphData: RawGraphData = {
         { label: 'Gaming PC Repair Kuwait', path: '/gaming-pc-repair-kuwait' }
       ]
     } as WebPageEntity,
+    'news-windows-11-boot-loop-after-update-pxhlpa64': {
+      "id": "news-windows-11-boot-loop-after-update-pxhlpa64",
+      "slug": "news/windows-11-boot-loop-after-update-pxhlpa64",
+      "entityType": "WebPage",
+      "isActive": true,
+      "title": "Windows 11 Stuck in Automatic Repair After an Update? Microsoft Identifies an Old Driver",
+      "description": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
+      "seo": {
+        "title": "Windows 11 Boot Loop After an Update? Check PxHlpa64.sys",
+        "description": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/news/windows-11-boot-loop-after-update-pxhlpa64",
+        "ogImage": "https://www.computerrepairkuwait.com/images/discover/dell-laptop-windows-update-repair-stack-1200x675.webp",
+        "ogType": "article",
+        "schemaTypes": [
+          "WebPage",
+          "Person"
+        ],
+        "lastModified": "2026-12-05T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "Home",
+            "url": "/"
+          },
+          {
+            "name": "News",
+            "url": "/news"
+          },
+          {
+            "name": "Windows 11 Stuck in Automatic Repair After an Update? Microsoft Identifies an Old Driver",
+            "url": "/news/windows-11-boot-loop-after-update-pxhlpa64"
+          }
+        ]
+      }
+    } as WebPageEntity,
+    'news-micron-mobile-nand-laptop-ssd-upgrade': {
+      "id": "news-micron-mobile-nand-laptop-ssd-upgrade",
+      "slug": "news/micron-mobile-nand-laptop-ssd-upgrade",
+      "entityType": "WebPage",
+      "isActive": true,
+      "title": "Micron Has Shifted Away From Mobile NAND. Should You Buy a Laptop SSD Now?",
+      "description": "Micron is prioritizing SSDs. A Kuwait price comparison shows why matching the exact drive matters more to an upgrade budget than a supply forecast.",
+      "seo": {
+        "title": "Micron’s NAND Shift and the Cost of a Laptop SSD Upgrade",
+        "description": "Micron is prioritizing SSDs. A Kuwait price comparison shows why matching the exact drive matters more to an upgrade budget than a supply forecast.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/news/micron-mobile-nand-laptop-ssd-upgrade",
+        "ogImage": "https://www.computerrepairkuwait.com/images/lexar-nm620-m2-nvme-ssd-installation.webp",
+        "ogType": "article",
+        "schemaTypes": [
+          "WebPage",
+          "Person"
+        ],
+        "lastModified": "2026-12-05T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "Home",
+            "url": "/"
+          },
+          {
+            "name": "News",
+            "url": "/news"
+          },
+          {
+            "name": "Micron Has Shifted Away From Mobile NAND. Should You Buy a Laptop SSD Now?",
+            "url": "/news/micron-mobile-nand-laptop-ssd-upgrade"
+          }
+        ]
+      }
+    } as WebPageEntity,
     'news-windows-11-26h2-iso-released': {
       id: 'news-windows-11-26h2-iso-released',
       slug: 'news/windows-11-26h2-iso-released',

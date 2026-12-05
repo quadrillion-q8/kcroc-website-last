@@ -811,6 +811,8 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
           {block.text}
         </h3>
       );
+    case 'editorialReference':
+      return <p className="mb-4"><a className="underline underline-offset-4" href={block.href}>{block.label}</a></p>;
     case 'paragraph':
       return (
         <p className="text-slate-300 leading-relaxed mb-6">
