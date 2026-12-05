@@ -30,7 +30,15 @@ const counts={power:5,thermal:2,firmware:3,windows:8,gaming:7,arabic:2};
 for (const [track,n] of Object.entries(counts)) assert.ok(hub.find('[data-guide-track="'+track+'"] [data-guide-card]').length>=n,track);
 assert.equal(hub.find('[data-guide-track="arabic"][lang="ar"][dir="rtl"]').length,1);
 assert.equal(hub.find('.gh-feature-card').length,3);
-assert.equal(hub.find('img').length,1);
+const covers = cards.map(el => {
+  const img = $(el).find('img.gh-cover');
+  assert.equal(img.length,1,$(el).attr('data-guide-card'));
+  assert.equal(img.attr('loading'),'lazy');
+  const src = img.attr('src');
+  assert.ok(src?.startsWith('/images/') && existsSync('dist'+src),'Missing guide cover '+src);
+  return src;
+});
+assert.equal(new Set(covers).size,cards.length,'Guide covers must be distinct');
 assert.equal(hub.find('a').toArray().filter(el=>$(el).text().trim()==='Read Guide').length,0);
 const nodes=$('script[type="application/ld+json"]').toArray().flatMap(el=>{const obj=JSON.parse($(el).text());return obj['@graph']??[obj]});
 const collection=nodes.filter(n=>n['@type']==='CollectionPage'&&n.url===origin+'/guides');
