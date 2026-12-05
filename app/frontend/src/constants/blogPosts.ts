@@ -182,10 +182,10 @@ export const BLOG_POSTS: BlogPost[] = [
   "id": "news-windows-11-boot-loop-after-update-pxhlpa64",
   "slug": "windows-11-boot-loop-after-update-pxhlpa64",
   "title": "Windows 11 Stuck in Automatic Repair After an Update? Microsoft Identifies an Old Driver",
-  "seoTitle": "Windows 11 Boot Loop After an Update? Check PxHlpa64.sys",
+  "seoTitle": "Windows 11 Automatic Repair Loop: PxHlpa64.sys, KB5127936 and KB5132061",
   "excerpt": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
   "description": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
-  "seoDescription": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
+  "seoDescription": "Check the affected Windows 11 release, KB number, VBS status and PxHlpa64.sys version. Follow Microsoft’s WinRE steps for a PC stuck in Automatic Repair.",
   "category": "Windows & Microsoft",
   "image": "/images/discover/dell-laptop-windows-update-repair-stack-1200x675.webp",
   "imageAlt": "Dell laptop during a Windows update",
@@ -211,6 +211,62 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     {
       "type": "h2",
+      "id": "affected-updates",
+      "text": "Which Windows updates are affected?"
+    },
+    {
+      "type": "paragraph",
+      "text": "First identify the Windows release. The starting update in Microsoft’s advisory differs by branch. On a working PC, run winver to find the release and OS build. Open Settings → Windows Update → Update history to see the installed KB numbers. Later cumulative updates can also meet the update condition."
+    },
+    {
+      "type": "comparisonTable",
+      "featureLabel": "Windows release",
+      "columns": [
+        "First update listed in the advisory",
+        "Release date"
+      ],
+      "rows": [
+        {
+          "feature": "24H2",
+          "values": [
+            "KB5132061",
+            "November 10, 2026"
+          ]
+        },
+        {
+          "feature": "25H2",
+          "values": [
+            "KB5127936",
+            "October 28, 2026"
+          ]
+        },
+        {
+          "feature": "26H1",
+          "values": [
+            "KB5127653",
+            "October 28, 2026"
+          ]
+        },
+        {
+          "feature": "26H2",
+          "values": [
+            "KB5127936",
+            "October 28, 2026"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Microsoft lists no affected Windows Server releases. On the client releases above, the legacy optical-disc filter can remain installed even after the owner stops using the burning software. With VBS running, Windows can encounter the incompatible driver during startup, before an application or the desktop opens."
+    },
+    {
+      "type": "editorialReference",
+      "label": "KCROC’s Windows 11 26H2 release and ISO guide",
+      "href": "https://www.computerrepairkuwait.com/news/windows-11-26h2-iso-released"
+    },
+    {
+      "type": "h2",
       "id": "desktop",
       "text": "If you can reach the desktop, read the file version"
     },
@@ -222,6 +278,25 @@ export const BLOG_POSTS: BlogPost[] = [
         "Right-click the file, choose Properties, then Details. Read File version. The modification date cannot tell you whether the driver is affected.",
         "For an affected version, Microsoft recommends updating the application that installed it, or uninstalling the application through Installed apps if you no longer use it. Restart, check the file again, then check Windows Update."
       ]
+    },
+    {
+      "type": "h2",
+      "id": "verify-vbs",
+      "text": "How to check whether VBS is running"
+    },
+    {
+      "type": "paragraph",
+      "text": "Press Windows key + R, type msinfo32 and press Enter. Select System Summary. Find Virtualization-based security and read its value. Running confirms the VBS condition on this installation. Leave security settings in place while you check the driver version."
+    },
+    {
+      "type": "code",
+      "language": "powershell",
+      "title": "Read the installed driver version in PowerShell",
+      "code": "Get-Item \"$env:windir\\System32\\drivers\\PxHlpa64.sys\" -ErrorAction SilentlyContinue | Select-Object Name, @{Name=\"FileVersion\";Expression={$_.VersionInfo.FileVersion}}"
+    },
+    {
+      "type": "paragraph",
+      "text": "This command reads file metadata from the running Windows installation. A blank result means PowerShell returned no file. If you suspect an access error, use the File Explorer check above before drawing a conclusion."
     },
     {
       "type": "h2",
@@ -254,6 +329,48 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     {
       "type": "h2",
+      "id": "winre-command",
+      "text": "How to find and rename the driver in Windows Recovery"
+    },
+    {
+      "type": "paragraph",
+      "text": "From Automatic Repair, choose Advanced options → Troubleshoot → Advanced options → Command Prompt. If BitLocker prompts for a key, match the recovery key ID to your saved 48-digit key. If the Windows volume stays locked, stop here. A search cannot tell you what is on a locked volume."
+    },
+    {
+      "type": "editorialReference",
+      "label": "Find a personal BitLocker recovery key in your Microsoft account",
+      "href": "https://account.microsoft.com/devices/recoverykey"
+    },
+    {
+      "type": "paragraph",
+      "text": "At the recovery Command Prompt, enter the following as one line. It searches accessible drive letters and prints a proposed rename command for each matching file. The word echo makes this first step read-only."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "title": "Step 1 · Locate the file",
+      "code": "for %d in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do @if exist %d:\\Windows\\System32\\drivers\\PxHlpa64.sys echo ren %d:\\Windows\\System32\\drivers\\PxHlpa64.sys PxHlpa64.sys.old"
+    },
+    {
+      "type": "paragraph",
+      "text": "If the search returns nothing and your Windows volume is accessible, stop. If it returns more than one line, identify the affected installation before proceeding. Finding the file establishes its location only. Skip the rename if you already know it is version 3.1.17 or newer."
+    },
+    {
+      "type": "paragraph",
+      "text": "For the affected installation, run the line the search printed. The following example applies only when that line points to D:."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "title": "Step 2 · Example for Windows on D:",
+      "code": "ren D:\\Windows\\System32\\drivers\\PxHlpa64.sys PxHlpa64.sys.old"
+    },
+    {
+      "type": "paragraph",
+      "text": "Type exit, then choose Continue. After Windows starts, check the file version in the Details tab of PxHlpa64.sys.old. For version 3.1.16 or earlier, update or uninstall the application that supplied it, restart, and check Windows Update. Legacy disc-writing functions may be unavailable until you install compatible software."
+    },
+    {
+      "type": "h2",
       "id": "diagnosis",
       "text": "What would change the diagnosis?"
     },
@@ -262,8 +379,85 @@ export const BLOG_POSTS: BlogPost[] = [
       "text": "A laptop that never powers on fails before Windows can load this driver. If firmware intermittently loses sight of the SSD, investigate storage detection separately. A visible SSD establishes detection only. It cannot prove the drive is healthy. Avoid a reset, firmware flash or replacement purchase based solely on the Automatic Repair screen."
     },
     {
+      "type": "h2",
+      "id": "startup-triage",
+      "text": "What the startup screen can tell you"
+    },
+    {
+      "type": "comparisonTable",
+      "featureLabel": "Observation",
+      "columns": [
+        "Next check"
+      ],
+      "rows": [
+        {
+          "feature": "Windows reaches the logo, then loops after a listed update",
+          "values": [
+            "Compare the release, update date, VBS status if known and driver version. A matching KB alone cannot establish the cause."
+          ]
+        },
+        {
+          "feature": "Recovery finds no file on the unlocked installation, or the file is 3.1.17 or later",
+          "values": [
+            "Review the startup repair log and recent driver changes. Record any rollback error exactly. An error such as 0x800f082f cannot identify this driver."
+          ]
+        },
+        {
+          "feature": "The SSD intermittently disappears in firmware",
+          "values": [
+            "Check storage detection and drive health before attempting an operating-system repair."
+          ]
+        },
+        {
+          "feature": "The machine shows no power or fails its power-on self-test",
+          "values": [
+            "Record power indicators and manufacturer diagnostic codes. Windows has not reached driver loading at this stage."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "editorialReference",
+      "label": "KCROC startup diagnostics for a laptop that will not turn on",
+      "href": "https://www.computerrepairkuwait.com/laptop-wont-turn-on"
+    },
+    {
       "type": "paragraph",
       "text": "Status checked December 5, 2026. Microsoft opened the issue December 2 Pacific time, December 3 in Kuwait. Its advisory provides a workaround and says a resolution is in development. No release date is confirmed."
+    },
+    {
+      "type": "h2",
+      "id": "recovery-questions",
+      "text": "Windows recovery questions"
+    },
+    {
+      "type": "faq",
+      "items": [
+        {
+          "question": "Which Windows 11 updates can trigger the PxHlpa64.sys boot loop?",
+          "answer": "Microsoft lists KB5127936 for 25H2 and 26H2, KB5127653 for 26H1, and KB5132061 for 24H2, plus later updates on those branches. The conflict also requires VBS and the old driver."
+        },
+        {
+          "question": "Should I rename or delete PxHlpa64.sys?",
+          "answer": "Microsoft’s temporary workaround renames the third-party file to PxHlpa64.sys.old in recovery. Keeping the file allows its version to be inspected after startup. Once Windows starts, update or remove the application that installed the affected driver."
+        },
+        {
+          "question": "Why does the recovery search skip X:?",
+          "answer": "Windows Recovery normally uses X: for its own temporary environment. The installed copy of Windows can receive a different letter in recovery. Use the letter found for the affected installation."
+        },
+        {
+          "question": "Do I need to reset Windows if I see Automatic Repair?",
+          "answer": "That screen alone does not justify a reset. First check whether the release, update and driver match Microsoft’s advisory. If they do not, investigate the startup fault before making changes that remove applications or files."
+        },
+        {
+          "question": "What if I cannot find the BitLocker recovery key?",
+          "answer": "Leave the volume locked and pause recovery changes. Check the Microsoft account associated with the device, any saved or printed copy, or contact the administrator of a work or school device. Keep the key private."
+        },
+        {
+          "question": "Has Microsoft released a permanent fix?",
+          "answer": "As of December 5, 2026, Microsoft listed a workaround and said it was developing a resolution. Check the release-health page for your Windows version for the latest status."
+        }
+      ]
     }
   ],
   "content": [
@@ -275,7 +469,7 @@ export const BLOG_POSTS: BlogPost[] = [
   ],
   "date": "2026-12-05",
   "author": "KCROC Editorial Desk",
-  "readTime": "2 min read",
+  "readTime": "7 min read",
   "contentType": "news",
   "isGlobalGuide": true,
   "tags": [

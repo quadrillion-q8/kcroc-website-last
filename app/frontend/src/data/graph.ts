@@ -826,8 +826,8 @@ export const rawGraphData: RawGraphData = {
       "title": "Windows 11 Stuck in Automatic Repair After an Update? Microsoft Identifies an Old Driver",
       "description": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
       "seo": {
-        "title": "Windows 11 Boot Loop After an Update? Check PxHlpa64.sys",
-        "description": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
+        "title": "Windows 11 Automatic Repair Loop: PxHlpa64.sys, KB5127936 and KB5132061",
+        "description": "Check the affected Windows 11 release, KB number, VBS status and PxHlpa64.sys version. Follow Microsoft’s WinRE steps for a PC stuck in Automatic Repair.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/news/windows-11-boot-loop-after-update-pxhlpa64",
         "ogImage": "https://www.computerrepairkuwait.com/images/discover/dell-laptop-windows-update-repair-stack-1200x675.webp",
         "ogType": "article",
