@@ -30,7 +30,7 @@ export default function FAQSection() {
   return (
     <section
       aria-labelledby="homepage-faq-heading"
-      className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-20"
+      className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-10"
     >
       <SectionHeader
         title={t("Frequently Asked Questions","الأسئلة الشائعة")}

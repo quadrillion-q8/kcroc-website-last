@@ -102,7 +102,7 @@ export const LeadMagnet = () => {
     }`;
 
   return (
-    <section className="w-full py-12 sm:py-24 px-4 sm:px-6 bg-brand-dark/40 relative overflow-hidden">
+    <section className="w-full py-12 sm:py-12 px-4 sm:px-6 bg-brand-dark/40 relative overflow-hidden">
 
       <div className="max-w-6xl mx-auto rounded-xl overflow-hidden border border-white/10 bg-[#141b1e]">
         <div className="grid lg:grid-cols-[1.1fr_0.9fr]">

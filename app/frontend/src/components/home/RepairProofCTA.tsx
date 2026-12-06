@@ -13,7 +13,7 @@ export default function RepairProofCTA() {
 
   return (
     <section
-      className="w-full px-4 sm:px-6 py-7 sm:py-12"
+      className="w-full px-4 sm:px-6 py-7 sm:py-6"
       aria-labelledby="repair-proof-cta-title"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-7 rounded-2xl border border-white/[0.08] bg-[#11171b] p-5 sm:p-8 lg:grid-cols-[1fr_auto] lg:gap-10 lg:p-10">

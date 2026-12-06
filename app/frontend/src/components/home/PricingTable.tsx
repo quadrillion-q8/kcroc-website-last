@@ -63,38 +63,40 @@ export const PricingTable = () => {
         data-home-pricing-service={service.id}
         className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#e3dace] bg-white"
       >
-        <div className="flex aspect-[16/9] w-full shrink-0 items-center justify-center overflow-hidden border-b border-[#e8e0d6] bg-[#f4efe7]">
-          {thumb ? (
-            <img
-              src={thumb.src}
-              alt={ar ? `فحص وتصليح ${title}` : thumb.alt}
-              width={thumb.width || 640}
-              height={thumb.height || 360}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <Wrench className="h-8 w-8 text-[#8f4f2c]" aria-hidden="true" />
-          )}
-        </div>
-
-        <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
-          <h3 className="text-base font-semibold leading-snug text-[#172022] sm:min-h-12 sm:text-lg">
-            <Link
-              to={path(`/${service.slug}`)}
-              onClick={() =>
-                trackConversion('cta_click', {
-                  cta_name: trackName('pricing_service_card'),
-                  button_position: 'pricing_table',
-                  service_id: service.id,
-                })
-              }
-              className="inline-flex min-h-12 w-full items-center break-words underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c]"
-            >
-              {title}
-            </Link>
-          </h3>
+        <div className="flex flex-1 flex-col p-4 sm:p-5">
+          <div className="flex items-center gap-3">
+            <div className="flex aspect-[16/9] w-24 sm:w-28 shrink-0 rounded-md items-center justify-center overflow-hidden bg-[#f4efe7]">
+              {thumb ? (
+                <img
+                  src={thumb.src}
+                  alt={ar ? `فحص وتصليح ${title}` : thumb.alt}
+                  width={thumb.width || 640}
+                  height={thumb.height || 360}
+                  loading={featuredPricingIds.includes(service.id) ? "eager" : "lazy"}
+                  fetchPriority="low"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <Wrench className="h-8 w-8 text-[#8f4f2c]" aria-hidden="true" />
+              )}
+            </div>
+            <h3 className="text-base font-semibold leading-snug text-[#172022] sm:text-lg">
+              <Link
+                to={path(`/${service.slug}`)}
+                onClick={() =>
+                  trackConversion('cta_click', {
+                    cta_name: trackName('pricing_service_card'),
+                    button_position: 'pricing_table',
+                    service_id: service.id,
+                  })
+                }
+                className="inline-flex min-h-12 w-full items-center break-words underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f4f2c]"
+              >
+                {title}
+              </Link>
+            </h3>
+          </div>
 
           <div className="mt-3">
             <p className="text-xs font-medium text-[#5b6669]">
@@ -139,7 +141,7 @@ export const PricingTable = () => {
   return (
     <section
       aria-label={t("Transparent Pricing","أسعار واضحة")}
-      className="kcroc-section-light kcroc-editorial-section w-full border-y border-[#e7ded3] px-4 py-10 sm:px-6 sm:py-16"
+      className="kcroc-section-light kcroc-editorial-section w-full border-y border-[#e7ded3] px-4 py-10 sm:px-6 sm:py-10"
     >
       <div className="mx-auto w-full max-w-6xl">
         <SectionHeader
@@ -147,7 +149,7 @@ export const PricingTable = () => {
           title={t("Transparent Pricing","أسعار التصليح بكل وضوح")}
           description={t("Diagnosis is free. Approve the quote before paid work begins.","الفحص مجاني. نوضح لك السعر وتوافق عليه قبل بدء أي عمل مدفوع.")}
           align="center"
-          className="mb-6 sm:mb-10"
+          className="mb-6"
         />
 
         <div data-home-pricing-grid className={pricingGridClass}>

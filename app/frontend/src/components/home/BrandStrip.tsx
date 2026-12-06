@@ -19,7 +19,7 @@ export const BrandStrip = () => {
   return (
     <section
       aria-label={t("Brands we repair","الماركات اللي نصلحها")}
-      className="w-full border-b border-slate-800/50 bg-slate-900/20 py-3 sm:py-8"
+      className="w-full border-b border-slate-800/50 bg-slate-900/20 py-3 sm:py-4"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <p className="mb-2 text-center text-sm font-semibold text-[#D4DBDE] sm:mb-6">
