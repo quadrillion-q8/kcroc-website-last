@@ -1498,6 +1498,18 @@ export default function BlogPostTemplate() {
             { "@type": "ListItem", "position": 3, "name": post.title, "item": pageUrl }
           ]
         },
+        ...(post.slug === "windows-11-boot-loop-after-update-pxhlpa64" ? [{
+          "@type": "HowTo",
+          "@id": `${pageUrl}#howto-winre`,
+          "name": "How to find and rename the driver in Windows Recovery",
+          "url": `${pageUrl}#winre-command`,
+          "step": [
+            ["Open Command Prompt", "Open Advanced options, then Troubleshoot, Advanced options and Command Prompt. Identify and unlock the affected Windows volume before continuing."],
+            ["Locate the driver", "Run the read-only drive search shown in Step 1. Stop if it finds no file on the accessible installation. Identify the correct installation if it finds more than one."],
+            ["Rename the affected file", "Run the rename line printed for the affected Windows installation. Skip this step for a driver known to be version 3.1.17 or newer."],
+            ["Restart and verify the version", "Exit recovery and choose Continue. Inspect the renamed file and update or remove the application that supplied the affected version."]
+          ].map(([name, text], index) => ({ "@type": "HowToStep", position: index + 1, name, text }))
+        }] : []),
         ...(allFaqItems.length > 0 ? [{
           "@type": "FAQPage",
           "@id": `${pageUrl}#faq`,
