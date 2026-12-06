@@ -35,34 +35,34 @@ export default function Home({ locale = 'en' }: { locale?: 'en' | 'ar' } = {}) {
       <ServicesGrid />
 
       {/* 4. Low-friction quote path — visitors who prefer guided advice can choose a device and symptom here. */}
-      <div className="kcroc-cwv-defer"><LeadMagnet /></div>
+      <LeadMagnet />
 
       {/* 5. Brand recognition — kept after service discovery so mobile users reach what we fix first */}
-      <div className="kcroc-cwv-defer"><BrandStrip /></div>
+      <BrandStrip />
 
       {/* 5. Hard numbers — compact trust reinforcement */}
-      <div className="kcroc-cwv-defer"><StatsRow /></div>
+      <StatsRow />
 
       {/* 7. Transparent pricing, sourced from real service data — reduces booking friction */}
-      <div className="kcroc-cwv-defer"><PricingTable /></div>
+      <PricingTable />
 
       {/* 8. How it works */}
-      <div className="kcroc-cwv-defer"><Process /></div>
+      <Process />
 
       {/* 9. Behind the bench — visual repair workflow */}
-      <div className="kcroc-cwv-defer"><BehindBench /></div>
+      <BehindBench />
 
       {/* 10. Social proof */}
-      <div className="kcroc-cwv-defer"><Reviews /></div>
+      <Reviews />
 
       {/* 10b. Post-proof conversion step */}
-      <div className="kcroc-cwv-defer"><RepairProofCTA /></div>
+      <RepairProofCTA />
 
       {/* 11. Objection handling */}
-      <div className="kcroc-cwv-defer"><FAQSection /></div>
+      <FAQSection />
 
       {/* 13. Coverage / local SEO confidence */}
-      <div className="kcroc-cwv-defer"><ServiceAreas /></div>
+      <ServiceAreas />
 
       {/* 🚀 MOBILE CTA FIX: StickyMobileCTA (Call + WhatsApp bar) moved to
           RootLayout so it renders on every route — service pages, location
