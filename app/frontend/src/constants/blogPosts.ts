@@ -223,35 +223,40 @@ export const BLOG_POSTS: BlogPost[] = [
       "featureLabel": "Windows release",
       "columns": [
         "First update listed in the advisory",
-        "Release date"
+        "Release date",
+        "Originating OS build"
       ],
       "rows": [
         {
           "feature": "24H2",
           "values": [
             "KB5132061",
-            "November 10, 2026"
+            "November 10, 2026",
+            "26100.9974"
           ]
         },
         {
           "feature": "25H2",
           "values": [
             "KB5127936",
-            "October 28, 2026"
+            "October 28, 2026",
+            "26200.9818"
           ]
         },
         {
           "feature": "26H1",
           "values": [
             "KB5127653",
-            "October 28, 2026"
+            "October 28, 2026",
+            "28000.3365"
           ]
         },
         {
           "feature": "26H2",
           "values": [
             "KB5127936",
-            "October 28, 2026"
+            "October 28, 2026",
+            "26300.9818"
           ]
         }
       ]
@@ -264,6 +269,29 @@ export const BLOG_POSTS: BlogPost[] = [
       "type": "editorialReference",
       "label": "Windows 11 26H2 release and ISO guide",
       "href": "https://www.computerrepairkuwait.com/news/windows-11-26h2-iso-released"
+    },
+    {
+      "type": "h2",
+      "id": "build-history",
+      "text": "Why an older installation can start failing after an update"
+    },
+    {
+      "type": "paragraph",
+      "text": "On November 10, KB5132061 brought 24H2 to 26100.9974, 25H2 to 26200.9974 and 26H2 to 26300.9974. Read the whole build number when comparing two PCs. The same KB covers three releases."
+    },
+    {
+      "type": "paragraph",
+      "text": "The October 28 release notes for 25H2 and 26H2 say eligible PCs may have Memory Integrity enabled during an update, subject to existing user and administrator choices. That change can matter on a PC that still has an old driver. Check whether VBS is running on this installation before attributing its boot failure to the update."
+    },
+    {
+      "type": "editorialReference",
+      "label": "Microsoft’s October build numbers and Memory Integrity rollout",
+      "href": "https://support.microsoft.com/help/5127936"
+    },
+    {
+      "type": "editorialReference",
+      "label": "Microsoft’s November security builds",
+      "href": "https://support.microsoft.com/help/5132061"
     },
     {
       "type": "h2",
@@ -297,6 +325,15 @@ export const BLOG_POSTS: BlogPost[] = [
     {
       "type": "paragraph",
       "text": "This command reads file metadata from the running Windows installation. A blank result means PowerShell returned no file. If you suspect an access error, use the File Explorer check above before drawing a conclusion."
+    },
+    {
+      "type": "h2",
+      "id": "driver-remains",
+      "text": "If the driver remains after uninstalling disc software"
+    },
+    {
+      "type": "paragraph",
+      "text": "Restart and check the file in the Windows drivers folder again. An installer backup or a copy in an application folder cannot establish which version Windows can load. If the affected version remains, check the other installed disc-writing applications and contact the software vendor for removal instructions. Leave shared CD/DVD filter entries in place."
     },
     {
       "type": "h2",
@@ -368,6 +405,49 @@ export const BLOG_POSTS: BlogPost[] = [
     {
       "type": "paragraph",
       "text": "Type exit, then choose Continue. After Windows starts, check the file version in the Details tab of PxHlpa64.sys.old. For version 3.1.16 or earlier, update or uninstall the application that supplied it, restart, and check Windows Update. Legacy disc-writing functions may be unavailable until you install compatible software."
+    },
+    {
+      "type": "h2",
+      "id": "recovery-media",
+      "text": "If the PC stays at the logo or the rename does not help"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use another PC to create official Windows installation media. Boot the affected PC from it and select Repair my PC to enter Windows Recovery. Identify and unlock the Windows volume before using the file search above."
+    },
+    {
+      "type": "editorialReference",
+      "label": "Microsoft’s instructions for entering recovery from installation media",
+      "href": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-recovery-environment"
+    },
+    {
+      "type": "paragraph",
+      "text": "If Startup Repair has run, its log may identify the last failed check. Substitute the verified Windows drive for D: in the example. A missing log or a named file alone cannot establish the cause."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "title": "Read an existing Startup Repair log",
+      "code": "type D:\\Windows\\System32\\Logfiles\\Srt\\SrtTrail.txt | more"
+    },
+    {
+      "type": "paragraph",
+      "text": "If startup still fails immediately after an update, Windows Recovery also offers Troubleshoot → Advanced options → Uninstall Updates → Uninstall latest quality update. Review this rollback with IT on a managed device. Once startup is restored, resolve the driver conflict and check Windows Update again."
+    },
+    {
+      "type": "h2",
+      "id": "fleet-inventory",
+      "text": "Check a managed PC before its update ring deploys"
+    },
+    {
+      "type": "paragraph",
+      "text": "Run this read-only inventory locally in an elevated PowerShell session. Keep unknown results for follow-up. Confirm recovery-key escrow separately in your management console before scheduling recovery work. The local protection status cannot establish whether a key was backed up."
+    },
+    {
+      "type": "code",
+      "language": "powershell",
+      "title": "Inventory the driver, VBS and BitLocker without collecting recovery keys",
+      "code": "$path = Join-Path $env:windir 'System32\\drivers\\PxHlpa64.sys'\n$driverState = 'Unknown'\n$version = $null\ntry {\n    $info = (Get-Item -LiteralPath $path -ErrorAction Stop).VersionInfo\n    $version = $info.FileVersion\n    $parts = [version]::new($info.FileMajorPart, $info.FileMinorPart, $info.FileBuildPart)\n    if ($parts -ge [version]'3.1.17') { $driverState = 'Outside advisory' }\n    elseif ($parts -gt [version]'0.0.0') { $driverState = 'Affected version' }\n} catch [System.Management.Automation.ItemNotFoundException] {\n    $driverState = 'Absent'\n} catch { $driverState = 'Unknown' }\n\n$vbs = (Get-CimInstance -Namespace root\\Microsoft\\Windows\\DeviceGuard -ClassName Win32_DeviceGuard -ErrorAction SilentlyContinue).VirtualizationBasedSecurityStatus\n$protection = 'Unknown'\ntry {\n    $protection = (Get-BitLockerVolume -MountPoint $env:SystemDrive -ErrorAction Stop).ProtectionStatus\n} catch { $protection = 'Unknown' }\n\n[pscustomobject]@{\n    Computer = $env:COMPUTERNAME\n    Driver = $driverState\n    FileVersion = $version\n    VBS = switch ($vbs) { 0 {'Off'} 1 {'Enabled, not running'} 2 {'Running'} default {'Unknown'} }\n    BitLockerProtection = $protection\n}"
     },
     {
       "type": "h2",
@@ -451,6 +531,30 @@ export const BLOG_POSTS: BlogPost[] = [
         {
           "question": "Has Microsoft released a permanent fix?",
           "answer": "As of December 5, 2026, Microsoft listed a workaround and said it was developing a resolution. Check the release-health page for your Windows version for the latest status."
+        },
+        {
+          "question": "Why is PxHlpa64.sys on a PC without a DVD drive?",
+          "answer": "Older disc-writing applications bundled this driver. Check the installed file version even if you never connected an optical drive."
+        },
+        {
+          "question": "Will renaming the driver remove my photos or documents?",
+          "answer": "The command changes one driver filename. It leaves personal files in place. Disc-writing features that depend on the driver may stop working."
+        },
+        {
+          "question": "Should I turn off Memory Integrity?",
+          "answer": "Microsoft’s workaround targets the incompatible driver. Leave security settings in place and update or remove the application responsible."
+        },
+        {
+          "question": "Can one successful restart rule out the issue?",
+          "answer": "A successful restart cannot tell you the driver version. If Windows opens, use that opportunity to check the file and VBS. Microsoft does not specify a required reboot count."
+        },
+        {
+          "question": "What if the recovery search prints nothing?",
+          "answer": "Confirm that the installed Windows volume is accessible and unlocked. If the file is absent there, stop this procedure and investigate another startup fault."
+        },
+        {
+          "question": "Does Microsoft list Windows 10 or Windows Server?",
+          "answer": "The advisory identifies four Windows 11 client releases. Windows 10 and Windows Server are outside its listed scope."
         }
       ]
     }
@@ -464,7 +568,7 @@ export const BLOG_POSTS: BlogPost[] = [
   ],
   "date": "2026-12-05",
   "author": "KCROC Editorial Desk",
-  "readTime": "7 min read",
+  "readTime": "10 min read",
   "contentType": "news",
   "isGlobalGuide": true,
   "tags": [
@@ -473,7 +577,8 @@ export const BLOG_POSTS: BlogPost[] = [
   "imageCaption": "Illustrative workshop image. The update screen alone cannot establish a driver conflict.",
   "relatedPostSlugs": [
     "windows-11-26h2-iso-released"
-  ]
+  ],
+  "technicalReviewDate": "2026-12-06"
 },
 {
   "id": "news-micron-mobile-nand-laptop-ssd-upgrade",
@@ -2180,6 +2285,11 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "type": "paragraph",
         "text": "Microsoft widened automatic delivery of Windows 11 version 26H2 on November 18, 2026. Eligible unmanaged PCs on 24H2 and 25H2 are first in this next phase. For users downloading installation media, the essential distinction is between the annual feature upgrade, the monthly security release and an optional preview."
+      },
+      {
+        "type": "editorialReference",
+        "label": "Windows stuck in Automatic Repair after an update? Check the PxHlpa64.sys driver",
+        "href": "https://www.computerrepairkuwait.com/news/windows-11-boot-loop-after-update-pxhlpa64"
       },
       {
         "type": "callout",
