@@ -108,6 +108,9 @@ export interface BenchmarkExplorerBlock {
 }
 
 export interface ImageBlock {
+  inline?: boolean;
+  width?: number;
+  height?: number;
   type: 'image';
   src: string;
   alt: string;
@@ -187,8 +190,8 @@ export const BLOG_POSTS: BlogPost[] = [
   "description": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
   "seoDescription": "Check the affected Windows 11 release, KB number, VBS status and PxHlpa64.sys version. Follow Microsoft’s WinRE steps for a PC stuck in Automatic Repair.",
   "category": "Windows & Microsoft",
-  "image": "/images/discover/dell-laptop-windows-update-repair-stack-1200x675.webp",
-  "imageAlt": "Dell laptop during a Windows update",
+  "image": "/images/news/pxhlpa64/automatic-repair.webp",
+  "imageAlt": "Laptop displaying Automatic Repair with the Advanced options button visible",
   "richContent": [
     {
       "type": "h2",
@@ -308,6 +311,15 @@ export const BLOG_POSTS: BlogPost[] = [
       ]
     },
     {
+      "type": "image",
+      "src": "/images/news/pxhlpa64/file-version.webp",
+      "inline": true,
+      "width": 972,
+      "height": 450,
+      "alt": "PxHlpa64.sys Properties with File version 3.1.16 highlighted on the Details tab",
+      "caption": "Read the File version row. This example shows 3.1.16. If your copy is 3.1.17 or newer, stop here."
+    },
+    {
       "type": "h2",
       "id": "verify-vbs",
       "text": "How to check whether VBS is running"
@@ -315,6 +327,14 @@ export const BLOG_POSTS: BlogPost[] = [
     {
       "type": "paragraph",
       "text": "Press Windows key + R, type msinfo32 and press Enter. Select System Summary. Find Virtualization-based security and read its value. Running confirms the VBS condition on this installation. Leave security settings in place while you check the driver version."
+    },
+    {
+      "type": "image",
+      "src": "/images/news/pxhlpa64/vbs-running.webp",
+      "width": 790,
+      "height": 64,
+      "alt": "The Virtualization-based security row in System Information reads Running",
+      "caption": "Look for “Running” beside Virtualization-based security in System Summary."
     },
     {
       "type": "code",
@@ -387,6 +407,14 @@ export const BLOG_POSTS: BlogPost[] = [
       "language": "text",
       "title": "Step 1 · Locate the file",
       "code": "for %d in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do @if exist %d:\\Windows\\System32\\drivers\\PxHlpa64.sys echo ren %d:\\Windows\\System32\\drivers\\PxHlpa64.sys PxHlpa64.sys.old"
+    },
+    {
+      "type": "image",
+      "src": "/images/news/pxhlpa64/recovery-search-result.webp",
+      "width": 927,
+      "height": 233,
+      "alt": "Recovery Command Prompt showing the proposed rename on drive D and a new prompt",
+      "caption": "The search printed a proposed rename command. No file has been changed. D: is the Windows volume in this example. Your drive letter may differ."
     },
     {
       "type": "paragraph",
@@ -574,11 +602,15 @@ export const BLOG_POSTS: BlogPost[] = [
   "tags": [
     "Windows & Microsoft"
   ],
-  "imageCaption": "Illustrative workshop image. The update screen alone cannot establish a driver conflict.",
+  "imageCaption": "Automatic Repair can appear after several kinds of startup failure. Check the driver version to see whether this workaround applies.",
   "relatedPostSlugs": [
     "windows-11-26h2-iso-released"
   ],
-  "technicalReviewDate": "2026-12-06"
+  "technicalReviewDate": "2026-12-06",
+  "imageDimensions": {
+    "width": 1020,
+    "height": 574
+  }
 },
 {
   "id": "news-micron-mobile-nand-laptop-ssd-upgrade",

@@ -182,7 +182,7 @@ export function contextualSections(post: BlogPost): Section[] {
     const images = section.blocks.filter((block): block is ImageBlock => block.type === 'image');
     const last = section.blocks[section.blocks.length - 1];
     const reviewed = PROMOTE_AUTHORED[post.slug]?.includes(section.headingId) ?? false;
-    if (images.length === 1 && (last?.type === 'image' || reviewed) && section.blocks.length > 2) {
+    if (images.length === 1 && !images[0].inline && (last?.type === 'image' || reviewed) && section.blocks.length > 2) {
       section.visual = images[0];
       section.blocks = section.blocks.filter(block => block !== section.visual);
       continue;
