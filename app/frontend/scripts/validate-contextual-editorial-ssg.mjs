@@ -138,7 +138,16 @@ for (const slug of ['micron-mobile-nand-laptop-ssd-upgrade', 'windows-11-boot-lo
     return data['@graph'] ?? [data];
   });
   const faq = nodes.filter(node => node['@type'] === 'FAQPage');
-  assert.equal(visible.length, 6);
+  const isRecoveryArticle = slug === 'windows-11-boot-loop-after-update-pxhlpa64';
+  assert.equal(visible.length, isRecoveryArticle ? 12 : 6);
+  if (isRecoveryArticle) {
+    assert.equal(anchors.length, 13);
+    const howTo = nodes.filter(node => node['@type'] === 'HowTo');
+    assert.equal(howTo.length, 1);
+    assert.equal(howTo[0].step.length, 4);
+    const guide = load(readFileSync('dist/news/windows-11-26h2-iso-released.html', 'utf8'));
+    assert.ok(guide('a[href$="/news/' + slug + '"]').length, 'ISO guide links back to driver recovery');
+  }
   assert.equal(faq.length, 1);
   assert.deepEqual(faq[0].mainEntity.map(item => [item.name, item.acceptedAnswer.text]), visible);
 }
