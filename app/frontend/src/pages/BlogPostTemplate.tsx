@@ -973,7 +973,7 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
     case 'image':
       return (
         <figure className="my-10">
-          <img src={block.src} alt={block.alt} loading="lazy" decoding="async" className="w-full rounded-2xl border border-slate-800" />
+          <img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" decoding="async" className="w-full rounded-2xl border border-slate-800" />
           {block.caption && <figcaption className="text-xs text-slate-500 text-center mt-2">{block.caption}</figcaption>}
         </figure>
       );
