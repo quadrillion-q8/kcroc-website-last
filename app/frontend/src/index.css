@@ -348,11 +348,6 @@
 
 
 /* KCROC UX + Conversion Pass 3 */
-.kcroc-cwv-defer {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
-}
-
 /* The consent panel temporarily occupies the mobile contact bar's space. */
 .kcroc-cookie-banner {
   max-height: calc(100vh - 7rem - env(safe-area-inset-bottom));
