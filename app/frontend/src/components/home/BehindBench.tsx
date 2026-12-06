@@ -35,11 +35,11 @@ export default function BehindBench() {
   const { ar, t, path } = useHomeLocale();
   return (
     <section
-      className="w-full py-12 sm:py-24 px-4 sm:px-6 border-t border-slate-800/50 bg-brand-dark/20"
+      className="w-full py-12 sm:py-12 px-4 sm:px-6 border-t border-slate-800/50 bg-brand-dark/20"
       aria-labelledby="behind-bench-title"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
+        <div className="max-w-3xl mx-auto text-center mb-6">
           <div className="inline-flex items-center gap-2 text-[#D4DBDE] text-sm font-medium mb-3">
             {t("Behind the Bench","من داخل المختبر")}
           </div>
@@ -63,7 +63,8 @@ export default function BehindBench() {
                   alt={ar ? ['لابتوب مفتوح على طاولة الفحص','تتبع عطل المذربورد','لوحة لابتوب HP مفتوحة للفحص والإصلاح','فحص التبريد واختبار الجهاز'][index] : image.alt}
                   width={image.width}
                   height={image.height}
-                  loading="lazy"
+                  loading="eager"
+                  fetchPriority="low"
                   decoding="async"
                   className="w-full h-full object-cover"
                 />
@@ -83,7 +84,7 @@ export default function BehindBench() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-8 sm:mt-10">
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
           <Link
             to="/gallery"
             className="inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-700 text-slate-200 hover:border-white/40 hover:text-white transition-colors font-bold text-sm"

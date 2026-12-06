@@ -13,15 +13,16 @@ export const Process = () => {
   const steps = processData.steps;
 
   return (
-    <section className="py-12 sm:py-24 px-4 sm:px-6 bg-brand-dark/40 relative overflow-hidden">
+    <section className="py-12 sm:py-12 px-4 sm:px-6 bg-brand-dark/40 relative overflow-hidden">
       <div className="max-w-6xl mx-auto relative z-10">
         <SectionHeader
           title={t("How repairs work","من الاستلام إلى التصليح والاختبار")}
           description={t("We collect your device, diagnose the fault in Hawalli and test the approved repair before returning it.","من الاستلام المجاني من البيت أو المكتب إلى فحص المذربورد واختبار الجهاز قبل تسليمه.")}
           align="center"
+          className="sm:mb-6"
         />
 
-        <div className="mb-7 sm:mb-12 flex flex-wrap items-center justify-center gap-3 sm:gap-5 rounded-2xl border border-slate-700 bg-slate-900/60 p-4 sm:p-6">
+        <div className="mb-7 sm:mb-6 flex flex-wrap items-center justify-center gap-3 sm:gap-5 rounded-2xl border border-slate-700 bg-slate-900/60 p-4 sm:p-6">
           <div className="inline-flex items-center gap-2 text-sm font-bold text-[#D4DBDE]">
             <Cpu className="h-5 w-5 text-[#AAB5B9]" aria-hidden="true" />
             <span>{t("Thermal Imaging & Motherboard Tracing","تصوير حراري وفحص مسارات المذربورد")}</span>
@@ -66,7 +67,7 @@ export const Process = () => {
 
                 <div className="md:text-center">
                   <h3 className="mb-1 md:mb-2">{ar ? ['استلام مجاني من عندك','فحص دقيق بدون تخمين','تصليح واختبار وتوصيل'][idx] : item.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed md:max-w-[240px] md:mx-auto">
+                  <p className="text-slate-400 text-sm leading-relaxed md:max-w-[36ch] md:mx-auto">
                     {ar ? ['احجز عبر واتساب أو الموقع. نستلم جهازك من البيت أو المكتب مجانًا ونسجل الجهاز للاستلام والتسليم.','نفحص الجهاز بمختبر حولي بأدوات القياس والتصوير الحراري حسب العطل. نوضح لك السبب والسعر قبل أي عمل مدفوع.','نصلح المكوّن أو نبدل القطعة حسب التشخيص والموافقة. نختبر الجهاز ونرجعه لك. إذا ما صلحناه، ما تدفع.'][idx] : item.description}
                   </p>
                 </div>
