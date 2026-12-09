@@ -17,8 +17,12 @@ const targets={
     "description": "Windows laptop battery replacement cost in Kuwait: external removable batteries from 15 KD and internal from 25 KD, with free installation. We check battery health, charging and model fit before confirming availability and your quote. Free pickup and delivery."
   },
   "/hp-laptop-repair-kuwait": {
-    "title": "HP Laptop Repair Kuwait | Independent Lab | KCROC",
+    "title": "HP Laptop Service & Repair Kuwait | Independent Lab | KCROC",
     "description": "Independent HP laptop repair in Kuwait, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable; free pickup."
+  },
+  "/lenovo-laptop-repair-kuwait": {
+    "title": "Lenovo Laptop Service & Repair Kuwait | Independent Lab | KCROC",
+    "description": "Independent Lenovo laptop repair in Kuwait—not Lenovo-authorized. ThinkPad, Legion, IdeaPad, Yoga and LOQ diagnosis. Selected repairs from 15 KWD where applicable, free diagnosis, pickup and a quote before work."
   },
   "/location/hawalli": {
     "title": "Computer & Laptop Repair Hawalli | Walk-In Lab | KCROC",
@@ -27,6 +31,10 @@ const targets={
   "/location/salmiya": {
     "title": "Laptop & Computer Repair Salmiya | Free Pickup | KCROC",
     "description": "Laptop, MacBook and gaming PC repair for Salmiya, Bidaa and Salwa. Free pickup and delivery to our Hawalli lab; diagnosis and quote before repair."
+  },
+  "/location/farwaniya": {
+    "title": "Computer & Laptop Repair Farwaniya | Free Pickup | KCROC",
+    "description": "Laptop and computer repair for Farwaniya, Khaitan, Riggae and Ardiya. Free pickup to our Hawalli lab, free initial diagnosis and a quote before paid work."
   },
   "/ar/computer-repair-jahra": {
     "title": "تصليح كمبيوتر ولابتوب الجهراء | استلام مجاني | KCROC",
@@ -53,6 +61,9 @@ assert.match(targets['/battery-replacement-kuwait'].description,/Windows laptop 
 assert.match(targets['/battery-replacement-kuwait'].description,/external removable batteries from 15 KD and internal from 25 KD, with free installation/);
 assert.match(targets['/battery-replacement-kuwait'].description,/battery health, charging and model fit/);
 assert.match(targets['/hp-laptop-repair-kuwait'].description,/not HP-authorized/);
+assert.match(targets['/lenovo-laptop-repair-kuwait'].description,/not Lenovo-authorized/);
+assert.match(targets['/location/farwaniya'].description,/free pickup to our Hawalli lab/i);
+assert.doesNotMatch(targets['/location/farwaniya'].description,/Open 10.?10/i);
 assert.match(targets['/location/hawalli'].description,/Basement Shop 19.*10 AM–10 PM/);
 for(const route of ['/ar/computer-repair-jahra','/ar/computer-repair-salmiya'])assert.ok(targets[route].description.includes('مختبر KCROC بحولي'));
 assert.match(targets['/location/salmiya'].description,/our Hawalli lab/);
