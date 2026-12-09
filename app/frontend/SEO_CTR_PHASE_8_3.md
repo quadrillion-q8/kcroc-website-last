@@ -15,3 +15,11 @@ Evidence: finalized GSC Web search, country KWT, August 17–November 17, 2026, 
 Update existing metadata only. Do not promise total replacement prices, official manufacturer authorization, or branches outside Hawalli. Do not target printers or warranty-check queries. Preserve canonical/hreflang, all prices, page bodies, design, conversion controls, image uniqueness, and Phase 8.2 ownership.
 
 Measure page/query CTR and position using an equal 28-day window after Google recrawls these pages, accounting for query mix and low sample sizes. Google may rewrite snippets; ranking/CTR gains are not guaranteed.
+
+## December 9, 2026 — laptop-screen price-intent snippet test
+
+The owner-supplied Kuwait Web export for September 8–December 7 reports `/laptop-screen-repair-kuwait` with 283 impressions, zero clicks and average position 4.54. The earlier finalized query/page audit associated `windows laptop screen repair cost` with this same canonical page (181 impressions, zero clicks, average position 3.5). The new export contains separate aggregate Queries and Pages tables, not a query-by-page cross-tab; it is not used to infer a new query/page relationship.
+
+A narrow metadata test now surfaces the verified starting labour price in the English result title and clarifies that the compatible panel is priced separately in the description. The existing page already contains a visible cost guide, model-specific diagnosis, a WhatsApp quote action and the full pricing caveat. No advertised total replacement price, service price, H1, body copy, route, canonical, hreflang, Arabic counterpart or keyword owner is changed. The December 9 Search Console page totals are the pre-change baseline; they are not evidence of an outcome.
+
+After Google recrawls the page, compare a finalized equal-length window for the exact query filtered to this page, plus page-level clicks, impressions, CTR and average position. Keep the experiment only if the search terms remain relevant and performance improves without a material loss of qualified clicks. Google may rewrite snippets; no ranking or CTR gain is guaranteed.
