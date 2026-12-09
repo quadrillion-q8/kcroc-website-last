@@ -14,7 +14,7 @@ const targets={
   },
   "/battery-replacement-kuwait": {
     "title": "Laptop Battery Replacement Kuwait | From 15 KD | KCROC",
-    "description": "Laptop battery replacement in Kuwait: external removable batteries from 15 KD, internal from 25 KD. Free installation, diagnosis, pickup and delivery."
+    "description": "Windows laptop battery replacement cost in Kuwait: external removable batteries from 15 KD and internal from 25 KD, with free installation. We check battery health, charging and model fit before confirming availability and your quote. Free pickup and delivery."
   },
   "/hp-laptop-repair-kuwait": {
     "title": "HP Laptop Repair Kuwait | Independent Lab | KCROC",
@@ -49,7 +49,9 @@ for (const [route, expected] of Object.entries(targets)) {
   assert.ok($('head link[hreflang="en-KW"]').length && $('head link[hreflang="ar-KW"]').length,route+' bilingual alternates');
   assert.ok(!/noindex/i.test($('head meta[name="robots"]').attr('content')||''), route+' remains indexable');
 }
-assert.match(targets['/battery-replacement-kuwait'].description,/external removable batteries from 15 KD, internal from 25 KD\. Free installation/);
+assert.match(targets['/battery-replacement-kuwait'].description,/Windows laptop battery replacement cost in Kuwait/);
+assert.match(targets['/battery-replacement-kuwait'].description,/external removable batteries from 15 KD and internal from 25 KD, with free installation/);
+assert.match(targets['/battery-replacement-kuwait'].description,/battery health, charging and model fit/);
 assert.match(targets['/hp-laptop-repair-kuwait'].description,/not HP-authorized/);
 assert.match(targets['/location/hawalli'].description,/Basement Shop 19.*10 AM–10 PM/);
 for(const route of ['/ar/computer-repair-jahra','/ar/computer-repair-salmiya'])assert.ok(targets[route].description.includes('مختبر KCROC بحولي'));

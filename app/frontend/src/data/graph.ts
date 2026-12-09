@@ -4537,12 +4537,12 @@ export const rawGraphData: RawGraphData = {
       ],
       seo: { 
         title: 'Laptop Battery Replacement Kuwait | From 15 KD | KCROC', 
-        description: 'Laptop battery replacement in Kuwait: external removable batteries from 15 KD, internal from 25 KD. Free installation, diagnosis, pickup and delivery.', 
+        description: 'Windows laptop battery replacement cost in Kuwait: external removable batteries from 15 KD and internal from 25 KD, with free installation. We check battery health, charging and model fit before confirming availability and your quote. Free pickup and delivery.', 
         canonicalUrl: 'https://www.computerrepairkuwait.com/battery-replacement-kuwait', 
         locale: 'en_KW',
         alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/battery-replacement-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/laptop-battery-replacement-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/battery-replacement-kuwait' },
         ogType: 'article', 
-        schemaTypes: ['Service', 'FAQPage', 'BreadcrumbList'], lastModified: '2026-11-30T00:00:00+03:00' 
+        schemaTypes: ['Service', 'FAQPage', 'BreadcrumbList'], lastModified: '2026-12-09T00:00:00+03:00' 
       },
       navigationPriority: 50, 
       isFeatured: false, 
