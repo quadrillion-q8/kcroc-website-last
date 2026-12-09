@@ -4253,12 +4253,12 @@ export const rawGraphData: RawGraphData = {
         }
       ],
       seo: {
-        title: 'Laptop Screen Replacement & Repair Kuwait | Free Pickup | KCROC',
-        description: 'Cracked, flickering or black Windows laptop screen? Get free diagnosis at our Hawalli lab, free pickup across Kuwait and a model-matched repair quote.',
+        title: 'Laptop Screen Repair Kuwait | Labour from 30 KWD | KCROC',
+        description: 'Cracked, flickering or black laptop screen? Replacement labour starts at 30 KWD; the compatible panel is quoted separately. Free diagnosis, Kuwait-wide pickup and a full quote before repair.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/laptop-screen-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/laptop-screen-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/laptop-screen-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/laptop-screen-repair-kuwait' },
         ogType: 'article',
         schemaTypes: ['Service', 'FAQPage'],
-        lastModified: '2026-12-02T12:00:00+03:00'
+        lastModified: '2026-12-09T00:00:00+03:00'
       },
       navigationPriority: 60,
       isFeatured: false,
