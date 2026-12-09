@@ -49,7 +49,9 @@ for (const [route, expected] of Object.entries(targets)) {
   assert.ok($('head link[hreflang="en-KW"]').length && $('head link[hreflang="ar-KW"]').length,route+' bilingual alternates');
   assert.ok(!/noindex/i.test($('head meta[name="robots"]').attr('content')||''), route+' remains indexable');
 }
-assert.match(targets['/battery-replacement-kuwait'].description,/Windows laptop battery replacement cost in Kuwait/);\nassert.match(targets['/battery-replacement-kuwait'].description,/external removable batteries from 15 KD and internal from 25 KD, with free installation/);\nassert.match(targets['/battery-replacement-kuwait'].description,/battery health, charging and model fit/);
+assert.match(targets['/battery-replacement-kuwait'].description,/Windows laptop battery replacement cost in Kuwait/);
+assert.match(targets['/battery-replacement-kuwait'].description,/external removable batteries from 15 KD and internal from 25 KD, with free installation/);
+assert.match(targets['/battery-replacement-kuwait'].description,/battery health, charging and model fit/);
 assert.match(targets['/hp-laptop-repair-kuwait'].description,/not HP-authorized/);
 assert.match(targets['/location/hawalli'].description,/Basement Shop 19.*10 AM–10 PM/);
 for(const route of ['/ar/computer-repair-jahra','/ar/computer-repair-salmiya'])assert.ok(targets[route].description.includes('مختبر KCROC بحولي'));
