@@ -5,8 +5,8 @@ import { load } from 'cheerio';
 const domain='https://www.computerrepairkuwait.com';
 const targets={
   "/laptop-screen-repair-kuwait": {
-    "title": "Laptop Screen Replacement & Repair Kuwait | Free Pickup | KCROC",
-    "description": "Cracked, flickering or black Windows laptop screen? Get free diagnosis at our Hawalli lab, free pickup across Kuwait and a model-matched repair quote."
+    "title": "Laptop Screen Repair Kuwait | Labour from 30 KWD | KCROC",
+    "description": "Cracked, flickering or black laptop screen? Replacement labour starts at 30 KWD; the compatible panel is quoted separately. Free diagnosis, Kuwait-wide pickup and a full quote before repair."
   },
   "/ar/laptop-screen-repair-kuwait": {
     "title": "تبديل وتصليح شاشة اللابتوب في الكويت | استلام مجاني | KCROC",
