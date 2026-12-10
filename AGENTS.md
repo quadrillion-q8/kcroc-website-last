@@ -14,6 +14,8 @@ A real Hawalli component-level repair laboratory, not a generic SaaS dashboard. 
 - Preserve English/Arabic parity according to existing policy (news, guides and blog exceptions), natural Kuwaiti Arabic copy, direction, logical alignment, digit/technical-token readability, and mobile navigation. Do not assume mirrored desktop CSS is sufficient.
 
 ## Protected business and SEO contracts
+For an update or upgrade to a page with an active English/Arabic twin, review both routes in the same change. Apply equivalent customer-facing improvements in both languages, including service scope, pricing, warranty, booking, relevant content and structured data. Use each locale’s natural wording, then verify both rendered routes before release.
+
 Never change service scope, prices, guarantees, contact details, evidence, or existing owner restrictions during a design-only pass. No invented claims, API credentials, new tracking or runtime dependencies. Preserve routes, canonical and hreflang relationships, heading semantics, internal links, static prerendered content, metadata, schema, robots directives and sitemap. Do not edit generated graph outputs manually. Keep service CTAs, booking, consent and existing accessibility contracts intact.
 
 ## Release checklist
