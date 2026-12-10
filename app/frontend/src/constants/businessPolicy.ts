@@ -13,6 +13,7 @@ export const KCROC_POLICY = {
     label: 'Free pickup & delivery across Kuwait',
   },
   noFixNoFee: true,
+  ssdRamInstallationLabour: { min: 5, max: 10, currency: 'KWD' },
   windowsLaptopBattery: { externalRemovableFrom: 15, internalFrom: 25, installation: 0, currency: 'KWD' },
 } as const;
 

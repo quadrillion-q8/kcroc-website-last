@@ -6,6 +6,7 @@ import {
   BrandEntity, ProblemEntity, CaseStudyEntity
 } from '../types/knowledgeGraph.js';
 import { IMAGES } from '../constants/images.js';
+import { KCROC_POLICY } from '../constants/businessPolicy.js';
 import { REPAIR_EXPANSION_ENTITIES } from './repairExpansion';
 
 export const rawGraphData: RawGraphData = {
@@ -686,13 +687,16 @@ export const rawGraphData: RawGraphData = {
 
     'page-ar-ssd-ram-upgrade': {
       id: 'page-ar-ssd-ram-upgrade', slug: 'ar/ssd-ram-upgrade-kuwait', entityType: 'WebPage', isActive: true,
-      title: 'ترقية SSD وRAM للابتوب في الكويت', description: 'ترقية SSD وRAM لتسريع اللابتوب والكمبيوتر في الكويت بعد فحص التخزين والرام والتوافق ومعرفة سبب البطء الحقيقي.',
+      title: 'تركيب SSD وزيادة RAM لتسريع اللابتوب والكمبيوتر في الكويت', description: 'ترقية SSD وRAM لتسريع اللابتوب والكمبيوتر في الكويت بعد فحص التخزين والرام والتوافق ومعرفة سبب البطء الحقيقي.',
       seo: {
-        title: 'ترقية SSD وRAM للابتوب الكويت | تسريع اللابتوب | KCROC',
-        description: 'لابتوبك بطيء؟ نحدد سبب البطء ثم نركب SSD أو RAM مناسب في الكويت، مع فحص التوافق والاستنساخ عند الإمكان واستلام مجاني.',
+        title: 'تركيب SSD وزيادة RAM للابتوب والكمبيوتر في الكويت | KCROC',
+        description: 'لابتوبك بطيء أو المساحة ممتلئة؟ تركيب SSD من نوع NVMe أو SATA وزيادة رام DDR4 أو DDR5. فحص توافق مجاني في مختبر حولي واستلام وتوصيل مجاني بكل الكويت.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/ssd-ram-upgrade-kuwait', locale: 'ar_KW',
         alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/ssd-ram-upgrade-kuwait', 'en-KW': 'https://www.computerrepairkuwait.com/ssd-ram-upgrade-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/ssd-ram-upgrade-kuwait' },
-        ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-10-02T00:00:00+03:00', breadcrumbs: [{ name: 'الرئيسية', url: '/' }, { name: 'ترقية SSD وRAM', url: '/ar/ssd-ram-upgrade-kuwait' }]
+        ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-12-10T00:00:00+03:00',
+        ogImage: IMAGES.upgrades.ssdM2Install.src, ogImageWidth: 1000, ogImageHeight: 1000,
+        ogImageAlt: 'تركيب قرص M.2 SSD في لابتوب داخل مختبر KCROC',
+        breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الخدمات', url: '/ar/services' }, { name: 'تركيب SSD وزيادة الرام', url: '/ar/ssd-ram-upgrade-kuwait' }]
       },
       relatedServiceIds: ['srv-ssd-ram', 'srv-laptop', 'srv-gaming-laptop']
     } as WebPageEntity,
@@ -2353,7 +2357,7 @@ export const rawGraphData: RawGraphData = {
       idealCustomer: 'Laptop and PC owners with slow boot times, 100% disk usage, an ageing mechanical hard drive, a full drive, frequent paging or too little RAM, on a machine that is otherwise worth keeping.',
       deviceTypes: ['Windows Laptops', 'Business Laptops', 'Everyday Laptops', 'Gaming Laptops', 'Desktop PCs', 'Microsoft Surface'],
       repairLevel: 'advanced', estimatedTurnaround: 'Same Day / 24 Hours',
-            pricing: { startingFrom: 5, currency: 'KWD', quoteRequired: true, displayLabel: 'From 5 KWD + part' },
+            pricing: { startingFrom: KCROC_POLICY.ssdRamInstallationLabour.min, currency: KCROC_POLICY.ssdRamInstallationLabour.currency, quoteRequired: true, displayLabel: 'From 5 KWD + part' },
       pricingGuide: {
         heading: 'SSD & RAM Upgrade Pricing in Kuwait',
         intro: 'Installation labour for SSD and RAM upgrades starts from 5 KWD, with the SSD or memory module charged separately. The part depends on capacity, SATA or NVMe, and DDR generation, so we confirm compatible options and the full price on WhatsApp before any paid work.',

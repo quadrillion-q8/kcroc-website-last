@@ -42,6 +42,7 @@ export const routes: RouteObject[] = [
           { path: 'ar/book', lazy: async () => ({ Component: (await import('./pages/ArabicBookingPage')).default }) },
           { path: 'ar/contact', lazy: async () => ({ Component: (await import('./pages/ArabicContactPage')).default }) },
           { path: 'ar/computer-repair-hawalli', lazy: async () => ({ Component: (await import('./pages/ArabicHawalliLocationPage')).default }) },
+          { path: 'ar/ssd-ram-upgrade-kuwait', lazy: async () => ({ Component: (await import('./pages/ArabicSsdRamUpgradePage')).default }) },
           { path: 'ar/laptop-plugged-in-not-charging', lazy: async () => ({ Component: (await import('./pages/ArabicChargingTroubleshootingPage')).default }) },
           { path: 'ar/laptop-liquid-damage-repair-kuwait', lazy: async () => ({ Component: (await import('./pages/ArabicLiquidDamageRepairPage')).default }) },
           { path: 'ar/laptop-wont-turn-on', lazy: async () => ({ Component: (await import('./pages/ArabicProblemPage')).default }) },
