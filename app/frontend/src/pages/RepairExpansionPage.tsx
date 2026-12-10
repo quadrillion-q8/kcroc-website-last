@@ -21,6 +21,11 @@ type VisualCopy = { intro: string; hero: Bilingual; detail: Bilingual };
 // Editorial image descriptions are specific to the photographed component.
 // Never imply that an illustrative photograph is a verified customer case.
 const VISUALS: Record<string, VisualCopy> = {
+  'valorant-tpm-secure-boot-fix-kuwait': {
+    intro: 'VALORANT won’t launch on your gaming PC or laptop? Send the VAN 9001 or VAN 9003 message and your model. Our Hawalli lab checks Windows security before changing the BIOS.',
+    hero: { en: 'ASUS ROG Strix Z790-A BIOS showing the system configuration', ar: 'إعدادات الجهاز في بيوس ASUS ROG Strix Z790-A' },
+    detail: { en: 'Gigabyte B760 BIOS showing the board and processor to match before updating firmware', ar: 'موديل المذربورد والمعالج في بيوس Gigabyte B760 للتأكد من التوافق قبل التحديث' }
+  },
   "laptop-charger-replacement-kuwait": {"intro":"Do not buy another charger before finding the real fault. Laptop or MacBook plugged in but not charging? Our Hawalli lab checks the adapter, cable and laptop together free of charge, distinguishing charger failure from port, battery or motherboard faults. We quote a model-matched replacement only when justified, with free pickup for eligible bookings.","hero":{"en":"MacBook MagSafe charger and UK plug accessories","ar":"شاحن MagSafe للماك بوك وملحقات الفيشة البريطانية"},"detail":{"en":"Lenovo laptop USB-C power adapter","ar":"شاحن USB-C للابتوب Lenovo"}},
   "windows-installation-kuwait": {"intro":"Stuck in a Windows boot loop, moving to Windows 11 or setting up a new SSD? Our Hawalli lab checks storage and hardware first, then repairs Windows without wiping where feasible or installs official Microsoft media with model-matched drivers. Free pickup and delivery for eligible bookings across Kuwait.","hero":{"en":"HP laptop showing the Windows installation getting-ready screen","ar":"لابتوب HP أثناء تجهيز تثبيت ويندوز"},"detail":{"en":"Dell laptop running Windows 11 after repair","ar":"لابتوب Dell يعمل بنظام ويندوز 11 بعد التصليح"}},
   "macbook-keyboard-trackpad-replacement-kuwait": {"intro":"Sticky keys, dead rows or a Force Touch trackpad that will not click? Our independent Hawalli lab checks flex cables, battery safety and motherboard input connectors first, then matches the exact MacBook model and Arabic/English or English keyboard layout. Free pickup for eligible bookings across Kuwait.","hero":{"en":"MacBook Air with Arabic keyboard during a display test","ar":"ماك بوك Air بكيبورد عربي أثناء اختبار الشاشة"},"detail":{"en":"Opened MacBook Pro Retina on a repair bench for internal inspection","ar":"ماك بوك Pro Retina مفتوح على طاولة التصليح للفحص الداخلي"}},
@@ -93,6 +98,7 @@ export default function RepairExpansionPage() {
   const copy = ar ? item.ar : item;
   const visual = VISUALS[item.slug];
   const title = ar ? item.arabicTitle : item.title;
+  const isValorant = item.id === 'srv-valorant';
   const isMacSpill = item.id === 'srv-macbook-liquid';
   const isWindows = slug === 'windows-installation-kuwait';
   const isMacInput = slug === 'macbook-keyboard-trackpad-replacement-kuwait';
@@ -105,7 +111,10 @@ export default function RepairExpansionPage() {
   const intro = ar ? item.ar.intro : isEverydayThermal
     ? 'Loud fan, blocked vents or a laptop that gets hot during everyday work? We check temperatures and airflow before deciding whether internal dust cleaning or condition-based thermal paste service is needed.'
     : visual.intro;
-  const waText = isMacSpill
+  const waText = isValorant
+    ? t('Hello KCROC, VALORANT error: ____. Laptop or motherboard model: ____. Windows version: ____. Does Windows start? ____. Pickup area: ____.',
+        'السلام عليكم، خطأ فالورانت: ____. موديل اللابتوب أو المذربورد: ____. إصدار ويندوز: ____. ويندوز يشتغل؟ ____. منطقة الاستلام: ____.')
+    : isMacSpill
     ? t('Hi KCROC, liquid spilled on my MacBook. Air or Pro model (A-number if known): ____. Liquid type and when it spilled: ____. Symptoms: ____. Kuwait pickup area: ____. Please advise on inspection and free pickup.',
         'السلام عليكم KCROC، انكب سائل على الماك بوك. موديل Air أو Pro ورقم A إذا أعرفه: ____. نوع السائل ومتى انكب: ____. الأعراض: ____. منطقة الاستلام بالكويت: ____. أبي أعرف الخطوة المناسبة للفحص والاستلام المجاني.')
     : ar
@@ -189,10 +198,10 @@ export default function RepairExpansionPage() {
                     <span>{t('Typical: same day / 24h*', 'المدة المعتادة: نفس اليوم أو 24 ساعة*')}</span>
                   </>}
                 </div>}
-                <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} whatsappLabel={isMacSpill ? t('Send spill details on WhatsApp', 'دز تفاصيل الانسكاب على واتساب') : undefined} showPricing className="kcroc-repair-actions" />
+                <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} whatsappLabel={isValorant ? t("Send the VAN error on WhatsApp", "دز رمز الخطأ على واتساب") : isMacSpill ? t('Send spill details on WhatsApp', 'دز تفاصيل الانسكاب على واتساب') : undefined} showPricing className="kcroc-repair-actions" />
                 {hasEnhancedConversion && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
                 <p className="kcroc-repair-microcopy">
-                  {isPsu ? t('Free initial diagnosis. We confirm compatible parts, total price and timing before paid work.', 'الفحص الأولي مجاني. نأكد توافق القطعة والسعر الكامل والمدة قبل أي شغل مدفوع.') : isCharger ? t('Send the laptop and charger together. Replacement cost and timing are confirmed after compatibility and sourcing checks; no stock guarantee.', 'جهز الجهاز والشاحن مع بعض. نأكد سعر البديل والمدة عقب التوافق والتوفر؛ ما نضمن المخزون.') : isGamingThermal ? t('20–30 KWD service guide; exact quote and timing confirmed after inspection. Replacement fans, sealed AIOs and optional tuning quoted separately.', 'السعر الإرشادي 20–30 د.ك ونأكد السعر والمدة عقب الفحص. المراوح وAIO المغلق والضبط الاختياري بعرض منفصل.') : isMacInput ? t('One complete installed quote after model and part checks. Trackpad and complex top-case work quoted separately; timing confirmed after inspection.', 'عرض سعر شامل عقب فحص الموديل والقطعة. التراك باد والتوب كيس المعقد بعرض منفصل والمدة عقب الفحص.') : isWindows ? t('Standard OS labour guide; exact quote and timing confirmed after diagnosis. Licence and hardware costs are separate.', 'السعر إرشادي لأجرة شغل ويندوز؛ نأكد السعر والمدة عقب الفحص. الترخيص والقطع بعرض منفصل.') : t(
+                  {isValorant ? t('Free initial check. Crop out private details. Never send passwords or recovery keys.', 'الفحص الأولي مجاني. غطّ بياناتك الخاصة ولا تدز كلمة السر أو مفتاح الاسترداد.') : isPsu ? t('Free initial diagnosis. We confirm compatible parts, total price and timing before paid work.', 'الفحص الأولي مجاني. نأكد توافق القطعة والسعر الكامل والمدة قبل أي شغل مدفوع.') : isCharger ? t('Send the laptop and charger together. Replacement cost and timing are confirmed after compatibility and sourcing checks; no stock guarantee.', 'جهز الجهاز والشاحن مع بعض. نأكد سعر البديل والمدة عقب التوافق والتوفر؛ ما نضمن المخزون.') : isGamingThermal ? t('20–30 KWD service guide; exact quote and timing confirmed after inspection. Replacement fans, sealed AIOs and optional tuning quoted separately.', 'السعر الإرشادي 20–30 د.ك ونأكد السعر والمدة عقب الفحص. المراوح وAIO المغلق والضبط الاختياري بعرض منفصل.') : isMacInput ? t('One complete installed quote after model and part checks. Trackpad and complex top-case work quoted separately; timing confirmed after inspection.', 'عرض سعر شامل عقب فحص الموديل والقطعة. التراك باد والتوب كيس المعقد بعرض منفصل والمدة عقب الفحص.') : isWindows ? t('Standard OS labour guide; exact quote and timing confirmed after diagnosis. Licence and hardware costs are separate.', 'السعر إرشادي لأجرة شغل ويندوز؛ نأكد السعر والمدة عقب الفحص. الترخيص والقطع بعرض منفصل.') : t(
                     'Exact repair scope, compatible parts and turnaround are confirmed after diagnosis of your model. No automatic replacement or unverified availability promises.',
                     'نحدد طريقة التصليح وتوافق القطعة والمدة عقب فحص موديل جهازك. ما نبدّل قطع أو نؤكد توفرها قبل التأكد.'
                   )}
@@ -203,8 +212,8 @@ export default function RepairExpansionPage() {
                 <div className="kcroc-repair-image-wrap">
                   <img
                     src={item.photo}
-                    width={isMacSpill ? 1400 : undefined}
-                    height={isMacSpill ? 1400 : undefined}
+                    width={isMacSpill || isValorant ? 1400 : undefined}
+                    height={isMacSpill || isValorant ? 1400 : undefined}
                     alt={ar ? visual.hero.ar : visual.hero.en}
                     data-kcroc-service-photo="hero"
                     loading="eager"
@@ -214,7 +223,7 @@ export default function RepairExpansionPage() {
                   />
                 </div>
                 <figcaption>
-                  <span className="kcroc-repair-image-tag">{isWindows ? t('WINDOWS SETUP', 'تثبيت ويندوز') : t('COMPONENT DETAIL', 'تفاصيل المكوّن')}</span>
+                  <span className="kcroc-repair-image-tag">{isValorant ? t('UEFI', 'بيوس') : isWindows ? t('WINDOWS SETUP', 'تثبيت ويندوز') : t('COMPONENT DETAIL', 'تفاصيل المكوّن')}</span>
                   <span>{ar ? visual.hero.ar : visual.hero.en}</span>
                 </figcaption>
               </figure>
@@ -253,11 +262,14 @@ export default function RepairExpansionPage() {
           <div className="kcroc-repair-container kcroc-repair-symptoms-grid">
             <div className="kcroc-repair-section-intro">
               <p className="kcroc-repair-eyebrow">{t('RECOGNIZE THE SIGNS', 'اعرف علامات العطل')}</p>
-              <h2 id="kcroc-repair-symptoms-title">{isCharger ? t('Common laptop and MacBook charging problems', 'مشاكل شحن اللابتوب والماك بوك الشائعة') : isGamingThermal ? t('Signs your gaming desktop needs thermal maintenance', 'علامات إن بي سي القيمنق يحتاج صيانة تبريد') : isMacInput ? t('Common MacBook keyboard and trackpad faults', 'أعطال كيبورد وتراك باد ماك بوك الشائعة') : isWindows ? t('Common Windows startup, update and formatting problems', 'مشاكل إقلاع وتحديث وفورمات ويندوز') : isMacSpill ? t('What spilled, and what changed?', 'شنو انكب وشنو تغيّر بالجهاز؟') : t('When this service may help', 'متى تحتاج هالخدمة؟')}</h2>
+              <h2 id="kcroc-repair-symptoms-title">{isValorant ? t("Which error do you see?", "شنو رمز الخطأ اللي يطلع لك؟") : isCharger ? t('Common laptop and MacBook charging problems', 'مشاكل شحن اللابتوب والماك بوك الشائعة') : isGamingThermal ? t('Signs your gaming desktop needs thermal maintenance', 'علامات إن بي سي القيمنق يحتاج صيانة تبريد') : isMacInput ? t('Common MacBook keyboard and trackpad faults', 'أعطال كيبورد وتراك باد ماك بوك الشائعة') : isWindows ? t('Common Windows startup, update and formatting problems', 'مشاكل إقلاع وتحديث وفورمات ويندوز') : isMacSpill ? t('What spilled, and what changed?', 'شنو انكب وشنو تغيّر بالجهاز؟') : t('When this service may help', 'متى تحتاج هالخدمة؟')}</h2>
               <p>{t(
                 'These are useful clues, not a final diagnosis. The same symptom can have several different hardware or software causes.',
                 'هذي علامات تساعدنا نحدد مكان الفحص، لكنها مو تشخيص نهائي. نفس العَرَض ممكن يكون له أكثر من سبب.'
               )}</p>
+              {isValorant && <Link className="inline-flex min-h-12 items-center underline underline-offset-4" to={localizedSitePath('/guides/valorant-van-9001-9003', locale)}>
+                {t('Check your VAN code in Windows before booking', 'تأكد من رمز الخطأ بويندوز قبل الحجز')}
+              </Link>}
             </div>
             <ul className="kcroc-repair-symptom-list">
               {copy.symptoms.map((symptom, index) => (
@@ -305,6 +317,11 @@ export default function RepairExpansionPage() {
           [t("Correct layout and finish","مطابقة اللغة واللون"),t("Match Arabic/English, US or UK English, ANSI/ISO shape, backlight and chassis finish before ordering.","نطابق عربي/إنجليزي أو أمريكي أو بريطاني وشكل ANSI/ISO والإضاءة ولون الهيكل قبل الطلب.")],
           [t("Accountable installed quote","عرض سعر شامل وواضح"),t("Approve the exact parts and labour before work. Covered completed repairs carry the published warranty under our policy.","توافق على القطعة وأجرة الشغل قبل التصليح. الشغل المكتمل المشمول عليه الضمان حسب سياستنا.")]
         ].map(([heading,description]) => <article key={heading}><h3>{heading}</h3><p>{description}</p></article>)}</div><p>{t("KCROC is an independent repair laboratory, not an Apple Authorized Service Provider.","KCROC مختبر تصليح مستقل، مو مركز خدمة معتمد من Apple.")}</p></div></section>}
+        {(isWindows || item.id === 'srv-bios-repair') && <div className="kcroc-repair-container py-4">
+          <Link className="inline-flex min-h-12 items-center underline underline-offset-4" to={localizedSitePath('/valorant-tpm-secure-boot-fix-kuwait', locale)}>
+            {t('Windows starts but VALORANT shows VAN 9001 or 9003? Check TPM and Secure Boot', 'ويندوز يشتغل بس فالورانت تعطيك VAN 9001 أو 9003؟ شوف فحص السكيور بوت ووحدة الحماية')}
+          </Link>
+        </div>}
         {isWindows && <section className="kcroc-repair-premium" aria-labelledby="windows-lab-standard"><div className="kcroc-repair-container"><p className="kcroc-repair-eyebrow">{t("THE KCROC DIFFERENCE", "الفرق مع KCROC")}</p><h2 id="windows-lab-standard">{t("Why choose a hardware lab instead of a quick format?", "ليش تختار مختبر هاردوير بدل فورمات سريع؟")}</h2><div className="kcroc-repair-handover-grid">{[[t("Check the drive first", "نفحص التخزين أول"),t("A new installation cannot fix failing storage. We check drive health and other hardware as indicated before recommending a wipe.", "تنزيل ويندوز ما يصلح تخزين خربان. نفحص صحة التخزين والهاردوير حسب الحاجة قبل اقتراح الفورمات.")],[t("Official media and correct licence", "وسائط رسمية وترخيص صحيح"),t("We match the Windows edition to a legitimate licence and use official Microsoft installation media, not activation bypasses.", "نطابق النسخة مع الترخيص القانوني ونستخدم وسائط مايكروسوفت الرسمية بدون تجاوز التفعيل.")],[t("Model-specific drivers", "تعريفات حسب الموديل"),t("We check chipset, storage controller, Wi-Fi, sound and graphics support rather than relying only on generic drivers.", "نفحص تعريفات الشيبست والتخزين والواي فاي والصوت والشاشة بدل الاعتماد على تعريفات عامة فقط.")],[t("Privacy and accountable handover", "خصوصية وتسليم بعد الفحص"),t(`Approve any partition changes first. We verify supported functions and explain the covered ${getWarrantyLabel()} before return.`, `ما نغير الأقسام قبل موافقتك. نختبر الوظائف المدعومة ونوضح ضمان ${KCROC_POLICY.warranty.durationDays} يوم للشغل المشمول قبل التسليم.`)]].map(([heading,description]) => <article key={heading}><h3>{heading}</h3><p>{description}</p></article>)}</div></div></section>}
 
         <section className="kcroc-repair-diagnosis" aria-labelledby="kcroc-repair-diagnosis-title">
@@ -331,8 +348,8 @@ export default function RepairExpansionPage() {
               <figure className="kcroc-repair-detail-figure">
                 <img
                   src={item.pricingPhoto}
-                  width={isMacSpill ? 1400 : undefined}
-                  height={isMacSpill ? 1400 : undefined}
+                  width={isMacSpill || isValorant ? 1400 : undefined}
+                  height={isMacSpill || isValorant ? 1400 : undefined}
                   alt={ar ? visual.detail.ar : visual.detail.en}
                   data-kcroc-service-photo="detail"
                   loading="lazy"

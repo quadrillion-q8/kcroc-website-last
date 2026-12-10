@@ -35,6 +35,7 @@ const SIGNATURE_EDITORIAL_SLUGS = new Set([
   'macbook-charging-port-repair-kuwait', 'bios-repair-kuwait',
   'pc-power-supply-replacement-kuwait', 'macbook-liquid-damage-repair-kuwait',
   'windows-installation-kuwait', 'macbook-keyboard-trackpad-replacement-kuwait',
+  'valorant-tpm-secure-boot-fix-kuwait',
   'gaming-pc-cleaning-kuwait', 'laptop-charger-replacement-kuwait',
 ]);
 const SIGNATURE_STANDALONE_SLUGS = new Set([

@@ -13,11 +13,12 @@ const englishDirectory=read('/services');
 const arabicDirectory=read('/ar/services');
 const cards=($)=>new Map($('main [data-service-id]').toArray().map(el=>[$(el).attr('data-service-id'),$(el).attr('href')]));
 const enCards=cards(englishDirectory), arCards=cards(arabicDirectory);
-const expectedCardCount = 26; // Includes the charger testing and replacement service.
-assert.equal(enCards.size,expectedCardCount,'Expected 26 distinct repair service cards');
+const expectedCardCount = 27; // Includes VALORANT diagnostics.
+assert.equal(enCards.size,expectedCardCount,'Expected 27 distinct repair service cards');
 assert.equal(englishDirectory('main [data-service-id]').length,expectedCardCount,'No duplicate English service cards');
 assert.equal(arabicDirectory('main [data-service-id]').length,expectedCardCount,'No duplicate Arabic service cards');
 for (const [id, slug] of [
+  ['srv-valorant','valorant-tpm-secure-boot-fix-kuwait'],
   ['srv-windows-installation','windows-installation-kuwait'],
   ['srv-macbook-keyboard-trackpad','macbook-keyboard-trackpad-replacement-kuwait'],
   ['srv-gaming-pc-cleaning','gaming-pc-cleaning-kuwait'],
@@ -35,7 +36,7 @@ const pairs=[...enCards].map(([id,en])=>{
 });
 assert.equal(mappings.get('/computer-repair-kuwait'),'/ar/computer-repair-kuwait');
 pairs.push(['/computer-repair-kuwait','/ar/computer-repair-kuwait']);
-assert.equal(new Set(pairs.map(([,ar])=>ar)).size,expectedCardCount+1,'Expected 27 distinct commercial repair pairs including the computer hub');
+assert.equal(new Set(pairs.map(([,ar])=>ar)).size,expectedCardCount+1,'Expected 28 distinct commercial repair pairs including the computer hub');
 for (const [en,ar] of pairs) {
   const e=read(en),a=read(ar);
   // Signature service contract must survive static rendering for every

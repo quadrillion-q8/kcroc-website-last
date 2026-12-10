@@ -1372,6 +1372,7 @@ function ArabicGamingPcRepairPage({
               <Link to="/ar/gaming-laptop-repair-kuwait" className="rounded-full border border-slate-700 px-4 py-2 text-sm font-bold text-slate-200 hover:border-cyan-500/40 hover:text-cyan-300">تصليح اللابتوب القيمنق</Link>
               <Link to="/guides/gaming-pc-not-turning-on-kuwait" className="rounded-full border border-slate-700 px-4 py-2 text-sm font-bold text-slate-200 hover:border-cyan-500/40 hover:text-cyan-300">دليل الكمبيوتر الذي لا يعمل (بالإنجليزية)</Link>
               <Link to="/blog/gaming-pc-cooling" className="rounded-full border border-slate-700 px-4 py-2 text-sm font-bold text-slate-200 hover:border-cyan-500/40 hover:text-cyan-300">دليل تبريد Gaming PC (بالإنجليزية)</Link>
+              <Link to="/ar/valorant-tpm-secure-boot-fix-kuwait" className="rounded-full border border-slate-700 px-4 py-2 text-sm font-bold text-slate-200 hover:border-cyan-500/40 hover:text-cyan-300">حل مشكلة فالورانت والسكيور بوت</Link>
               <Link to="/guides/ar/bios-uefi-recovery-kuwait" className="rounded-full border border-slate-700 px-4 py-2 text-sm font-bold text-slate-200 hover:border-cyan-500/40 hover:text-cyan-300">دليل BIOS / UEFI بالعربي</Link>
             </div>
           </div>

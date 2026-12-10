@@ -62,6 +62,10 @@ const DIRECTORY_SUMMARIES: Partial<Record<string, { en: string; ar: string }>> =
     en: 'Keyboard and trackpad repair for MacBook Air and Pro. Keyboard installation labour is 10–20 KWD as a guide, plus parts. We quote trackpad repairs after inspection.',
     ar: 'نصلّح كيبورد وتراك باد ماك بوك Air وPro. أجرة تركيب الكيبورد الإرشادية 10–20 د.ك، وسعر القطعة ينحسب بروحه. نعطيك سعر تصليح التراك باد عقب الفحص.',
   },
+  'srv-valorant': {
+    en: 'VAN 9001 or 9003? We check TPM 2.0, Secure Boot and Windows startup on gaming desktops and laptops.',
+    ar: 'يطلع لك VAN 9001 أو VAN 9003؟ نفحص وحدة الحماية والسكيور بوت وإقلاع ويندوز على البي سي واللابتوب.'
+  },
   'srv-gaming-pc-cleaning': {
     en: 'We clear dust and check airflow in complete gaming desktops. The guide price is 20–30 KWD. Parts and extra work are quoted separately.',
     ar: 'ننظف الغبار ونفحص التهوية بالبي سي القيمنق المكتبي الكامل. السعر الإرشادي 20–30 د.ك، والقطع والشغل الإضافي لهم عرض منفصل.',
