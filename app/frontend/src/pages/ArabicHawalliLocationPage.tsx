@@ -107,7 +107,7 @@ const HAWALLI_AR_PROBLEM_LABELS: Record<string, string> = {
   'laptop-black-screen-kuwait': 'الجهاز يشتغل لكن الشاشة سوداء',
   'spilled-water-on-laptop': 'انسكب ماي أو قهوة على اللابتوب',
   'laptop-plugged-in-not-charging': 'اللابتوب مو راضي يشحن',
-  'laptop-keyboard-not-working': 'الكيبورد ما يشتغل',
+  'laptop-keyboard-not-working': 'كيبورد اللابتوب لا يعمل أو يكرر الحروف',
   'laptop-wifi-not-connecting': 'الواي فاي ما يتصل',
   'laptop-running-very-slow': 'اللابتوب صار بطيء بشكل واضح',
   'laptop-hinge-broken': 'مفصلات اللابتوب مكسورة',

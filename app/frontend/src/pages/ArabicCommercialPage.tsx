@@ -2678,6 +2678,7 @@ export default function ArabicCommercialPage() {
     : slug === 'laptop-repair-kuwait'
     ? [
         { title: 'تشخيص ارتفاع حرارة اللابتوب', path: '/ar/laptop-overheating-kuwait' },
+        { title: 'كيبورد اللابتوب لا يعمل: افحص الأزرار والتوصيل', path: '/ar/laptop-keyboard-not-working' },
         { title: 'دليل ارتفاع حرارة اللابتوب (بالإنجليزية)', path: '/guides/why-is-my-laptop-so-hot' },
         { title: 'علامات ضعف بطارية اللابتوب (بالإنجليزية)', path: '/guides/laptop-battery-warning-signs' },
         { title: 'اللابتوب متصل بالشاحن لكنه لا يشحن', path: '/ar/laptop-plugged-in-not-charging' },
@@ -2687,6 +2688,7 @@ export default function ArabicCommercialPage() {
     : slug === 'macbook-repair-kuwait'
     ? [
         { title: 'تبديل شاشة MacBook Air وMacBook Pro', path: '/ar/macbook-screen-replacement-kuwait' },
+        { title: 'فحص كيبورد اللابتوب إذا توقف أو صار يكرر الحروف', path: '/ar/laptop-keyboard-not-working' },
         { title: 'تصليح MacBook بعد انسكاب السوائل', path: '/ar/laptop-liquid-damage-repair-kuwait' },
         { title: 'تشخيص اللوحة الأم ودوائر الطاقة', path: '/ar/motherboard-repair-kuwait' },
         { title: 'أسعار تصليح الكمبيوتر واللابتوب في الكويت', path: '/ar/pricing' },
@@ -2694,7 +2696,6 @@ export default function ArabicCommercialPage() {
       ]
     : slug === 'laptop-keyboard-replacement-kuwait'
     ? [
-        { title: 'تشخيص كيبورد اللابتوب الذي لا يعمل', path: '/ar/laptop-keyboard-not-working' },
         { title: 'تصليح أضرار السوائل للابتوب', path: '/ar/laptop-liquid-damage-repair-kuwait' },
         { title: 'تصليح المذربورد في الكويت', path: '/ar/motherboard-repair-kuwait' },
         { title: 'تبديل كيبورد اللابتوب (English)', path: '/laptop-keyboard-replacement-kuwait' }
@@ -3681,6 +3682,7 @@ export default function ArabicCommercialPage() {
                   <tr><th scope="row" className="p-4 align-top font-bold text-white">الحروف تظهر بلغة أو ترتيب مختلف</th><td className="p-4 align-top leading-7">ممكن يكون تخطيط الكيبورد المطبوع مختلف عن تخطيط الإدخال المختار بالنظام.</td><td className="p-4 align-top leading-7">عطل المذربورد مو أول احتمال إذا الأزرار تسجل بشكل طبيعي لكن اللغة أو الترتيب مختلف.</td><td className="p-4 align-top leading-7">نتحقق أولًا من لغة الإدخال وتخطيط Arabic / English في Windows قبل اقتراح تبديل هاردوير.</td></tr>
                 </tbody></table></div></div>
                 <p className="mt-4 text-xs leading-6 text-slate-500">ملاحظة فنية: بعض الأجهزة تستخدم متحكم EC أو Super I/O لمسار الإدخال، لكن التصميم يختلف بين الموديلات. ما نحكم على الشريحة بأنها سبب العطل من دون قياسات وفحص.</p>
+                <p className="mt-3 leading-relaxed">قبل لا تطلب قطعة، شوف <Link to="/ar/laptop-keyboard-not-working" className="font-bold text-cyan-300 underline underline-offset-4">شلون تفحص كيبورد اللابتوب إذا بعض الأزرار لا تعمل</Link> ومتى لازم تطفي الجهاز.</p>
               </section>
               <section className="rounded-3xl border border-slate-800 bg-slate-900/45 p-6 sm:p-8" aria-labelledby="keyboard-mounting-matrix-ar">
                 <p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-300">الهندسة وطريقة التثبيت</p><h2 id="keyboard-mounting-matrix-ar" className="mt-2 text-2xl font-black text-white sm:text-3xl">مو كل كيبورد لابتوب ينفك أو يتركب بنفس الطريقة</h2><p className="mt-4 max-w-4xl leading-8 text-slate-300">تصميم التثبيت يختلف حسب موديل اللابتوب وجيله. نطابق رقم القطعة والتخطيط والإضاءة ونراجع الكيابل والمكونات القريبة قبل اختيار طريقة الاستبدال؛ أسماء العائلات أدناه أمثلة وليست قاعدة تنطبق على كل إصدار.</p>
@@ -5322,6 +5324,9 @@ export default function ArabicCommercialPage() {
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">الخدمات المرتبطة</p>
             <h2 id="arabic-services" className="mt-2 text-2xl font-black text-white sm:text-3xl">الخدمة تبدأ من العطل الذي عندك</h2>
           </div>
+          {locationEntity && ['salmiya', 'kuwait-city', 'farwaniya'].includes(locationEntity.slug) && (
+            <p className="mb-4 leading-relaxed">إذا الأزرار ما تستجيب أو تكرر الحروف، راجع <Link to="/ar/laptop-keyboard-not-working" className="font-bold text-cyan-300 underline underline-offset-4">خطوات فحص كيبورد اللابتوب قبل تبديله</Link>.</p>
+          )}
           {locationEntity && ['salmiya', 'kuwait-city', 'farwaniya', 'jahra', 'ahmadi'].includes(locationEntity.slug) && (
             <p data-thermal-inbound="location" className="mb-5 rounded-xl border border-cyan-500/30 p-4 leading-loose text-slate-200">
               إذا حرارة لابتوبك مرتفعة أو صوت المروحة مزعج، نستلم الجهاز من منطقتك ونفحصه بمختبر حولي. راجع خدمة <Link to="/ar/laptop-cleaning-thermal-paste-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">تنظيف اللابتوب العادي والمعجون الحراري</Link> — السعر الإرشادي 15–20 د.ك، وتبديل المعجون حسب نتيجة الفحص وموافقتك.

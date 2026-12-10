@@ -575,6 +575,7 @@ export default function ArabicLiquidDamageRepairPage() {
               </table>
             </div>
             <p className="mt-3 text-xs leading-6 text-slate-500">هذي أسعار بداية لمسارات محددة، مو عرض نهائي لكل جهاز. إصلاح MacBook وأجهزة اللابتوب يختلف حسب رقم الموديل واللوحة والضرر والقطع المطلوبة. ما نبدأ شغل مدفوع قبل ما توافق على السعر.</p>
+            <p className="mt-4 leading-relaxed">إذا توقف صف من الأزرار أو صارت الحروف تتكرر بعد الانسكاب، راجع <Link to="/ar/laptop-keyboard-not-working" className="font-bold text-cyan-300 underline underline-offset-4">تشخيص أعطال كيبورد اللابتوب</Link> وخل الجهاز مطفي.</p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link to="/ar/laptop-keyboard-replacement-kuwait" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-slate-700 px-5 py-2 font-bold text-cyan-200 hover:border-cyan-500/40">تفاصيل أجرة الكيبورد والقطعة <ArrowLeft className="h-4 w-4" aria-hidden="true" /></Link>
               <Link to="/ar/motherboard-repair-kuwait" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-slate-700 px-5 py-2 font-bold text-cyan-200 hover:border-cyan-500/40">تفاصيل إصلاح المذربورد <ArrowLeft className="h-4 w-4" aria-hidden="true" /></Link>
