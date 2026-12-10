@@ -55,7 +55,6 @@ const exact:Record<string,string>={
   "Disassembled gaming laptop motherboard with dual fans and heatsink in Kuwait": "مذربورد لابتوب ألعاب مفككة مع مروحتين ومشتت حراري",
   "Apple NVMe SSD blade held in front of a MacBook Air for replacement in Kuwait": "وحدة Apple NVMe SSD من نوع Blade أمام ماك بوك إير",
   "Gaming laptop motherboard with GPU thermal pads and copper heatsink in Kuwait": "مذربورد لابتوب ألعاب مع وسادات GPU ومشتت نحاسي",
-  "Silver laptop with charger on a car seat during free pickup and delivery in Kuwait": "لابتوب فضي وشاحن على مقعد سيارة أثناء الاستلام والتوصيل",
   "Acer Predator gaming desktop model label specifications in Kuwait": "ملصق مواصفات كمبيوتر Acer Predator المكتبي",
   "Acer Predator gaming PC Cooler Master liquid cooler and Z37H4-AA motherboard in Kuwait": "كمبيوتر Acer Predator مع مبرد Cooler Master ولوحة Z37H4-AA",
   "Acer Predator Orion 9000 gaming PC repair in Kuwait": "كمبيوتر ألعاب Acer Predator Orion 9000 أثناء التصليح",

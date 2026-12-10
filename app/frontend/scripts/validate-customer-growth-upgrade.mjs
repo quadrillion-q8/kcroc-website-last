@@ -1302,9 +1302,9 @@ add('Arabic charging troubleshooting page has static FAQ answers, safe checks an
   && arabicChargingGuide.includes('to="/laptop-plugged-in-not-charging"')
   && arabicChargingGuide.includes('to="/ar/laptop-charging-port-repair-kuwait"')
   && arabicChargingGuide.includes("لا تدخل دبوساً أو عوداً أو أداة معدنية"));
-add('Arabic charging troubleshooting page uses relevant gallery photos with responsive thumbnails, alt text and captions',
+add('Arabic charging troubleshooting page uses a charger photo and responsive diagnostic gallery photos, with alt text and captions',
   [
-    'silver-laptop-charger-on-car-seat-pickup-delivery-kuwait.webp',
+    'dell-65w-laptop-charger-adapter.webp',
     'laptop-dc-jack-cable-harness-charging-port-replacement-kuwait.webp',
     'laptop-dc-power-jack-connector-replacement-part-kuwait.webp',
     'macbook-pro-logic-board-power-section-usb-c-controller-chips.webp',

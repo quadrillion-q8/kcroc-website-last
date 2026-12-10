@@ -169,16 +169,14 @@ const priceRows = [
 ];
 
 const pageUrl = business.websiteUrl + '/ar/laptop-plugged-in-not-charging';
-const pageImage = business.websiteUrl + '/images/gallery/silver-laptop-charger-on-car-seat-pickup-delivery-kuwait.webp';
 
 const chargingPhotos = {
   hero: {
-    src: '/images/gallery/silver-laptop-charger-on-car-seat-pickup-delivery-kuwait.webp',
-    mobileSrc: '/images/gallery/silver-laptop-charger-on-car-seat-pickup-delivery-kuwait.w640.webp',
-    alt: 'لابتوب مع شاحنه أثناء تجهيز الجهاز للفحص في الكويت',
-    caption: 'الشاحن جزء أساسي من التشخيص؛ نفحص خرجه وتوافقه قبل الحكم على منفذ الشحن أو البطارية أو دائرة الطاقة.',
-    width: 1400,
-    height: 1400,
+    src: '/images/dell-65w-laptop-charger-adapter.webp',
+    alt: 'شاحن لابتوب Dell بقدرة 65 واط مع ملصق المواصفات الكهربائية',
+    caption: 'ملصق الشاحن يبيّن قدرته ومواصفات خرجه. نطابقها مع متطلبات اللابتوب قبل اختبار الشحن.',
+    width: 1000,
+    height: 1000,
   },
   dcHarness: {
     src: '/images/gallery/laptop-dc-jack-cable-harness-charging-port-replacement-kuwait.webp',
@@ -223,7 +221,7 @@ const schema = {
       description: 'دليل تشخيص مشكلة اللابتوب المتصل بالشاحن ولا يشحن، يفرّق بين إعدادات النظام والشاحن والمنفذ والبطارية ودائرة الشحن على المذربورد.',
       url: pageUrl,
       mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
-      image: pageImage,
+      image: business.websiteUrl + chargingPhotos.hero.src,
       inLanguage: 'ar-KW',
       datePublished: '2026-10-26',
       dateModified: '2026-11-07',
@@ -295,20 +293,16 @@ export default function ArabicChargingTroubleshootingPage() {
             </div>
             <figure className="overflow-hidden rounded-2xl border border-slate-700 bg-slate-950/70 shadow-xl">
               <div className="aspect-[4/3] overflow-hidden">
-                <picture>
-                  <source media="(max-width: 640px)" srcSet={chargingPhotos.hero.mobileSrc} />
-                  <img
-                    src={chargingPhotos.hero.src}
-                    alt={chargingPhotos.hero.alt}
-                    width={chargingPhotos.hero.width}
-                    height={chargingPhotos.hero.height}
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </picture>
+                <img
+                  src={chargingPhotos.hero.src}
+                  alt={chargingPhotos.hero.alt}
+                  width={chargingPhotos.hero.width}
+                  height={chargingPhotos.hero.height}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
               </div>
               <figcaption className="px-4 py-3 text-xs leading-6 text-slate-400">{chargingPhotos.hero.caption}</figcaption>
             </figure>
