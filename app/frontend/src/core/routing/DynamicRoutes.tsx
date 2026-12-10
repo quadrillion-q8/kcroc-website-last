@@ -4,6 +4,7 @@ import { useParams, Navigate } from 'react-router-dom';
 import { KCROC_GRAPH } from '../../data/graph';
 
 // Lazy load the templates only when a route matches
+const SsdRamUpgradePage = lazy(() => import('../../pages/SsdRamUpgradePage'));
 const ServiceTemplate = lazy(() => import('../../pages/templates/ServiceTemplate'));
 const BrandTemplate = lazy(() => import('../../pages/templates/BrandTemplate'));
 const ProblemTemplate = lazy(() => import('../../pages/templates/ProblemTemplate'));
@@ -16,6 +17,7 @@ export const DynamicRouteHandler = () => {
 
   // Search the graph for the correct entity type
   const service = KCROC_GRAPH.services.find(s => s.slug === slug);
+  if (service?.id === 'srv-ssd-ram') return <SsdRamUpgradePage />;
   if (service) return <ServiceTemplate entityId={service.id} />;
 
   const brand = KCROC_GRAPH.brands.find(b => b.slug === slug);

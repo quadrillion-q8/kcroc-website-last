@@ -35,13 +35,10 @@ const steps = [
 ];
 
 const faqs = [
-  { q: 'هل تركيب SSD فعلاً يسرّع اللابتوب القديم؟', a: 'إذا الهاردسك الميكانيكي هو اللي مأخر الإقلاع وفتح البرامج، إي غالباً تلاحظ فرق بالاستجابة. إذا الجهاز يعلق مع التبويبات لأن الرام ممتلئة، نفحص زيادة الرام بعد، حسب مواصفات الجهاز واستخدامك.' },
-  { q: 'شلون أعرف إذا لابتوبي يقبل زيادة RAM أو تركيب M.2 NVMe؟', a: 'دز رقم الموديل على واتساب أو اطلب فحص توافق أولي مجاني في مختبر حولي. نراجع نوع الفتحة وجيل الذاكرة والسعة القصوى، وهل الرام ملحومة أو فيها شق متاح.' },
+  { q: 'تكفي 8 جيجابايت رام لويندوز 11؟', a: 'للتصفح الخفيف والمستندات ممكن تكفي. إذا تستخدم مكالمات فيديو وتبويبات كثيرة وبرامج أوفيس بنفس الوقت، 16 جيجابايت تعطيك مجال أكثر، و32 جيجابايت خيار للأعمال الأثقل إذا جهازك يدعمها.' },
   { q: 'تنقلون ويندوز للقرص الجديد أو لازم فورمات؟', a: 'نقدر ننقل ويندوز وبرامجه من قرص سليم وقابل للقراءة إذا التشفير والإقلاع يسمحون. وفيه خيار تثبيت نظيف حسب رغبتك. نأكد الخيار والسعر قبل الشغل وننصح بنسخة احتياطية أول.' },
   { q: 'أقدر أرقّي SSD أو RAM لأجهزة MacBook؟', a: 'الترقية تعتمد على الجيل. أجهزة Apple silicon والعديد من موديلات Intel الحديثة فيها ذاكرة أو تخزين مدمج، وبعض الموديلات الأقدم تقبل تبديل التخزين أو الذاكرة. عطنا رقم Axxxx والسنة إن عرفتها عشان نراجع التوافق.' },
-  { q: 'ترقّون الرام والـ SSD للكمبيوتر المكتبي ولابتوبات القيمنق؟', a: 'إي، نشتغل على الكمبيوتر أو لابتوب القيمنق اللي عندك. نطابق مواصفات المذربورد ونراجع الحرارة قبل اختيار ترقية تعالج البطء الفعلي.' },
   { q: 'أقدر أجيب قطعة SSD أو RAM بنفسي؟', a: 'إي، نراجع رقم القطعة وتوافقها قبل التركيب. ونقدر نوفر خيار مناسب حسب التوفر بعد ما نأكد معاك السعر الكامل.' },
-  { q: 'هل يجي الفني يركّب SSD أو الرام بالبيت بالكويت؟', a: 'الفحص والتركيب يصيرون بالكامل داخل مختبر حولي. نستلم جهازك مجاناً من البيت أو المكتب بكل محافظات الكويت ونوصله لك بعد التركيب والاختبار.' },
   { q: 'هل تركيب SSD والرام عليه ضمان؟', a: `التركيب المكتمل عليه ضمان ${warranty} يوم حسب الشروط. الفحص الأولي مجاني وتطبق سياسة «إذا ما تصلح، ما تدفع» حسب نطاق الخدمة المتفق عليه.` },
 ];
 
@@ -84,18 +81,18 @@ export default function ArabicSsdRamUpgradePage() {
             <div>
               <h1 className="text-3xl font-bold leading-snug sm:text-4xl">تركيب <bdi lang="en">SSD</bdi> وزيادة <bdi lang="en">RAM</bdi> لتسريع اللابتوب والكمبيوتر في الكويت</h1>
               <p className="mt-4 leading-loose">{intro}</p>
-              <ServiceConversionActions locale="ar" entityId="srv-ssd-ram" whatsappHref={wa} whatsappLabel="دز الموديل عشان نأكد التوافق" showPricing className="mt-5 flex flex-wrap gap-3" />
+              <ServiceConversionActions locale="ar" entityId="srv-ssd-ram" whatsappHref={wa} whatsappLabel="دز الموديل على واتساب" showPricing className="mt-5 flex flex-wrap gap-3" />
               <Link to="/ssd-ram-upgrade-kuwait" lang="en" className="mt-3 inline-flex min-h-11 items-center underline underline-offset-4">English service page</Link>
             </div>
             <UpgradePhoto src={IMAGES.upgrades.ssdM2Install.src} alt="تركيب قرص M.2 SSD في لابتوب داخل مختبر KCROC" caption="نفحص واجهة القرص ومقاسه قبل التركيب." eager />
           </div>
           <ul className="mt-5 grid gap-x-5 gap-y-2 border-t border-slate-600 pt-4 text-sm font-bold sm:grid-cols-2 lg:grid-cols-4">
-            <li>فحص توافق أولي مجاني</li><li>السعر والمواصفات قبل التركيب</li><li>استلام وتوصيل مجاني بكل الكويت</li><li>ضمان {warranty} يوم على التركيب{KCROC_POLICY.noFixNoFee && <> وسياسة «إذا ما تصلح، ما تدفع» وفق الشروط</>}</li>
+            <li>فحص توافق أولي مجاني</li><li>أجرة التركيب عادةً من {min} إلى {max} د.ك، والقطعة ونقل ويندوز بسعر منفصل</li><li>استلام وتوصيل مجاني بكل الكويت</li><li>ضمان {warranty} يوم على التركيب{KCROC_POLICY.noFixNoFee && <> وسياسة «إذا ما تصلح، ما تدفع» وفق الشروط</>}</li>
           </ul>
         </header>
 
         <section className={light} data-kcroc-surface="light" data-ar-technical-parity="ssd-ram-upgrade-kuwait" aria-labelledby="ssd-ram-decision">
-          <h2 id="ssd-ram-decision" className={head}>جهازك يحتاج SSD أو زيادة رام؟</h2>
+          <h2 id="ssd-ram-decision" className={head}>جهازك يحتاج <bdi lang="en">SSD</bdi> أو زيادة رام، أو البطء له سبب ثاني؟</h2>
           <div className="mt-4 overflow-hidden rounded-xl border border-stone-300">
             <table role="table" className="block w-full text-start leading-7 md:table" aria-labelledby="ssd-ram-decision">
               <thead role="rowgroup" className="sr-only bg-[#f1e7db] md:not-sr-only">
@@ -113,6 +110,21 @@ export default function ArabicSsdRamUpgradePage() {
           <Link to="/ar/pricing" className={link}>أسعار التركيب المنشورة</Link>
         </section>
 
+        <section className={light} data-kcroc-surface="light" aria-labelledby="ssd-ram-price">
+          <h2 id="ssd-ram-price" className={head}>كم يكلف تركيب SSD أو زيادة الرام؟</h2>
+          <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+            {[
+              ['فحص التوافق', 'مجاني. نبدأ برقم الموديل ونتأكد من الفتحات والسعة في مختبر حولي.'],
+              ['أجرة التركيب', labour + '.'],
+              ['نقل ويندوز للقرص الجديد', 'نسعّره بشكل منفصل إذا طلبته، بعد التأكد إن القرص القديم سليم وقابل للقراءة وإعدادات الإقلاع تسمح بالنقل.'],
+              ['سعر القطعة', 'حسب السعة والجيل والماركة والتوفر. تقدر تجيب قطعتك بعد ما نأكد توافقها، أو نعرض عليك قطعة مناسبة وسعرها.'],
+
+            ].map(([name, text]) => <div key={name} className="rounded-xl border border-stone-300 bg-white p-4"><dt className="font-bold">{name}</dt><dd className="mt-1 leading-7">{text}</dd></div>)}
+          </dl>
+          <p className="mt-4 leading-7">التركيب البسيط ممكن يخلص بنفس اليوم إذا الحجز قبل 11 الصبح والقطعة متوفرة. تجهيز ويندوز أو نقل نظام كبير ممكن ياخذ لليوم التالي. نأكد السعر والمدة قبل الشغل المدفوع.</p>
+          <Link to="/ar/locations" className={link}>مناطق الاستلام والتوصيل المجاني بكل الكويت</Link>
+        </section>
+
         <section className={light} data-kcroc-surface="light" aria-labelledby="ssd-ram-fit">
           <h2 id="ssd-ram-fit" className={head}>شلون نعرف شنو يركب على جهازك؟</h2>
           <dl className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -125,7 +137,6 @@ export default function ArabicSsdRamUpgradePage() {
               <dd className="mt-2 leading-7">نطابق <bdi lang="en">DDR4</bdi> أو <bdi lang="en">DDR5</bdi> أو <bdi lang="en">DDR3L</bdi> ببعض الأجهزة الأقدم، ومقاس <bdi lang="en">SO-DIMM</bdi> للابتوب أو <bdi lang="en">DIMM</bdi> للمكتبي، والسرعة والفولتية والسعة المدعومة. نراجع تركيب زوج مناسب للقناتين إذا اللوحة تدعمها. إذا عندك شرائح بسرعات أو سعات مختلفة، نراجع إعداد الذاكرة اللي يقبله الجهاز وأداء القناتين.</dd>
             </div>
           </dl>
-          <p className="mt-4 leading-7">للتصفح الخفيف والمستندات ممكن تكفي 8 جيجابايت. إذا تفتح تبويبات كثيرة مع مكالمات وبرامج أوفيس، 16 جيجابايت تعطيك مجال أكثر، و32 خيار للأعمال الأثقل إذا جهازك يدعمها. نقرر حسب الاستخدام الفعلي.</p>
           <p className="mt-4 leading-7">في الأجهزة النحيفة وماك بوك نراجع الترقية حسب الموديل. بعض أجهزة اللابتوب فيها رام ملحومة أو جزء منها ملحوم مع شق إضافي. في أجهزة <bdi lang="en">Apple silicon</bdi> وكثير من موديلات ماك بوك الحديثة، الذاكرة أو التخزين مدمج وما يقبل الترقية التقليدية. لما تراسلنا، اذكر رقم <bdi lang="en">Axxxx</bdi> والجيل إذا تعرفه.</p>
         </section>
 
@@ -138,19 +149,6 @@ export default function ArabicSsdRamUpgradePage() {
             <UpgradePhoto src={IMAGES.upgrades.laptopMotherboardDualM2SsdSlots.src} alt="مذربورد لابتوب مفتوح تظهر فيها شرائح الرام والتوصيلات الداخلية" caption="نراجع أماكن التوصيل والفتحات المتاحة قبل تثبيت القطعة." />
           </div>
           <p className="mt-4 leading-7">خذ نسخة احتياطية قبل النقل أو تثبيت النظام متى ما كان القرص سليم. خلك محتفظ بمفتاح استرداد BitLocker إذا كان مفعّل، ومن غير مشاركته على واتساب. فحص القرص المتعطل يحدد إمكانية تركيب قرص جديد وتجهيز النظام عليه.</p>
-        </section>
-
-        <section className={light} data-kcroc-surface="light" aria-labelledby="ssd-ram-price">
-          <h2 id="ssd-ram-price" className={head}>كم يكلف تركيب SSD أو زيادة الرام؟</h2>
-          <dl className="mt-4 grid gap-4 sm:grid-cols-2">
-            {[
-              ['فحص التوافق', 'مجاني. نبدأ برقم الموديل ونتأكد من الفتحات والسعة في مختبر حولي.'],
-              ['أجرة التركيب', labour + '. نوضح تكلفة تجهيز ويندوز أو نقله من قرص سليم بشكل منفصل إذا طلبته.'],
-              ['سعر القطعة', 'حسب السعة والجيل والماركة والتوفر. تقدر تجيب قطعتك بعد ما نأكد توافقها، أو نعرض عليك قطعة مناسبة وسعرها.'],
-              ['الاستلام والتوصيل', 'مجاني بكل الكويت. التركيب في حولي، شارع ابن خلدون، مجمع الملا، السرداب، محل 19. يومياً من 10 الصبح إلى 10 بالليل.'],
-            ].map(([name, text]) => <div key={name} className="rounded-xl border border-stone-300 bg-white p-4"><dt className="font-bold">{name}</dt><dd className="mt-1 leading-7">{text}</dd></div>)}
-          </dl>
-          <p className="mt-4 leading-7">التركيب البسيط ممكن يخلص بنفس اليوم إذا القطعة متوفرة. تجهيز ويندوز أو نقل نظام كبير ممكن ياخذ لليوم التالي. نأكد المدة بعد فحص توافق الجهاز والقرص.</p>
         </section>
 
         <section className={light} data-kcroc-surface="light" aria-labelledby="ssd-ram-brands">
@@ -176,6 +174,8 @@ export default function ArabicSsdRamUpgradePage() {
           <h2 id="ssd-ram-related" className={head}>إذا البطء له سبب ثاني</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {SSD_RAM_RELATED_SERVICES.map(({ path, ar: [name, detail] }) => <li key={path} className="rounded-xl border border-stone-300 bg-white px-4 py-2"><Link to={localizedSitePath(path, "ar")} className={link}>{name}</Link><p className="pb-2 text-sm leading-7">{detail}</p></li>)}
+            <li><Link to="/ar/laptop-running-very-slow" className={link}>فحص بطء اللابتوب</Link></li>
+            <li><Link to="/ar/computer-freezing-crashing-kuwait" className={link}>فحص التعليق وإعادة التشغيل</Link></li>
           </ul>
         </section>
 
