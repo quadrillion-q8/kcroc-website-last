@@ -1005,13 +1005,65 @@ export const REPAIR_EXPANSION = [
       ]
     ]
   }
-}
+},
+  {
+    slug: 'valorant-tpm-secure-boot-fix-kuwait',
+    id: 'srv-valorant',
+    title: 'VALORANT TPM 2.0 & Secure Boot Fix in Kuwait',
+    arabicTitle: 'حل مشكلة فالورانت وتفعيل السكيور بوت بالكويت',
+    primary: 'VALORANT Secure Boot fix Kuwait',
+    photo: '/images/gallery/asus-rog-strix-z790-a-i9-14900k-64gb-ddr5-bios.webp',
+    pricingPhoto: '/images/gallery/gigabyte-b760-ds3h-ax-bios-core-i7-14700f-pc-build-kuwait.webp',
+    parent: '/gaming-pc-repair-kuwait',
+    related: ['srv-gaming', 'srv-gaming-laptop', 'srv-bios-repair', 'srv-windows-installation'],
+    symptoms: [
+      'VAN 9001 — Vanguard cannot detect an enabled TPM 2.0.',
+      'VAN 9003 — Windows reports Secure Boot off despite the BIOS setting.',
+      'VAN 9090 — TPM initialization failed, sometimes after a reset.',
+      'Windows stopped starting after a change to CSM or UEFI.'
+    ],
+    checks: [
+      'Match the full Vanguard message to the Windows build and exact laptop or motherboard model.',
+      'Check TPM readiness, Intel PTT or AMD fTPM, UEFI mode and the active Secure Boot policy.',
+      'Check BitLocker and the system disk before proposing a firmware update, MBR-to-GPT conversion or EFI boot repair.',
+      'After approved work, restart Windows, verify security status and check the launch with you where sign-in is needed.'
+    ],
+    scope: 'Back up your files and confirm you can access your BitLocker recovery key before firmware work. Keep it private. We cannot lift account bans, bypass Vanguard or make unsupported hardware compatible.',
+    faqs: [
+      ['How much does a VALORANT fix cost?', 'Initial diagnosis is free. A setting change and a Windows boot repair involve different work. We quote the total after inspection and wait for your approval.'],
+      ['Do I need to buy a TPM module?', 'Often the motherboard already supports firmware TPM through Intel PTT or AMD fTPM. We check the exact model and specification version first.'],
+      ['Can you help if Secure Boot already says On?', 'Yes. Send the complete message. STATUS_SB_POLICY points to key verification, while RESTRICTION 5 concerns Memory Integrity. Neither calls for an automatic Windows reinstall.'],
+      ['What if my PC now opens BIOS instead of Windows?', 'Leave the settings as they are and tell us what changed. We check the boot entry and disk layout before proposing repairs. Do not erase the drive or clear TPM.']
+    ],
+    ar: {
+      intro: 'فالورانت ما تفتح ويطلع لك VAN 9001 أو VAN 9003؟ دز لنا صورة الخطأ وموديل اللابتوب أو المذربورد. نفحص إعدادات الحماية بمختبر حولي قبل أي تغيير بالبيوس.',
+      symptoms: [
+        'خطأ VAN 9001 يعني إن فانغارد ما قدر يتعرّف على TPM 2.0 مفعّل.',
+        'خطأ VAN 9003 يظهر إذا السكيور بوت مو شغّال بويندوز حتى لو مفعّل بالبيوس.',
+        'خطأ VAN 9090 يعني إن تهيئة وحدة الحماية ما تمّت، وأحياناً يصير عقب إعادة الضبط.',
+        'ويندوز وقف عن الإقلاع عقب تغيير إعدادات CSM أو UEFI.'
+      ],
+      checks: [
+        'نطابق رسالة فانغارد كاملة مع إصدار ويندوز وموديل اللابتوب أو المذربورد بالضبط.',
+        'نفحص جاهزية وحدة الحماية وإعداد Intel PTT أو AMD fTPM ووضع UEFI وحالة السكيور بوت الفعلية.',
+        'نراجع تشفير BitLocker وتقسيم القرص قبل ما نقترح تحديث البيوس أو تحويل MBR إلى GPT أو تصليح إقلاع EFI.',
+        'عقب موافقتك وإنجاز الشغل نعيد تشغيل ويندوز ونتأكد من الحماية ونجرب اللعبة معاك إذا احتاجت تسجيل دخول.'
+      ],
+      scope: 'خذ نسخة احتياطية من ملفاتك وتأكد إن مفتاح استرداد BitLocker عندك قبل شغل البيوس. خله عندك ولا تدزه لنا. ما نفك حظر الحسابات أو نتجاوز فانغارد، وإذا الجهاز ما يدعم المتطلبات نوضح لك السبب.',
+      faqs: [
+        ['جم يكلف حل مشكلة فالورانت؟', 'الفحص الأولي مجاني. تعديل إعداد يختلف عن تصليح إقلاع ويندوز. نعطيك السعر كامل عقب الفحص وننتظر موافقتك قبل الشغل.'],
+        ['لازم أشتري قطعة TPM؟', 'مو بالضرورة. وايد مذربوردات تدعم Intel PTT أو AMD fTPM. نتأكد من الموديل وإصدار وحدة الحماية أول.'],
+        ['السكيور بوت شغّال واللعبة للحين ما تفتح، تقدرون تفحصونها؟', 'إي، دز لنا الرسالة كاملة. خطأ STATUS_SB_POLICY يخص التحقق من المفاتيح، أما RESTRICTION 5 فيخص تكامل الذاكرة. ما نبدأ بفورمات.'],
+        ['الجهاز يدخل البيوس بدل ويندوز، شسوي؟', 'خل الإعدادات مثل ما هي وقول لنا شنو غيّرت. نفحص خيار الإقلاع وتقسيم القرص أول. لا تمسح القرص ولا تصفّر وحدة الحماية.']
+      ]
+    }
+  }
 ] as const;
 
 
 const ROOT = 'https://www.computerrepairkuwait.com';
 const stamp = '2026-11-23T00:00:00+03:00';
-export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning", "srv-laptop-charger", "srv-desktop-psu"]);
+export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-valorant", "srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning", "srv-laptop-charger", "srv-desktop-psu"]);
 const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
   "macbook-liquid-damage-repair-kuwait": [
     "Spilled Water or Coffee on a MacBook? Repair in Kuwait | KCROC",
@@ -1033,6 +1085,12 @@ const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
     "تبديل كيبورد وتراك باد ماك بوك بالكويت | KCROC",
     "تبديل كيبورد ماك بوك Air وPro وتراك باد بالكويت. مطابقة اللغة عربي/إنجليزي والفلاتات، فحص أولي واستلام مجاني لمختبر حولي."
   ],
+  'valorant-tpm-secure-boot-fix-kuwait': [
+    'VALORANT VAN 9001 & 9003 Fix Kuwait | TPM & Secure Boot',
+    'Send your Vanguard error and PC model. Free initial TPM 2.0 and Secure Boot diagnosis at our Hawalli lab, with free pickup and delivery across Kuwait.',
+    'حل مشكلة فالورانت بالكويت | TPM 2.0 وSecure Boot',
+    'يطلع لك VAN 9001 أو VAN 9003؟ دز صورة الخطأ وموديل جهازك. فحص أولي مجاني للسكيور بوت ووحدة الحماية بمختبر حولي مع استلام وتوصيل مجاني بكل الكويت.'
+  ],
   "gaming-pc-cleaning-kuwait": [
     "Gaming PC Cleaning & Thermal Service Kuwait | 20–30 KWD | KCROC",
     "Gaming PC dust cleaning, AIO radiator and CPU thermal service in Kuwait. Hawalli lab, comparable load tests and free pickup. Guide 20–30 KWD.",
@@ -1051,7 +1109,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
       title: item.title, primaryKeyword: item.primary,
       description: item.scope + ' ' + item.checks.join('. '),
       shortDescription: item.scope, iconKey: 'cpu', repairLevel: 'specialist',
-      estimatedTurnaround: 'Confirmed after model inspection and parts availability',
+      estimatedTurnaround: item.id === 'srv-valorant' ? 'Confirmed after diagnosis' : 'Confirmed after model inspection and parts availability',
       relatedServiceIds: [...item.related], relatedProblemIds: [],
       relatedBrandIds: [], relatedResourcePaths: [{ label: 'Related repair service', path: item.parent }],
       relatedLocationIds: ['loc-hawalli'], relatedCaseStudyIds: [],
@@ -1066,7 +1124,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
         canonicalUrl: enUrl, locale: 'en_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.title + ' - KCROC technical service image',
         schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', ...(item.id === 'srv-macbook-liquid' ? ['FAQPage'] : [])],
-        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-10T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
+        lastModified: item.id === 'srv-valorant' ? '2026-12-10T18:00:00+03:00' : item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-10T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }, { name: item.title, url: '/' + item.slug }] }
     } as ServiceEntity;
     const arPage = {
@@ -1078,7 +1136,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
         canonicalUrl: arUrl, locale: 'ar_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.arabicTitle,
         schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['WebPage', 'BreadcrumbList', 'LocalBusiness', ...(item.id === 'srv-macbook-liquid' ? ['FAQPage'] : [])],
-        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-10T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
+        lastModified: item.id === 'srv-valorant' ? '2026-12-10T18:00:00+03:00' : item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-10T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الخدمات', url: '/ar/services' }, { name: item.arabicTitle, url: '/ar/' + item.slug }] }
     } as WebPageEntity;
     return [[service.id, service], [arPage.id, arPage]];

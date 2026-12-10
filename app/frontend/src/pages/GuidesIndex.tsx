@@ -22,6 +22,8 @@ interface GuideLink {
 }
 
 const GUIDE_COVERS: Record<string, string> = {
+  'guides/valorant-van-9001-9003': '/images/gallery/asus-rog-strix-z790-a-i9-14900k-64gb-ddr5-bios.webp',
+  'guides/ar/valorant-van-9001-9003': '/images/gallery/gigabyte-b760-ds3h-ax-bios-core-i7-14700f-pc-build-kuwait.webp',
   'guides/laptop-wont-turn-on': '/images/laptop-motherboard-diagnostic-bench-repair.webp',
   'guides/laptop-battery-warning-signs': '/images/swollen-apple-macbook-battery-replacement.webp',
   'guides/gaming-pc-not-turning-on-kuwait': '/images/custom-gaming-pc-teardown-and-diagnostics-workbench.webp',
@@ -152,7 +154,7 @@ const TRACKS = [
   { id: 'thermal', label: 'Thermals & fans', title: 'Overheating, Fans & Thermal Management', intro: 'Understand temperatures, airflow, fan faults and thermal throttling with model-aware checks.', icon: Thermometer, slugs: ['why-is-my-laptop-so-hot','dell-laptop-overheating'], terms: 'hot heat overheating cooling fan noise thermal paste throttling temperature' },
   { id: 'firmware', label: 'BIOS & storage', title: 'BIOS, UEFI, BitLocker & Storage', intro: 'Distinguish firmware recovery, encryption prompts and storage-detection faults safely.', icon: HardDrive, slugs: ['bios-uefi-recovery-kuwait','bitlocker-recovery-key-after-bios-update','ssd-not-detected-windows-11'], terms: 'bios firmware uefi ssd nvme bitlocker storage boot recovery' },
   { id: 'windows', label: 'Windows & boot', title: 'Windows 11 Stability, Updates & Connectivity', intro: 'Trace Windows errors, update failures, high CPU usage and connection problems using safe diagnostic steps.', icon: Settings2, slugs: ['windows-troubleshooting-complete-guide','windows-11-100-cpu-usage','windows-11-update-problems','windows-11-wifi-keeps-disconnecting','windows-11-connected-to-wifi-but-no-internet','windows-11-background-services-audit','windows-11-settings-tweaks','windows-10-end-of-support'], terms: 'windows boot bsod 0x0000 stop code error blue screen wifi internet update slow' },
-  { id: 'gaming', label: 'Gaming & frame-time', title: 'PC Gaming Frame-Time, Stutter & GPU Diagnostics', intro: 'Measure frame-time spikes, driver latency and graphics symptoms before changing settings or hardware.', icon: Gamepad2, slugs: ['gaming-pc-optimization-2026','windows-gaming-performance-stutter-fix','windows-gaming-frame-time-stutter','shader-compilation-stutter-windows','dpc-latency-gaming-stutter','gamebar-presence-writer-fix','gaming-gpu-artifacts-repair-kuwait'], terms: 'fps stutter hitch lag frame time latency gpu artifacting flicker' },
+  { id: 'gaming', label: 'Gaming & frame-time', title: 'PC Gaming Frame-Time, Stutter & GPU Diagnostics', intro: 'Measure frame-time spikes, driver latency and graphics symptoms before changing settings or hardware.', icon: Gamepad2, slugs: ['valorant-van-9001-9003','gaming-pc-optimization-2026','windows-gaming-performance-stutter-fix','windows-gaming-frame-time-stutter','shader-compilation-stutter-windows','dpc-latency-gaming-stutter','gamebar-presence-writer-fix','gaming-gpu-artifacts-repair-kuwait'], terms: 'fps stutter hitch lag frame time latency gpu artifacting flicker' },
   { id: 'arabic', label: 'العربية', title: 'أدلة التشخيص التقني باللغة العربية', intro: 'أدلة تقنية بالعربي تساعدك تحدد سبب العطل وتعرف متى يحتاج الجهاز فحص متخصص.', icon: Languages, slugs: [], terms: 'عربي تصليح لابتوب حرارة بيوس' },
   { id: 'other', label: 'More topics', title: 'Additional Technical Guides', intro: 'Explore newly added troubleshooting topics.', icon: BookOpen, slugs: [], terms: '' },
 ];

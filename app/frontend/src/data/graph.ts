@@ -1304,6 +1304,48 @@ export const rawGraphData: RawGraphData = {
       popular: false
     } as WebPageEntity,
 
+    'guide-valorant': {
+      id: 'guide-valorant', slug: 'guides/valorant-van-9001-9003', entityType: 'WebPage', isActive: true,
+      title: 'VALORANT VAN 9001 and VAN 9003: What to check in Windows',
+      description: 'Check TPM 2.0, UEFI and Secure Boot with two Windows tools. Find the next step for VAN 9001, 9003, 9005, 9090 and Vanguard restrictions.',
+      datePublished: '2026-12-10T18:00:00+03:00',
+      seo: {
+        title: 'VALORANT VAN 9001 and VAN 9003: What to check in Windows | KCROC',
+        description: 'Check TPM 2.0, UEFI and Secure Boot with two Windows tools. Find the next step for VAN 9001, 9003, 9005, 9090 and Vanguard restrictions.',
+        canonicalUrl: 'https://www.computerrepairkuwait.com/guides/valorant-van-9001-9003', locale: 'en_KW',
+        alternates: {
+          'en-KW': 'https://www.computerrepairkuwait.com/guides/valorant-van-9001-9003',
+          'ar-KW': 'https://www.computerrepairkuwait.com/guides/ar/valorant-van-9001-9003',
+          'x-default': 'https://www.computerrepairkuwait.com/guides/valorant-van-9001-9003'
+        },
+        ogImage: 'https://www.computerrepairkuwait.com/images/gallery/asus-rog-strix-z790-a-i9-14900k-64gb-ddr5-bios.webp', ogType: 'article',
+        lastModified: '2026-12-10T18:00:00+03:00',
+        schemaTypes: ['WebPage', 'TechArticle', 'BreadcrumbList'],
+        breadcrumbs: [{ name: 'Guides', url: '/guides' }, { name: 'VALORANT VAN 9001 and VAN 9003: What to check in Windows', url: '/guides/valorant-van-9001-9003' }]
+      }
+    } as WebPageEntity,
+
+    'guide-valorant-ar': {
+      id: 'guide-valorant-ar', slug: 'guides/ar/valorant-van-9001-9003', entityType: 'WebPage', isActive: true,
+      title: 'حل أخطاء فالورانت VAN 9001 وVAN 9003 في ويندوز',
+      description: 'شلون تتأكد من TPM 2.0 والسكيور بوت من داخل ويندوز وتعرف متى توقف قبل تغيير إعدادات البيوس.',
+      datePublished: '2026-12-10T18:00:00+03:00',
+      seo: {
+        title: 'حل أخطاء فالورانت VAN 9001 وVAN 9003 في ويندوز | KCROC',
+        description: 'شلون تتأكد من TPM 2.0 والسكيور بوت من داخل ويندوز وتعرف متى توقف قبل تغيير إعدادات البيوس.',
+        canonicalUrl: 'https://www.computerrepairkuwait.com/guides/ar/valorant-van-9001-9003', locale: 'ar_KW',
+        alternates: {
+          'en-KW': 'https://www.computerrepairkuwait.com/guides/valorant-van-9001-9003',
+          'ar-KW': 'https://www.computerrepairkuwait.com/guides/ar/valorant-van-9001-9003',
+          'x-default': 'https://www.computerrepairkuwait.com/guides/valorant-van-9001-9003'
+        },
+        ogImage: 'https://www.computerrepairkuwait.com/images/gallery/gigabyte-b760-ds3h-ax-bios-core-i7-14700f-pc-build-kuwait.webp', ogType: 'article',
+        lastModified: '2026-12-10T18:00:00+03:00',
+        schemaTypes: ['WebPage', 'TechArticle', 'BreadcrumbList'],
+        breadcrumbs: [{ name: 'الأدلة', url: '/guides' }, { name: 'حل أخطاء فالورانت VAN 9001 وVAN 9003 في ويندوز', url: '/guides/ar/valorant-van-9001-9003' }]
+      }
+    } as WebPageEntity,
+
     // 🚀 NEW: GameBarPresenceWriter.exe diagnostic guide. schemaTypes is
     // 'WebPage' only (page-specific article/FAQ/breadcrumb schema is rendered by SchemaMarkup) — this page's FAQPage + BreadcrumbList
     // schema is rendered directly in the page itself via SchemaMarkup, not
@@ -3511,6 +3553,7 @@ export const rawGraphData: RawGraphData = {
       relatedBrandIds: [],
       relatedLocationIds: ['loc-hawalli', 'loc-salmiya', 'loc-kuwait-city', 'loc-farwaniya', 'loc-jahra', 'loc-ahmadi', 'loc-fahaheel', 'loc-mangaf', 'loc-abu-halifa', 'loc-surra', 'loc-mubarak-al-kabeer', 'loc-mishref', 'loc-sabah-al-salem'],
       relatedResourcePaths: [
+        { label: 'VALORANT TPM and Secure Boot diagnostics', path: '/valorant-tpm-secure-boot-fix-kuwait' },
         { label: 'Gaming PC Cooling Guide', path: '/blog/gaming-pc-cooling' },
         { label: 'Gaming PC Won’t Turn On? Diagnosis Guide', path: '/guides/gaming-pc-not-turning-on-kuwait' },
         { label: 'Gaming PC Black Screen / No Display Guide', path: '/guides/gaming-pc-black-screen-no-display-kuwait' },

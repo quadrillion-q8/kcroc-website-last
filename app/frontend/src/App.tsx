@@ -129,6 +129,8 @@ export const routes: RouteObject[] = [
           { path: 'guides/ar/bios-uefi-recovery-kuwait', lazy: async () => ({ Component: (await import('./pages/BiosUefiRecoveryGuideAR')).default }) },
           { path: 'guides/ar/dell-laptop-overheating', lazy: async () => ({ Component: (await import('./pages/DellLaptopOverheatingPageAR')).default }) },
           { path: 'guides/dell-laptop-overheating', lazy: async () => { const { DellLaptopOverheatingPage } = await import('./pages/DellLaptopOverheatingPage'); return { Component: DellLaptopOverheatingPage }; } },
+          { path: 'guides/valorant-van-9001-9003', lazy: async () => ({ Component: (await import('./pages/ValorantGuide')).default }) },
+          { path: 'guides/ar/valorant-van-9001-9003', lazy: async () => ({ Component: (await import('./pages/ValorantGuide')).default }) },
           { path: 'guides/gamebar-presence-writer-fix', lazy: async () => ({ Component: (await import('./pages/GameBarPresenceWriterGuide')).default }) },
           { path: 'guides/windows-10-end-of-support', lazy: async () => ({ Component: (await import('./pages/Windows10EndOfSupportGuide')).default }) },
           // 🩹 FIX (audit): both of these now also have real server-side 301s in
