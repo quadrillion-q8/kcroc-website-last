@@ -51,9 +51,9 @@ const VISUALS: Record<string, VisualCopy> = {
     detail: { en: 'Power supply inside a compact desktop computer', ar: 'مزود طاقة داخل كمبيوتر مكتبي صغير الحجم' },
   },
   'macbook-liquid-damage-repair-kuwait': {
-    intro: 'Liquid exposure needs careful inspection, not repeated power-on attempts. We assess contamination and motherboard damage before explaining repair feasibility and cost.',
+    intro: 'Spilled water, coffee or tea on a MacBook Air or Pro? Keep it switched off and unplugged. Our Hawalli lab checks the spill damage before any power test, with free pickup and return across Kuwait.',
     hero: { en: 'MacBook motherboard removed for component-level inspection', ar: 'مذربورد ماك بوك مفكوكة لفحص المكونات' },
-    detail: { en: 'MacBook motherboard cleaning during contamination assessment', ar: 'تنظيف مذربورد ماك بوك أثناء فحص آثار السوائل' },
+    detail: { en: 'Close-up of MacBook motherboard components near the USB-C power section', ar: 'صورة مقرّبة لمكونات مذربورد ماك بوك عند دائرة طاقة USB‑C' },
   },
 };
 
@@ -70,6 +70,8 @@ const AR_RELATED_LABELS: Record<string, string> = {
   '/gaming-pc-repair-kuwait': 'تصليح كمبيوتر الألعاب',
   '/laptop-liquid-damage-repair-kuwait': 'تصليح اللابتوب المتضرر من السوائل',
   '/macbook-liquid-damage-repair-kuwait': 'تصليح ماك بوك المتضرر من السوائل',
+  '/macbook-keyboard-trackpad-replacement-kuwait': 'تبديل كيبورد وتراك باد ماك بوك',
+  '/macbook-battery-replacement-kuwait': 'فحص وتبديل بطارية ماك بوك',
 };
 
 export default function RepairExpansionPage() {
@@ -91,6 +93,7 @@ export default function RepairExpansionPage() {
   const copy = ar ? item.ar : item;
   const visual = VISUALS[item.slug];
   const title = ar ? item.arabicTitle : item.title;
+  const isMacSpill = item.id === 'srv-macbook-liquid';
   const isWindows = slug === 'windows-installation-kuwait';
   const isMacInput = slug === 'macbook-keyboard-trackpad-replacement-kuwait';
   const isGamingThermal = slug === 'gaming-pc-cleaning-kuwait';
@@ -102,13 +105,18 @@ export default function RepairExpansionPage() {
   const intro = ar ? item.ar.intro : isEverydayThermal
     ? 'Loud fan, blocked vents or a laptop that gets hot during everyday work? We check temperatures and airflow before deciding whether internal dust cleaning or condition-based thermal paste service is needed.'
     : visual.intro;
-  const waText = ar
+  const waText = isMacSpill
+    ? t('Hi KCROC, liquid spilled on my MacBook. Air or Pro model (A-number if known): ____. Liquid type and when it spilled: ____. Symptoms: ____. Kuwait pickup area: ____. Please advise on inspection and free pickup.',
+        'السلام عليكم KCROC، انكب سائل على الماك بوك. موديل Air أو Pro ورقم A إذا أعرفه: ____. نوع السائل ومتى انكب: ____. الأعراض: ____. منطقة الاستلام بالكويت: ____. أبي أعرف الخطوة المناسبة للفحص والاستلام المجاني.')
+    : ar
     ? 'السلام عليكم KCROC، أبي استفسر عن ' + item.arabicTitle + '. موديل الجهاز الكامل: ____. العطل والأعراض: ____. المنطقة: ____. أبي فحص وعرض السعر شامل القطع وأجرة العمل قبل التصليح.'
     : 'Hello KCROC, I would like diagnosis for ' + item.title + '. Exact device brand/model: ____. Symptoms and history: ____. Kuwait pickup area: ____. Please confirm compatibility, parts availability and total quote before any paid repair.';
   const intakePrompts: Record<string, [string,string]> = {"laptop-charger-replacement-kuwait":["Adapter label (voltage/wattage) and connector type: ____. Laptop charging symptoms: ____. Can you bring the existing adapter with the device? ____.","بيانات الشاحن (الفولت والواط) ونوع المدخل: ____. أعراض الشحن: ____. تقدر تجهز الشاحن الموجود مع الجهاز؟ ____."],"windows-installation-kuwait":["Windows version / startup error: ____. Backup status (do not send files or recovery keys): ____. Repair without formatting or clean installation requested: ____.","إصدار ويندوز / رسالة خطأ الإقلاع: ____. حالة النسخة الاحتياطية (لا ترسل ملفات أو مفاتيح استعادة): ____. تبي إصلاح بدون فورمات أو تثبيت نظيف: ____."],"macbook-keyboard-trackpad-replacement-kuwait":["MacBook A-number / year if known: ____. Keyboard layout (Arabic/English): ____. Affected keys or trackpad symptom: ____. Liquid exposure or lifted trackpad: ____.","رقم A / سنة الماك بوك إذا تعرفها: ____. لغة الكيبورد (عربي/إنجليزي): ____. الأزرار المتضررة أو عطل التراك باد: ____. انسكاب سائل أو ارتفاع التراك باد: ____."],"gaming-pc-cleaning-kuwait":["CPU model / cooler type (air or AIO): ____. Temperature or fan/pump symptoms: ____. Recent shutdowns, leaks or burning smell: ____.","نوع المعالج والمبرد (هوائي أو AIO): ____. أعراض الحرارة أو المراوح والمضخة: ____. انطفاء أو تسريب أو ريحة حرق: ____."]};
   const extraIntake = intakePrompts[slug]?.[ar ? 1 : 0];
   const wa = 'https://wa.me/' + business.telephone + '?text=' + encodeURIComponent(waText + (extraIntake ? ' ' + extraIntake : ''));
-  const relatedPaths = [...new Set([
+  const relatedPaths = isMacSpill
+    ? [item.parent, '/motherboard-repair-kuwait', '/macbook-battery-replacement-kuwait', '/macbook-keyboard-trackpad-replacement-kuwait']
+    : [...new Set([
     item.parent,
     ...item.related
       .map((id) => KCROC_GRAPH.services.find((service) => service.id === id)?.slug)
@@ -154,6 +162,14 @@ export default function RepairExpansionPage() {
                 </p>
                 <h1 id="kcroc-repair-title">{title}</h1>
                 <p className="kcroc-repair-hero-intro">{intro}</p>
+                {isMacSpill && (
+                  <aside className="kcroc-mac-spill-safety" aria-labelledby="mac-spill-first">
+                    <h2 id="mac-spill-first">{t('What to do right now', 'شنو تسوي الحين؟')}</h2>
+                    <p>{t('Switch it off and disconnect the charger if safe. Keep it off until inspection, even if it still seems to work.',
+                          'طفّ الماك بوك وافصل الشاحن إذا تقدر بأمان. خله مطفي لين ينفحص حتى لو للحين يشتغل.')}</p>
+                    <p>{t('Avoid charging, rice, a hairdryer or compressed air.', 'لا تشحنه ولا تستخدم الأرز أو السشوار أو الهوا المضغوط.')}</p>
+                  </aside>
+                )}
                 {isWindows ? <div className="kcroc-windows-decision-facts" data-windows-commercial-facts="true" aria-label={t("Price, timing and service commitments","السعر والمدة والتزامات الخدمة")}>
                   {([
                     [ClipboardCheck, t("10–15 KWD", "10–15 د.ك"), t("Standard OS labour guide", "أجرة الشغل الإرشادية لويندوز")],
@@ -173,7 +189,7 @@ export default function RepairExpansionPage() {
                     <span>{t('Typical: same day / 24h*', 'المدة المعتادة: نفس اليوم أو 24 ساعة*')}</span>
                   </>}
                 </div>}
-                <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} showPricing className="kcroc-repair-actions" />
+                <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} whatsappLabel={isMacSpill ? t('Send spill details on WhatsApp', 'دز تفاصيل الانسكاب على واتساب') : undefined} showPricing className="kcroc-repair-actions" />
                 {hasEnhancedConversion && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
                 <p className="kcroc-repair-microcopy">
                   {isPsu ? t('Free initial diagnosis. We confirm compatible parts, total price and timing before paid work.', 'الفحص الأولي مجاني. نأكد توافق القطعة والسعر الكامل والمدة قبل أي شغل مدفوع.') : isCharger ? t('Send the laptop and charger together. Replacement cost and timing are confirmed after compatibility and sourcing checks; no stock guarantee.', 'جهز الجهاز والشاحن مع بعض. نأكد سعر البديل والمدة عقب التوافق والتوفر؛ ما نضمن المخزون.') : isGamingThermal ? t('20–30 KWD service guide; exact quote and timing confirmed after inspection. Replacement fans, sealed AIOs and optional tuning quoted separately.', 'السعر الإرشادي 20–30 د.ك ونأكد السعر والمدة عقب الفحص. المراوح وAIO المغلق والضبط الاختياري بعرض منفصل.') : isMacInput ? t('One complete installed quote after model and part checks. Trackpad and complex top-case work quoted separately; timing confirmed after inspection.', 'عرض سعر شامل عقب فحص الموديل والقطعة. التراك باد والتوب كيس المعقد بعرض منفصل والمدة عقب الفحص.') : isWindows ? t('Standard OS labour guide; exact quote and timing confirmed after diagnosis. Licence and hardware costs are separate.', 'السعر إرشادي لأجرة شغل ويندوز؛ نأكد السعر والمدة عقب الفحص. الترخيص والقطع بعرض منفصل.') : t(
@@ -187,6 +203,8 @@ export default function RepairExpansionPage() {
                 <div className="kcroc-repair-image-wrap">
                   <img
                     src={item.photo}
+                    width={isMacSpill ? 1400 : undefined}
+                    height={isMacSpill ? 1400 : undefined}
                     alt={ar ? visual.hero.ar : visual.hero.en}
                     data-kcroc-service-photo="hero"
                     loading="eager"
@@ -235,7 +253,7 @@ export default function RepairExpansionPage() {
           <div className="kcroc-repair-container kcroc-repair-symptoms-grid">
             <div className="kcroc-repair-section-intro">
               <p className="kcroc-repair-eyebrow">{t('RECOGNIZE THE SIGNS', 'اعرف علامات العطل')}</p>
-              <h2 id="kcroc-repair-symptoms-title">{isCharger ? t('Common laptop and MacBook charging problems', 'مشاكل شحن اللابتوب والماك بوك الشائعة') : isGamingThermal ? t('Signs your gaming desktop needs thermal maintenance', 'علامات إن بي سي القيمنق يحتاج صيانة تبريد') : isMacInput ? t('Common MacBook keyboard and trackpad faults', 'أعطال كيبورد وتراك باد ماك بوك الشائعة') : isWindows ? t('Common Windows startup, update and formatting problems', 'مشاكل إقلاع وتحديث وفورمات ويندوز') : t('When this service may help', 'متى تحتاج هالخدمة؟')}</h2>
+              <h2 id="kcroc-repair-symptoms-title">{isCharger ? t('Common laptop and MacBook charging problems', 'مشاكل شحن اللابتوب والماك بوك الشائعة') : isGamingThermal ? t('Signs your gaming desktop needs thermal maintenance', 'علامات إن بي سي القيمنق يحتاج صيانة تبريد') : isMacInput ? t('Common MacBook keyboard and trackpad faults', 'أعطال كيبورد وتراك باد ماك بوك الشائعة') : isWindows ? t('Common Windows startup, update and formatting problems', 'مشاكل إقلاع وتحديث وفورمات ويندوز') : isMacSpill ? t('What spilled, and what changed?', 'شنو انكب وشنو تغيّر بالجهاز؟') : t('When this service may help', 'متى تحتاج هالخدمة؟')}</h2>
               <p>{t(
                 'These are useful clues, not a final diagnosis. The same symptom can have several different hardware or software causes.',
                 'هذي علامات تساعدنا نحدد مكان الفحص، لكنها مو تشخيص نهائي. نفس العَرَض ممكن يكون له أكثر من سبب.'
@@ -313,6 +331,8 @@ export default function RepairExpansionPage() {
               <figure className="kcroc-repair-detail-figure">
                 <img
                   src={item.pricingPhoto}
+                  width={isMacSpill ? 1400 : undefined}
+                  height={isMacSpill ? 1400 : undefined}
                   alt={ar ? visual.detail.ar : visual.detail.en}
                   data-kcroc-service-photo="detail"
                   loading="lazy"
@@ -331,6 +351,24 @@ export default function RepairExpansionPage() {
             </aside>
           </div>
         </section>
+
+        {isMacSpill && (
+          <section className="kcroc-repair-premium" aria-labelledby="mac-spill-pricing">
+            <div className="kcroc-repair-container">
+              <h2 id="mac-spill-pricing">{t('Inspection and repair price guide', 'الفحص وأسعار التصليح الإرشادية')}</h2>
+              <div className="kcroc-repair-handover-grid">
+                <article><h3>{t('Free initial inspection', 'الفحص الأولي مجاني')}</h3><p>{t('We identify the model, affected areas and next diagnostic step.', 'نحدد الموديل ومكان الضرر وخطوة الفحص المناسبة.')}</p></article>
+                <article><h3>{t('Liquid-damage work', 'معالجة أضرار السوائل')}</h3><p><bdi>{t('35–90+ KWD', '35–90+ د.ك')}</bdi> · {t('Depends on the extent of the residue, corrosion and damage.', 'حسب انتشار الرواسب والتآكل وحجم الضرر.')}</p></article>
+                <article><h3>{t('MacBook board-level repair', 'تصليح مكونات مذربورد الماك بوك')}</h3><p><bdi>{t('45–100+ KWD', '45–100+ د.ك')}</bdi> · {t('Depends on the model, fault and whether the original board can be repaired.', 'حسب الموديل والعطل وإذا المذربورد الأصلية تقبل التصليح.')}</p></article>
+              </div>
+              <p>{t('These ranges describe different repair scopes. We give one quote for the agreed work and identify any replacement parts separately before you approve it.',
+                    'هذي أسعار إرشادية لنطاقات شغل مختلفة. نعطيك عرض واحد للشغل المتفق عليه ونوضح سعر أي قطعة تحتاج تبديل قبل موافقتك.')}</p>
+              <h3 className="mt-5 font-bold">{t('MacBook Air and Pro models', 'موديلات ماك بوك Air وPro')}</h3>
+              <p>{t('We assess Intel and Apple silicon models by their exact generation. If you already know the A-number from the underside, send it with the spill details. Leave the MacBook off.',
+                    'نفحص موديلات Intel وApple silicon حسب الجيل والموديل. إذا تعرف رقم A المكتوب تحت الجهاز، دزه مع تفاصيل الانسكاب. خلّ الماك بوك مطفي.')}</p>
+            </div>
+          </section>
+        )}
 
         {isEverydayThermal && <ThermalHandover ar={ar} />}
         {isEverydayThermal && <ThermalServiceDetails ar={ar} />}
@@ -383,6 +421,11 @@ export default function RepairExpansionPage() {
                 'Share the exact model, symptoms and pickup area. We will explain the next diagnostic step and confirm the quote before any paid work.',
                 'أرسل الموديل والأعراض والمنطقة. نوضح طريقة الفحص ونأكد عرض السعر قبل أي تصليح مدفوع.'
               )}</p>
+              {isMacSpill && <ol className="list-decimal ps-5 space-y-2 my-4">
+                <li>{t('MacBook Air or Pro and the A-number, if you already know it.', 'ماك بوك Air أو Pro ورقم A إذا تعرفه.')}</li>
+                <li>{t('What spilled, when it happened and what stopped working.', 'شنو انكب، متى صار، وشنو وقف يشتغل.')}</li>
+                <li>{t('Your pickup area in Kuwait.', 'منطقتك بالكويت للاستلام المجاني.')}</li>
+              </ol>}
               {isWindows && <ol className="list-decimal ps-5 space-y-2 my-4"><li>{t("Exact model (e.g. Dell Latitude 5420)", "موديل الجهاز (مثل Dell Latitude 5420)")}</li><li>{t("Error-screen photo or requested Windows version (hide personal details)", "صورة الخطأ أو نسخة ويندوز المطلوبة (اخفِ البيانات الشخصية)")}</li><li>{t("Kuwait pickup area", "منطقة الاستلام بالكويت")}</li></ol>}
               {isMacInput && <ol className="list-decimal ps-5 space-y-2 my-4"><li>{t("Model AXXXX from the underside (hide serial numbers) and year/chip if known","رقم Model AXXXX تحت الجهاز (اخفِ الرقم التسلسلي) والسنة والمعالج إذا تعرفهم")}</li><li>{t("Input symptoms, spill history and preferred keyboard layout","الأعراض وإذا انكب سائل واللغة المطلوبة")}</li><li>{t("Kuwait pickup area","منطقة الاستلام بالكويت")}</li></ol>}
               {isGamingThermal && <ol className="list-decimal ps-5 space-y-2 my-4"><li>{t('CPU and cooler type (air or sealed AIO; radiator size if known)', 'نوع المعالج والمبرد (هوائي أو AIO مغلق وحجم الراديتر إذا تعرفه)')}</li><li>{t('Peak temperature, fan or pump noise, FPS drops or shutdown symptoms', 'أعلى حرارة وصوت المراوح أو المضخة ونزول الفريمات أو الانطفاء')}</li><li>{t('Kuwait pickup area and any tower handling concerns', 'منطقة الاستلام بالكويت وأي ملاحظات على نقل الكيس')}</li></ol>}
@@ -398,7 +441,7 @@ export default function RepairExpansionPage() {
                 {hasEnhancedConversion && <a className="kcroc-repair-contact" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
               </div>
             </div>
-            <div className="kcroc-repair-next-related">
+            <div className="kcroc-repair-next-related" data-expansion-inbound={isMacSpill ? "true" : undefined}>
               <h3>{t('Related repair services', 'خدمات تصليح مرتبطة')}</h3>
               <div className="kcroc-repair-related-links">
                 {related.map(({ href, label }) => (

@@ -61,6 +61,23 @@ for (const spec of specs) {
     assert.ok(alts.toArray().some(e=>$(e).attr('hreflang')==='ar-KW'&&$(e).attr('href')==='https://www.computerrepairkuwait.com'+ar),url+' Arabic hreflang');
     assert.ok(alts.toArray().some(e=>$(e).attr('hreflang')==='en-KW'&&$(e).attr('href')==='https://www.computerrepairkuwait.com'+en),url+' English hreflang');
     assert.ok(main.find('details[data-kcroc-faq-item]').length >= 3,url+' questions');
+    if (spec.slug === 'macbook-liquid-damage-repair-kuwait') {
+      assert.equal(main.find('.kcroc-repair-hero #mac-spill-first').length, 1, url + ' safety advice in the hero');
+      const prices = main.find('#mac-spill-pricing').parent().text();
+      assert.ok(prices.includes('35–90+') && prices.includes('45–100+'), url + ' separate guide ranges');
+      const visible = main.find('details[data-kcroc-faq-item]').toArray().map(el => [
+        $(el).find('.kcroc-repair-faq-question').text().trim(),
+        $(el).find('.kcroc-repair-faq-answer').text().trim()
+      ]);
+      assert.equal(visible.length, 8, url + ' eight visible FAQs');
+      const faq = $('script[type="application/ld+json"]').toArray().flatMap(el => {
+        const node = JSON.parse($(el).text());
+        return node['@graph'] ?? [node];
+      }).filter(node => node['@type'] === 'FAQPage');
+      assert.equal(faq.length, 1, url + ' one localized FAQ graph');
+      assert.deepEqual(faq[0].mainEntity.map(q => [q.name, q.acceptedAnswer.text]), visible, url + ' exact FAQ parity');
+      assert.equal(main.find('.kcroc-repair-related-links a').length, 4, url + ' four contextual links');
+    }
     if (['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait','pc-power-supply-replacement-kuwait'].includes(spec.slug)) {
       const photos=main.find('[data-kcroc-service-photo]').toArray().map(el=>$(el).attr('src'));
       assert.equal(photos.length,3,url+' three contextual photos');
@@ -238,6 +255,13 @@ for (const [slug, parents] of Object.entries({"laptop-charger-replacement-kuwait
     const destination=localized('/'+slug,prefix);
     const $=read(source);
     assert.equal($('main [data-expansion-inbound] a[href="'+destination+'"]').length,1,source+' contextual inbound '+destination);
+  }
+}
+for (const parent of ['/macbook-repair-kuwait', '/laptop-liquid-damage-repair-kuwait', '/motherboard-repair-kuwait']) {
+  for (const prefix of ['', '/ar']) {
+    const source = localized(parent, prefix);
+    const destination = localized('/macbook-liquid-damage-repair-kuwait', prefix);
+    assert.equal(read(source)('main [data-expansion-inbound] a[href="' + destination + '"]').length, 1, source + ' localized MacBook spill link');
   }
 }
 for(const source of ['/desktop-pc-repair-kuwait','/gaming-pc-repair-kuwait','/location/hawalli']) for(const prefix of ['', '/ar']) { const route=localized(source,prefix); const $=read(route); assert.equal($('main [data-expansion-inbound] a[href="'+localized('/pc-power-supply-replacement-kuwait',prefix)+'"]').length,1,route+' PSU inbound'); }

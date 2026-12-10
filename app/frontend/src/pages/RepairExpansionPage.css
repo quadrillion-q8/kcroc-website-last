@@ -213,3 +213,33 @@
 .kcroc-windows-review-link:focus-visible{outline:3px solid #9d552d;outline-offset:3px}
 .kcroc-windows-review-link svg{width:1rem;height:1rem;flex:none}
 @media(max-width:420px){.kcroc-windows-decision-facts{grid-template-columns:1fr}.kcroc-windows-review-link{width:100%}}
+
+.kcroc-mac-spill-safety {
+  margin-block: 1rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid #f0bc68;
+  border-radius: 0.75rem;
+  background: #fff2d6;
+  color: #412608;
+}
+.kcroc-repair .kcroc-mac-spill-safety h2,
+.kcroc-repair .kcroc-mac-spill-safety p {
+  color: #412608;
+  margin: 0;
+  line-height: 1.6;
+}
+.kcroc-repair .kcroc-mac-spill-safety h2 { font-size: 1.125rem; font-weight: 700; }
+.kcroc-repair .kcroc-mac-spill-safety p { margin-block-start: 0.375rem; }
+.kcroc-repair[data-repair-expansion="macbook-liquid-damage-repair-kuwait"] .kcroc-repair-detail-figure img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-height: 0;
+  flex: none;
+}
+
+.kcroc-repair[data-repair-expansion="macbook-liquid-damage-repair-kuwait"] .kcroc-repair-hero {
+  padding-block: clamp(1.5rem, 3vw, 3rem) clamp(2rem, 4vw, 4rem);
+}
+.kcroc-repair[data-repair-expansion="macbook-liquid-damage-repair-kuwait"] #mac-spill-first {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+}

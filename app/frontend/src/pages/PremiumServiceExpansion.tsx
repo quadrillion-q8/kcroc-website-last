@@ -469,15 +469,23 @@ const LABELS: Record<string,Pair> = {
   "laptop-charger-replacement-kuwait": ["Laptop & MacBook charger testing","فحص وتبديل شاحن لابتوب وماك بوك"],
   'windows-installation-kuwait':['Windows installation, formatting and OS repair','فورمات كمبيوتر وتنزيل ويندوز'],
   'macbook-keyboard-trackpad-replacement-kuwait':['MacBook keyboard and trackpad replacement','تبديل كيبورد وتراك باد ماك بوك'],
-  'gaming-pc-cleaning-kuwait':['Gaming PC cleaning and thermal service','تنظيف وتبريد بي سي قيمنق']
+  'gaming-pc-cleaning-kuwait':['Gaming PC cleaning and thermal service','تنظيف وتبريد بي سي قيمنق'],
+  'macbook-liquid-damage-repair-kuwait':['MacBook spill inspection and repair','فحص وتصليح الماك بوك عقب انسكاب ماي أو قهوة']
 };
 export function ExpansionContextLinks({ pathname, ar }: { pathname: string; ar: boolean }) {
   const normalized = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
   const clean = localizedSitePath(normalized, 'en');
-  const links = Object.entries(CONTENT).filter(([,spec]) => spec.inbound.includes(clean) || clean === '/computer-repair-kuwait');
+  // The spill page renders its keyboard handoff with its other repair links.
+  if (clean === '/macbook-liquid-damage-repair-kuwait') return null;
+  const links = Object.entries(CONTENT)
+    .filter(([, spec]) => spec.inbound.includes(clean) || clean === '/computer-repair-kuwait')
+    .map(([slug]) => slug);
+  if (['/macbook-repair-kuwait', '/laptop-liquid-damage-repair-kuwait', '/motherboard-repair-kuwait'].includes(clean)) {
+    links.push('macbook-liquid-damage-repair-kuwait');
+  }
   if (!links.length) return null;
   return <section className="kcroc-expansion-inbound" data-expansion-inbound="true" aria-labelledby="expansion-inbound-title" dir={ar ? 'rtl' : 'ltr'}>
     <h2 id="expansion-inbound-title">{ar ? 'خدمات متخصصة مرتبطة بجهازك' : 'Related specialist repair services'}</h2>
-    <div>{links.map(([slug]) => <Link key={slug} to={localizedSitePath('/'+slug, ar ? 'ar' : 'en')}>{LABELS[slug][ar ? 1 : 0]}</Link>)}</div>
+    <div>{links.map((slug) => <Link key={slug} to={localizedSitePath('/'+slug, ar ? 'ar' : 'en')}>{LABELS[slug][ar ? 1 : 0]}</Link>)}</div>
   </section>;
 }

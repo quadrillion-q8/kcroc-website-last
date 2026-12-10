@@ -447,10 +447,10 @@ export const REPAIR_EXPANSION = [
     "slug": "macbook-liquid-damage-repair-kuwait",
     "id": "srv-macbook-liquid",
     "title": "MacBook Liquid Damage Repair Kuwait",
-    "arabicTitle": "تصليح ماك بوك بعد انسكاب السوائل بالكويت",
+    "arabicTitle": "انكب ماي أو قهوة على الماك بوك؟ تصليح أضرار السوائل بالكويت",
     "primary": "MacBook liquid damage repair Kuwait",
     "photo": "/images/gallery/macbook-pro-16-m1-logic-board-motherboard-repair.webp",
-    "pricingPhoto": "/images/gallery/macbook-logic-board-cleaning-crc-contact-cleaner.webp",
+    "pricingPhoto": "/images/gallery/macbook-pro-logic-board-power-section-usb-c-controller-chips.webp",
     "parent": "/macbook-repair-kuwait",
     "related": [
       "srv-macbook",
@@ -458,61 +458,103 @@ export const REPAIR_EXPANSION = [
       "srv-motherboard"
     ],
     "symptoms": [
-      "Coffee, tea or water was spilled on a MacBook",
-      "MacBook stopped charging or powering on after a spill",
-      "Keyboard, trackpad or ports behave erratically after liquid contact",
-      "Corrosion or moisture may have reached the motherboard"
+      "Plain water: moisture can reach internal connectors or the board even when the case looks dry.",
+      "Coffee, tea, karak or juice: sticky residue can remain under keys and around connectors after the liquid dries.",
+      "Worked after the spill, then shut down: remaining contamination or corrosion can show up later as an intermittent fault.",
+      "Power or charging still works but keys, trackpad or display fail: the affected assemblies and motherboard need separate checks."
     ],
     "checks": [
-      "Advise immediate shutdown and disconnection from external power where safe",
-      "Inspect the affected model, battery safety and visible liquid paths before applying power",
-      "Assess connectors, keyboard and motherboard corrosion under controlled conditions",
-      "Offer a model-dependent repair quote only after confirming what can safely be repaired and tested"
+      "Confirm the exact Air or Pro model and the spill location, then isolate the battery at an ESD-safe bench before applying power.",
+      "Inspect the motherboard, display and input connectors, and USB-C or MagSafe area for residue and corrosion.",
+      "Assess cleaning and component-level repair on the original board where feasible. Check the keyboard, trackpad, battery and display where affected.",
+      "Explain the findings and quote the work and any parts before proceeding.",
+      "After an approved repair, test the affected functions and confirm the covered warranty before free return."
     ],
     "faqs": [
       [
-        "Should I switch on the MacBook to see if it still works?",
-        "No. Keep it off, do not charge it, and arrange an inspection. Repeated power tests can increase damage."
+        "Can I turn it on to see if it still works?",
+        "Keep it off and disconnect the charger if safe. Arrange inspection before testing or reconnecting power after a spill."
       ],
       [
-        "Can you guarantee a spill-damaged MacBook will be fixed?",
-        "No. Corrosion, damaged multilayer boards and inaccessible assemblies can make a repair uneconomical or impossible. We diagnose before quoting."
+        "Can rice, a hairdryer or compressed air help?",
+        "Avoid all three. They do not remove contamination inside the device, and heat or forced air can make handling the spill harder."
       ],
       [
-        "What does the spill inspection cover?",
-        "We check for liquid residue and corrosion, then test which hardware can be repaired."
+        "Does a working MacBook still need an inspection?",
+        "Yes. Moisture and residue may remain inside even when the case looks dry. Problems can appear later."
+      ],
+      [
+        "How much does spill repair cost?",
+        "Initial inspection is free. Published guides are 35–90+ KWD for liquid-damage work and 45–100+ KWD for MacBook board-level repairs. We quote the work and any parts after inspection."
+      ],
+      [
+        "Which MacBook models do you check?",
+        "We assess MacBook Air and MacBook Pro, including Intel and Apple silicon models, by exact model and generation."
+      ],
+      [
+        "What happens to my files?",
+        "Board repair does not normally involve erasing the storage. Access to existing files depends on the damage. KCROC provides hardware repair and does not offer standalone data recovery."
+      ],
+      [
+        "Do you repair spill damage at my home or office?",
+        "Free pickup and return are available across Kuwait. Inspection and all repair work take place at our independent workshop in Hawalli."
+      ],
+      [
+        "Is the repair covered by warranty?",
+        "Covered completed repairs carry a 30-day warranty. We explain repair feasibility, the warranty and the No Fix, No Fee terms before paid work."
       ]
     ],
-    "scope": "Liquid-damage inspection and MacBook motherboard repair where feasible.",
+    "scope": "KCROC is an independent Hawalli lab for MacBook Air and Pro. We assess the original motherboard and affected parts, explain what can be repaired, and quote before work.",
     "ar": {
-      "intro": "انكب ماي أو قهوة على الماك بوك؟ خلّ الجهاز مطفي ولا تشحنه. نفحص آثار السوائل والمكونات المتضررة بالمختبر قبل أي تجربة تشغيل.",
+      "intro": "إذا انكب ماي أو قهوة أو كرك على ماك بوك Air أو Pro، خله مطفي ولا تشحنه للتجربة. نفحص أثر السائل في مختبر حولي ونرتب استلام وتوصيل مجاني بكل الكويت.",
       "symptoms": [
-        "انكب ماي أو شاي أو قهوة على MacBook",
-        "الجهاز وقف تشغيل أو شحن بعد الانسكاب",
-        "الكيبورد أو التاتش باد أو المنافذ صار فيها خلل",
-        "احتمال وصل السائل للمذربورد"
+        "ماي عادي: ممكن يوصل للموصلات والمذربورد حتى لو نشف الجهاز من برّه.",
+        "قهوة أو شاي أو كرك أو عصير: ممكن تظل رواسب لزجة تحت الأزرار وحول الموصلات عقب ما ينشف السائل.",
+        "اشتغل عقب الانسكاب وبعدين طفى: بقايا السائل أو التآكل ممكن يسببون عطل متقطع يبين عقب فترة.",
+        "الجهاز يشتغل بس الكيبورد أو التراك باد أو الشاشة فيها خلل: نفحص القطع المتأثرة والمذربورد كل وحدة بروحها."
       ],
       "checks": [
-        "نوضح ضرورة إيقاف التشغيل وفصل الشاحن بأمان",
-        "نفحص الموديل والبطارية ومسار دخول السائل قبل توصيل الكهرباء",
-        "نفحص الموصلات والكيبورد وآثار التآكل على اللمذربورد",
-        "نوضح إمكانية الإصلاح والتكلفة بعد التشخيص والاختبار"
+        "نأكد موديل ماك بوك Air أو Pro ومكان دخول السائل، ونعزل البطارية على طاولة محمية من الكهرباء الساكنة قبل أي اختبار تشغيل.",
+        "نفحص المذربورد وموصلات الشاشة والكيبورد والتراك باد ومنطقة USB‑C أو MagSafe عشان نحدد الرواسب والتآكل.",
+        "نقيّم التنظيف وتصليح المكونات على المذربورد الأصلية إذا ممكن. نفحص الكيبورد والتراك باد والبطارية والشاشة حسب مكان الضرر.",
+        "نوضح نتيجة الفحص وسعر الشغل وأي قطعة تحتاج تبديل قبل موافقتك.",
+        "عقب التصليح نختبر الوظائف المتأثرة ونوضح الضمان المشمول قبل التوصيل المجاني."
       ],
       "faqs": [
         [
-          "أشغّل الماك وأجرب بعد الانسكاب؟",
-          "لا. خله مطفي ولا تشحنه؛ التجربة ممكن تزيد الضرر."
+          "أشغّل الماك بوك وأجرب عقب الانسكاب؟",
+          "خله مطفي وافصل الشاحن إذا تقدر بأمان. رتّب فحص قبل ما تجربه أو ترجع تشحنه."
         ],
         [
-          "تضمنون تصليح كل جهاز متضرر؟",
-          "لا، بعض الأعطال أو التآكل تكون غير قابلة للإصلاح أو ما تسوى تكلفتها. نوضح النتيجة بعد الفحص."
+          "ينفع الأرز أو السشوار أو الهوا المضغوط؟",
+          "تجنبهم. هالطرق ما تشيل رواسب السائل من داخل الجهاز، والحرارة أو الهوا القوي ممكن يزيدون صعوبة التعامل مع الانسكاب."
         ],
         [
-          "شنو يشمل فحص الماك بعد الانسكاب؟",
-          "نفحص آثار السائل والتآكل، ونحدد أي قطع ممكن تنصلح."
+          "الماك بوك للحين يشتغل، يحتاج فحص؟",
+          "إي. ممكن تبقى رطوبة أو رواسب داخل الجهاز وهو ناشف من برّه، ويبين العطل عقب فترة."
+        ],
+        [
+          "كم يكلف تصليح الماك بوك عقب انسكاب سائل؟",
+          "الفحص الأولي مجاني. السعر الإرشادي لأضرار السوائل 35–90+ د.ك، وتصليح مكونات مذربورد الماك بوك 45–100+ د.ك. نوضح سعر الشغل وأي قطعة عقب الفحص."
+        ],
+        [
+          "أي موديلات ماك بوك تفحصون؟",
+          "نفحص ماك بوك Air وPro بمعالجات Intel وApple silicon حسب رقم الموديل والجيل."
+        ],
+        [
+          "شنو يصير على ملفاتي؟",
+          "تصليح المذربورد عادة ما يتطلب مسح التخزين. الوصول لملفاتك يعتمد على الضرر. خدمتنا تصليح هاردوير، وما نقدم استرجاع بيانات مستقل."
+        ],
+        [
+          "تصلحون الجهاز بالبيت أو المكتب؟",
+          "نستلم ونوصل مجاناً بكل الكويت. الفحص والتصليح يصيرون بمختبرنا المستقل في حولي."
+        ],
+        [
+          "في ضمان على التصليح؟",
+          "الإصلاح المكتمل المشمول عليه ضمان 30 يوم. نوضح إمكانية التصليح والضمان وسياسة «إذا ما تصلّح، ما تدفع» قبل الشغل المدفوع."
         ]
       ],
-      "scope": "نفحص أضرار السوائل ونصلح مذربورد الماك إذا كان تصليحها ممكن."
+      "scope": "KCROC مختبر مستقل بحولي يفحص ماك بوك Air وPro. نقيّم المذربورد الأصلية والقطع المتأثرة ونوضح شنو ينصلح والسعر قبل الشغل."
     }
   },
 {
@@ -971,6 +1013,12 @@ const ROOT = 'https://www.computerrepairkuwait.com';
 const stamp = '2026-11-23T00:00:00+03:00';
 export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning", "srv-laptop-charger", "srv-desktop-psu"]);
 const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
+  "macbook-liquid-damage-repair-kuwait": [
+    "Spilled Water or Coffee on a MacBook? Repair in Kuwait | KCROC",
+    "Spilled water, coffee or tea on a MacBook Air or Pro? See what to do first. Free initial inspection at our Hawalli lab and free pickup across Kuwait.",
+    "انكب ماي أو قهوة على الماك بوك؟ تصليح بالكويت | KCROC",
+    "انكب ماي أو قهوة أو كرك على ماك بوك Air أو Pro؟ شوف شنو تسوي أول. فحص أولي مجاني بمختبر حولي واستلام وتوصيل مجاني بكل الكويت."
+  ],
   "pc-power-supply-replacement-kuwait": ["PC Power Supply (PSU) Replacement Kuwait | Desktop & Gaming | KCROC","Desktop or gaming PC not powering on? Free initial PSU diagnosis in Hawalli, compatible replacement quote, free Kuwait pickup and covered 30-day warranty.","فحص وتبديل باور سبلاي كمبيوتر وبي سي قيمنق بالكويت | KCROC","الكمبيوتر أو بي سي القيمنق ما يشتغل أو يطفي فجأة؟ فحص أولي مجاني للباور سبلاي بمختبر حولي، بديل متوافق، استلام وتوصيل مجاني وضمان 30 يوم للإصلاح المشمول."],
   "laptop-charger-replacement-kuwait": ["Laptop & MacBook Charger Testing & Replacement Kuwait | KCROC","Laptop or MacBook not charging in Kuwait? Free initial charger, USB-C PD and MagSafe testing in Hawalli. Matched replacement quote and free eligible pickup.","فحص وتبديل شاحن لابتوب وماك بوك بالكويت | KCROC","اللابتوب أو الماك بوك ما يشحن؟ فحص أولي مجاني لشواحن DC وUSB-C PD وMagSafe بمختبر حولي. بديل متوافق حسب الموديل واستلام مجاني."],
   "windows-installation-kuwait": [
@@ -1017,8 +1065,8 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
         : item.scope + ' Diagnosis at our Hawalli lab. Kuwait-wide pickup, quote before work and 30-day warranty on covered completed repairs.'),
         canonicalUrl: enUrl, locale: 'en_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.title + ' - KCROC technical service image',
-        schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness'],
-        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
+        schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', ...(item.id === 'srv-macbook-liquid' ? ['FAQPage'] : [])],
+        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-10T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }, { name: item.title, url: '/' + item.slug }] }
     } as ServiceEntity;
     const arPage = {
@@ -1029,8 +1077,8 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
       seo: { title: PREMIUM_SNIPPETS[item.slug]?.[2] ?? (item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? item.arabicTitle + ' | السعر 15–20 د.ك | KCROC' : item.arabicTitle + ' | KCROC'), description: PREMIUM_SNIPPETS[item.slug]?.[3] ?? (item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? 'اللابتوب يسخن أو المروحة صوتها عالي؟ فحص أولي مجاني وتنظيف داخلي ومعجون حراري حسب الحالة بمختبر حولي. السعر الإرشادي 15–20 د.ك واستلام وتوصيل مجاني بالكويت.' : item.ar.intro + ' فحص في مختبر حولي واستلام وتوصيل بالكويت، وعرض سعر قبل التصليح.'),
         canonicalUrl: arUrl, locale: 'ar_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.arabicTitle,
-        schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['WebPage', 'BreadcrumbList', 'LocalBusiness'],
-        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
+        schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['WebPage', 'BreadcrumbList', 'LocalBusiness', ...(item.id === 'srv-macbook-liquid' ? ['FAQPage'] : [])],
+        lastModified: item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-10T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الخدمات', url: '/ar/services' }, { name: item.arabicTitle, url: '/ar/' + item.slug }] }
     } as WebPageEntity;
     return [[service.id, service], [arPage.id, arPage]];
