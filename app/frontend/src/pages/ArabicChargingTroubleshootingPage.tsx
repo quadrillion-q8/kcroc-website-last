@@ -2,12 +2,13 @@
 // Arabic diagnostic hub for the distinct "plugged in, not charging" search intent.
 // Keep this page diagnostic-first; the charging-port service page owns physical port-repair intent.
 
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowLeft,
   CheckCircle2,
+  ChevronDown,
   MessageCircle,
   PlugZap,
   ShieldCheck,
@@ -18,15 +19,25 @@ import { SEOEngine } from '../core/components/SEOEngine';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 
+import './ArabicChargingTroubleshootingPage.css';
+
 const business = KCROC_GRAPH.business!;
+const heading = 'اللابتوب متصل بالشاحن ولا يشحن؟ فحص وتصليح في الكويت';
+const intro = 'اللابتوب ما يشحن أو البطارية ثابتة على صفر؟ حتى لو الشحن يقطع مع حركة السلك أو الجهاز يطفي أول ما تفصل الشاحن، نفحص الشاحن والمدخل والبطارية ودائرة الشحن في مختبر KCROC بحولي قبل اقتراح أي قطعة. الاستلام والتوصيل مجاني من كل محافظات الكويت.';
+const lightPanel = 'charging-paper mt-10 rounded-2xl border border-stone-300 p-4 sm:p-7';
+const lightHeading = 'text-2xl font-bold leading-snug sm:text-3xl';
+const laptopBatteryPrice = 'خارجية من 15 د.ك، وداخلية من 25 د.ك';
+const chargingPortPrice = 'من 20 إلى 35 د.ك';
+const chargingCircuitPrice = 'من 35 د.ك';
+const macBookBatteryPrice = 'أجرة التركيب من 8 د.ك وسعر البطارية منفصل';
 
 const FAQ = [
   {
-    q: 'ليش اللابتوب يقول «متصل بالشاحن ولا يشحن» (Plugged in, not charging)؟',
-    a: 'الرسالة لها أكثر من سبب، وما تثبت وحدها أن البطارية تالفة. ممكن يكون حد حماية الشحن مفعّل عند 60% أو 80%، أو الشاحن غير متوافق أو لا يعرّف قدرته بشكل صحيح، أو منفذ DC Jack أو USB-C فيه ارتخاء، أو خلايا البطارية ضعفت، أو دائرة الشحن واتصال البطارية على المذربورد فيهما خلل. في KCROC نفحص الشاحن والمنفذ والبطارية ومسار الطاقة قبل اقتراح تبديل أي قطعة.',
+    q: 'ليش اللابتوب متصل بالشاحن ولا يشحن والبطارية ثابتة على 0%؟',
+    a: 'عند 0% نفحص هل الجهاز يتعرّف على الشاحن وهل يصل تيار للبطارية، خصوصاً إذا يطفي أول ما تفصل السلك. السبب ممكن يكون الشاحن أو المدخل أو البطارية أو دائرة الشحن. إذا النسبة ثابتة عند 60% أو 80% والجهاز يشتغل طبيعي، راجع حد حماية البطارية أول.',
   },
   {
-    q: 'إذا ظهرت رسالة AC Adapter Wattage and Type Cannot Be Determined في Dell أو HP، هل المنفذ خربان؟',
+    q: 'إذا ظهرت رسالة AC Adapter Wattage and Type Cannot Be Determined في Dell، هل المنفذ خربان؟',
     a: 'ليس بالضرورة. بعض موديلات Dell وHP تقرأ قدرة الشاحن من سنّ تعريف في القابس أو من مسار التعريف PS_ID. قد يكون الخلل في الشاحن نفسه، أو السنّ، أو مدخل DC، أو مسار التعريف على اللوحة الأم. وقد يحد الجهاز من الأداء أو يوقف الشحن عندما لا يتعرّف على المحول. لا تحاول تعديل السنّ بدبوس؛ نختبر بشاحن متوافق ونفحص المسار حسب تصميم الموديل.',
   },
   {
@@ -42,8 +53,8 @@ const FAQ = [
     a: 'نعم، بحسب الجيل ورقم اللوحة. قد تشمل نقاط الفحص متحكمات تفاوض USB-C Power Delivery مثل CD3215 أو CD3217 أو SN2600، إضافة إلى دائرة تنظيم الشحن مثل ISL9239 أو ISL9240 في بعض التصاميم. وجود اسم شريحة في هذا الدليل لا يعني أنها موجودة في كل MacBook؛ نحدد القطعة ومسار الطاقة من رقم الموديل واللوحة والقياسات.',
   },
   {
-    q: 'هل أبدّل البطارية أولاً حتى أجرب إذا تنحل المشكلة؟',
-    a: 'لا ننصح بشراء بطارية على سبيل التجربة. قد تكون البطارية سليمة بينما الخلل في الشاحن أو مدخل الطاقة أو آيسي الشحن أو اتصال SMBus بين البطارية واللوحة. إذا لم يصل تيار الشحن أو لم يستطع الجهاز قراءة بيانات البطارية، فلن تحل بطارية جديدة السبب. التشخيص قبل الشراء يساعدك تتجنب دفع تكلفة قطعة لا تحتاجها.',
+    q: 'هل يجي الفني يصلح مشكلة الشحن بالبيت في الكويت؟',
+    a: 'لا، الفحص والتصليح يصيرون في مختبر KCROC بحولي، شارع ابن خلدون، مجمع الملا، السرداب، محل 19. نرتب استلام وتوصيل مجاني من البيت أو المكتب في كل محافظات الكويت.',
   },
   {
     q: 'شنو أقدر أفحص بنفسي بدون مخاطرة قبل إرسال الجهاز؟',
@@ -51,7 +62,7 @@ const FAQ = [
   },
   {
     q: 'كم يكلف فحص أو إصلاح مشكلة الشحن في الكويت؟',
-    a: 'الفحص والتشخيص المبدئي في KCROC مجاني قبل الموافقة على الإصلاح. يبدأ إصلاح مدخل الشحن من 20 د.ك، وتبدأ بطارية اللابتوب الخارجية من 15 د.ك والداخلية من 25 د.ك مع تركيب مجاني، وكذلك أجرة تركيب بطارية MacBook من 8 د.ك بالإضافة إلى سعر البطارية، بينما يبدأ إصلاح دائرة الشحن على المذربورد من 35 د.ك. هذه أسعار بداية لمسارات محددة؛ يتغير السعر حسب الموديل والقطعة ونتيجة القياس، ونؤكد التكلفة النهائية قبل أي عمل مدفوع.',
+    a: `الفحص الأولي مجاني. إصلاح مدخل الشحن عادةً ${chargingPortPrice}. بطارية اللابتوب ${laptopBatteryPrice} مع تركيب مجاني. بطارية MacBook لها تسعيرة منفصلة: ${macBookBatteryPrice}. إصلاح دائرة الشحن ${chargingCircuitPrice}. نأكد السعر بعد الفحص وقبل أي شغل مدفوع.`,
   },
 ];
 
@@ -99,6 +110,52 @@ const symptomRows = [
     action: 'افصل الشاحن ولا تعاود توصيله للتجربة؛ يلزم فحص متخصص قبل إعادة تشغيل الجهاز.',
   },
 ];
+
+const brandRows = [
+  { brand: 'Dell', models: 'Inspiron, XPS, Latitude, G Series', symptom: 'اللابتوب ما يشحن أو تظهر رسالة أن نوع الشاحن وقدرته غير معروفين.', check: 'نجرّب محولاً متوافقاً ونفحص قراءة القدرة. في موديلات القابس الدائري المتوافقة نفحص سن تعريف الشاحن (Center-Pin ID) ومدخل الطاقة ومسار التعريف على اللوحة.' },
+  { brand: 'HP', models: 'Pavilion, Envy, Spectre, EliteBook, Victus', symptom: 'لمبة الشحن تومض والبطارية ثابتة، أو الشحن يقطع.', check: 'نراجع خرج المحول ونوع المدخل. في الموديلات اللي تدعم Smart Pin نفحص سن التعريف، ثم نفحص البطارية ودائرة الشحن حسب الموديل.' },
+  { brand: 'Lenovo', models: 'IdeaPad, ThinkPad, Yoga, Legion', symptom: 'شاحن Slim Tip أو USB-C يقطع، أو قدرة الشاحن أقل من المطلوب.', check: 'نطابق الواط والمنفذ المدعوم. نفحص ثبات مدخل Slim Tip أو تفاوض USB Power Delivery والكابل في موديلات USB-C.' },
+  { brand: 'ASUS / Acer / MSI', models: 'VivoBook, ROG, Aspire, Nitro, Katana', symptom: 'اللابتوب يشحن بزاوية معيّنة أو تنزل النسبة وقت اللعب.', check: 'نقيس استقرار خرج المحول تحت الحمل ونفحص مدخل الطاقة ونقاط تثبيته. إذا المدخل والخرج سليمين، نفحص دائرة الشحن على المذربورد.' },
+  { brand: 'Apple MacBook', models: 'MacBook Air, MacBook Pro', symptom: 'الماك بوك لا يشحن أو يظهر Not Charging رغم توصيل USB-C أو MagSafe.', check: 'نراجع حالة البطارية وحد الشحن ونختبر الشاحن والكابل والمدخل حسب الجيل. نتابع تفاوض الشحن ودائرة الطاقة بالقياس إذا احتجنا.' },
+];
+
+const repairPaths = [
+  { symptom: 'المدخل مكسور أو الشحن يقطع مع الحركة', links: [['/ar/laptop-charging-port-repair-kuwait', 'تصليح مدخل الشحن']] },
+  { symptom: 'البطارية تالفة أو منتفخة أو تفضى بسرعة', links: [['/ar/laptop-battery-replacement-kuwait', 'بطارية لابتوب Windows'], ['/ar/macbook-battery-replacement-kuwait', 'بطارية ماك بوك']] },
+  { symptom: 'خلل دائرة الشحن على المذربورد', links: [['/ar/motherboard-repair-kuwait', 'تصليح المذربورد']] },
+  { symptom: 'الشحن وقف بعد انسكاب ماي أو قهوة', links: [['/ar/laptop-liquid-damage-repair-kuwait', 'تصليح أضرار السوائل']] },
+];
+
+function ChargingTable({ labelledBy, columns, rows }: {
+  labelledBy: string;
+  columns: string[];
+  rows: { key: string; heading: ReactNode; cells: ReactNode[] }[];
+}) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-stone-300">
+      <table role="table" aria-labelledby={labelledBy} className="charging-table text-sm leading-7 md:text-base">
+        <thead role="rowgroup">
+          <tr role="row">
+            {columns.map(label => <th key={label} scope="col" role="columnheader">{label}</th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {rows.map(row => (
+            <tr key={row.key} role="row">
+              <th scope="row" role="rowheader" className="font-bold">{row.heading}</th>
+              {row.cells.map((cell, index) => (
+                <td key={columns[index + 1]} role="cell">
+                  <span aria-hidden="true" className="me-2 font-bold md:hidden">{columns[index + 1]}</span>
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 const safeChecks = [
   {
@@ -162,37 +219,37 @@ const labChecks = [
 const priceRows = [
   { route: 'فحص وتشخيص مبدئي', scope: 'تحديد ما إذا كان السبب من الشاحن أو المنفذ أو البطارية أو دائرة الطاقة.', price: 'مجاناً (0 د.ك)', href: '/ar/contact', label: 'التواصل مع KCROC' },
   { route: 'فحص أو تبديل الشاحن', scope: 'عند ثبوت ضعف خرج الشاحن أو عدم توافقه مع متطلبات الموديل؛ نختبر المحول والكابل قبل اقتراح البديل.', price: 'حسب الموديل والتوفر', href: '/ar/laptop-charger-replacement-kuwait', label: 'فحص وتبديل الشاحن' },
-  { route: 'إصلاح أو تبديل مدخل الشحن', scope: 'عند ثبوت تلف DC Jack أو USB-C أو نقاط تثبيته ولحامه.', price: 'يبدأ من 20 د.ك', href: '/ar/laptop-charging-port-repair-kuwait', label: 'خدمة مدخل الشحن' },
-  { route: 'بطارية اللابتوب', scope: 'عند ثبوت تدهور البطارية وسلامة دائرة الشحن؛ التركيب مجاني والسعر حسب الموديل والتوفر.', price: 'خارجية من 15 د.ك / داخلية من 25 د.ك', href: '/ar/laptop-battery-replacement-kuwait', label: 'تبديل بطارية اللابتوب' },
-  { route: 'بطارية MacBook', scope: 'لأجهزة MacBook Air وPro بعد التحقق من رقم الموديل وتوفر البطارية المناسبة.', price: 'أجرة من 8 د.ك + البطارية', href: '/ar/macbook-battery-replacement-kuwait', label: 'تبديل بطارية MacBook' },
-  { route: 'إصلاح دائرة الشحن بالمذربورد', scope: 'عند تعطل متحكم PD أو آيسي الشحن أو بوابات MOSFET أو مسار اتصال البطارية.', price: 'يبدأ من 35 د.ك', href: '/ar/motherboard-repair-kuwait', label: 'تصليح المذربورد' },
+  { route: 'إصلاح أو تبديل مدخل الشحن', scope: 'عند ثبوت تلف DC Jack أو USB-C أو نقاط تثبيته ولحامه.', price: chargingPortPrice, href: '/ar/laptop-charging-port-repair-kuwait', label: 'خدمة مدخل الشحن' },
+  { route: 'بطارية اللابتوب', scope: 'عند ثبوت تدهور البطارية وسلامة دائرة الشحن؛ التركيب مجاني والسعر حسب الموديل والتوفر.', price: laptopBatteryPrice, href: '/ar/laptop-battery-replacement-kuwait', label: 'تبديل بطارية اللابتوب' },
+  { route: 'بطارية MacBook', scope: 'لأجهزة MacBook Air وPro بعد التحقق من رقم الموديل وتوفر البطارية المناسبة.', price: macBookBatteryPrice, href: '/ar/macbook-battery-replacement-kuwait', label: 'تبديل بطارية MacBook' },
+  { route: 'إصلاح دائرة الشحن بالمذربورد', scope: 'عند تعطل متحكم PD أو آيسي الشحن أو بوابات MOSFET أو مسار اتصال البطارية.', price: chargingCircuitPrice, href: '/ar/motherboard-repair-kuwait', label: 'تصليح المذربورد' },
 ];
 
 const pageUrl = business.websiteUrl + '/ar/laptop-plugged-in-not-charging';
 
 const chargingPhotos = {
   hero: {
-    src: '/images/dell-65w-laptop-charger-adapter.webp',
-    alt: 'شاحن لابتوب Dell بقدرة 65 واط مع ملصق المواصفات الكهربائية',
-    caption: 'ملصق الشاحن يبيّن قدرته ومواصفات خرجه. نطابقها مع متطلبات اللابتوب قبل اختبار الشحن.',
-    width: 1000,
-    height: 1000,
+    src: '/images/discover/laptop-motherboard-diagnostic-bench-repair-1200x675.webp',
+    alt: 'لابتوب مفتوح وموصل بأسلاك فحص على طاولة مختبر KCROC بحولي',
+    caption: 'فحص لابتوب على طاولة المختبر. نقارن خرج الشاحن واستجابة مدخل الطاقة والبطارية قبل تحديد القطعة.',
+    width: 1200,
+    height: 675,
   },
   dcHarness: {
     src: '/images/gallery/laptop-dc-jack-cable-harness-charging-port-replacement-kuwait.webp',
     mobileSrc: '/images/gallery/laptop-dc-jack-cable-harness-charging-port-replacement-kuwait.w640.webp',
     alt: 'كابل ووحدة مدخل طاقة DC Jack للابتوب مع موصل التوصيل',
     caption: 'مثال حقيقي لوحدة DC Jack وكابلها؛ يختلف شكل الوحدة وطريقة توصيلها حسب موديل اللابتوب.',
-    width: 1400,
-    height: 1400,
+    width: 1200,
+    height: 1200,
   },
   dcConnector: {
     src: '/images/gallery/laptop-dc-power-jack-connector-replacement-part-kuwait.webp',
     mobileSrc: '/images/gallery/laptop-dc-power-jack-connector-replacement-part-kuwait.w640.webp',
     alt: 'قطعة موصل طاقة DC Jack بديلة للابتوب مع فتحة القابس الداخلية',
     caption: 'موصل DC Jack بديل كمثال على القطعة التي قد تُفحص أو تُستبدل عند ثبوت تلف المدخل.',
-    width: 1328,
-    height: 1328,
+    width: 1200,
+    height: 1200,
   },
   usbController: {
     src: '/images/gallery/macbook-pro-logic-board-power-section-usb-c-controller-chips.webp',
@@ -217,21 +274,22 @@ const schema = {
     {
       '@type': 'TechArticle',
       '@id': pageUrl + '#article',
-      headline: 'اللابتوب متصل بالشاحن ولا يشحن؟ التشخيص والحل بأمان في الكويت',
-      description: 'دليل تشخيص مشكلة اللابتوب المتصل بالشاحن ولا يشحن، يفرّق بين إعدادات النظام والشاحن والمنفذ والبطارية ودائرة الشحن على المذربورد.',
+      headline: heading,
+      description: intro,
       url: pageUrl,
       mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
       image: business.websiteUrl + chargingPhotos.hero.src,
       inLanguage: 'ar-KW',
       datePublished: '2026-10-26',
-      dateModified: '2026-11-07',
+      dateModified: '2026-12-10',
       author: { '@type': 'Organization', name: business.title, url: business.websiteUrl },
       publisher: { '@id': business.websiteUrl + '/#business' },
       articleSection: 'تشخيص أعطال اللابتوب والشحن',
       keywords: [
         'اللابتوب متصل بالشاحن ولا يشحن',
-        'تم التوصيل ولا يتم الشحن ويندوز 10',
-        'تم التوصيل ولا يتم الشحن ويندوز 11',
+        'اللابتوب ما يشحن',
+        'اللاب توب لا يشحن',
+        'اللابتوب يطفي بدون شاحن',
         'اللابتوب ثابت على 0% ولا يشحن',
         'الشاحن موصل بس البطارية ما تزيد',
         'MacBook متصل بالشاحن ولا يشحن',
@@ -264,12 +322,12 @@ export default function ArabicChargingTroubleshootingPage() {
   const whatsappUrl = 'https://wa.me/' + business.telephone + '?text=' + encodeURIComponent(whatsappText);
 
   return (
-    <div dir="rtl" lang="ar-KW" className="min-h-screen bg-transparent text-slate-100">
+    <div dir="rtl" lang="ar-KW" data-arabic-charging-guide className="min-h-screen bg-transparent text-slate-100">
       <SEOEngine entityId="page-ar-laptop-plugged-in-not-charging" />
       <SchemaMarkup schema={schema} />
 
       <div className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
-        <nav aria-label="مسار التنقل" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-slate-500">
+        <nav aria-label="مسار التنقل" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-slate-300">
           <Link to="/ar" className="hover:text-cyan-300">الرئيسية</Link>
           <span aria-hidden="true">/</span>
           <Link to="/ar/problems" className="hover:text-cyan-300">الأعطال</Link>
@@ -278,21 +336,17 @@ export default function ArabicChargingTroubleshootingPage() {
         </nav>
 
         <header className="overflow-hidden rounded-3xl border border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 via-slate-950/90 to-slate-950 p-6 shadow-2xl sm:p-10">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-black text-cyan-300">
-            <span className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5">دليل تشخيص عملي وخدمة مختبر</span>
-            <span className="rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1.5">Laptop Plugged In, Not Charging</span>
-          </div>
-          <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(280px,0.92fr)] lg:items-center">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(280px,0.92fr)] lg:items-center">
             <div>
               <h1 className="text-3xl font-black leading-tight text-white sm:text-5xl">
-                اللابتوب متصل بالشاحن ولا يشحن؟ شلون نحدد السبب الحقيقي بأمان قبل تبديل أي قطعة
+                {heading}
               </h1>
               <p className="mt-5 text-base leading-8 text-slate-300 sm:text-lg">
-                ظهور رسالة «متصل بالشاحن ولا يشحن» (Plugged in, not charging)، أو توقف النسبة عند 0% أو 80%، لا يعني بالضرورة أن البطارية تالفة أو أن المذربورد تحتاج استبدالاً كاملاً. قد يكون السبب إعداد حماية البطارية، أو شاحناً ضعيفاً أو لا يتعرّف عليه الجهاز، أو منفذ DC Jack أو USB-C، أو خلايا البطارية، أو دائرة الشحن على اللوحة الأم. يوضح لك هذا الدليل الفحوصات الآمنة، وكيف نفرّق في مختبر KCROC بحولي بين الأسباب قبل اقتراح قطعة أو إصلاح مدفوع.
+                {intro} إذا ظهرت رسالة <bdi lang="en">Plugged in, not charging</bdi>، سجّلها مع نسبة البطارية.
               </p>
             </div>
             <figure className="overflow-hidden rounded-2xl border border-slate-700 bg-slate-950/70 shadow-xl">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-video overflow-hidden">
                 <img
                   src={chargingPhotos.hero.src}
                   alt={chargingPhotos.hero.alt}
@@ -304,33 +358,33 @@ export default function ArabicChargingTroubleshootingPage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <figcaption className="px-4 py-3 text-xs leading-6 text-slate-400">{chargingPhotos.hero.caption}</figcaption>
+              <figcaption className="px-4 py-3 text-xs leading-6 text-slate-300">{chargingPhotos.hero.caption}</figcaption>
             </figure>
           </div>
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div data-charging-price-summary className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <article className="rounded-2xl border border-cyan-500/25 bg-cyan-500/5 p-4">
               <div className="text-2xl font-black text-white">0 د.ك</div>
               <h2 className="mt-1 font-bold text-cyan-200">فحص مبدئي مجاني</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">نفحص الشاحن والمنفذ والبطارية ومسار الطاقة، ونوضح النتيجة قبل أي عمل مدفوع.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">نفحص الشاحن والمنفذ والبطارية ومسار الطاقة، ونوضح النتيجة قبل أي عمل مدفوع.</p>
             </article>
             <article className="rounded-2xl border border-slate-800 bg-black/20 p-4">
-              <div className="text-2xl font-black text-white">من 20 د.ك</div>
+              <div className="text-xl font-bold text-white">{chargingPortPrice}</div>
               <h2 className="mt-1 font-bold text-white">مدخل الشحن</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">سعر بداية إصلاح أو تبديل DC Jack أو USB-C حسب الموديل والتصميم.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">سعر بداية إصلاح أو تبديل DC Jack أو USB-C حسب الموديل والتصميم.</p>
             </article>
             <article className="rounded-2xl border border-slate-800 bg-black/20 p-4">
-              <div className="text-2xl font-black text-white">من 8 د.ك</div>
-              <h2 className="mt-1 font-bold text-white">أجرة تبديل البطارية</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">أجرة العمل فقط؛ سعر البطارية منفصل ويُحدد حسب الموديل والتوفر.</p>
+              <div className="text-lg font-bold text-white">{laptopBatteryPrice}</div>
+              <h2 className="mt-1 font-bold text-white">بطارية لابتوب Windows</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-300">التركيب مجاني. أسعار MacBook منفصلة في جدول التكلفة.</p>
             </article>
             <article className="rounded-2xl border border-slate-800 bg-black/20 p-4">
-              <div className="text-2xl font-black text-white">من 35 د.ك</div>
+              <div className="text-2xl font-black text-white">{chargingCircuitPrice}</div>
               <h2 className="mt-1 font-bold text-white">دائرة الشحن بالمذربورد</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">إصلاح على مستوى المكوّن عندما تسمح حالة اللوحة بذلك، بدلاً من افتراض تبديلها كاملة.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">إصلاح على مستوى المكوّن عندما تسمح حالة اللوحة بذلك، بدلاً من افتراض تبديلها كاملة.</p>
             </article>
           </div>
-          <p className="mt-4 text-xs leading-6 text-slate-400">
+          <p className="mt-4 text-xs leading-6 text-slate-300">
             الأسعار المذكورة أسعار بداية لمسارات محددة وليست عرضاً نهائياً لكل جهاز. تختلف حسب الموديل والقطعة والتوفر ونتيجة القياس؛ نؤكد التكلفة ونطاق العمل قبل بدء أي إصلاح مدفوع.
           </p>
 
@@ -345,53 +399,32 @@ export default function ArabicChargingTroubleshootingPage() {
               English guide <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-400">
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
             <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-cyan-300" aria-hidden="true" /> ضمان 30 يوماً على الإصلاحات المكتملة</span>
             <span className="inline-flex items-center gap-2"><PlugZap className="h-4 w-4 text-cyan-300" aria-hidden="true" /> استلام وتوصيل مجاني في مناطق الكويت</span>
             <span className="inline-flex items-center gap-2"><Wrench className="h-4 w-4 text-cyan-300" aria-hidden="true" /> الفحص والإصلاح في مختبر حولي</span>
           </div>
         </header>
 
-        <section data-charging-safety-gate className="mt-8 rounded-2xl border border-amber-500/40 bg-amber-500/5 p-5" aria-labelledby="charging-safety-gate">
+        <section data-charging-safety-gate data-kcroc-surface="dark" className="mt-8 rounded-2xl border border-amber-500/40 bg-slate-950 p-5" aria-labelledby="charging-safety-gate">
           <h2 id="charging-safety-gate" className="font-black text-xl text-amber-200">متى توقف الفحص المنزلي فوراً؟</h2>
           <p className="mt-3 leading-7">إذا في انتفاخ بالبطارية أو ريحة احتراق أو شرر أو حرارة غير طبيعية، وقف الاستخدام والشحن وافصل الكهرباء إذا كان آمن. إذا الجهاز يدخن لا تلمسه. إذا لمبة الشاحن تطفي عند التوصيل، لا تعيد المحاولة.</p>
           <p className="mt-3 leading-7">لا تفتح الجهاز ولا تدخل أدوات في المنفذ ولا تحدث BIOS مع طاقة غير مستقرة. الخطوات التالية فقط إذا الجهاز آمن وما فيه علامات خطر.</p>
           <div className="mt-4 flex flex-wrap gap-4"><Link to="/ar/laptop-wont-turn-on" className="text-cyan-300 underline">الجهاز ما يشتغل نهائياً</Link><Link to="/ar/spilled-water-on-laptop" className="text-cyan-300 underline">تعرض الجهاز لسائل</Link></div>
         </section>
 
-        <section className="mt-10" aria-labelledby="charging-symptoms-heading">
-          <div className="mb-5 max-w-4xl">
-            <p className="text-sm font-black tracking-wide text-cyan-400">مصفوفة الأعراض والتشخيص</p>
-            <h2 id="charging-symptoms-heading" className="mt-2 text-2xl font-black text-white sm:text-3xl">شنو يعني العرض اللي يظهر على شاشة اللابتوب؟</h2>
-            <p className="mt-3 leading-8 text-slate-300">رسالة النظام وحدها لا تحدد القطعة التالفة. طابق العرض مع الاحتمالات التالية لمعرفة الخطوة الآمنة التالية، وليس لاختيار قطعة بالتخمين.</p>
-          </div>
-          <div className="overflow-x-auto rounded-2xl border border-slate-800">
-            <table className="w-full min-w-[850px] border-collapse text-right text-sm">
-              <thead className="bg-slate-800/80 text-cyan-100">
-                <tr>
-                  <th scope="col" className="p-4 font-black">العرض على الجهاز</th>
-                  <th scope="col" className="p-4 font-black">الأسباب المحتملة</th>
-                  <th scope="col" className="p-4 font-black">الخطورة</th>
-                  <th scope="col" className="p-4 font-black">الإجراء الآمن</th>
-                </tr>
-              </thead>
-              <tbody>
-                {symptomRows.map((row) => (
-                  <tr key={row.symptom} className="border-t border-slate-800 align-top odd:bg-slate-950/50 even:bg-slate-900/35">
-                    <th scope="row" className="p-4 font-bold leading-7 text-white">{row.symptom}</th>
-                    <td className="p-4 leading-7 text-slate-300">{row.causes}</td>
-                    <td className="p-4 font-bold text-amber-200">{row.risk}</td>
-                    <td className="p-4 leading-7 text-slate-300">{row.action}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-xs leading-6 text-slate-500">هذه احتمالات إرشادية وليست تشخيصاً عن بُعد. نوع الدائرة والمتحكمات يختلف بحسب الماركة والموديل ورقم اللوحة.</p>
+        <section className={lightPanel} data-kcroc-surface="light" aria-labelledby="charging-symptoms-heading">
+          <h2 id="charging-symptoms-heading" className={lightHeading}>اللابتوب ما يشحن؟ شوف شنو يعني كل عَرَض</h2>
+          <p className="mb-5 mt-3 max-w-3xl leading-7">طابق اللي يصير بجهازك مع الخطوة الآمنة التالية. نفس العَرَض ممكن يطلع من أكثر من قطعة.</p>
+          <ChargingTable
+            labelledBy="charging-symptoms-heading"
+            columns={['العَرَض', 'الأسباب المحتملة', 'الخطورة', 'الإجراء الآمن']}
+            rows={symptomRows.map(row => ({ key: row.symptom, heading: row.symptom, cells: [row.causes, row.risk, row.action] }))}
+          />
           <div className="mt-7">
             <h3 className="mb-4 text-lg font-black text-white">أمثلة مصوّرة لوحدات مدخل الشحن</h3>
             <div className="grid gap-4 sm:grid-cols-2">
-              <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/70">
+              <figure className="overflow-hidden rounded-2xl border border-stone-300 bg-white">
                 <div className="aspect-[16/10] overflow-hidden">
                   <picture>
                     <source media="(max-width: 640px)" srcSet={chargingPhotos.dcHarness.mobileSrc} />
@@ -406,9 +439,9 @@ export default function ArabicChargingTroubleshootingPage() {
                     />
                   </picture>
                 </div>
-                <figcaption className="px-4 py-3 text-sm leading-7 text-slate-400">{chargingPhotos.dcHarness.caption}</figcaption>
+                <figcaption className="px-4 py-3 text-sm leading-7 text-slate-300">{chargingPhotos.dcHarness.caption}</figcaption>
               </figure>
-              <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/70">
+              <figure className="overflow-hidden rounded-2xl border border-stone-300 bg-white">
                 <div className="aspect-[16/10] overflow-hidden">
                   <picture>
                     <source media="(max-width: 640px)" srcSet={chargingPhotos.dcConnector.mobileSrc} />
@@ -423,10 +456,25 @@ export default function ArabicChargingTroubleshootingPage() {
                     />
                   </picture>
                 </div>
-                <figcaption className="px-4 py-3 text-sm leading-7 text-slate-400">{chargingPhotos.dcConnector.caption}</figcaption>
+                <figcaption className="px-4 py-3 text-sm leading-7 text-slate-300">{chargingPhotos.dcConnector.caption}</figcaption>
               </figure>
             </div>
           </div>
+        </section>
+
+        <section className={lightPanel} data-kcroc-surface="light" aria-labelledby="charging-brands-heading">
+          <h2 id="charging-brands-heading" className={lightHeading}>أعطال الشحن حسب الماركة ونوع المدخل</h2>
+          <p className="mb-5 mt-3 max-w-3xl leading-7">نطابق نوع الشاحن والقدرة وطريقة التوصيل مع مواصفات الموديل. هذي أمثلة للأعراض اللي نبدأ منها الفحص.</p>
+          <ChargingTable
+            labelledBy="charging-brands-heading"
+            columns={['الماركة والموديلات', 'العَرَض', 'شنو نفحص أول في مختبر حولي؟']}
+            rows={brandRows.map(row => ({
+              key: row.brand,
+              heading: <><bdi lang="en">{row.brand}</bdi><span className="mt-1 block text-sm font-normal"><bdi lang="en">{row.models}</bdi></span></>,
+              cells: [row.symptom, row.check],
+            }))}
+          />
+          <p className="mt-4 text-sm leading-7">KCROC مختبر تصليح مستقل في حولي للإصلاحات خارج الضمان، ومو مركز صيانة معتمد من هالشركات.</p>
         </section>
 
         <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/45 p-6 sm:p-8" aria-labelledby="charging-safe-checks-heading">
@@ -440,7 +488,7 @@ export default function ArabicChargingTroubleshootingPage() {
                 <p className="mt-2 text-sm leading-7 text-slate-300">{check.body}</p>
                 <ul className="mt-3 space-y-2">
                   {check.bullets.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm leading-7 text-slate-400">
+                    <li key={item} className="flex items-start gap-2 text-sm leading-7 text-slate-300">
                       <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
@@ -482,7 +530,7 @@ export default function ArabicChargingTroubleshootingPage() {
                   />
                 </picture>
               </div>
-              <figcaption className="px-4 py-3 text-sm leading-7 text-slate-400">{chargingPhotos.usbController.caption}</figcaption>
+              <figcaption className="px-4 py-3 text-sm leading-7 text-slate-300">{chargingPhotos.usbController.caption}</figcaption>
             </figure>
             <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/70">
               <div className="aspect-[16/10] overflow-hidden">
@@ -499,7 +547,7 @@ export default function ArabicChargingTroubleshootingPage() {
                   />
                 </picture>
               </div>
-              <figcaption className="px-4 py-3 text-sm leading-7 text-slate-400">{chargingPhotos.usbPort.caption}</figcaption>
+              <figcaption className="px-4 py-3 text-sm leading-7 text-slate-300">{chargingPhotos.usbPort.caption}</figcaption>
             </figure>
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -517,33 +565,22 @@ export default function ArabicChargingTroubleshootingPage() {
           </div>
         </section>
 
-        <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/45 p-6 sm:p-8" aria-labelledby="charging-pricing-heading">
-          <p className="text-sm font-black tracking-wide text-cyan-400">شفافية التكلفة ومسار الإصلاح</p>
-          <h2 id="charging-pricing-heading" className="mt-2 text-2xl font-black text-white sm:text-3xl">كم يكلف فحص وإصلاح مشكلة الشحن في الكويت؟</h2>
-          <p className="mt-3 max-w-4xl leading-8 text-slate-300">لأن العرض نفسه قد ينتج عن أجزاء مختلفة، نعرض أسعار البداية لكل مسار. لا نبدأ إصلاحاً مدفوعاً قبل إبلاغك بالقطعة المطلوبة والتكلفة النهائية وموافقتك.</p>
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-800">
-            <table className="w-full min-w-[760px] border-collapse text-right text-sm">
-              <thead className="bg-slate-800/80 text-cyan-100">
-                <tr>
-                  <th scope="col" className="p-4 font-black">مسار الإصلاح</th>
-                  <th scope="col" className="p-4 font-black">متى نختاره؟</th>
-                  <th scope="col" className="p-4 font-black">سعر البداية</th>
-                  <th scope="col" className="p-4 font-black">التفاصيل</th>
-                </tr>
-              </thead>
-              <tbody>
-                {priceRows.map((row) => (
-                  <tr key={row.route} className="border-t border-slate-800 align-top odd:bg-slate-950/50 even:bg-slate-900/35">
-                    <th scope="row" className="p-4 font-bold text-white">{row.route}</th>
-                    <td className="p-4 leading-7 text-slate-300">{row.scope}</td>
-                    <td className="p-4 whitespace-nowrap font-black text-cyan-200">{row.price}</td>
-                    <td className="p-4"><Link to={row.href} className="inline-flex items-center gap-2 font-bold text-cyan-300 hover:text-cyan-200">{row.label} <ArrowLeft className="h-4 w-4" aria-hidden="true" /></Link></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-xs leading-6 text-slate-500">أسعار البداية لا تعني أن كل موديل متاح بالسعر نفسه. نؤكد توافق القطعة وتوفرها والسعر الشامل قبل اعتماد الإصلاح.</p>
+        <section className={lightPanel} data-kcroc-surface="light" aria-labelledby="charging-pricing-heading">
+          <h2 id="charging-pricing-heading" className={lightHeading}>كم يكلف فحص وتصليح مشكلة الشحن في الكويت؟</h2>
+          <p className="mb-5 mt-3 max-w-3xl leading-7">نحدد المسار بعد الفحص، ونأكد توافق القطعة وتوفرها والسعر الشامل قبل موافقتك على أي إصلاح مدفوع.</p>
+          <ChargingTable
+            labelledBy="charging-pricing-heading"
+            columns={['مسار الإصلاح', 'متى نختاره؟', 'السعر الإرشادي', 'التفاصيل']}
+            rows={priceRows.map(row => ({
+              key: row.route,
+              heading: row.route,
+              cells: [
+                row.scope,
+                <strong>{row.price}</strong>,
+                <Link to={row.href} className="inline-flex min-h-11 items-center gap-2 font-bold underline underline-offset-4">{row.label}<ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>,
+              ],
+            }))}
+          />
         </section>
 
         <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/45 p-6 sm:p-8" aria-labelledby="charging-pickup-heading">
@@ -569,19 +606,32 @@ export default function ArabicChargingTroubleshootingPage() {
           <div className="mt-6 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-5">
             <h3 className="font-black text-white">مختبر KCROC الفعلي في حولي</h3>
             <p className="mt-2 text-sm leading-7 text-slate-300">شارع ابن خلدون، مجمع الملا، السرداب، محل 19. يمكنك ترتيب استلام وتوصيل مجاني من منزلك أو مكتبك في مناطق الكويت؛ يتم الفحص والإصلاح في المختبر ثم اختبار استقرار الشحن قبل إعادة الجهاز.</p>
-            <p className="mt-2 text-sm leading-7 text-slate-400">الاستلام متاح من مناطق مثل السالمية والجابرية ومشرف وصباح السالم والفروانية والجهراء والمنقف والفحيحيل وغيرها، مع تأكيد تفاصيل الاستلام عبر واتساب.</p>
+            <p className="mt-2 text-sm leading-7 text-slate-300">الاستلام متاح من مناطق مثل السالمية والجابرية ومشرف وصباح السالم والفروانية والجهراء والمنقف والفحيحيل وغيرها، مع تأكيد تفاصيل الاستلام عبر واتساب.</p>
           </div>
         </section>
 
-        <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/45 p-6 sm:p-8" aria-labelledby="charging-faq-heading">
-          <p className="text-sm font-black tracking-wide text-cyan-400">إجابات مباشرة لرسائل وأعراض الشحن</p>
-          <h2 id="charging-faq-heading" className="mt-2 text-2xl font-black text-white sm:text-3xl">الأسئلة الشائعة عن اللابتوب المتصل بالشاحن ولا يشحن</h2>
+        <section className={lightPanel} data-kcroc-surface="light" aria-labelledby="charging-repair-paths">
+          <h2 id="charging-repair-paths" className={lightHeading}>المسار الصحيح حسب نتيجة الفحص</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {repairPaths.map(({ symptom, links }) => (
+              <li key={symptom} className="rounded-xl border border-stone-300 bg-white px-4 py-3">
+                <h3 className="font-bold">{symptom}</h3>
+                <div className="flex flex-wrap gap-x-4">
+                  {links.map(([href, label]) => <Link key={href} to={href} className="charging-service-link inline-flex min-h-11 items-center font-bold underline underline-offset-4">{label}</Link>)}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={lightPanel} data-kcroc-surface="light" aria-labelledby="charging-faq-heading">
+          <h2 id="charging-faq-heading" className={lightHeading}>الأسئلة الشائعة عن اللابتوب المتصل بالشاحن ولا يشحن</h2>
           <div className="mt-5 space-y-3">
             {FAQ.map((item) => (
               <details key={item.q} data-kcroc-faq-item="true" className="group rounded-2xl border border-slate-800 bg-slate-950/45 p-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
                   <span>{item.q}</span>
-                  <ArrowLeft className="h-4 w-4 shrink-0 text-cyan-300 transition-transform group-open:-rotate-90" aria-hidden="true" />
+                  <ChevronDown className="h-4 w-4 shrink-0 text-cyan-300 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
                 <p className="mt-4 border-t border-slate-800 pt-4 text-sm leading-8 text-slate-300">{item.a}</p>
               </details>
@@ -596,9 +646,6 @@ export default function ArabicChargingTroubleshootingPage() {
             <a data-charging-action="whatsapp-body" onClick={() => track('whatsapp', 'body')} href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cyan-400 px-6 py-3 font-black text-slate-950 transition hover:bg-cyan-300">
               <MessageCircle className="h-5 w-5" aria-hidden="true" /> أرسل التفاصيل على واتساب
             </a>
-            <Link to="/ar/laptop-charging-port-repair-kuwait" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-700 px-6 py-3 font-bold text-cyan-200 hover:border-cyan-500/40">إصلاح مدخل الشحن <ArrowLeft className="h-4 w-4" aria-hidden="true" /></Link>
-            <Link to="/ar/laptop-battery-replacement-kuwait" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-700 px-6 py-3 font-bold text-cyan-200 hover:border-cyan-500/40">فحص وتبديل البطارية <ArrowLeft className="h-4 w-4" aria-hidden="true" /></Link>
-            <Link to="/ar/motherboard-repair-kuwait" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-700 px-6 py-3 font-bold text-cyan-200 hover:border-cyan-500/40">إصلاح المذربورد <ArrowLeft className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
         </section>
       </div>

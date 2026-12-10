@@ -1,0 +1,73 @@
+.charging-paper {
+  background: var(--kcroc-ui-surface-light);
+  color: var(--kcroc-ui-text-light);
+}
+
+.charging-paper :is(a, summary):focus-visible {
+  outline: 2px solid #8f4f2c;
+  outline-offset: 3px;
+}
+
+.charging-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.charging-table :is(th, td) {
+  padding: .875rem 1rem;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.charging-table thead {
+  background: #f1e7db;
+}
+
+.charging-table tbody tr {
+  border-block-start: 1px solid #d9cfc3;
+}
+
+.charging-table td {
+  color: var(--kcroc-ui-muted-light);
+}
+
+.charging-table a,
+.charging-paper .charging-service-link {
+  color: #8f4f2c;
+}
+
+@media (max-width: 767px) {
+  .charging-table,
+  .charging-table tbody,
+  .charging-table tr,
+  .charging-table :is(th, td) {
+    display: block;
+  }
+
+  .charging-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .charging-table tbody tr:first-child {
+    border-block-start: 0;
+  }
+
+  .charging-table tbody tr {
+    padding-block: .5rem;
+  }
+
+  .charging-table :is(th, td) {
+    padding: .375rem .875rem;
+  }
+
+  .charging-table tbody th {
+    color: var(--kcroc-ui-text-light);
+    font-size: 1rem;
+  }
+}

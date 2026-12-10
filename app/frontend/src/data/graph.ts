@@ -1437,16 +1437,16 @@ export const rawGraphData: RawGraphData = {
       slug: 'ar/laptop-plugged-in-not-charging',
       entityType: 'WebPage',
       isActive: true,
-      title: 'اللابتوب متصل بالشاحن ولا يشحن؟ التشخيص والحل في الكويت',
-      description: 'هل يظهر اللابتوب أو MacBook متصلاً بالشاحن ولا يشحن أو ثابتاً على 0%؟ دليل تشخيص آمن للتفريق بين إعدادات الشحن والشاحن والبطارية والمنفذ ودائرة المذربورد، مع فحص مبدئي مجاني واستلام بالكويت.',
+      title: 'اللابتوب متصل بالشاحن ولا يشحن؟ فحص وتصليح في الكويت',
+      description: 'اللابتوب ما يشحن أو البطارية ثابتة؟ فحص أولي مجاني للشاحن والمدخل والبطارية ودائرة الشحن في مختبر KCROC بحولي. استلام وتوصيل مجاني بكل الكويت.',
       seo: {
-        title: 'اللابتوب متصل بالشاحن ولا يشحن؟ التشخيص والحل في الكويت | KCROC',
-        description: 'هل يظهر اللابتوب أو MacBook متصل بالشاحن ولا يشحن أو ثابت على 0%؟ دليل تشخيص آمن للتفريق بين عطل الشاحن، البطارية، المنفذ ودائرة الشحن مع فحص مجاني واستلام بالكويت.',
+        title: 'اللابتوب متصل بالشاحن ولا يشحن؟ تصليح شحن اللابتوب بالكويت | KCROC',
+        description: 'اللابتوب ما يشحن أو البطارية ثابتة؟ فحص أولي مجاني للشاحن والمدخل والبطارية ودائرة الشحن في مختبر KCROC بحولي. استلام وتوصيل مجاني بكل الكويت.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/laptop-plugged-in-not-charging',
-        ogImage: '/images/gallery/laptop-dc-jack-cable-harness-charging-port-replacement-kuwait.webp',
-        ogImageAlt: 'فحص واستبدال منفذ شحن اللابتوب DC Jack في مختبر KCROC',
-        ogImageWidth: 1400,
-        ogImageHeight: 1400,
+        ogImage: '/images/discover/laptop-motherboard-diagnostic-bench-repair-1200x675.webp',
+        ogImageAlt: 'لابتوب مفتوح وموصل بأسلاك فحص على طاولة مختبر KCROC بحولي',
+        ogImageWidth: 1200,
+        ogImageHeight: 675,
         locale: 'ar_KW',
         alternates: {
           'ar-KW': 'https://www.computerrepairkuwait.com/ar/laptop-plugged-in-not-charging',
@@ -1456,20 +1456,20 @@ export const rawGraphData: RawGraphData = {
         ogType: 'article',
         // The custom page emits TechArticle and FAQPage; SEOEngine supplies WebPage and BreadcrumbList.
         schemaTypes: ['WebPage', 'BreadcrumbList'],
-        lastModified: '2026-11-07T00:00:00+03:00',
+        lastModified: '2026-12-10T00:00:00+03:00',
         breadcrumbs: [
           { name: 'الرئيسية', url: '/ar' },
           { name: 'اللابتوب متصل بالشاحن ولا يشحن', url: '/ar/laptop-plugged-in-not-charging' }
         ]
       },
       featuredImage: {
-        ogImage: '/images/gallery/laptop-dc-jack-cable-harness-charging-port-replacement-kuwait.webp',
-        altText: 'منفذ شحن اللابتوب DC Jack أثناء الفحص والإصلاح في مختبر KCROC'
+        ogImage: '/images/discover/laptop-motherboard-diagnostic-bench-repair-1200x675.webp',
+        altText: 'لابتوب مفتوح وموصل بأسلاك فحص على طاولة مختبر KCROC بحولي'
       },
       relatedServiceIds: ['srv-battery', 'srv-charging-port', 'srv-motherboard', 'srv-laptop'],
       authorName: 'KCROC Engineering Team',
       datePublished: '2026-10-26',
-      dateModified: '2026-11-07',
+      dateModified: '2026-12-10',
       articleSection: 'تشخيص أعطال اللابتوب والشحن'
     } as WebPageEntity,
     'page-ar-keyboard-replacement': {
