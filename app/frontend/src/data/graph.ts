@@ -2378,7 +2378,7 @@ export const rawGraphData: RawGraphData = {
           {
             category: 'SSD upgrade with Windows cloning',
             symptoms: 'You want to keep Windows, programs, settings and files on the new, faster drive',
-            startingPrice: 'Labour from 5 KWD; data migration quoted separately where needed',
+            startingPrice: 'Labour from 5 KWD + SSD. Windows cloning quoted separately when requested and suitable.',
             typicalTurnaround: 'Same day to 24 hours, depending on how much data is on the drive.'
           },
           {
@@ -2432,22 +2432,11 @@ export const rawGraphData: RawGraphData = {
         { step: 6, title: 'Return with Warranty', description: 'The upgraded device is returned with a 30-day parts and labour warranty on the completed work.' }
       ],
       faqs: [
-        { id: 'upgrade-faq-1', title: 'Will an SSD make my laptop faster?', answer: 'If the current drive is the main bottleneck, yes. A laptop that still uses a mechanical hard drive usually sees the biggest improvement in boot time and app loading. We check the system first so you do not buy an SSD when another component is responsible for the slowdown.' },
-        { id: 'upgrade-faq-2', title: 'How much does an SSD or RAM upgrade cost in Kuwait?', answer: 'Installation labour starts from 5 KWD and is typically 5–10 KWD, with the SSD or RAM module charged separately. The part price depends on capacity, SATA or NVMe, and DDR generation, so we confirm the full price on WhatsApp once we know your laptop model.' },
-        { id: 'upgrade-faq-3', title: 'Can you upgrade laptop RAM?', answer: 'Yes, when the laptop has upgradeable memory. We verify the exact model, memory generation (DDR3, DDR4 or DDR5), slot count and supported capacity before recommending a module.' },
-        { id: 'upgrade-faq-4', title: 'Can every laptop have its RAM upgraded?', answer: 'No. Some laptops use soldered memory, some have one slot plus soldered memory, and others have one or two SO-DIMM slots. Most recent MacBooks have soldered memory. We check the exact model before recommending an upgrade.' },
         { id: 'upgrade-faq-5', title: 'Is 8GB of RAM enough for Windows 11?', answer: 'For light use such as documents and a few browser tabs, 8GB can work. For many tabs, video calls and Office apps together, 16GB is a more comfortable minimum, and 32GB suits editing, development and heavy multitasking.' },
-        { id: 'upgrade-faq-6', title: 'What is the difference between SATA and NVMe SSDs?', answer: 'SATA SSDs use the older SATA interface and top out at roughly 550 MB/s, while NVMe SSDs connect over PCIe and are several times faster. They can also have different physical formats. We identify which your laptop supports before selecting the replacement drive.' },
         { id: 'upgrade-faq-7', title: 'Can you clone my existing Windows to the new SSD?', answer: 'If the existing drive is healthy and readable and the boot configuration supports it, we can clone Windows, programs, settings and files. A clean Windows installation is also an option. We quote optional system work in advance and verify boot after the upgrade.' },
-        { id: 'upgrade-faq-8', title: 'Will I lose my files when upgrading to an SSD?', answer: 'A healthy source drive can usually be cloned with your files. Back up important files before a drive change. For an unreadable or failing source drive, we can assess installation of the new drive and a clean Windows setup.' },
-        { id: 'upgrade-faq-9', title: 'What if my laptop uses BitLocker or device encryption?', answer: 'Many Windows 11 laptops encrypt the drive automatically. We secure the recovery key before changing drives so the new SSD boots without locking you out of your data.' },
-        { id: 'upgrade-faq-10', title: 'Can I mix different RAM sizes or brands?', answer: 'Often yes, but the modules run at the speed of the slowest one and dual-channel mode may not be possible. Two matched modules usually perform better than one, especially on laptops with integrated graphics, so we match modules where we can.' },
-        { id: 'upgrade-faq-11', title: 'Can you upgrade gaming laptops and desktop PCs?', answer: 'Yes. Many gaming laptops and desktops have a second M.2 slot or extra memory slots, so you can add fast storage or more RAM without removing your existing drive.' },
         { id: 'upgrade-faq-12', title: 'Can you upgrade a MacBook SSD or RAM?', answer: 'Only some older MacBook models allow storage or memory upgrades, and most recent models use soldered components that cannot be changed. Send us the exact model and we tell you what is possible.' },
         { id: 'upgrade-faq-owner-part', title: 'Can I bring my own SSD or RAM?', answer: 'Yes. Send the device model and part number so we can check compatibility first. We can also quote a compatible part based on availability.' },
-        { id: 'upgrade-faq-lab-pickup', title: 'Where do you install the SSD or RAM?', answer: 'We complete all work at our Hawalli workshop. Free pickup and return delivery are available from homes and offices across Kuwait.' },
         { id: 'upgrade-faq-warranty', title: 'Does SSD or RAM installation have a warranty?', answer: 'Completed installation is covered for 30 days under the KCROC service terms. The initial diagnosis is free and No Fix, No Fee applies under the agreed service terms.' },
-        { id: 'upgrade-faq-13', title: 'How long does an SSD or RAM upgrade take?', answer: 'A straightforward RAM or SSD installation is often completed the same day when booked before 11:00 AM and a compatible part is available. An SSD upgrade with a large Windows clone can take until the next day.' }
       ],
       relatedServiceIds: ['srv-laptop', 'srv-gaming-laptop', 'srv-gaming', 'srv-desktop-pc', 'srv-gaming-laptop-cleaning'],
       relatedProblemIds: ['problem-slow', 'problem-freezing-crashing'],
