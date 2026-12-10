@@ -1009,11 +1009,12 @@ export const REPAIR_EXPANSION = [
   {
     slug: 'valorant-tpm-secure-boot-fix-kuwait',
     id: 'srv-valorant',
-    title: 'VALORANT TPM 2.0 & Secure Boot Fix in Kuwait',
-    arabicTitle: 'حل مشكلة فالورانت وتفعيل السكيور بوت بالكويت',
+    title: 'VALORANT VAN 9001 & 9003 Fix in Kuwait — TPM 2.0 & Secure Boot',
+    arabicTitle: 'حل مشكلة فالورانت بالكويت — أخطاء VAN 9001 و9003 والسكيور بوت',
     primary: 'VALORANT Secure Boot fix Kuwait',
     photo: '/images/gallery/asus-rog-strix-z790-a-i9-14900k-64gb-ddr5-bios.webp',
     pricingPhoto: '/images/gallery/gigabyte-b760-ds3h-ax-bios-core-i7-14700f-pc-build-kuwait.webp',
+    detailPhoto: '/images/gallery/asus-prime-z590-p-bios-ez-mode-core-i7-10700k.webp',
     parent: '/gaming-pc-repair-kuwait',
     related: ['srv-gaming', 'srv-gaming-laptop', 'srv-bios-repair', 'srv-windows-installation'],
     symptoms: [
@@ -1026,17 +1027,22 @@ export const REPAIR_EXPANSION = [
       'Match the full Vanguard message to the Windows build and exact laptop or motherboard model.',
       'Check TPM readiness, Intel PTT or AMD fTPM, UEFI mode and the active Secure Boot policy.',
       'Check BitLocker and the system disk before proposing a firmware update, MBR-to-GPT conversion or EFI boot repair.',
-      'After approved work, restart Windows, verify security status and check the launch with you where sign-in is needed.'
+      'Apply only the agreed settings or repair. Update firmware only when the model and fault call for it.',
+      'Restart and check for BitLocker prompts. Confirm TPM 2.0 in tpm.msc and UEFI with Secure Boot On in msinfo32. Retest Vanguard with you if sign-in is required.'
     ],
     scope: 'Back up your files and confirm you can access your BitLocker recovery key before firmware work. Keep it private. We cannot lift account bans, bypass Vanguard or make unsupported hardware compatible.',
     faqs: [
-      ['How much does a VALORANT fix cost?', 'Initial diagnosis is free. A setting change and a Windows boot repair involve different work. We quote the total after inspection and wait for your approval.'],
-      ['Do I need to buy a TPM module?', 'Often the motherboard already supports firmware TPM through Intel PTT or AMD fTPM. We check the exact model and specification version first.'],
-      ['Can you help if Secure Boot already says On?', 'Yes. Send the complete message. STATUS_SB_POLICY points to key verification, while RESTRICTION 5 concerns Memory Integrity. Neither calls for an automatic Windows reinstall.'],
-      ['What if my PC now opens BIOS instead of Windows?', 'Leave the settings as they are and tell us what changed. We check the boot entry and disk layout before proposing repairs. Do not erase the drive or clear TPM.']
+      ['What do VAN 9001, 9003 and 1067 mean?', 'Windows 11 requires TPM 2.0 and UEFI Secure Boot for VALORANT. VAN 9001 concerns TPM detection and 9003 concerns Secure Boot. For 1067, restart the client and PC first. If you see VAN 9090, check TPM initialization without clearing it.'],
+      ['Can you fix a black screen after enabling Secure Boot?', 'We check whether the board completes startup and initializes the display. On MSI, Gigabyte and ASUS boards, the revision and previous settings matter. Firmware recovery is an option on supported boards after diagnosis.'],
+      ['Will I lose my installed games or files?', 'Enabling a supported setting normally leaves files in place. Conversion carries risk. Back up first. We check encryption and drive health and ask before changing partitions or reinstalling Windows. We do not offer standalone data recovery.'],
+      ['Do I need a physical TPM chip?', 'Many boards offer Intel PTT or AMD fTPM. Check the exact model and TPM specification version before buying anything.'],
+      ['Is Memory Integrity the same issue as VAN 9005?', 'No. RESTRICTION 5 points to HVCI or Memory Integrity. VAN 9005 concerns UEFI and TPM 2.0 with virtualization-based security. Send the full message.'],
+      ['Can an older PC run VALORANT?', 'Processor generation alone cannot tell us. We check firmware, Windows support and the actual Vanguard requirements for free. If the hardware cannot meet them, we explain the limit before quoting.'],
+      ['Can you change the BIOS at my home?', 'All work is in our Hawalli lab, Basement Shop 19, Al Mullah Complex, Ibn Khaldoun Street, daily 10 AM–10 PM. We offer free pickup and delivery across all six governorates.'],
+      ['What should I send on WhatsApp?', 'Send a cropped error photo, laptop or motherboard model and pickup area using the WhatsApp button. For a blank screen, describe the last setting changed. Hide passwords, recovery keys and serial numbers.']
     ],
     ar: {
-      intro: 'فالورانت ما تفتح ويطلع لك VAN 9001 أو VAN 9003؟ دز لنا صورة الخطأ وموديل اللابتوب أو المذربورد. نفحص إعدادات الحماية بمختبر حولي قبل أي تغيير بالبيوس.',
+      intro: 'فالورانت ما تفتح؟ الشاشة صارت سودة أو الجهاز يرجع للبيوس عقب تفعيل السكيور بوت؟ بمختبر حولي نفحص TPM وتقسيم القرص وتشفير BitLocker أول. الاستلام والتوصيل مجاني بكل الكويت.',
       symptoms: [
         'خطأ VAN 9001 يعني إن فانغارد ما قدر يتعرّف على TPM 2.0 مفعّل.',
         'خطأ VAN 9003 يظهر إذا السكيور بوت مو شغّال بويندوز حتى لو مفعّل بالبيوس.',
@@ -1047,14 +1053,19 @@ export const REPAIR_EXPANSION = [
         'نطابق رسالة فانغارد كاملة مع إصدار ويندوز وموديل اللابتوب أو المذربورد بالضبط.',
         'نفحص جاهزية وحدة الحماية وإعداد Intel PTT أو AMD fTPM ووضع UEFI وحالة السكيور بوت الفعلية.',
         'نراجع تشفير BitLocker وتقسيم القرص قبل ما نقترح تحديث البيوس أو تحويل MBR إلى GPT أو تصليح إقلاع EFI.',
-        'عقب موافقتك وإنجاز الشغل نعيد تشغيل ويندوز ونتأكد من الحماية ونجرب اللعبة معاك إذا احتاجت تسجيل دخول.'
+        'نطبّق التعديلات اللي وافقت عليها ونحدّث البيوس بس إذا الموديل والعطل يحتاجونه.',
+        'نعيد التشغيل ونشيّك إذا طلع طلب استرداد. نتأكد من TPM 2.0 في tpm.msc ومن UEFI والسكيور بوت في msinfo32 ونجرب فانغارد معاك إذا احتاج تسجيل دخول.'
       ],
       scope: 'خذ نسخة احتياطية من ملفاتك وتأكد إن مفتاح استرداد BitLocker عندك قبل شغل البيوس. خله عندك ولا تدزه لنا. ما نفك حظر الحسابات أو نتجاوز فانغارد، وإذا الجهاز ما يدعم المتطلبات نوضح لك السبب.',
       faqs: [
-        ['جم يكلف حل مشكلة فالورانت؟', 'الفحص الأولي مجاني. تعديل إعداد يختلف عن تصليح إقلاع ويندوز. نعطيك السعر كامل عقب الفحص وننتظر موافقتك قبل الشغل.'],
-        ['لازم أشتري قطعة TPM؟', 'مو بالضرورة. وايد مذربوردات تدعم Intel PTT أو AMD fTPM. نتأكد من الموديل وإصدار وحدة الحماية أول.'],
-        ['السكيور بوت شغّال واللعبة للحين ما تفتح، تقدرون تفحصونها؟', 'إي، دز لنا الرسالة كاملة. خطأ STATUS_SB_POLICY يخص التحقق من المفاتيح، أما RESTRICTION 5 فيخص تكامل الذاكرة. ما نبدأ بفورمات.'],
-        ['الجهاز يدخل البيوس بدل ويندوز، شسوي؟', 'خل الإعدادات مثل ما هي وقول لنا شنو غيّرت. نفحص خيار الإقلاع وتقسيم القرص أول. لا تمسح القرص ولا تصفّر وحدة الحماية.']
+        ['شنو الفرق بين VAN 9001 و9003 و1067؟', 'فالورانت على ويندوز 11 تحتاج TPM 2.0 وسكيور بوت بنظام UEFI. رمز 9001 يخص وحدة الحماية و9003 يخص السكيور بوت. مع 1067 جرّب تعيد تشغيل البرنامج والجهاز أول. إذا طلع VAN 9090 شيّك على تهيئة الوحدة من غير ما تصفّرها.'],
+        ['تقدرون تصلحون الشاشة السودة عقب تفعيل السكيور بوت؟', 'نفحص إذا المذربورد تكمل بدء التشغيل وتطلع صورة. بلوحات MSI وGigabyte وASUS الإصدار والإعدادات السابقة تفرق. نقدر ندرس استعادة البيوس للموديلات المدعومة عقب التشخيص.'],
+        ['ألعابي وملفاتي تنمسح؟', 'تفعيل إعداد مدعوم عادة ما يمسح الملفات، بس تحويل التقسيم فيه مخاطرة. خذ نسخة احتياطية أول. نفحص التشفير وحالة القرص ونطلب موافقتك قبل تغيير الأقسام أو تنزيل ويندوز. ما نقدّم خدمة استرجاع بيانات منفصلة.'],
+        ['لازم أشتري قطعة TPM؟', 'وايد لوحات تدعم Intel PTT أو AMD fTPM. تأكد من الموديل وإصدار وحدة الحماية قبل لا تشتري.'],
+        ['تكامل الذاكرة نفس مشكلة VAN 9005؟', 'لا، قيد RESTRICTION 5 يخص تكامل الذاكرة أو HVCI. رمز VAN 9005 يخص توافق UEFI ووحدة TPM 2.0 مع الحماية القائمة على المحاكاة الافتراضية. دز الرسالة كاملة.'],
+        ['جهازي قديم، يشغّل فالورانت؟', 'جيل المعالج بروحه ما يكفي. نفحص دعم البيوس وويندوز ومتطلبات فانغارد مجاناً. إذا الجهاز ما يدعمها نوضح لك السبب قبل عرض السعر.'],
+        ['تعدّلون البيوس بالبيت؟', 'الشغل كله بمختبر حولي، شارع ابن خلدون، مجمع الملا، السرداب، محل 19، يومياً من 10 الصبح إلى 10 بالليل. الاستلام والتوصيل مجاني بالمحافظات الست.'],
+        ['شنو أدز لكم على واتساب؟', 'دز صورة الخطأ وموديل اللابتوب أو المذربورد ومنطقتك من زر الواتساب. إذا الشاشة سودة قول لنا آخر إعداد غيّرته. غطّ كلمات السر ومفاتيح الاسترداد والأرقام التسلسلية.']
       ]
     }
   }
@@ -1086,10 +1097,10 @@ const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
     "تبديل كيبورد ماك بوك Air وPro وتراك باد بالكويت. مطابقة اللغة عربي/إنجليزي والفلاتات، فحص أولي واستلام مجاني لمختبر حولي."
   ],
   'valorant-tpm-secure-boot-fix-kuwait': [
-    'VALORANT VAN 9001 & 9003 Fix Kuwait | TPM & Secure Boot',
-    'Send your Vanguard error and PC model. Free initial TPM 2.0 and Secure Boot diagnosis at our Hawalli lab, with free pickup and delivery across Kuwait.',
+    'VALORANT TPM 2.0 & Secure Boot Fix Kuwait | VAN 9001 & 9003',
+    'VAN 9001, 9003, HVCI or black screen after enabling Secure Boot? Get a free initial check at our Hawalli lab and free pickup across Kuwait.',
     'حل مشكلة فالورانت بالكويت | TPM 2.0 وSecure Boot',
-    'يطلع لك VAN 9001 أو VAN 9003؟ دز صورة الخطأ وموديل جهازك. فحص أولي مجاني للسكيور بوت ووحدة الحماية بمختبر حولي مع استلام وتوصيل مجاني بكل الكويت.'
+    'يطلع لك VAN 9001 أو VAN 9003 أو شاشة سودة عقب تفعيل السكيور بوت؟ فحص أولي مجاني بمختبر حولي واستلام وتوصيل مجاني بكل الكويت.'
   ],
   "gaming-pc-cleaning-kuwait": [
     "Gaming PC Cleaning & Thermal Service Kuwait | 20–30 KWD | KCROC",

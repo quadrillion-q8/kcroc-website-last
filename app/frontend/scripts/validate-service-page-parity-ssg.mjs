@@ -106,3 +106,25 @@ for (const url of ['/services','/ar/services','/pricing','/ar/pricing','/book','
    assert.deepEqual(faq[0].mainEntity.map(q=>q.name).sort(),visible.sort(),route+' exact FAQ questions');
  }
  console.log('Laptop bilingual additive pilot: six modules, six price rows and FAQ schema parity passed.');
+
+// Keep the VALORANT decision tables and visible answers aligned across locales.
+for (const prefix of ['', '/ar']) {
+  const target = prefix + '/valorant-tpm-secure-boot-fix-kuwait';
+  const $ = read(target);
+  const guide = '/guides' + prefix + '/valorant-van-9001-9003';
+  assert.equal($('main a[href="' + guide + '"]').length, 1, target + ' localized self-check');
+  assert.equal($('main .val-checks table').first().find('tbody tr').length, 7);
+  assert.equal($('main .kcroc-repair-steps li').length, 5);
+  const questions = $('main .kcroc-repair-faq-question');
+  assert.equal(questions.length, 8);
+  const nodes = $('script[type="application/ld+json"]').toArray().flatMap(el => JSON.parse($(el).text())['@graph'] ?? []);
+  const faq = nodes.find(node => node['@type'] === 'FAQPage');
+  assert.equal(faq?.mainEntity?.length, questions.length);
+  faq.mainEntity.forEach((entry, i) => {
+    assert.equal(entry.name, questions.eq(i).text());
+    assert.equal(entry.acceptedAnswer.text, $('main .kcroc-repair-faq-answer').eq(i).text());
+  });
+  for (const route of ['gaming-pc-repair-kuwait','gaming-laptop-repair-kuwait','bios-repair-kuwait','windows-installation-kuwait']) {
+    assert.equal(read(prefix + '/' + route)('main a[href="' + target + '"]').length, 1, route + ' link to ' + target);
+  }
+}
