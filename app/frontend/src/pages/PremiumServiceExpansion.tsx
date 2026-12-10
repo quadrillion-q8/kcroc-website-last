@@ -465,6 +465,7 @@ export function PremiumServiceHandover({ slug, ar }: { slug: string; ar: boolean
 }
 const INTENT_COPY: Record<string, {heading:Pair; description:Pair}> = {"laptop-charger-replacement-kuwait":{"heading":["External charger vs device charging fault","عطل الشاحن أو عطل الشحن داخل الجهاز"],"description":["This page is for external laptop and MacBook adapter testing and model-matched replacement. A loose charging port, failed battery or charging circuit has its own diagnosis. Replacement is quoted after compatibility and sourcing checks, not a general accessory sales offer.","هالصفحة لفحص شاحن اللابتوب وماك بوك الخارجي وتبديله ببديل متوافق. مدخل الشحن أو البطارية أو دائرة الشحن لها فحص منفصل. السعر بعد التأكد من التوافق والتوفر، مو بيع إكسسوارات عام."]},"windows-installation-kuwait":{"heading":["Choose the right Windows repair service","اختار خدمة ويندوز المناسبة"],"description":["This service is for Windows installation, formatting and operating-system repair. For a PC that cannot reach BIOS or has no power, start with hardware fault diagnosis. If you only need a faster or larger drive, use the SSD upgrade service.","هالخدمة لتنزيل ويندوز والفورمات وإصلاح النظام. إذا الجهاز ما يوصل للـBIOS أو ما فيه باور، ابدأ بفحص الهاردوير. وإذا تبي تخزين أسرع أو أكبر، شوف خدمة ترقية SSD."]},"macbook-keyboard-trackpad-replacement-kuwait":{"heading":["MacBook input repair, not general laptop keyboard replacement","تصليح إدخال ماك بوك مو تبديل كيبورد لابتوب عادي"],"description":["Choose this page for MacBook Air and Pro keyboard, trackpad, flex and top-case faults. Standard Windows laptop keyboards have their own replacement service; swollen MacBook batteries and liquid exposure require separate diagnosis.","هالصفحة لأعطال كيبورد وتراك باد وفلاتة وتوب كيس ماك بوك Air وPro. كيبورد لابتوبات ويندوز له خدمة منفصلة؛ انتفاخ بطارية الماك أو السوائل يحتاج فحص منفصل."]},"gaming-pc-cleaning-kuwait":{"heading":["Desktop gaming cooling, not laptop cleaning","تبريد بي سي مكتبي مو تنظيف لابتوب"],"description":["Choose this service for an existing complete desktop tower with restricted airflow, dust or CPU cooling concerns. Gaming laptops use a separate thermal service. No-power or display faults need full-system diagnosis, not a cleaning promise.","اختار هالخدمة للبي سي المكتبي الكامل إذا فيه غبار أو ضعف هواء أو مشكلة تبريد المعالج. لابتوب القيمنق له خدمة تبريد منفصلة. أعطال عدم التشغيل أو الصورة تحتاج فحص كامل مو وعد إن التنظيف يحلها."]}};
 const LABELS: Record<string,Pair> = {
+  'valorant-tpm-secure-boot-fix-kuwait': ['VALORANT blocked on Windows 11? Check TPM and Secure Boot', 'فالورانت ما تفتح على ويندوز 11؟ افحص السكيور بوت ووحدة الحماية'],
   "pc-power-supply-replacement-kuwait": ["Desktop & gaming PC power supply testing and replacement","فحص وتبديل باور سبلاي الكمبيوتر المكتبي والبي سي قيمنق"],
   "laptop-charger-replacement-kuwait": ["Laptop & MacBook charger testing","فحص وتبديل شاحن لابتوب وماك بوك"],
   'windows-installation-kuwait':['Windows installation, formatting and OS repair','فورمات كمبيوتر وتنزيل ويندوز'],
@@ -482,6 +483,12 @@ export function ExpansionContextLinks({ pathname, ar }: { pathname: string; ar: 
     .map(([slug]) => slug);
   if (['/macbook-repair-kuwait', '/laptop-liquid-damage-repair-kuwait', '/motherboard-repair-kuwait'].includes(clean)) {
     links.push('macbook-liquid-damage-repair-kuwait');
+  }
+  // Surra also serves Jabriya. Its former standalone route is inactive.
+  if (['/gaming-laptop-repair-kuwait', '/location/hawalli', '/location/salmiya',
+    '/location/kuwait-city', '/location/surra', '/location/farwaniya', '/location/jahra',
+    '/location/sabah-al-salem'].includes(clean)) {
+    links.push('valorant-tpm-secure-boot-fix-kuwait');
   }
   if (!links.length) return null;
   return <section className="kcroc-expansion-inbound" data-expansion-inbound="true" aria-labelledby="expansion-inbound-title" dir={ar ? 'rtl' : 'ltr'}>
