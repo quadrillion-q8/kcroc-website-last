@@ -856,7 +856,6 @@ const CONFIG: Record<string, {
       { label: 'تصليح لابتوب', path: '/ar/laptop-repair-kuwait' },
       { label: 'تصليح مذربورد ومسار الطاقة', path: '/ar/motherboard-repair-kuwait' },
       { label: 'تبديل بطارية اللابتوب', path: '/ar/laptop-battery-replacement-kuwait' },
-      { label: 'اللابتوب متصل بالشاحن ولا يشحن — الدليل العربي', path: '/ar/laptop-plugged-in-not-charging' },
       { label: 'اللابتوب متصل بالشاحن ولا يشحن (بالإنجليزية)', path: '/laptop-plugged-in-not-charging' },
       { label: 'فني كمبيوتر بالقرب مني', path: '/ar/near-me' }
     ],
@@ -2671,7 +2670,6 @@ export default function ArabicCommercialPage() {
       ]
     : slug === 'laptop-battery-replacement-kuwait'
     ? [
-        { title: 'تشخيص اللابتوب المتصل بالشاحن لكنه لا يشحن', path: '/ar/laptop-plugged-in-not-charging' },
         { title: 'إصلاح منفذ شحن اللابتوب ودائرة الطاقة', path: '/ar/laptop-charging-port-repair-kuwait' },
         { title: 'أسعار تبديل بطارية اللابتوب والقطع', path: '/ar/pricing' }
       ]
@@ -2681,7 +2679,6 @@ export default function ArabicCommercialPage() {
         { title: 'كيبورد اللابتوب لا يعمل: افحص الأزرار والتوصيل', path: '/ar/laptop-keyboard-not-working' },
         { title: 'دليل ارتفاع حرارة اللابتوب (بالإنجليزية)', path: '/guides/why-is-my-laptop-so-hot' },
         { title: 'علامات ضعف بطارية اللابتوب (بالإنجليزية)', path: '/guides/laptop-battery-warning-signs' },
-        { title: 'اللابتوب متصل بالشاحن لكنه لا يشحن', path: '/ar/laptop-plugged-in-not-charging' },
         { title: 'استعادة BIOS / UEFI عند فشل الإقلاع', path: '/guides/ar/bios-uefi-recovery-kuwait' },
         { title: 'أسعار تصليح اللابتوب والكمبيوتر في الكويت', path: '/ar/pricing' }
       ]
@@ -2702,7 +2699,6 @@ export default function ArabicCommercialPage() {
       ]
     : slug === 'laptop-charging-port-repair-kuwait'
     ? [
-        { title: 'اللابتوب متصل بالشاحن لكنه لا يشحن', path: '/ar/laptop-plugged-in-not-charging' },
         { title: 'تصليح المذربورد ومسار الطاقة في الكويت', path: '/ar/motherboard-repair-kuwait' }
       ]
     : slug === 'macbook-screen-replacement-kuwait'
@@ -4029,7 +4025,7 @@ export default function ArabicCommercialPage() {
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {[
                   { title: 'اللابتوب لا يعمل إطلاقًا', text: 'نراجع الشاحن ومصدر الطاقة ومؤشرات التشغيل والبطارية ومسار الطاقة على اللوحة بحسب الموديل. لا نفترض أن المذربورد تالفة من عدم التشغيل وحده.', href: '/ar/motherboard-repair-kuwait', link: 'متى نحتاج فحص اللوحة الأم؟' },
-                  { title: 'متصل بالشاحن لكنه لا يشحن', text: 'قد يكون السبب من الشاحن أو الكابل أو منفذ DC/USB-C أو البطارية أو دائرة الشحن. تجنب تحريك القابس بالقوة، وأرسل صورة المنفذ والموديل عند طلب الفحص.', href: '/ar/laptop-charging-port-repair-kuwait', link: 'تفاصيل إصلاح مدخل الشحن' },
+                  { title: 'متصل بالشاحن لكنه لا يشحن', text: 'قد يكون السبب من الشاحن أو الكابل أو منفذ DC/USB-C أو البطارية أو دائرة الشحن. تجنب تحريك القابس بالقوة، وأرسل صورة المنفذ والموديل عند طلب الفحص.', href: '/ar/laptop-plugged-in-not-charging', link: 'دليل فحص اللابتوب اللي ما يشحن' },
                   { title: 'الشاشة سوداء أو فيها خطوط', text: 'قد تكون المشكلة في الشاشة أو الكابل أو الإضاءة أو مسار العرض. اختبار شاشة خارجية متوافقة يساعد أحيانًا، لكنه لا يؤكد سبب العطل وحده.', href: '/ar/laptop-screen-repair-kuwait', link: 'فحص شاشة اللابتوب' },
                   { title: 'حرارة عالية أو مروحة مزعجة', text: 'قد تتداخل الأتربة وتدفق الهواء والمروحة والمشتت والتحميل البرمجي. ضع الجهاز على سطح صلب، وأوقف الاستخدام إذا ظهرت رائحة احتراق أو إطفاءات متكررة.', href: '/blog/ar/how-often-clean-laptop-replace-thermal-paste-kuwait', link: 'متى ننظف اللابتوب ونغيّر المعجون؟' },
                   { title: 'البطارية تفرغ بسرعة أو تنتفخ', text: 'نفحص صحة البطارية وسلوك الشحن قبل طلب بديل. إذا لاحظت انتفاخًا أو ارتفاعًا في الهيكل، أوقف الاستخدام والشحن ولا تضغط على البطارية أو تحاول إخراجها بالقوة.', href: '/ar/laptop-battery-replacement-kuwait', link: 'فحص وتبديل البطارية' },
@@ -4488,6 +4484,7 @@ export default function ArabicCommercialPage() {
                 <div>
                   <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">تشخيص قبل تبديل القطع</p>
                   <h2 id="charging-port-diagnosis" className="mt-2 text-2xl font-black text-white sm:text-3xl">شلون نحدد سبب مشكلة الشحن؟</h2>
+                  <p className="mt-3 leading-7">إذا اللابتوب متصل بالشاحن ولا يشحن ومو متأكد إذا العطل من المدخل أو البطارية، شوف <Link to="/ar/laptop-plugged-in-not-charging" className="font-bold text-cyan-300 underline underline-offset-4">دليل فحص مشكلة الشحن قبل تبديل المدخل</Link>.</p>
                   <p className="mt-3 leading-8 text-slate-400">نبدأ بالاحتمالات الأقل تكلفة والأوضح في الاختبار، ثم ننتقل إلى فحص اللوحة فقط إذا كانت العلامات تشير إلى عطل داخلي. هذه الطريقة تساعد على تجنّب تبديل بطارية أو منفذ سليم بسبب أعراض متشابهة.</p>
                   <figure className="mt-6 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
                     <img
@@ -5121,6 +5118,7 @@ export default function ArabicCommercialPage() {
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">فحص قبل التبديل</p>
               <h2 id="battery-diagnosis" className="mt-2 text-2xl font-black leading-snug text-white sm:text-3xl">مو كل مشكلة شحن معناها أن بطارية اللابتوب تحتاج تبديل</h2>
+              <p className="mt-3 leading-7"><Link to="/ar/laptop-plugged-in-not-charging" className="font-bold text-cyan-300 underline underline-offset-4">دليل فحص مشكلة الشحن قبل تبديل البطارية</Link>. إذا اللابتوب لا يشحن، شوف الفحوصات الآمنة قبل طلب بطارية جديدة.</p>
               <p className="mt-4 max-w-4xl leading-8 text-slate-300">نفصل بين تآكل خلايا البطارية ومشكلة الشاحن أو المنفذ وعطل دائرة الشحن على المذربورد. حسب تصميم الجهاز قد نحتاج فحص آيسي الشحن وخط بيانات البطارية أو مسار الطاقة؛ ما نحكم على قطعة قبل الفحص.</p>
               <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
                 <figure className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
@@ -5229,6 +5227,7 @@ export default function ArabicCommercialPage() {
             <section className="mt-12 rounded-3xl border border-slate-800 bg-slate-900/45 p-6 sm:p-8" aria-labelledby="macbook-battery-diagnostics">
               <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">تشخيص قبل تركيب القطعة</p>
               <h2 id="macbook-battery-diagnostics" className="mt-2 text-2xl font-black text-white sm:text-3xl">كيف نفحص بطارية MacBook ودائرة الشحن؟</h2>
+              <p className="mt-3 leading-7"><Link to="/ar/laptop-plugged-in-not-charging" className="font-bold text-cyan-300 underline underline-offset-4">دليل فحص مشكلة الشحن قبل تبديل البطارية</Link>. إذا الماك بوك ما يشحن، الدليل يوضح متى يكون الفحص للشاحن أو المدخل قبل طلب بطارية.</p>
               <p className="mt-4 max-w-4xl leading-8 text-slate-300">العَرَض نفسه قد ينتج عن البطارية أو الشاحن أو منفذ الشحن أو مذربورد MacBook. لذلك لا نطلب بطارية جديدة لمجرد أن الجهاز لا يشحن؛ نبدأ بالقياسات المرتبطة بالموديل ثم نوضح الخيار المناسب.</p>
               <ol className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 <li className="rounded-2xl border border-slate-800 bg-slate-950/55 p-5">
@@ -5324,6 +5323,9 @@ export default function ArabicCommercialPage() {
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">الخدمات المرتبطة</p>
             <h2 id="arabic-services" className="mt-2 text-2xl font-black text-white sm:text-3xl">الخدمة تبدأ من العطل الذي عندك</h2>
           </div>
+          {locationEntity && ['salmiya', 'kuwait-city', 'farwaniya', 'jahra'].includes(locationEntity.slug) && (
+            <p className="mb-4 leading-relaxed">إذا جهازك متصل بالشاحن والبطارية ما تزيد، راجع <Link to="/ar/laptop-plugged-in-not-charging" className="font-bold text-cyan-300 underline underline-offset-4">خطوات فحص اللابتوب اللي ما يشحن</Link> قبل ترتيب الاستلام لمختبر حولي.</p>
+          )}
           {locationEntity && ['salmiya', 'kuwait-city', 'farwaniya'].includes(locationEntity.slug) && (
             <p className="mb-4 leading-relaxed">إذا الأزرار ما تستجيب أو تكرر الحروف، راجع <Link to="/ar/laptop-keyboard-not-working" className="font-bold text-cyan-300 underline underline-offset-4">خطوات فحص كيبورد اللابتوب قبل تبديله</Link>.</p>
           )}

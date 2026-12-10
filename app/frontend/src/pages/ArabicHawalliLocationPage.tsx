@@ -106,7 +106,7 @@ const HAWALLI_AR_PROBLEM_LABELS: Record<string, string> = {
   'laptop-overheating-kuwait': 'حرارة اللابتوب مرتفعة أو المروحة صوتها عالي',
   'laptop-black-screen-kuwait': 'الجهاز يشتغل لكن الشاشة سوداء',
   'spilled-water-on-laptop': 'انسكب ماي أو قهوة على اللابتوب',
-  'laptop-plugged-in-not-charging': 'اللابتوب مو راضي يشحن',
+  'laptop-plugged-in-not-charging': 'اللابتوب متصل بالشاحن ولا يشحن',
   'laptop-keyboard-not-working': 'كيبورد اللابتوب لا يعمل أو يكرر الحروف',
   'laptop-wifi-not-connecting': 'الواي فاي ما يتصل',
   'laptop-running-very-slow': 'اللابتوب صار بطيء بشكل واضح',
