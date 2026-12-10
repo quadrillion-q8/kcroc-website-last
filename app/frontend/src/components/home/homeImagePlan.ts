@@ -18,10 +18,16 @@ function claim(id: string, candidates: readonly ServiceImage[], target: Map<stri
   const image = candidates.find(item => !used.has(item.src));
   if (image) { used.add(image.src); target.set(id, image); }
 }
-// Reserve distinct, relevant pricing photos before the service grid consumes
-// candidates. These two services share hero assets with other graph services.
+// Reserve pricing photos before the service grid consumes shared graph assets.
 const dedicatedPricing: Record<string, ServiceImage> = {
   'srv-desktop-pc': { ...IMAGES.laptopHardware.hpDesktopTowerPcRepair, placement: 'coreFeatures' },
+  'srv-macbook-liquid': {
+    src: '/images/gallery/macbook-logic-board-cleaning-crc-contact-cleaner.webp',
+    alt: 'MacBook motherboard cleaning during contamination assessment',
+    width: 1400,
+    height: 1400,
+    placement: 'coreFeatures',
+  },
   'srv-macbook-screen': { ...IMAGES.macbook.macbookProOpenMacosScreen, placement: 'coreFeatures' },
 };
 for (const [id, image] of Object.entries(dedicatedPricing)) claim(id, [image], pricing);

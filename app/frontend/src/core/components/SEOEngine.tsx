@@ -775,7 +775,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
             : [];
           
           const thermalService = REPAIR_EXPANSION.find(service => 'page-ar-' + service.id === webPage.id);
-          questions = thermalService && (thermalService.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(thermalService.id))
+          questions = thermalService && (thermalService.slug === 'laptop-cleaning-thermal-paste-kuwait' || thermalService.id === 'srv-macbook-liquid' || PHASE_TWO_SERVICE_IDS.has(thermalService.id))
             ? thermalService.ar.faqs.map(([title, answer]) => ({ title, answer }))
             : webPage.id === 'page-near-me' ? getNearMeFaqs(business.telephone).map(({title,answer}) => ({title,answer})) : sourceFaqs.map(faq => ({ title: faq.title, answer: faq.answer }));
         }
