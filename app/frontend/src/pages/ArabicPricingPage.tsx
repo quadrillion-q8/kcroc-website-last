@@ -4,6 +4,7 @@ import { ChevronDown } from 'lucide-react';
 import { SEOEngine } from '../core/components/SEOEngine';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { KCROC_GRAPH } from '../data/graph';
+import { KCROC_POLICY } from '../constants/businessPolicy';
 import { IMAGES } from '../constants/images';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
 
@@ -29,7 +30,7 @@ const PRICE_GROUPS = [
       { name: 'تنظيف اللابتوب وخدمة التبريد', price: '15–20 د.ك', note: 'تنظيف داخلي للابتوبات ويندوز العادية وفحص التهوية، وتبديل المعجون حسب حالة الجهاز.' },
       { name: 'خدمة تبريد Gaming PC', price: '20–30 د.ك', note: 'للبي سي القيمنق المكتبي الكامل. القطع والشغل الإضافي بعرض منفصل.' },
       { name: 'ضبط أداء Gaming PC', price: '20–40 د.ك', note: 'فحص وضبط الإعدادات والأداء' },
-      { name: 'تركيب RAM أو SSD', price: '5–10 د.ك', note: 'هذي أجرة التركيب. سعر القطعة منفصل، ونأكد إمكانية نقل البيانات من وحدة تخزين سليمة وتكلفته عند الحاجة.' },
+      { name: 'تركيب RAM أو SSD', price: `${KCROC_POLICY.ssdRamInstallationLabour.min}–${KCROC_POLICY.ssdRamInstallationLabour.max} د.ك`, note: 'هذي أجرة التركيب. سعر القطعة منفصل، ونأكد إمكانية نقل البيانات من وحدة تخزين سليمة وتكلفته عند الحاجة.' },
     ],
   },
   {
@@ -85,7 +86,7 @@ const PRICE_HIGHLIGHTS = [
   { label: 'الفحص الأولي', price: 'مجاني', note: 'تقييم أولي بدون التزام بالإصلاح', href: '/ar/computer-repair-kuwait' },
   { label: 'أجرة تبديل الشاشة', price: 'من 30 د.ك + الشاشة', note: 'سعر اللوحة يختلف حسب المواصفات والموديل', href: '/ar/laptop-screen-repair-kuwait' },
   { label: 'تبديل بطارية اللابتوب', price: 'خارجية من 15 د.ك / داخلية من 25 د.ك', note: 'التركيب مجاني؛ نتحقق من رقم الموديل وتوافق القطعة', href: '/ar/laptop-battery-replacement-kuwait' },
-  { label: 'تركيب SSD أو RAM', price: 'من 5 د.ك', note: 'القطع ونقل البيانات منفصلة عند الحاجة', href: '/ar/ssd-ram-upgrade-kuwait' },
+  { label: 'تركيب SSD أو RAM', price: `من ${KCROC_POLICY.ssdRamInstallationLabour.min} د.ك`, note: 'القطع ونقل البيانات منفصلة عند الحاجة', href: '/ar/ssd-ram-upgrade-kuwait' },
 ] as const;
 
 const FAQS = [

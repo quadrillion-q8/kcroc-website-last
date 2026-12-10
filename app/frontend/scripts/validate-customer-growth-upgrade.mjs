@@ -1675,7 +1675,7 @@ const macbookBatteryArabicEntity = macbookBatteryArabicStart >= 0 && macbookBatt
   ? graph.slice(macbookBatteryArabicStart, macbookBatteryArabicEnd)
   : '';
 const macbookBatteryArabicConfigStart = arabicCommercial.indexOf("  'macbook-battery-replacement-kuwait': {");
-const macbookBatteryArabicConfigEnd = arabicCommercial.indexOf("\n  'ssd-ram-upgrade-kuwait': {", macbookBatteryArabicConfigStart + 1);
+const macbookBatteryArabicConfigEnd = arabicCommercial.indexOf("\n  'laptop-charging-port-repair-kuwait': {", macbookBatteryArabicConfigStart + 1);
 const macbookBatteryArabicConfig = macbookBatteryArabicConfigStart >= 0 && macbookBatteryArabicConfigEnd > macbookBatteryArabicConfigStart
   ? arabicCommercial.slice(macbookBatteryArabicConfigStart, macbookBatteryArabicConfigEnd)
   : '';
@@ -2034,11 +2034,13 @@ add('Arabic commercial and pricing booking links stay Arabic',
 add('Arabic computer repair cards have localized destinations',
   ['macbook-repair-kuwait', 'gaming-laptop-cleaning-kuwait', 'laptop-hinge-repair-kuwait', 'ssd-ram-upgrade-kuwait'].every((slug) =>
     arabicCommercial.slice(arabicCommercial.indexOf('const AR_COMPUTER_SERVICE_CARDS = ['), arabicCommercial.indexOf('const AR_COMPUTER_PROOF_IMAGES')).includes("path: '/ar/" + slug + "'")));
+const ssdArabicPage = await read('pages/ArabicSsdRamUpgradePage.tsx');
 add('Arabic motherboard and SSD upgrades reuse existing English repair imagery',
   arabicCommercial.includes("const servicePageImages = slug === 'motherboard-repair-kuwait'") &&
   arabicCommercial.includes('image: IMAGES.laptopHardware.laptopMotherboardDiagnosticBenchRepair') &&
-  arabicCommercial.includes("slug === 'ssd-ram-upgrade-kuwait'") &&
-  arabicCommercial.includes('image: IMAGES.upgrades.ssdM2Install'));
+  app.includes("path: 'ar/ssd-ram-upgrade-kuwait'") &&
+  ['ssdM2Install', 'laptopMotherboardDualM2SsdSlots', 'laptopRamSticksComparisonUpgrade']
+    .every(name => ssdArabicPage.includes('IMAGES.upgrades.' + name + '.src')));
 add('Pricing pages link to the separate MacBook battery installed quote',
   englishPricing.includes('to="/macbook-battery-replacement-kuwait"') && pricingPage.includes('to="/ar/macbook-battery-replacement-kuwait"'));
 add('MacBook battery and booking language switch is reciprocal',

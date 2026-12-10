@@ -334,6 +334,13 @@ export default function RepairExpansionPage() {
 
         {isEverydayThermal && <ThermalHandover ar={ar} />}
         {isEverydayThermal && <ThermalServiceDetails ar={ar} />}
+        {ar && (isWindows || isEverydayThermal) && (
+          <div className="kcroc-repair-container">
+            <p>{isWindows ? 'إذا هاردسك اللابتوب هو سبب بطء الإقلاع، نراجع توافق الترقية قبل تثبيت ويندوز أو نقله.' : 'إذا اللابتوب للحين بطيء بعد ما استقرت حرارته، ممكن يكون السبب من التخزين أو ضغط الذاكرة.'}{' '}
+              <Link to="/ar/ssd-ram-upgrade-kuwait" className="underline underline-offset-4">فحص توافق وتركيب SSD والرام</Link>
+            </p>
+          </div>
+        )}
         <PremiumServiceHandover slug={slug} ar={ar} />
         {isGamingThermal && <section className="kcroc-repair-premium" aria-labelledby="gaming-thermal-systems"><div className="kcroc-repair-container"><h2 id="gaming-thermal-systems">{t("Supported complete gaming desktops and cooler configurations","أجهزة البي سي قيمنق الكاملة وأنواع التبريد")}</h2><p>{t("Existing ASUS ROG, Acer Predator, Lenovo Legion, HP OMEN, Dell Alienware, MSI and other complete desktop towers, including existing custom-configured systems. Air coolers and sealed AIOs are assessed for socket, mounting and case clearance; replacement availability is confirmed by model.","أجهزة ASUS ROG وAcer Predator وLenovo Legion وHP OMEN وDell Alienware وMSI وغيرها من أجهزة البي سي الكاملة الموجودة. نفحص المبرد الهوائي أو AIO المغلق حسب السوكت والتركيب ومساحة الكيس ونتأكد من توفر البديل حسب الموديل.")}</p><div className="kcroc-repair-handover-grid" data-gaming-tower-pickup="true"><article><h3>{t("Before tower collection","قبل استلام الكيس")}</h3><p>{t("Power down and disconnect cables. Send the tower only unless another item is requested for diagnosis; report loose glass panels or oversized unsupported components before collection.","طف الجهاز وافصل الكيابل. جهز الكيس بروحه إلا إذا طلبنا ملحق للفحص، وبلغنا إذا الزجاج مو ثابت أو فيه قطع كبيرة مو مدعومة قبل الاستلام.")}</p></article><article><h3>{t("Agree safe handling first","نتفق على النقل المناسب أول")}</h3><p>{t("Tell us about tempered glass, heavy components and leaks before booking so collection requirements can be confirmed. Hawalli drop-off is also available.","بلغنا عن الزجاج والقطع الثقيلة والتسريب قبل الحجز عشان نأكد طريقة الاستلام المناسبة. تقدر بعد ترتب تسليم بمختبر حولي.")}</p></article></div></div></section>}
 

@@ -812,25 +812,6 @@ const CONFIG: Record<string, {
     }
   },
 
-  'ssd-ram-upgrade-kuwait': {
-    h1: 'ترقية SSD وRAM لتسريع اللابتوب في الكويت',
-    intro: 'اللابتوب بطيء؟ قبل لا تشتري SSD أو RAM على عماها، نفحص التخزين والرام والحرارة وصحة القرص ونشوف وين الاختناق الحقيقي. إذا الترقية مناسبة لجهازك، نركب القطعة المتوافقة ونجرب الجهاز بعد الترقية.',
-    bullets: ['SSD SATA أو NVMe حسب الموديل', 'ترقية RAM إذا كانت قابلة للترقية', 'فحص صحة التخزين قبل الاستبدال', 'استنساخ Windows عندما يكون مناسبًا', 'استلام وتوصيل مجاني وضمان 30 يومًا'],
-    faq: [
-      { q: 'هل SSD يفرق فعلًا في سرعة اللابتوب؟', a: 'إذا كان القرص الحالي هو سبب البطء، إي نعم، غالبًا تلاحظ فرقًا واضحًا في الإقلاع وفتح البرامج والاستجابة.' },
-      { q: 'كل لابتوب يقدر يركب RAM أكبر؟', a: 'لا. بعض الأجهزة تكون الرام فيها ملحومة وبعضها فيه فتحات قابلة للترقية، عشان جذي نتأكد من الموديل أول.' },
-      { q: 'تقدرون تنقلون Windows إلى الـSSD الجديد؟', a: 'غالبًا نعم إذا حالة القرص الأصلي وإعداد الجهاز يسمحون بالاستنساخ. وبعدها نختبر الإقلاع ونتأكد من صحة القرص.' }
-    ],
-    englishPath: '/ssd-ram-upgrade-kuwait',
-    arabicLinks: [
-      { label: 'تصليح لابتوب', path: '/ar/laptop-repair-kuwait' },
-      { label: 'تبديل البطارية', path: '/ar/laptop-battery-replacement-kuwait' },
-      { label: 'تصليح Gaming Laptop', path: '/ar/gaming-laptop-repair-kuwait' },
-      { label: 'دليل اللابتوب البطيء', path: '/blog/why-is-my-laptop-so-slow' },
-      { label: 'تصليح كمبيوتر حولي', path: arabicLocationPath('hawalli') }
-    ],
-    serviceIds: ['srv-ssd-ram', 'srv-laptop', 'srv-gaming-laptop']
-  },
   'laptop-charging-port-repair-kuwait': {
     h1: 'تصليح مدخل شحن اللابتوب في الكويت',
     intro: 'إذا اللابتوب ما يشحن، أو يشحن فقط عندما تحرك السلك، أو منفذ USB-C لا يتعرف على الشاحن، فلا تفترض أن البطارية أو المذربورد تحتاج تبديلًا. نفحص توافق الشاحن والكابل، والمنفذ ونقاط تثبيته، ثم دائرة الشحن ومسار الطاقة حسب تصميم الجهاز. مختبر KCROC في حولي يستقبل أجهزة من البيت أو المكتب في مناطق الكويت، ونوضح لك سبب العطل والسعر قبل بدء أي إصلاح مدفوع.',
@@ -1351,6 +1332,7 @@ function ArabicGamingPcRepairPage({
         <section className="mt-10 rounded-[1.75rem] border border-slate-800 bg-slate-900/45 p-6 sm:p-8" aria-labelledby="gaming-diagnostic-guide">
           <p className="text-sm font-black tracking-[0.08em] text-cyan-400">دليل تشخيص عملي</p>
           <h2 id="gaming-diagnostic-guide" className="mt-2 text-3xl font-black text-white">كيف نحدد سبب عطل كمبيوتر الألعاب قبل تبديل القطع؟</h2>
+              <p className="mt-3 leading-7">تحميل اللعبة يطول أو الرام تمتلي؟ شوف <Link to="/ar/ssd-ram-upgrade-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">فحص توافق SSD والرام قبل الترقية</Link> للكمبيوتر الموجود عندك.</p>
           <p className="mt-4 max-w-4xl leading-8 text-slate-300">
             أكثر من عطل ممكن يعطيك نفس العرض. لذلك نربط توقيت المشكلة بسلوك الجهاز ونتائج الفحص، ونشرح لك الاحتمالات قبل تحديد الإصلاح. النقاط التالية توضح طريقة التفكير في التشخيص، وليست حكمًا نهائيًا من العرض وحده.
           </p>
@@ -2143,16 +2125,6 @@ const ARABIC_TECHNICAL_PARITY: Record<string, { title: string; checks: [string, 
     ],
     verification: 'بعد الإصلاح الموافق عليه نراجع الوظائف المتأثرة، مثل التشغيل والشحن والعرض والاستقرار حسب العطل. إذا الإصلاح على مستوى المكونات غير مناسب نوضح الخيارات قبل أي شغل مدفوع.'
   },
-  'ssd-ram-upgrade-kuwait': {
-    title: 'شلون نحدد الترقية المناسبة: SSD أو RAM؟',
-    checks: [
-      ['الإقلاع وفتح البرامج بطيء', 'نراجع نوع التخزين وصحته واستجابته؛ منفذ M.2 مو بالضرورة يدعم كل أقراص NVMe أو SATA.'],
-      ['التهنيق مع برامج كثيرة', 'نراجع ضغط الذاكرة والاستخدام الفعلي، ونطابق جيل DDR والسعة المدعومة والفتحات المتاحة.'],
-      ['رام ملحومة أو فتحة غير متاحة', 'نتأكد من مواصفات الموديل قبل طلب القطعة؛ ما نعد بترقية جهاز ما يدعمها.'],
-      ['نقل النظام إلى قرص جديد', 'نراجع صحة القرص وإعداد الإقلاع والتشفير قبل الاستنساخ عند الإمكان. ننصح تاخذ نسخة احتياطية قبل تسليم الجهاز.']
-    ],
-    verification: 'نتأكد من تعرف النظام على السعة الجديدة، ونختبر الإقلاع وصحة التخزين واستقرار الذاكرة حسب الترقية المتفق عليها. التحسن يعتمد على سبب الاختناق الأصلي.'
-  },
   'laptop-hinge-repair-kuwait': {
     title: 'شلون نحدد إذا المفصلة تحتاج ترميم أو تبديل؟',
     checks: [
@@ -2178,7 +2150,6 @@ const ARABIC_SERVICE_LAYOUT_SLUGS = new Set([
   'macbook-screen-replacement-kuwait',
   'laptop-battery-replacement-kuwait',
   'macbook-battery-replacement-kuwait',
-  'ssd-ram-upgrade-kuwait',
   'laptop-charging-port-repair-kuwait',
   'laptop-keyboard-replacement-kuwait',
   'laptop-liquid-damage-repair-kuwait',
@@ -2263,12 +2234,6 @@ export default function ArabicCommercialPage() {
         { image: IMAGES.laptopHardware.laptopMotherboardDiagnosticBenchRepair, alt: 'مذربورد لابتوب على طاولة الفحص في مختبر KCROC', caption: 'نفحص اللوحة ومسار الطاقة قبل تحديد المكوّن المتسبب بالعطل.' },
         { image: IMAGES.motherboard.breadboarding, alt: 'تجهيز لوحة أم للفحص خارج الهيكل', caption: 'فحص اللوحة لتحديد سبب أعطال التشغيل والطاقة.' },
         { image: IMAGES.motherboard.gigabyteAorus, alt: 'لوحة أم ومكوناتها أثناء الفحص', caption: 'نتحقق من حالة المكونات قبل اقتراح الإصلاح أو الاستبدال.' }
-      ]
-    : slug === 'ssd-ram-upgrade-kuwait'
-    ? [
-        { image: IMAGES.upgrades.ssdM2Install, alt: 'تركيب وحدة تخزين M.2 SSD داخل لابتوب', caption: 'نطابق نوع ومقاس وحدة التخزين مع موديل اللابتوب قبل التركيب.' },
-        { image: IMAGES.upgrades.laptopRamSticksComparisonUpgrade, alt: 'مقارنة شرائح RAM للابتوب قبل الترقية', caption: 'نتحقق من نوع الذاكرة والسعة المدعومة قبل اختيار القطعة.' },
-        { image: IMAGES.upgrades.laptopMotherboardDualM2SsdSlots, alt: 'منافذ M.2 على اللوحة الداخلية للابتوب', caption: 'نفحص المنافذ المتاحة وتوافق وحدة التخزين مع الجهاز.' }
       ]
     : slug === 'laptop-keyboard-replacement-kuwait'
     ? [
@@ -2415,8 +2380,7 @@ export default function ArabicCommercialPage() {
     'computer-repair-kuwait': 'السلام عليكم KCROC، أحتاج فحص كمبيوتر في الكويت. نوع الجهاز: لابتوب / مكتبي / ماك بوك / Gaming PC: ____. الماركة والموديل: ____. الأعراض: ____. المنطقة: ____. أرجو تأكيد الاستلام المجاني والتشخيص والسعر قبل أي شغل مدفوع.',
     'laptop-repair-kuwait': 'السلام عليكم KCROC، أحتاج فحص لابتوب. الماركة والموديل الكامل: ____. العطل: ما يشتغل / ما يشحن / شاشة / حرارة / مفصلة / غيره: ____. متى بدأ العطل؟ ____. المنطقة: ____. أرجو تأكيد الفحص والسعر قبل التصليح.',
     'motherboard-repair-kuwait': 'السلام عليكم KCROC، أحتاج فحص مذربورد. نوع الجهاز والماركة والموديل: ____. العطل: ____. حالة لمبة الشحن والتشغيل: ____. هل تعرض لسائل أو صدمة؟ ____. المنطقة: ____. أرجو تحديد العطل وإمكانية إصلاح اللوحة والسعر بعد الفحص.',
-    'gaming-pc-repair-kuwait': 'السلام عليكم KCROC، أحتاج فحص Gaming PC كامل. مواصفات المعالج والمذربورد وكرت الشاشة إن عرفت: ____. الأعراض: ____. هل المشكلة تظهر وقت اللعب أو من بداية التشغيل؟ ____. المنطقة: ____. أرجو تأكيد استلام الجهاز الكامل والفحص والسعر قبل التصليح.',
-    'ssd-ram-upgrade-kuwait': 'السلام عليكم KCROC، أبي أطور SSD أو RAM. الماركة والموديل الكامل: ____. سعة التخزين والرام الحالية إن عرفت: ____. الاستخدام المطلوب: ____. المنطقة: ____. أرجو تأكيد التوافق والسعة والقطعة والسعر الكامل قبل الترقية.'
+    'gaming-pc-repair-kuwait': 'السلام عليكم KCROC، أحتاج فحص Gaming PC كامل. مواصفات المعالج والمذربورد وكرت الشاشة إن عرفت: ____. الأعراض: ____. هل المشكلة تظهر وقت اللعب أو من بداية التشغيل؟ ____. المنطقة: ____. أرجو تأكيد استلام الجهاز الكامل والفحص والسعر قبل التصليح.'
   };
   const whatsappMessage = slug === 'macbook-screen-replacement-kuwait'
     ? 'السلام عليكم KCROC، عندي مشكلة في شاشة MacBook Air أو Pro. سأرسل صورة للشاشة والجهاز، وإذا لم أعرف رقم الموديل أرجو مساعدتي في تحديده. أريد معرفة هل يمكن إصلاح الكابل أو الإضاءة أم تحتاج الشاشة إلى تبديل، مع السعر النهائي شامل الشاشة والتركيب والمدة المتوقعة قبل البدء. منطقتي: ____.'
@@ -3607,6 +3571,7 @@ export default function ArabicCommercialPage() {
 
               <section className="mt-12" aria-labelledby="desktop-device-types" data-service-editorial-panel>
                 <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">أنواع الأجهزة</p><h2 id="desktop-device-types" className="mt-2 text-2xl font-black text-white sm:text-3xl">نفحص فئات الكمبيوتر المكتبي في الكويت</h2>
+              <p className="mt-3 leading-7">إذا الكمبيوتر المكتبي يحتاج مساحة أكبر أو ذاكرته تمتلي مع الشغل، نراجع <Link to="/ar/ssd-ram-upgrade-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">فحص توافق SSD والرام قبل الترقية</Link>.</p>
                 <div className="mt-6 grid gap-4 md:grid-cols-3">
                   <article className="rounded-2xl border border-slate-800 bg-slate-900/45 p-5"><h3 className="font-bold text-white">أبراج الكمبيوتر والتجميعات المكتبية</h3><p className="mt-2 text-sm leading-7 text-slate-400">أجهزة Tower الجاهزة والتجميعات المخصصة وأجهزة Gaming PC، مع فحص الطاقة والحرارة والاستقرار ومسار العرض.</p></article>
                   <article className="rounded-2xl border border-slate-800 bg-slate-900/45 p-5"><h3 className="font-bold text-white">محطات العمل والتصميم</h3><p className="mt-2 text-sm leading-7 text-slate-400">محطات العمل المكتبية المستخدمة في التصميم والمونتاج والمهام الثقيلة، مع تشخيص الأعطال التي تؤثر في الثبات والأداء.</p></article>
@@ -3926,6 +3891,9 @@ export default function ArabicCommercialPage() {
             </figure>
           )}
           {slug === 'gaming-laptop-repair-kuwait' && (
+          <p className="mt-6 leading-7">إذا تحميل الألعاب يطول أو الذاكرة تمتلي، شوف <Link to="/ar/ssd-ram-upgrade-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">ترقية التخزين والرام للابتوب القيمنق</Link>.</p>
+        )}
+        {slug === 'gaming-laptop-repair-kuwait' && (
             <figure className="mt-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 sm:mt-10">
               <img
                 src={IMAGES.gaming.gamingLaptopFan.src}
@@ -4021,6 +3989,7 @@ export default function ArabicCommercialPage() {
             <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-8" aria-labelledby="laptop-diagnostic-guide">
               <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">دليل الأعطال حسب الأعراض</p>
               <h2 id="laptop-diagnostic-guide" className="mt-2 text-2xl font-black text-white sm:text-3xl">شنو ممكن يعني عطل اللابتوب؟</h2>
+              <p className="mt-3 leading-7">إذا فتح البرامج يتأخر أو الذاكرة تمتلي بسرعة، راجع <Link to="/ar/ssd-ram-upgrade-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">فحص توافق SSD والرام قبل الترقية</Link>.</p>
               <p className="mt-3 max-w-4xl leading-8 text-slate-400">العرض نفسه قد ينتج من أكثر من سبب؛ هذه النقاط تساعدك على وصف المشكلة وتحديد الخطوة الآمنة التالية، لكنها لا تستبدل الفحص ولا تثبت أن قطعة معينة تالفة.</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {[
@@ -5323,6 +5292,9 @@ export default function ArabicCommercialPage() {
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">الخدمات المرتبطة</p>
             <h2 id="arabic-services" className="mt-2 text-2xl font-black text-white sm:text-3xl">الخدمة تبدأ من العطل الذي عندك</h2>
           </div>
+          {locationEntity && ['salmiya', 'kuwait-city', 'farwaniya', 'jahra'].includes(locationEntity.slug) && (
+            <p className="mb-4 leading-relaxed">إذا المشكلة بطء الإقلاع أو امتلاء الرام، شوف <Link to="/ar/ssd-ram-upgrade-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">خيارات تركيب SSD وزيادة الرام</Link> مع استلام من منطقتك لمختبر حولي.</p>
+          )}
           {locationEntity && ['salmiya', 'kuwait-city', 'farwaniya', 'jahra'].includes(locationEntity.slug) && (
             <p className="mb-4 leading-relaxed">إذا جهازك متصل بالشاحن والبطارية ما تزيد، راجع <Link to="/ar/laptop-plugged-in-not-charging" className="font-bold text-cyan-300 underline underline-offset-4">خطوات فحص اللابتوب اللي ما يشحن</Link> قبل ترتيب الاستلام لمختبر حولي.</p>
           )}
