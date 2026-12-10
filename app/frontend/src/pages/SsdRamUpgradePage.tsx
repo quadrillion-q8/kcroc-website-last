@@ -26,7 +26,7 @@ type UpgradeImage = NonNullable<typeof entity.contentImages>[number];
 
 function UpgradeFigure({ image, eager = false }: { image: UpgradeImage; eager?: boolean }) {
   return (
-    <figure className="min-w-0 overflow-hidden rounded-xl border border-stone-300 bg-white text-slate-800">
+    <figure className={'min-w-0 overflow-hidden rounded-xl border ' + (eager ? 'border-slate-600 bg-slate-950 text-slate-200' : 'border-stone-300 bg-white text-slate-800')}>
       <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" className="block aspect-[4/3] h-auto w-full object-cover" />
       <figcaption className="p-3 text-sm leading-relaxed">{image.caption}</figcaption>
     </figure>
