@@ -13,6 +13,7 @@ import LaptopRepairAdditions from '../../components/content/LaptopRepairAddition
 import BatteryDiagnosticExcellence from '../../components/content/BatteryDiagnosticExcellence';
 import { DesktopBreadcrumb, DesktopCommercialSections, DesktopFAQ } from '../../components/content/DesktopCommercialSections';
 import { DESKTOP_HEADING, DESKTOP_INTRO } from '../../data/desktopServiceContent';
+import { SSD_RAM_BRANDS, SSD_RAM_RELATED_SERVICES } from '../../data/ssdRamUpgradeContent';
 import { LAPTOP_EXTRA_FAQS_EN } from '../../data/laptopRepairAdditions';
 
 
@@ -61,6 +62,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
   }
 
   const isDesktop = entity.id === 'srv-desktop-pc';
+  const isSsdRam = entity.id === 'srv-ssd-ram';
   const business = KCROC_GRAPH.business;
 
   // Optional-with-default fields per the knowledge-graph schema — not every
@@ -174,7 +176,9 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
         ? 'Hi KCROC, I need gaming-laptop repair in Kuwait. Brand and exact model: ____. Main symptom: ____. Kuwait area: ____. I can share photos or a short video if useful. Please advise on diagnosis, the expected turnaround and the quote before repair.'
         : entity.id === 'srv-macbook'
           ? 'Hi KCROC, I need MacBook repair in Kuwait. Model and year: ____. A-number if known: ____. Chip: Apple silicon M1/M2/M3/M4/M5 or Intel: ____. Symptoms: ____. Liquid/drop/impact history: ____. Is existing data especially important? ____. Kuwait pickup area: ____. Please confirm the diagnostic path, total quote and expected timing before paid work.'
-          : `Hi KCROC, I'd like a free estimate for ${entity.title}.`);
+          : isSsdRam
+            ? 'Hi KCROC, I need an SSD or RAM compatibility check. Exact device model or desktop motherboard: ____. Desired capacity or performance issue: ____. Kuwait pickup area: ____. Please confirm compatible options and the price before installation.'
+            : `Hi KCROC, I'd like a free estimate for ${entity.title}.`);
 
   const severityStyles: Record<string, string> = {
     critical: 'border-red-500/40 bg-red-950/20 text-red-300',
@@ -198,7 +202,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                 {isDesktop ? DESKTOP_INTRO.en : entity.description}
               </p>
 
-              <ServiceConversionActions locale="en" entityId={entity.id} whatsappHref={whatsappLink} whatsappLabel={isScreenService ? 'Get a Screen Repair Quote on WhatsApp' : isMacbookScreenService ? 'Get a MacBook Screen Quote on WhatsApp' : 'Get a Free Quote on WhatsApp'} />
+              <ServiceConversionActions locale="en" entityId={entity.id} whatsappHref={whatsappLink} showPricing={isSsdRam} whatsappLabel={isSsdRam ? "Send your model for a free compatibility check" : isScreenService ? 'Get a Screen Repair Quote on WhatsApp' : isMacbookScreenService ? 'Get a MacBook Screen Quote on WhatsApp' : 'Get a Free Quote on WhatsApp'} />
               {entity.id === 'srv-gaming-laptop-cleaning' && (
                 <p data-thermal-inbound="gaming-routing" className="mt-4 max-w-3xl rounded-xl border border-cyan-400/30 bg-slate-950/70 p-4 text-sm leading-7 text-slate-200">
                   This specialist page is for gaming cooling assemblies. For office, student and everyday Windows models, see our{' '}
@@ -232,9 +236,9 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                   <dd className="font-semibold text-white">{entity.id === 'srv-gaming-laptop' ? 'Thermal 15–20 KWD • board repair 25–60 KWD' : entity.id === 'srv-macbook' ? 'Selected MacBook work from 25 KWD • board-level repair 45–100+ KWD' : entity.pricing?.displayLabel || 'Quote after diagnosis'}</dd>
                 </div>
               </dl>
-              <Link to="/pricing" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+              {!isSsdRam && <Link to="/pricing" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
                 View repair pricing
-              </Link>
+              </Link>}
               {entity.id === 'srv-gaming-laptop' && (
                 <p className="mt-2 max-w-3xl text-xs leading-5 text-slate-400">Free diagnosis. Charging-port repair: 20–35 KWD. Screen replacement labour: from 30 KWD plus the panel. Final pricing depends on model, confirmed fault and compatible parts; we provide a written quote before paid work.</p>
               )}
@@ -945,6 +949,24 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
 
         {isKeyboardService && (
           <section className="max-w-7xl mx-auto px-6 pb-8 relative z-10" aria-labelledby="keyboard-thermal-option-heading"><div className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/55 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"><div className="max-w-3xl"><p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-300">Optional maintenance — separate service</p><h2 id="keyboard-thermal-option-heading" className="mt-2 text-lg font-black text-white">The laptop is already open. Does its cooling system also need attention?</h2><p className="mt-2 text-sm leading-6 text-slate-400">Where inspection shows that cooling maintenance is needed, ask about KCROC’s published Laptop Thermal Service price of 15–20 KWD. It is not automatically added to a keyboard repair and is only carried out after a separate quote and your approval.</p></div><Link to="/pricing#thermal" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-cyan-500/30 px-5 py-2.5 text-sm font-bold text-cyan-300 transition hover:bg-cyan-500/10">View thermal service pricing <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link></div></section>
+        )}
+
+        {isSsdRam && (
+          <section className="mx-auto max-w-7xl px-6 py-8" aria-labelledby="ssd-models-en">
+            <div data-kcroc-surface="light" className="rounded-2xl border border-stone-300 bg-[var(--kcroc-ui-surface-light)] p-5 sm:p-7">
+              <h2 id="ssd-models-en" className="text-2xl font-bold">Devices we check for SSD and RAM upgrades</h2>
+              <p className="mt-3 leading-relaxed">We check the exact laptop or desktop motherboard, including gaming systems, select older MacBooks and supported Surface models. KCROC is an independent Hawalli workshop for out-of-warranty service.</p>
+              <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {SSD_RAM_BRANDS.map(([brand, models]) => <div key={brand} className="rounded-xl border border-stone-300 bg-white p-3"><dt className="font-bold">{brand}</dt><dd className="text-sm leading-relaxed">{models}</dd></div>)}
+              </dl>
+            </div>
+            <div data-kcroc-surface="light" className="mt-5 rounded-2xl border border-stone-300 bg-[var(--kcroc-ui-surface-light)] p-5 sm:p-7">
+              <h2 className="text-2xl font-bold">If an upgrade is the wrong fix</h2>
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                {SSD_RAM_RELATED_SERVICES.map(({ path, en: [name, detail] }) => <li key={path} className="rounded-xl border border-stone-300 bg-white px-4 py-2"><Link to={path} className="inline-flex min-h-11 items-center font-bold text-[#8f4f2c] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f4f2c]">{name}</Link><p className="pb-2 text-sm leading-relaxed">{detail}</p></li>)}
+              </ul>
+            </div>
+          </section>
         )}
 
         {isDesktop && <><DesktopCommercialSections locale="en" /><DesktopFAQ locale="en" /></>}

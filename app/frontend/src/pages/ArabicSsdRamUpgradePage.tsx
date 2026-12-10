@@ -8,6 +8,8 @@ import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import { KCROC_POLICY } from '../constants/businessPolicy';
 import { IMAGES } from '../constants/images';
 import { KCROC_GRAPH } from '../data/graph';
+import { SSD_RAM_BRANDS, SSD_RAM_RELATED_SERVICES } from '../data/ssdRamUpgradeContent';
+import { localizedSitePath } from '../utils/locale';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
 
 const title = 'تركيب SSD وزيادة RAM لتسريع اللابتوب والكمبيوتر في الكويت';
@@ -32,16 +34,6 @@ const steps = [
   ['نختبر الإقلاع والاستقرار', 'نتأكد أن BIOS/UEFI والنظام يتعرفون على القطعة والسعة والمواصفات المدعومة. نختبر صحة التخزين وثبات الذاكرة والحرارة بحسب الترقية.'],
 ];
 
-const brands = [
-  ['Dell', 'Inspiron, Latitude, XPS, G Series'],
-  ['HP', 'Pavilion, ProBook, EliteBook, Envy, Victus, OMEN'],
-  ['Lenovo', 'IdeaPad, ThinkPad, Yoga, Legion, LOQ'],
-  ['ASUS', 'VivoBook, ZenBook, TUF, ROG'],
-  ['Acer', 'Aspire, Swift, Nitro, Predator'],
-  ['MSI', 'Modern, Katana, Stealth, Raider'],
-  ['Apple', 'MacBook Air, MacBook Pro'],
-];
-
 const faqs = [
   { q: 'هل تركيب SSD فعلاً يسرّع اللابتوب القديم؟', a: 'إذا الهاردسك الميكانيكي هو اللي مأخر الإقلاع وفتح البرامج، إي غالباً تلاحظ فرق بالاستجابة. إذا الجهاز يعلق مع التبويبات لأن الرام ممتلئة، نفحص زيادة الرام بعد، حسب مواصفات الجهاز واستخدامك.' },
   { q: 'شلون أعرف إذا لابتوبي يقبل زيادة RAM أو تركيب M.2 NVMe؟', a: 'دز رقم الموديل على واتساب أو اطلب فحص توافق أولي مجاني في مختبر حولي. نراجع نوع الفتحة وجيل الذاكرة والسعة القصوى، وهل الرام ملحومة أو فيها شق متاح.' },
@@ -51,13 +43,6 @@ const faqs = [
   { q: 'أقدر أجيب قطعة SSD أو RAM بنفسي؟', a: 'إي، نراجع رقم القطعة وتوافقها قبل التركيب. ونقدر نوفر خيار مناسب حسب التوفر بعد ما نأكد معاك السعر الكامل.' },
   { q: 'هل يجي الفني يركّب SSD أو الرام بالبيت بالكويت؟', a: 'الفحص والتركيب يصيرون بالكامل داخل مختبر حولي. نستلم جهازك مجاناً من البيت أو المكتب بكل محافظات الكويت ونوصله لك بعد التركيب والاختبار.' },
   { q: 'هل تركيب SSD والرام عليه ضمان؟', a: `التركيب المكتمل عليه ضمان ${warranty} يوم حسب الشروط. الفحص الأولي مجاني وتطبق سياسة «إذا ما تصلح، ما تدفع» حسب نطاق الخدمة المتفق عليه.` },
-];
-
-const related = [
-  ['/ar/laptop-cleaning-thermal-paste-kuwait', 'تنظيف وتبريد اللابتوب', 'إذا الحرارة ترتفع والأداء ينزل تحت الحمل.'],
-  ['/ar/windows-installation-kuwait', 'تثبيت وتصليح ويندوز', 'إذا العطل من النظام أو تبي تثبيت نظيف.'],
-  ['/ar/laptop-battery-replacement-kuwait', 'فحص وتبديل بطارية اللابتوب', 'إذا البطارية تفضى بسرعة أو الجهاز يطفي بعد فصل الشاحن.'],
-  ['/ar/laptop-repair-kuwait', 'تصليح اللابتوب في الكويت', 'إذا البطء مصحوب بمشكلة تشغيل أو عطل هاردوير ثاني.'],
 ];
 
 const light = 'rounded-2xl border border-stone-300 bg-[var(--kcroc-ui-surface-light)] p-4 sm:p-7';
@@ -133,13 +118,14 @@ export default function ArabicSsdRamUpgradePage() {
           <dl className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-stone-300 bg-white p-4">
               <dt className="font-bold">التخزين ومقاس القرص</dt>
-              <dd className="mt-2 leading-7">شكل <bdi lang="en">M.2</bdi> بروحه ما يحدد الواجهة. نراجع إذا الفتحة تدعم <bdi lang="en">NVMe (PCIe Gen 3 / Gen 4)</bdi> أو <bdi lang="en">M.2 SATA</bdi>، وطول القرص ومفتاح التوصيل. الأجهزة الأقدم ممكن تحتاج <bdi lang="en">2.5-inch SATA</bdi> أو كابل وحامل حسب الموديل.</dd>
+              <dd className="mt-2 leading-7">شكل <bdi lang="en">M.2</bdi> بروحه ما يحدد الواجهة. نراجع إذا الفتحة تدعم <bdi lang="en">NVMe (PCIe Gen 3 / Gen 4)</bdi> أو <bdi lang="en">M.2 SATA</bdi>، وطول القرص ومفتاح التوصيل، مثل مقاسات <bdi lang="en">2230</bdi> أو <bdi lang="en">2242</bdi> أو <bdi lang="en">2280</bdi>. سرعة القرص تعتمد على الجيل اللي يدعمه المنفذ. الأجهزة الأقدم ممكن تحتاج <bdi lang="en">2.5-inch SATA</bdi> أو كابل وحامل حسب الموديل.</dd>
             </div>
             <div className="rounded-xl border border-stone-300 bg-white p-4">
               <dt className="font-bold">جيل الذاكرة وشقوق الرام</dt>
-              <dd className="mt-2 leading-7">نطابق <bdi lang="en">DDR4</bdi> أو <bdi lang="en">DDR5</bdi> أو <bdi lang="en">DDR3L</bdi> ببعض الأجهزة الأقدم، ومقاس <bdi lang="en">SO-DIMM</bdi> للابتوب أو <bdi lang="en">DIMM</bdi> للمكتبي، والسرعة والفولتية والسعة المدعومة. نراجع تركيب زوج مناسب للقناتين إذا اللوحة تدعمها.</dd>
+              <dd className="mt-2 leading-7">نطابق <bdi lang="en">DDR4</bdi> أو <bdi lang="en">DDR5</bdi> أو <bdi lang="en">DDR3L</bdi> ببعض الأجهزة الأقدم، ومقاس <bdi lang="en">SO-DIMM</bdi> للابتوب أو <bdi lang="en">DIMM</bdi> للمكتبي، والسرعة والفولتية والسعة المدعومة. نراجع تركيب زوج مناسب للقناتين إذا اللوحة تدعمها. إذا عندك شرائح بسرعات أو سعات مختلفة، نراجع إعداد الذاكرة اللي يقبله الجهاز وأداء القناتين.</dd>
             </div>
           </dl>
+          <p className="mt-4 leading-7">للتصفح الخفيف والمستندات ممكن تكفي 8 جيجابايت. إذا تفتح تبويبات كثيرة مع مكالمات وبرامج أوفيس، 16 جيجابايت تعطيك مجال أكثر، و32 خيار للأعمال الأثقل إذا جهازك يدعمها. نقرر حسب الاستخدام الفعلي.</p>
           <p className="mt-4 leading-7">في الأجهزة النحيفة وماك بوك نراجع الترقية حسب الموديل. بعض أجهزة اللابتوب فيها رام ملحومة أو جزء منها ملحوم مع شق إضافي. في أجهزة <bdi lang="en">Apple silicon</bdi> وكثير من موديلات ماك بوك الحديثة، الذاكرة أو التخزين مدمج وما يقبل الترقية التقليدية. لما تراسلنا، اذكر رقم <bdi lang="en">Axxxx</bdi> والجيل إذا تعرفه.</p>
         </section>
 
@@ -164,6 +150,7 @@ export default function ArabicSsdRamUpgradePage() {
               ['الاستلام والتوصيل', 'مجاني بكل الكويت. التركيب في حولي، شارع ابن خلدون، مجمع الملا، السرداب، محل 19. يومياً من 10 الصبح إلى 10 بالليل.'],
             ].map(([name, text]) => <div key={name} className="rounded-xl border border-stone-300 bg-white p-4"><dt className="font-bold">{name}</dt><dd className="mt-1 leading-7">{text}</dd></div>)}
           </dl>
+          <p className="mt-4 leading-7">التركيب البسيط ممكن يخلص بنفس اليوم إذا القطعة متوفرة. تجهيز ويندوز أو نقل نظام كبير ممكن ياخذ لليوم التالي. نأكد المدة بعد فحص توافق الجهاز والقرص.</p>
         </section>
 
         <section className={light} data-kcroc-surface="light" aria-labelledby="ssd-ram-brands">
@@ -172,7 +159,7 @@ export default function ArabicSsdRamUpgradePage() {
             <div>
               <p className="leading-7">نفحص اللابتوبات وأجهزة القيمنق والكمبيوتر المكتبي الموجودة عندك، وبعض أجهزة ماك بوك حسب قابلية الموديل للترقية. KCROC مختبر مستقل لشغل الأجهزة خارج ضمان الشركة المصنّعة.</p>
               <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                {brands.map(([brand, models]) => <div key={brand} className="border-t border-stone-300 pt-2"><dt className="font-bold"><bdi lang="en">{brand}</bdi></dt><dd className="text-sm leading-7"><bdi lang="en">{models}</bdi></dd></div>)}
+                {SSD_RAM_BRANDS.map(([brand, models]) => <div key={brand} className="border-t border-stone-300 pt-2"><dt className="font-bold"><bdi lang="en">{brand}</bdi></dt><dd className="text-sm leading-7"><bdi lang="en">{models}</bdi></dd></div>)}
               </dl>
             </div>
             <UpgradePhoto src={IMAGES.upgrades.laptopRamSticksComparisonUpgrade.src} alt="شرائح ذاكرة لابتوب للمقارنة قبل ترقية الرام" caption="نطابق الجيل والسعة ومقاس الذاكرة مع الجهاز." />
@@ -188,7 +175,7 @@ export default function ArabicSsdRamUpgradePage() {
         <section className={light} data-kcroc-surface="light" aria-labelledby="ssd-ram-related">
           <h2 id="ssd-ram-related" className={head}>إذا البطء له سبب ثاني</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {related.map(([href, name, detail]) => <li key={href} className="rounded-xl border border-stone-300 bg-white px-4 py-2"><Link to={href} className={link}>{name}</Link><p className="pb-2 text-sm leading-7">{detail}</p></li>)}
+            {SSD_RAM_RELATED_SERVICES.map(({ path, ar: [name, detail] }) => <li key={path} className="rounded-xl border border-stone-300 bg-white px-4 py-2"><Link to={localizedSitePath(path, "ar")} className={link}>{name}</Link><p className="pb-2 text-sm leading-7">{detail}</p></li>)}
           </ul>
         </section>
 
