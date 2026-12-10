@@ -13,6 +13,7 @@ const retired = [
   'laptop-dc-power-jack-connector-replacement-kuwait-1000',
   'kcroc-lead-technician-laptop-repair-workbench',
   'kcroc-laptop-repair-technicians-hawalli-kuwait',
+  'silver-laptop-charger-on-car-seat-pickup-delivery-kuwait',
 ];
 const retiredAlias = /\bIMAGES\s*\.\s*brand\s*\.\s*leadTechnician\b|\bIMAGES\s*\.\s*brand\s*\[\s*['"]leadTechnician['"]\s*\]/;
 const extensions = new Set(['.ts','.tsx','.js','.jsx','.mjs','.css','.html','.xml','.json','.svg','.txt']);
