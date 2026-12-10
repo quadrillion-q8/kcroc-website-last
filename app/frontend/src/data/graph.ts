@@ -5249,7 +5249,7 @@ export const rawGraphData: RawGraphData = {
       ],
       seo: {
         title: 'Computer & Laptop Repair Farwaniya | Free Pickup | KCROC',
-        description: 'Computer, laptop, MacBook & motherboard repair for Farwaniya, Khaitan, Riggae & Ardiya. Free pickup to Hawalli lab, free diagnostic, from 15 KWD. Open 10–10.',
+        description: 'Laptop and computer repair for Farwaniya, Khaitan, Riggae and Ardiya. Free pickup to our Hawalli lab, free initial diagnosis and a quote before paid work.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/location/farwaniya',
         locale: 'en_KW',
         alternates: {
@@ -5264,7 +5264,7 @@ export const rawGraphData: RawGraphData = {
         ],
         ogType: 'website',
         schemaTypes: ['LocalBusiness', 'WebPage'],
-        lastModified: '2026-11-09T00:00:00+03:00'
+        lastModified: '2026-12-09T00:00:00+03:00'
       },
       navigationPriority: 80
     } as LocationEntity,
@@ -8056,7 +8056,7 @@ export const rawGraphData: RawGraphData = {
         { id: 'hp-data', title: 'Will HP laptop repair require formatting or accessing my files?', answer: 'Routine hardware diagnosis does not require browsing personal files, and formatting is not an automatic repair step. If a proposed step could affect storage or the operating system, we explain it and ask before proceeding. Data access cannot be guaranteed for every hardware fault.' }
       ],
       pricing: { startingFrom: 15, currency: 'KWD', quoteRequired: true, displayLabel: 'From 15 KWD — free diagnostic first' },
-      seo: { title: 'HP Laptop Repair Kuwait | Independent Lab | KCROC', description: 'Independent HP laptop repair in Kuwait, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable; free pickup.', canonicalUrl: 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands/hp-laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait' },  ogType: 'article', schemaTypes: ['Brand', 'Service', 'FAQPage', 'BreadcrumbList'], lastModified: '2026-11-13T00:00:00+03:00' },
+      seo: { title: 'HP Laptop Service & Repair Kuwait | Independent Lab | KCROC', description: 'Independent HP laptop repair in Kuwait, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable; free pickup.', canonicalUrl: 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands/hp-laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait' },  ogType: 'article', schemaTypes: ['Brand', 'Service', 'FAQPage', 'BreadcrumbList'], lastModified: '2026-12-09T00:00:00+03:00' },
       navigationPriority: 80, popular: true 
     } as BrandEntity,
 
@@ -8170,12 +8170,12 @@ export const rawGraphData: RawGraphData = {
       ],
       pricing: { startingFrom: 15, currency: 'KWD', quoteRequired: true, displayLabel: 'From 15 KWD — free diagnostic first' },
       seo: {
-        title: 'Lenovo Laptop Repair Kuwait | Independent Lab | KCROC',
+        title: 'Lenovo Laptop Service & Repair Kuwait | Independent Lab | KCROC',
         description: 'Independent Lenovo laptop repair in Kuwait—not Lenovo-authorized. ThinkPad, Legion, IdeaPad, Yoga and LOQ diagnosis. Selected repairs from 15 KWD where applicable, free diagnosis, pickup and a quote before work.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/lenovo-laptop-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/lenovo-laptop-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands/lenovo-laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/lenovo-laptop-repair-kuwait' }, 
         ogType: 'website',
         schemaTypes: ['Brand', 'Service', 'FAQPage', 'BreadcrumbList'],
-        lastModified: '2026-11-13T00:00:00+03:00',
+        lastModified: '2026-12-09T00:00:00+03:00',
         breadcrumbs: [
           { name: 'Home', url: '/' },
           { name: 'Brands', url: '/brands' },
