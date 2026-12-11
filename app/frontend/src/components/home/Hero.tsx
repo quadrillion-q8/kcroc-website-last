@@ -6,14 +6,18 @@ import { KCROC_GRAPH } from '../../data/graph';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 import { buildWhatsAppLink } from '../../utils/whatsappIntent';
 
+// Snapshot from the public Hawalli Google Business Profile.
+const googleReviewRating = { score: '4.9', checkedOn: '2026-12-11' };
+const googleReviewDate = new Date(googleReviewRating.checkedOn);
+const reviewDateOptions = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kuwait', numberingSystem: 'latn' } as const;
+
 export default function Hero() {
   const { ar, t, trackName } = useHomeLocale();
   const { trackConversion } = useAnalytics();
 
   const hero = KCROC_GRAPH.pages?.find((page) => page.id === (ar ? 'page-ar-home' : 'page-home'))?.hero;
-  const business = KCROC_GRAPH.business;
   const heroWhatsAppLink = buildWhatsAppLink(t('Hi KCROC, I need computer repair in Kuwait. Can I get a free diagnosis and pickup?', 'هلا KCROC، عندي جهاز يحتاج تصليح. ممكن ترتبون فحص واستلام مجاني؟'));
-  const googleProfileUrl = business?.socialLinks?.googleMaps;
+  const reviewCheckedOn = new Intl.DateTimeFormat(ar ? 'ar-KW' : 'en-GB', reviewDateOptions).format(googleReviewDate);
 
   if (!hero) return null;
 
@@ -60,27 +64,30 @@ export default function Hero() {
             </Button>
           </div>
 
-          <div className="mt-2 flex flex-wrap items-center gap-x-5">
-            <Link
-              to={ar ? "/ar/computer-repair-kuwait" : "/ar"}
-              lang="ar"
-              dir="rtl"
-              onClick={() => trackConversion('cta_click', { cta_name: trackName('hero_arabic_computer_repair'), button_position: 'hero' })}
-              className="inline-flex min-h-12 items-center text-sm font-medium text-[#d4dbde] underline decoration-white/35 underline-offset-4 hover:text-white"
+          <div className="mt-3">
+            <a
+              href="#google-reviews"
+              className="inline-flex min-h-12 max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#2a3238] bg-[#161b1f] px-3 py-2 text-sm font-medium text-[#e5e7eb] transition-colors hover:border-[#f59e0b] hover:bg-[#1d2429] focus-visible:border-[#f59e0b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfa86f] motion-reduce:transition-none"
             >
-              {ar ? 'تصليح كمبيوتر ولابتوب في الكويت' : 'الموقع بالعربي'}
-            </Link>
-            {googleProfileUrl && (
-              <a
-                href={googleProfileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center text-sm font-medium text-[#d4dbde] underline decoration-white/35 underline-offset-4 hover:text-white"
-              >
+              <bdi dir="ltr" className="font-semibold tabular-nums text-[#fbbc05]">{googleReviewRating.score}/5</bdi>
+              <span>
                 {t('Read Google reviews', 'اقرأ تقييمات Google')}
-              </a>
-            )}
+                <span className="block text-xs font-normal text-[#aeb8be]">
+                  {t('As of', 'بتاريخ')}{' '}<time dateTime={googleReviewRating.checkedOn}>{reviewCheckedOn}</time>
+                </span>
+              </span>
+            </a>
           </div>
+
+          {ar && (
+            <Link
+              to="/ar/computer-repair-kuwait"
+              onClick={() => trackConversion('cta_click', { cta_name: trackName('hero_arabic_computer_repair'), button_position: 'hero' })}
+              className="mt-1 inline-flex min-h-12 items-center rounded-sm text-sm font-medium text-[#d4dbde] underline decoration-white/35 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfa86f]"
+            >
+              تصليح كمبيوتر ولابتوب في الكويت
+            </Link>
+          )}
         </div>
 
         <figure className="min-w-0">

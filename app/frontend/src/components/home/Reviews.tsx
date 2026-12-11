@@ -13,7 +13,7 @@ export default function Reviews() {
   const reviews = (KCROC_GRAPH.reviews?.items ?? []).filter(isReviewPublishable).slice(0, 3);
 
   return (
-    <section className="google-reviews-section w-full border-t border-slate-800/50 px-4 py-8 sm:px-6 lg:py-10" aria-labelledby="homepage-reviews-title">
+    <section id="google-reviews" tabIndex={-1} className="google-reviews-section w-full scroll-mt-28 border-t border-slate-800/50 px-4 py-8 sm:px-6 lg:py-10" aria-labelledby="homepage-reviews-title">
       <div className="mx-auto max-w-6xl">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <div className="flex min-w-0 items-center gap-3">

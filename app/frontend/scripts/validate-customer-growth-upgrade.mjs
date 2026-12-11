@@ -947,9 +947,9 @@ add('Cracked-screen page remains a symptom guide and avoids unsupported OEM or s
   !crackedScreenProblem.includes('often same-day'));
 
 add('Arabic hreflang projection matches homepage alternate', graph.includes("'en-KW': 'https://www.computerrepairkuwait.com/'") && seoProjection.includes('\"en-KW\": \"https://www.computerrepairkuwait.com/\"'));
-add('Homepage hero exposes one tracked Arabic commercial link shared by mobile and desktop', (hero.match(/hero_arabic_computer_repair/g) || []).length === 1 && hero.includes('to={ar ? "/ar/computer-repair-kuwait" : "/ar"}'));
+add('Arabic homepage hero exposes one tracked commercial link shared by mobile and desktop', (hero.match(/hero_arabic_computer_repair/g) || []).length === 1 && hero.includes('to="/ar/computer-repair-kuwait"'));
 add('Homepage Arabic links distinguish national repair and near-me intent', serviceAreas.includes("{ label: 'تصليح كمبيوتر في الكويت', path: '/ar/computer-repair-kuwait' }") && serviceAreas.includes("{ label: 'تصليح كمبيوتر بالقرب مني', path: '/ar/near-me' }"));
-add('Homepage Arabic hero anchor uses the national repair intent', hero.includes('تصليح كمبيوتر ولابتوب في الكويت') && hero.includes('to={ar ? "/ar/computer-repair-kuwait" : "/ar"}'));
+add('Homepage Arabic hero anchor uses the national repair intent', hero.includes('تصليح كمبيوتر ولابتوب في الكويت') && hero.includes('to="/ar/computer-repair-kuwait"'));
 add('Near-me footer label stays focused on nearby repair rather than the technician head term', footer.includes("'/near-me': 'تصليح كمبيوتر بالقرب منك'"));
 add('English pricing snippet leads with qualified starting labor prices', graph.includes('Laptop screen labor from 30 KWD + panel; laptop batteries from 15 KD external and 25 KD internal, installation included') && seoProjection.includes('Laptop screen labor from 30 KWD + panel; laptop batteries from 15 KD external and 25 KD internal, installation included'));
 add('Pricing hero visibly shows qualified prices with relevant service links', englishPricing.includes('From 30 KWD + panel') && englishPricing.includes('External from 15 KD / internal from 25 KD') && englishPricing.includes('to="/ssd-ram-upgrade-kuwait"'));
