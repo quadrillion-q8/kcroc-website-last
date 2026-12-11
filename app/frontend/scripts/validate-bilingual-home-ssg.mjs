@@ -22,7 +22,7 @@ for (const [home, bookingPath, bookingLabel, whatsappLabel] of [
   [arHome, '/ar/book', 'احجز استلام مجاني', 'راسلنا على واتساب'],
 ]) {
   const hero = home.find('section[aria-labelledby="home-hero-heading"]');
-  const heroImage = hero.find('img');
+  const heroImage = hero.find('figure img');
   assert.equal(heroImage.length, 1);
   assert.equal(heroImage.attr('src'), '/images/laptop-motherboard-diagnostic-bench-repair.webp');
   assert.equal(heroImage.attr('srcset'), '/images/laptop-motherboard-diagnostic-bench-repair.w480.webp 480w, /images/laptop-motherboard-diagnostic-bench-repair.webp 1000w');
@@ -32,8 +32,11 @@ for (const [home, bookingPath, bookingLabel, whatsappLabel] of [
   assert.equal(hero.find('a[href^="https://wa.me/96555301913?text="]').text().trim(), whatsappLabel);
   const reviewLink = hero.find('a[href="#google-reviews"]');
   assert.equal(reviewLink.length, 1);
+  assert.equal(reviewLink.find('span[dir="ltr"] img[src="/images/google-g-full-color.webp"][alt=""]').length, 1);
   assert.match(reviewLink.find('bdi').first().text(), /^[1-5](?:\.\d)?$/);
-  assert.match(reviewLink.find('bdi').last().text(), /^[1-9]\d*0\+$/);
+  const reviewVolume = reviewLink.find('bdi').last().text();
+  assert.match(reviewVolume, /^[1-9]\d*0\+$/);
+  assert.ok(Number.parseInt(reviewVolume, 10) >= 170);
   assert.equal(reviewLink.find('time').length, 0);
   assert.equal(reviewLink.find('[aria-hidden="true"]').first().text(), '★');
   assert.equal(home.find('section#google-reviews[aria-labelledby="homepage-reviews-title"]').length, 1);
@@ -61,7 +64,7 @@ for (const [locale, $, booking, pricing] of [
   ['ar', ar, '/ar/book', '/ar/pricing'],
 ]) {
   const home = $('[data-home-locale="' + locale + '"]');
-  const hero = home.find('section[aria-labelledby="home-hero-heading"] img');
+  const hero = home.find('section[aria-labelledby="home-hero-heading"] figure img');
   const preload = $('link[rel="preload"][as="image"]').filter((_, el) => $(el).attr('imagesrcset') === hero.attr('srcset'));
   assert.equal(preload.length, 1, locale + ' missing responsive hero preload');
   assert.equal(preload.attr('imagesizes'), hero.attr('sizes'));

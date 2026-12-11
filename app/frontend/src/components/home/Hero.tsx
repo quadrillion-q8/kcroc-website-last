@@ -7,8 +7,9 @@ import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 import { buildWhatsAppLink } from '../../utils/whatsappIntent';
 
 const googleReviews = KCROC_GRAPH.business?.aggregateRating;
-// Round down so the display is a conservative lower bound.
-const reviewVolume = Math.floor((googleReviews?.reviewCount ?? 0) / 10) * 10;
+// The owner confirmed at least 170 public reviews. Round down any newer count.
+const ownerConfirmedReviewMinimum = 170;
+const reviewVolume = Math.max(ownerConfirmedReviewMinimum, Math.floor((googleReviews?.reviewCount ?? 0) / 10) * 10);
 
 export default function Hero() {
   const { ar, t, trackName } = useHomeLocale();
@@ -69,20 +70,29 @@ export default function Hero() {
             >
               {googleReviews?.ratingValue && (
                 <>
-                  <span className="inline-flex shrink-0 items-center gap-1 font-bold tabular-nums text-white">
-                    <bdi dir="ltr">{googleReviews.ratingValue}</bdi>
-                    <span className="sr-only">{t('out of 5', 'من 5')}</span>
-                    <span aria-hidden="true" className="text-sm text-[#fbbc05]">★</span>
+                  <span dir="ltr" className="inline-flex shrink-0 items-center gap-2">
+                    <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white">
+                      <img
+                        src="/images/google-g-full-color.webp"
+                        alt=""
+                        width="64"
+                        height="64"
+                        fetchPriority="low"
+                        decoding="async"
+                        className="size-8 max-w-none shrink-0"
+                      />
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-bold tabular-nums text-white">
+                      <bdi>{googleReviews.ratingValue}</bdi>
+                      <span className="sr-only">{t('out of 5', 'من 5')}</span>
+                      <span aria-hidden="true" className="text-sm text-[#fbbc05]">★</span>
+                    </span>
                   </span>
                   <span aria-hidden="true" className="text-[#9ca3af]">·</span>
                 </>
               )}
               <span className="underline decoration-[#69737d] underline-offset-[3px] group-hover:text-white group-hover:decoration-[#f59e0b] group-focus-visible:decoration-[#f59e0b]">
-                {reviewVolume > 0 ? (
-                  <>
-                    <bdi dir="ltr">{reviewVolume}+</bdi>{' '}{t('Google reviews', 'تقييم على Google')}
-                  </>
-                ) : t('Read Google reviews', 'اقرأ تقييمات Google')}
+                <bdi dir="ltr">{reviewVolume}+</bdi>{' '}{t('Google reviews', 'تقييم على Google')}
               </span>
             </a>
           </div>
