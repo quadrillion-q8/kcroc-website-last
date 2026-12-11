@@ -79,8 +79,10 @@ for (const [locale, $, booking, pricing] of [
   const ratings = reviews.find('figure [role="img"]');
   assert.equal(ratings.length, 3);
   for (const rating of ratings.toArray()) {
-    assert.equal($(rating).attr('aria-label'), locale === 'ar' ? '5 من 5' : '5 out of 5');
-    assert.equal($(rating).find('svg.fill-current[aria-hidden="true"]').length, 5);
+    const label = $(rating).attr('aria-label');
+    assert.match(label, locale === 'ar' ? /^[1-5] من 5$/ : /^[1-5] out of 5$/);
+    assert.equal($(rating).find('svg[aria-hidden="true"]').length, 5);
+    assert.equal($(rating).find('svg.fill-current').length, Number(label[0]));
   }
   assert.equal(reviews.find('blockquote q[lang="' + locale + '"]').length, 3);
   assert.equal(reviews.find('a[href="' + booking + '"]').length, 1);
