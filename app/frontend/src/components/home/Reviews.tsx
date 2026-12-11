@@ -1,37 +1,55 @@
-import React from 'react';
+import { ExternalLink, Star } from 'lucide-react';
 import { useHomeLocale } from './homeLocale';
-import { ExternalLink } from 'lucide-react';
 import { KCROC_GRAPH } from '../../data/graph';
-import { SectionHeader } from '@/components/ui/section-header';
+import { isReviewPublishable } from '../../utils/publicationEligibility';
+import RepairProofCTA from './RepairProofCTA';
 
 export default function Reviews() {
-  const { t } = useHomeLocale();
+  const { ar, t } = useHomeLocale();
   const googleProfileUrl = KCROC_GRAPH.business?.socialLinks?.googleMaps;
+  const reviews = (KCROC_GRAPH.reviews?.items ?? []).filter(isReviewPublishable).slice(0, 3);
 
   return (
-    <section className="w-full border-t border-slate-800/50 bg-brand-dark/40 px-4 py-8 sm:px-6 sm:py-8" aria-label={t("Customer reviews","تقييمات العملاء")}>
-      <div className="mx-auto max-w-6xl text-center md:flex md:items-center md:justify-between md:gap-8 md:text-start">
-        <div>
-          <SectionHeader
-            title={t("Read Customer Reviews on Google","شوف تقييمات عملائنا على Google")}
-            align="center"
-            className="mb-2 sm:mb-2 md:text-start"
-          />
-          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            {t("For the latest ratings and customer feedback, visit KCROC's Google Business Profile directly.","تقدر تشوف أحدث التقييمات وتجارب العملاء مباشرة على صفحة KCROC في Google.")}
-          </p>
+    <section className="w-full border-t border-slate-800/50 bg-brand-dark/40 px-4 py-8 sm:px-6 lg:py-10" aria-labelledby="homepage-reviews-title">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <h2 id="homepage-reviews-title">{t('Customer reviews on Google', 'شوف تقييمات عملائنا على Google')}</h2>
+          {googleProfileUrl && (
+            <a
+              href={googleProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center gap-2 rounded-sm text-sm font-semibold text-[#efc19c] underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfa86f]"
+            >
+              {t('Read all reviews on Google Maps', 'اقرأ كل التقييمات على خرائط Google')}
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          )}
         </div>
-        {googleProfileUrl && (
-          <a
-            href={googleProfileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 md:mt-0 shrink-0 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/25 px-5 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-white/50 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-[#dfa86f]"
-          >
-            <span>{t("Read current Google reviews","اقرأ تقييمات Google الحالية")}</span>
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
+        {reviews.length > 0 && (
+          <div className="grid gap-3 md:grid-cols-3">
+            {reviews.map((review) => {
+              const translation = ar ? review.arabic : undefined;
+              return (
+                <figure key={review.name + review.time} className="flex min-w-0 flex-col rounded-xl border border-white/15 bg-[#171e22] p-4 sm:p-5">
+                  <span className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#efc19c]">
+                    <Star className="h-4 w-4 shrink-0 fill-current" aria-hidden="true" />
+                    {t(`${review.rating} out of 5`, `${review.rating} من 5`)}
+                  </span>
+                  <blockquote cite={review.sourceUrl} className="mb-4 flex-1 text-sm leading-relaxed text-[#eef0f1] sm:text-base">
+                    <q lang={translation ? 'ar' : 'en'} dir={translation ? 'rtl' : 'ltr'}>{translation?.text ?? review.text}</q>
+                  </blockquote>
+                  <figcaption className="grid gap-1 border-t border-white/10 pt-3 text-sm leading-relaxed text-[#c4cdd1]">
+                    <bdi className="font-semibold text-white">{review.name}</bdi>
+                    <span lang={translation ? 'ar' : 'en'}><bdi>{translation?.device ?? review.device}</bdi></span>
+                    {translation && <span className="text-xs">مقتطف مترجم من تقييم على Google</span>}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
         )}
+        <RepairProofCTA />
       </div>
     </section>
   );

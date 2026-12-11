@@ -161,7 +161,8 @@ requireContains(servicesGrid, 'orderedServices.slice(0, 6)', 'components/home/Se
 requireContains(servicesGrid, 'aria-expanded={showAllServices}', 'components/home/ServicesGrid.tsx', 'the show-all-services control must expose its expanded state.');
 requireContains(servicesGrid, 'aria-controls="homepage-services-grid"', 'components/home/ServicesGrid.tsx', 'the show-all-services control must identify the service grid it controls.');
 requireContains(servicesGrid, 'aspect-[16/9]', 'components/home/ServicesGrid.tsx', 'service thumbnails must reserve a consistent 16:9 aspect ratio.');
-requireContains(pricingTable, 'aspect-[16/9]', 'components/home/PricingTable.tsx', 'pricing thumbnails must reserve a consistent 16:9 aspect ratio.');
+requireContains(pricingTable, '<table aria-labelledby="homepage-pricing-title"', 'components/home/PricingTable.tsx', 'homepage pricing must use a labeled native comparison table.');
+requireContains(pricingTable, 'scope="row"', 'components/home/PricingTable.tsx', 'repair labels must be announced as pricing row headers.');
 requireContains(servicesGrid, 'kcroc-section-light kcroc-editorial-section', 'components/home/ServicesGrid.tsx', 'service discovery must use the scoped light editorial surface.');
 requireContains(pricingTable, 'kcroc-section-light kcroc-editorial-section', 'components/home/PricingTable.tsx', 'pricing must use the scoped light editorial surface.');
 requireContains(sectionHeader, "tone?: 'copper' | 'gold' | 'ink';", 'components/ui/section-header.tsx', 'shared section headers must support a high-contrast editorial accent.');
