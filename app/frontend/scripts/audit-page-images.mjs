@@ -60,8 +60,18 @@ function scan(html, route) {
       seen.get(key).push(current);
     }
   }
+  // The owner uses the same decorative Google attribution mark in the homepage
+  // review link and its destination heading. Count the destination once.
+  const googleMark = 'img[src="/images/google-g-full-color.webp"][alt=""]:not([srcset])';
+  const heroGoogleMarks = $('main [aria-labelledby="home-hero-heading"] a[href="#google-reviews"] ' + googleMark);
+  const reviewGoogleMarks = $('main section#google-reviews .google-reviews-badge ' + googleMark);
+  const repeatedGoogleAttribution = (route === '/' || route === '/ar' || route === '/ar/')
+    && heroGoogleMarks.length === 1 && reviewGoogleMarks.length === 1
+    ? heroGoogleMarks.get(0) : undefined;
+
   // A picture/srcset defines alternatives for ONE image, not multiple placements.
   $('main img').each((_, el) => {
+    if (el === repeatedGoogleAttribution && !$(el).closest('picture').length) return;
     const image = $(el);
     const sources = image.closest('picture').find('source').toArray().flatMap(s => srcsetUrls($(s).attr('srcset')));
     register(el, [image.attr('src'), ...srcsetUrls(image.attr('srcset')), ...sources].filter(Boolean), 'img');
@@ -79,6 +89,13 @@ assert.equal(fixture('<picture><source srcset="/images/a.w480.webp 480w"><img sr
 assert.equal(fixture('<img src="/images/a.webp"><img src="/images/a.w480.webp?v=2">').findings.length, 1);
 assert.equal(fixture('<img src="/images/a.webp"><div style="background-image:url(/images/a.webp)"></div>').findings.length, 1);
 assert.equal(fixture('<img src="/images/a.webp"><img src="/images/b.webp">').findings.length, 0);
+const googleLogoFixture = '<img src="/images/google-g-full-color.webp" alt="">';
+const homepageMarksFixture = '<section aria-labelledby="home-hero-heading"><a href="#google-reviews">' + googleLogoFixture + '</a></section>' +
+  '<section id="google-reviews"><span class="google-reviews-badge">' + googleLogoFixture + '</span></section>';
+assert.equal(scan('<main>' + homepageMarksFixture + '</main>', '/').findings.length, 0);
+assert.equal(scan('<main>' + homepageMarksFixture + googleLogoFixture + '</main>', '/ar').findings.length, 1);
+assert.equal(fixture(homepageMarksFixture).findings.length, 1);
+
 assert.equal(scan('<header><img src="/logo.webp"></header><main><img src="/images/a.webp"></main><footer><img src="/logo.webp"></footer>', '/test').findings.length, 0);
 
 function walk(dir) {

@@ -316,7 +316,11 @@ try {
       const cards=[...document.querySelectorAll('#homepage-services-grid a')];
       const gridCount=document.querySelectorAll('#homepage-services-grid a').length;
       const missing=cards.filter(card=>card.querySelectorAll('img').length!==1).map(card=>card.getAttribute('href'));
-      const images=[...document.querySelectorAll('[data-home-locale] img')].map(img=>(img.getAttribute('src')||'').split(/[?#]/)[0].replace(/\.w\d+(?=\.[a-z]+$)/i,'')).filter(Boolean);
+      const googleMark='img[src="/images/google-g-full-color.webp"][alt=""]:not([srcset])';
+      const heroMarks=document.querySelectorAll('[data-home-locale] [aria-labelledby="home-hero-heading"] a[href="#google-reviews"] '+googleMark);
+      const reviewMarks=document.querySelectorAll('[data-home-locale] #google-reviews .google-reviews-badge '+googleMark);
+      const repeatedGoogleAttribution=heroMarks.length===1&&reviewMarks.length===1&&!heroMarks[0].closest('picture')?heroMarks[0]:null;
+      const images=[...document.querySelectorAll('[data-home-locale] img')].filter(img=>img!==repeatedGoogleAttribution).map(img=>(img.getAttribute('src')||'').split(/[?#]/)[0].replace(/\.w\d+(?=\.[a-z]+$)/i,'')).filter(Boolean);
       const repeated=images.filter((src,i)=>images.indexOf(src)!==i);
       return {gridCount,missing,repeated:[...new Set(repeated)]};
     });
