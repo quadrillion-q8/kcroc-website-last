@@ -43,7 +43,7 @@ export default function LocationTemplate() {
       { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
       { '@type': 'ListItem', position: 2, name: location?.title ?? '', item: PAGE_URL },
     ],
-  }), [location?.title, PAGE_URL]);
+  }), [location?.title, BASE_URL, PAGE_URL]);
 
   // If the URL slug doesn't match a known location, bounce them safely to the 404
   if (!location) {

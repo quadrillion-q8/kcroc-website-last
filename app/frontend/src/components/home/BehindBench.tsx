@@ -86,10 +86,10 @@ export default function BehindBench() {
 
         <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
           <Link
-            to="/gallery"
+            to={path("/gallery")}
             className="inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-700 text-slate-200 hover:border-white/40 hover:text-white transition-colors font-bold text-sm"
           >
-            {t("View Workshop Gallery","شوف صور المختبر (بالإنجليزي)")}
+            {t("View Workshop Gallery","شوف صور المختبر")}
             <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
           <Link

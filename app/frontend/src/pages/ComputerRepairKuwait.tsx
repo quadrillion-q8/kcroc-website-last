@@ -206,7 +206,7 @@ export default function ComputerRepairKuwait() {
       <SchemaMarkup schema={pageSchema} />
 
       <div className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-500">
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-400">
           <Link to="/" className="rounded-sm transition hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">Home</Link>
           <span className="mx-2" aria-hidden="true">/</span>
           <span className="text-slate-300">Computer Repair Kuwait</span>

@@ -1521,7 +1521,7 @@ export default function BlogPostTemplate() {
         }] : [])
       ]
     };
-  }, [post, pageUrl, allFaqItems, isGuide, isNews, isNoPowerGuide]);
+  }, [post, pageUrl, allFaqItems, isGuide, isNews, isNoPowerGuide, isGlobalEditorialArticle]);
 
   // All hooks have now run unconditionally on every render — safe to bail out.
   if (!post) return <Navigate to={isNews ? ROUTES.NEWS : isGuide ? ROUTES.GUIDES : ROUTES.BLOG} replace />;

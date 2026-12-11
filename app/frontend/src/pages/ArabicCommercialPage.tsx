@@ -837,7 +837,7 @@ const CONFIG: Record<string, {
       { label: 'تصليح لابتوب', path: '/ar/laptop-repair-kuwait' },
       { label: 'تصليح مذربورد ومسار الطاقة', path: '/ar/motherboard-repair-kuwait' },
       { label: 'تبديل بطارية اللابتوب', path: '/ar/laptop-battery-replacement-kuwait' },
-      { label: 'اللابتوب متصل بالشاحن ولا يشحن (بالإنجليزية)', path: '/laptop-plugged-in-not-charging' },
+      { label: 'اللابتوب متصل بالشاحن ولا يشحن', path: '/ar/laptop-plugged-in-not-charging' },
       { label: 'فني كمبيوتر بالقرب مني', path: '/ar/near-me' }
     ],
     serviceIds: ['srv-charging-port', 'srv-motherboard', 'srv-battery', 'srv-laptop']

@@ -13,6 +13,7 @@ import {
 import { Link } from 'react-router-dom';
 
 import { SEOEngine } from '../core/components/SEOEngine';
+import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { IMAGES } from '../constants/images';
 import { StandaloneRelatedLinks } from '@/components/content/StandaloneRelatedLinks';
 
@@ -157,6 +158,16 @@ export default function BiosUefiRecoveryGuide() {
 
       {/* Dynamic SEO Engine Integration */}
       <SEOEngine entityId="guide-bios-uefi" />
+      <SchemaMarkup schema={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': 'https://www.computerrepairkuwait.com/guides/bios-uefi-recovery-kuwait#faq',
+        mainEntity: faq.map(({ q, a }) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      }} />
 
 
       {/* ─── HERO ─── */}
