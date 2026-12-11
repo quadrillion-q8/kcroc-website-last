@@ -6,6 +6,7 @@ const root = path.resolve('src');
 const files = {
   home: 'pages/Home.tsx',
   hero: 'components/home/Hero.tsx',
+  homeHeroImage: 'components/home/homeHeroImage.ts',
   sticky: 'components/home/StickyMobileCTA.tsx',
   rootLayout: 'core/components/layout/RootLayout.tsx',
   cookie: 'core/components/CookieConsentBanner.tsx',
@@ -32,7 +33,8 @@ if (serviceIndex < 0 || quoteSelectorIndex < 0 || serviceIndex > quoteSelectorIn
 
 requireText('hero', '<h1', 'the mobile hero must expose a native H1 heading.');
 requireText('hero', 'fetchPriority="high"', 'the hero image must retain high fetch priority.');
-requireText('hero', 'sizes="(max-width: 1023px) calc(100vw - 2rem), 50vw"', 'the hero image sizes must reflect mobile container width.');
+requireText('hero', 'sizes={homeHeroImage.sizes}', 'the hero must use the shared responsive sizes.');
+requireText('homeHeroImage', 'calc(100vw - 2rem)', 'the hero sizes must account for narrow-phone gutters.');
 requireText('hero', 'to={hero.primaryCTA.route}', 'the mobile hero pickup CTA must link to the localized booking route.');
 requireText('hero', 'href={heroWhatsAppLink}', 'the mobile hero WhatsApp CTA must link to the normalized WhatsApp URL.');
 

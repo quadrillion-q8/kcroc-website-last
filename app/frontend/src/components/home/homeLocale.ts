@@ -34,7 +34,7 @@ export function arabicHomePrice(service: Pick<ServiceEntity, 'pricing'>): string
   const label = service.pricing?.displayLabel?.split(' — ')[0];
   if (label) {
     const translated = label.replace(/External removable /gi, 'خارجية قابلة للإزالة ')
-      .replace(/internal from /gi, 'داخلية من ').replace(/\(installation included\)/gi, '(شامل التركيب)')
+      .replace(/internal from /gi, 'داخلية من ').replace(/;/g, '،').replace(/\(installation included\)/gi, '(شامل التركيب)')
       .replace(/Labou?r from /gi,'أجرة العمل من ').replace(/From /gi,'من ').replace(/\b(?:KWD|KD)\b/gi,'د.ك')
       .replace(/labour \+ keyboard \/ assembly/gi,'أجرة العمل + الكيبورد أو التجميعة')
       .replace(/\+ display assembly/gi,'+ تجميعة الشاشة').replace(/\+ panel/gi,'+ الشاشة').replace(/\+ battery/gi,'+ البطارية')

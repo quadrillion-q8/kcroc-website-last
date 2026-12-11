@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { useHomeLocale } from './homeLocale';
+import { homeHeroImage } from './homeHeroImage';
 import { Link } from 'react-router-dom';
 import { KCROC_GRAPH } from '../../data/graph';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
@@ -13,8 +14,6 @@ export default function Hero() {
   const business = KCROC_GRAPH.business;
   const heroWhatsAppLink = buildWhatsAppLink(t('Hi KCROC, I need computer repair in Kuwait. Can I get a free diagnosis and pickup?', 'هلا KCROC، عندي جهاز يحتاج تصليح. ممكن ترتبون فحص واستلام مجاني؟'));
   const googleProfileUrl = business?.socialLinks?.googleMaps;
-  const desktopImage = '/images/kcroc-pc-doctor-windows-repair-services.webp';
-  const heroImage768 = '/images/kcroc-pc-doctor-windows-repair-services.w768.webp';
 
   if (!hero) return null;
 
@@ -86,16 +85,16 @@ export default function Hero() {
 
         <figure className="min-w-0">
           <img
-            src={heroImage768}
-            srcSet={`${heroImage768} 768w, ${desktopImage} 1000w`}
-            sizes="(max-width: 1023px) calc(100vw - 2rem), 50vw"
-            alt={t('KCROC PC Doctor illustration with Windows computers and computer repair components', 'صورة توضيحية لخدمات KCROC لتصليح أجهزة ويندوز ومكونات الكمبيوتر')}
-            width="1000"
-            height="1000"
+            src={homeHeroImage.src}
+            srcSet={homeHeroImage.srcSet}
+            sizes={homeHeroImage.sizes}
+            alt={t('Open laptop on the KCROC diagnostic bench with its motherboard and cooling fans exposed', 'لابتوب مفتوح على طاولة الفحص في مختبر KCROC، والمذربورد ومراوح التبريد ظاهرة')}
+            width={homeHeroImage.width}
+            height={homeHeroImage.height}
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="aspect-square w-full rounded-xl border border-white/10 bg-[#1c2426] object-cover"
+            className="aspect-[4/3] w-full rounded-xl border border-white/10 bg-[#1c2426] object-cover"
           />
           <figcaption className="flex flex-wrap items-center justify-between gap-x-4 pt-2 text-sm text-[#c3cccd]">
             <span className="flex flex-wrap items-baseline gap-x-2">

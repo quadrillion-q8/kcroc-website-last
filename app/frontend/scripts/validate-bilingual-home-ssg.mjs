@@ -24,10 +24,10 @@ for (const [home, bookingPath, bookingLabel, whatsappLabel] of [
   const hero = home.find('section[aria-labelledby="home-hero-heading"]');
   const heroImage = hero.find('img');
   assert.equal(heroImage.length, 1);
-  assert.equal(heroImage.attr('src'), '/images/kcroc-pc-doctor-windows-repair-services.w768.webp');
-  assert.equal(heroImage.attr('srcset'), '/images/kcroc-pc-doctor-windows-repair-services.w768.webp 768w, /images/kcroc-pc-doctor-windows-repair-services.webp 1000w');
+  assert.equal(heroImage.attr('src'), '/images/laptop-motherboard-diagnostic-bench-repair.webp');
+  assert.equal(heroImage.attr('srcset'), '/images/laptop-motherboard-diagnostic-bench-repair.w480.webp 480w, /images/laptop-motherboard-diagnostic-bench-repair.webp 1000w');
   assert.equal(heroImage.attr('width'), '1000');
-  assert.equal(heroImage.attr('height'), '1000');
+  assert.equal(heroImage.attr('height'), '750');
   assert.equal(hero.find(`a[href="${bookingPath}"]`).text().trim(), bookingLabel);
   assert.equal(hero.find('a[href^="https://wa.me/96555301913?text="]').text().trim(), whatsappLabel);
 }
@@ -42,22 +42,45 @@ assert.equal(arWorkshop.length, 1, 'Arabic homepage must include its workshop re
 assert.ok(arWorkshop.text().includes('نصلح المكوّن المتضرر متى ما كان إصلاح اللوحة ممكنًا فنيًا.'), 'Arabic homepage must retain qualified component-level board repair');
 assert.equal(ar('link[rel="canonical"]').attr('href'),'https://www.computerrepairkuwait.com/ar');
 assert.equal(en('link[rel="canonical"]').attr('href'),'https://www.computerrepairkuwait.com/');
-assert.ok(ar('link[hreflang="en-KW"]').length); assert.ok(en('link[hreflang="ar-KW"]').length);
-// A page with zero duplicate photos can still have missing card photos.
-for (const [locale, $] of [['en',en],['ar',ar]]) {
-  const home = $('[data-home-locale="'+locale+'"]');
-  const pricingCards=home.find('[data-home-pricing-grid] article');
-  const serviceCards=home.find('#homepage-services-grid a');
-  assert.ok(pricingCards.length >= 15, locale+' missing pricing cards');
-  for (const card of [...pricingCards.toArray(), ...serviceCards.toArray()]) {
-    const img=$(card).find('img');
-    const label=$(card).attr('data-home-pricing-service') || $(card).attr('href');
-    assert.equal(img.length,1,locale+' missing card photograph: '+label);
-    const src=img.attr('src');
-    assert.ok(src && src.startsWith('/images/'),locale+' invalid card asset: '+label);
-    assert.ok(fs.existsSync(path.join(process.cwd(),'dist',src.slice(1))),locale+' missing image file: '+src);
-    assert.ok(img.attr('alt')?.trim(),locale+' missing image alt: '+label);
+assert.equal(ar('link[hreflang="en-KW"]').attr('href'), 'https://www.computerrepairkuwait.com/');
+assert.equal(en('link[hreflang="ar-KW"]').attr('href'), 'https://www.computerrepairkuwait.com/ar');
+assert.equal(enHome.find('#ar-local-heading').length, 0);
+assert.equal(arHome.find('#ar-local-heading').parent().find('a[href^="/ar/"]').length, 8);
+
+for (const [locale, $, booking, pricing] of [
+  ['en', en, '/book', '/pricing'],
+  ['ar', ar, '/ar/book', '/ar/pricing'],
+]) {
+  const home = $('[data-home-locale="' + locale + '"]');
+  const hero = home.find('section[aria-labelledby="home-hero-heading"] img');
+  const preload = $('link[rel="preload"][as="image"]').filter((_, el) => $(el).attr('imagesrcset') === hero.attr('srcset'));
+  assert.equal(preload.length, 1, locale + ' missing responsive hero preload');
+  assert.equal(preload.attr('imagesizes'), hero.attr('sizes'));
+
+  const pricingSection = home.find('section[aria-labelledby="homepage-pricing-title"]');
+  assert.equal(pricingSection.find('tbody tr').length, 7, locale + ' featured repair price count');
+  assert.equal(pricingSection.find('details').length, 0);
+  assert.equal(pricingSection.find('a[href="' + pricing + '"]').length, 1);
+  assert.equal(pricingSection.find('a[href^="https://wa.me/96555301913?text="]').length, 1);
+  const batteryPrice = pricingSection.find('[data-home-pricing-service="srv-battery"] td').text().trim();
+  const screenPrice = pricingSection.find('[data-home-pricing-service="srv-screen"] td').text().trim();
+  assert.match(batteryPrice, locale === 'ar' ? /15.*25.*شامل التركيب/ : /15.*25.*installation included/);
+  assert.match(screenPrice, locale === 'ar' ? /أجرة العمل.*30.*الشاشة/ : /Labour.*30.*panel/);
+
+  const reviews = home.find('section[aria-labelledby="homepage-reviews-title"]');
+  assert.equal(reviews.find('figure blockquote[cite]').length, 3);
+  assert.equal(reviews.find('blockquote q[lang="' + locale + '"]').length, 3);
+  assert.equal(reviews.find('a[href="' + booking + '"]').length, 1);
+  assert.equal(reviews.find('a[href^="https://wa.me/96555301913?text="]').length, 1);
+
+  for (const card of home.find('#homepage-services-grid a').toArray()) {
+    const img = $(card).find('img');
+    const label = $(card).attr('href');
+    assert.equal(img.length, 1, locale + ' missing card photograph: ' + label);
+    const src = img.attr('src');
+    assert.ok(src && src.startsWith('/images/'), locale + ' invalid card asset: ' + label);
+    assert.ok(fs.existsSync(path.join(process.cwd(), 'dist', src.slice(1))), locale + ' missing image file: ' + src);
+    assert.ok(img.attr('alt')?.trim(), locale + ' missing image alt: ' + label);
   }
 }
-console.log('Homepage pricing and visible service cards have complete photo coverage in both languages.');
-console.log('Bilingual homepage SSG parity passed: shared layout, photography, booking, services, FAQs and canonical/hreflang.');
+console.log('Bilingual homepage SSG checks passed: hero photo and preload, prices, reviews, booking, service photos, FAQs and canonical/hreflang.');

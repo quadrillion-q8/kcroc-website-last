@@ -12,7 +12,6 @@ import { PricingTable } from '../components/home/PricingTable';
 import { Process } from '../components/home/Process';
 import Reviews from '../components/home/Reviews';
 import BehindBench from '../components/home/BehindBench';
-import RepairProofCTA from '../components/home/RepairProofCTA';
 import { LeadMagnet } from '../components/home/LeadMagnet';
 import FAQSection from '../components/home/FAQSection';
 import { ServiceAreas } from '../components/home/ServiceAreas';
@@ -54,9 +53,6 @@ export default function Home({ locale = 'en' }: { locale?: 'en' | 'ar' } = {}) {
 
       {/* 10. Social proof */}
       <div className="kcroc-cwv-defer"><Reviews /></div>
-
-      {/* 10b. Post-proof conversion step */}
-      <div className="kcroc-cwv-defer"><RepairProofCTA /></div>
 
       {/* 11. Objection handling */}
       <div className="kcroc-cwv-defer"><FAQSection /></div>

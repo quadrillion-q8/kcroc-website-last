@@ -127,6 +127,7 @@ export const ReviewsSchema = CoreNodeSchema.extend({
     rating: z.number(), 
     device: z.string(),
     text: z.string(),
+    arabic: z.object({ device: z.string(), text: z.string() }).optional(),
     sourceUrl: z.string().url().optional(),
     publicationVerified: z.boolean().optional(),
   }))

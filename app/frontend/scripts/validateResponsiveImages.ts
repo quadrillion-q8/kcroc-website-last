@@ -5,13 +5,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { KCROC_GRAPH } from '../src/data/graph.js';
-import { homepageServiceImage, homepagePricingImage } from '../src/components/home/homeImagePlan.js';
+import { homepageServiceImage } from '../src/components/home/homeImagePlan.js';
+import { homeHeroImage } from '../src/components/home/homeHeroImage.js';
 
 const publicDir = path.resolve(process.cwd(), 'public');
 
 const required = new Set<string>([
-  '/images/kcroc-pc-doctor-windows-repair-services.w768.webp',
-  '/images/kcroc-pc-doctor-windows-repair-services.webp',
+  homeHeroImage.small,
+  homeHeroImage.src,
   '/logo-mark.w96.webp',
 ]);
 
@@ -25,23 +26,25 @@ for (const service of KCROC_GRAPH.services) {
 
 // Catch image allocation collisions before bundling and SSG. Expanded cards
 // are included, not just the six visible on initial render.
-const allocated = new Map<string, string>();
+const allocated = new Map([[homeHeroImage.src, 'homepage hero']]);
 const allocationErrors: string[] = [];
 for (const service of KCROC_GRAPH.services) {
-  for (const [section, image] of [['service', homepageServiceImage(service.id)], ['pricing', homepagePricingImage(service.id)]] as const) {
-    const label = section + ':' + service.id;
-    if (!image?.src || !image.alt?.trim()) { allocationErrors.push(label + ': missing photograph or alt text'); continue; }
-    const previous = allocated.get(image.src);
-    if (previous) allocationErrors.push(label + ': duplicate photograph also used by ' + previous);
-    allocated.set(image.src, label);
-    required.add(image.src);
+  const image = homepageServiceImage(service.id);
+  const label = 'service:' + service.id;
+  if (!image?.src || !image.alt?.trim()) {
+    allocationErrors.push(label + ': missing photograph or alt text');
+    continue;
   }
+  const previous = allocated.get(image.src);
+  if (previous) allocationErrors.push(label + ': duplicate photograph also used by ' + previous);
+  allocated.set(image.src, label);
+  required.add(image.src);
 }
 if (allocationErrors.length) {
   console.error('Homepage image allocation failed:\\n' + allocationErrors.join('\\n'));
   process.exit(1);
 }
-console.log('Homepage image allocation passed: ' + allocated.size + ' unique service and pricing card photos.');
+console.log('Homepage image allocation passed: ' + allocated.size + ' unique hero and service card photos.');
 
 const missing = [...required].filter((publicPath) => {
   const absolute = path.join(publicDir, publicPath.replace(/^\//, ''));
