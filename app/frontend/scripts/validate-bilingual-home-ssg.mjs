@@ -66,6 +66,9 @@ for (const [locale, $, booking, pricing] of [
   const screenPrice = pricingSection.find('[data-home-pricing-service="srv-screen"] td').text().trim();
   assert.match(batteryPrice, locale === 'ar' ? /15.*25.*شامل التركيب/ : /15.*25.*installation included/);
   assert.match(screenPrice, locale === 'ar' ? /أجرة العمل.*30.*الشاشة/ : /Labour.*30.*panel/);
+  if (locale === 'ar') {
+    assert.equal(pricingSection.find('[data-home-pricing-service="srv-keyboard"] td bdi[dir="ltr"]').text(), '10–20');
+  }
 
   const reviews = home.find('section[aria-labelledby="homepage-reviews-title"]');
   assert.equal(reviews.find('figure blockquote[cite]').length, 3);

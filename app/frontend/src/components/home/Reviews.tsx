@@ -40,7 +40,7 @@ export default function Reviews() {
                     <q lang={translation ? 'ar' : 'en'} dir={translation ? 'rtl' : 'ltr'}>{translation?.text ?? review.text}</q>
                   </blockquote>
                   <figcaption className="grid gap-1 border-t border-white/10 pt-3 text-sm leading-relaxed text-[#c4cdd1]">
-                    <bdi className="font-semibold text-white">{review.name}</bdi>
+                    <span className="font-semibold text-white"><bdi>{review.name}</bdi></span>
                     <span lang={translation ? 'ar' : 'en'}><bdi>{translation?.device ?? review.device}</bdi></span>
                     {translation && <span className="text-xs">مقتطف مترجم من تقييم على Google</span>}
                   </figcaption>
