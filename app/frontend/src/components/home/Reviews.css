@@ -1,0 +1,49 @@
+.google-reviews-section {
+  background-color: #0b0e10;
+  color: #f9fafb;
+}
+
+.google-reviews-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 6px;
+  background-color: #fff;
+}
+
+.google-reviews-link {
+  color: #f59e0b;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.google-reviews-link:hover,
+.google-reviews-link:focus-visible {
+  color: #fbbf24;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.google-review-card {
+  border: 1px solid #262e33;
+  border-radius: 10px;
+  background-color: #13181b;
+}
+
+.google-review-stars {
+  color: #fbbc05;
+}
+
+.google-review-quote {
+  color: #f3f4f6;
+}
+
+.google-review-author {
+  color: #fff;
+  font-weight: 600;
+}
+
+.google-review-service {
+  color: #9ca3af;
+}
