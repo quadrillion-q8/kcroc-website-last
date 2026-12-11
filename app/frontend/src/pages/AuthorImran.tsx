@@ -72,7 +72,7 @@ export default function AuthorImran() {
 
   return (
     <div className="w-full min-h-screen bg-gray-950 text-white font-sans selection:bg-cyan-500/30" data-kcroc-rollout="author" lang={ar?"ar-KW":"en-KW"} dir={ar?"rtl":"ltr"}>
-      <Head>
+      <Head htmlAttributes={ar ? { lang: 'ar-KW', dir: 'rtl' } : { lang: 'en-KW', dir: 'ltr' }}>
         <title>{title}</title>
         <meta
           name="description"
@@ -118,7 +118,7 @@ export default function AuthorImran() {
                 onError={(e) => { e.currentTarget.src = 'https://ui-avatars.com/api/?name=Imran+Natiq&size=300&background=06b6d4&color=0A0A0A&bold=true'; }}
               />
               <div>
-                <Badge className="bg-cyan-500/10 text-cyan-400 border-cyan-500/30 px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-3">
+                <Badge className={`bg-cyan-500/10 text-cyan-400 border-cyan-500/30 px-3 py-1 text-[10px] sm:text-xs font-bold mb-3 ${ar ? '' : 'uppercase tracking-widest'}`}>
                   {ar?"المؤسس والفني الرئيسي":"Founder & Lead Technician"}
                 </Badge>
                 <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight mb-3">

@@ -56,6 +56,10 @@ jobs:
         id: production_build
         run: pnpm run build
 
+      - name: Check generated files are current
+        run: |
+          git diff --exit-code -- src/data/navGraph.generated.ts src/data/seoGraph.generated.ts public/sitemap.xml prerender-routes.generated.json
+
       - name: Premium visual browser smoke test
         run: |
           pnpm exec vite preview --host 127.0.0.1 --port 4173 --strictPort > premium-preview.log 2>&1 &

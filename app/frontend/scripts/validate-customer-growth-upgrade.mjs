@@ -192,28 +192,22 @@ const biosGuideEnEntity = graph.slice(biosGuideEnEntityStart, biosGuideEnEntityE
 const biosGuideArEntity = graph.slice(biosGuideArEntityStart, biosGuideArEntityEnd);
 const biosFaqArray = biosGuideEnSource.match(/const faq = \[([\s\S]*?)\n\];/);
 const biosFaqCount = biosFaqArray ? (biosFaqArray[1].match(/\{ q:/g) || []).length : 0;
-const biosFeaturedFaqBlock = biosGuideEnEntity.match(/featuredFAQIds: \[([\s\S]*?)\]/);
-const biosFeaturedFaqCount = biosFeaturedFaqBlock ? (biosFeaturedFaqBlock[1].match(/'faq-bios-[^']+'/g) || []).length : 0;
 add('BIOS/UEFI English guide is globally targeted, preserves its indexed URL and pairs with the Arabic guide',
   biosGuideEnEntity.includes("locale: 'en'") &&
   biosGuideEnEntity.includes("'en': 'https://www.computerrepairkuwait.com/guides/bios-uefi-recovery-kuwait'") &&
   biosGuideEnEntity.includes("'ar': 'https://www.computerrepairkuwait.com/guides/ar/bios-uefi-recovery-kuwait'") &&
   biosGuideEnEntity.includes("'x-default': 'https://www.computerrepairkuwait.com/guides/bios-uefi-recovery-kuwait'") &&
   !biosGuideEnEntity.includes('en-KW') && !biosGuideEnEntity.includes('ar-KW') &&
-  biosGuideEnEntity.includes("schemaTypes: ['TechArticle', 'FAQPage', 'BreadcrumbList']") &&
+  biosGuideEnEntity.includes("schemaTypes: ['TechArticle', 'BreadcrumbList']") &&
   biosGuideArEntity.includes("locale: 'ar'") &&
   biosGuideArEntity.includes("'en': 'https://www.computerrepairkuwait.com/guides/bios-uefi-recovery-kuwait'") &&
   biosGuideArEntity.includes("'ar': 'https://www.computerrepairkuwait.com/guides/ar/bios-uefi-recovery-kuwait'") &&
   biosGuideEnSource.includes('hrefLang="ar"') &&
   biosGuideArSource.includes('hrefLang="en"') &&
   biosGuideArSource.includes('hrefLang="ar"'));
-add('BIOS/UEFI guide keeps all 18 FAQ answers in rendered page markup and all 18 FAQ IDs in graph-backed schema',
+add('BIOS/UEFI guide uses one FAQ source for the page and schema',
   biosFaqCount === 18 &&
-  biosFeaturedFaqCount === 18 &&
-  biosGuideEnEntity.includes("'faq-bios-bitlocker-after-success'") &&
-  biosGuideEnEntity.includes("'faq-bios-intake-before-technician'") &&
-  graph.includes("'faq-bios-bitlocker-after-success'") &&
-  graph.includes("'faq-bios-intake-before-technician'") &&
+  biosGuideEnSource.includes("mainEntity: faq.map(") &&
   biosGuideEnSource.includes('<p className="mt-3 pr-8 text-xs leading-6 text-slate-400 sm:text-sm">{item.a}</p>'));
 add('English technical guides use a shared global editorial shell while Arabic guide routes remain excluded',
   guideRouteRules.includes("pathname === '/guides' || (pathname.startsWith('/guides/') && !pathname.startsWith('/guides/ar/'))") &&
@@ -849,7 +843,7 @@ add('Arabic homepage and services hub are included in generated SEO and sitemap 
 
 add('Arabic pricing URL is in the checked-in sitemap', sitemap.includes(`<loc>${url}</loc>`));
 add('Pricing hreflang alternates are reciprocal', graph.includes("'ar-KW': 'https://www.computerrepairkuwait.com/ar/pricing'") && graph.includes("'en-KW': 'https://www.computerrepairkuwait.com/pricing'"));
-add('Homepage review volume uses the business graph and owner-confirmed minimum', hero.includes('KCROC_GRAPH.business?.aggregateRating') && hero.includes('Math.max(ownerConfirmedReviewMinimum, Math.floor((googleReviews?.reviewCount ?? 0) / 10) * 10)'));
+add('Homepage review volume uses the business graph and owner-confirmed minimum', hero.includes('KCROC_GRAPH.business?.aggregateRating') && graph.includes('reviewCount: 170') && graph.includes('aggregateRating: KCROC_AGGREGATE_RATING') && hero.includes('Math.floor((googleReviews?.reviewCount ?? 0) / 10) * 10'));
 add('Homepage review widget no longer prints a fixed count', !reviews.includes('reviewCount') && !reviews.includes('+ reviews'));
 add('Homepage statistic strip uses service promises instead of unverified counters', graph.includes("label: 'Initial diagnosis', value: 'FREE'") && !graph.includes("value: '500+'"));
 add('Commercial, footer, and local pages avoid printed fixed review counts', !footer.includes('reviewCount') && !nearMe.includes('reviewCount') && !nearMeAr.includes('reviewCount') && !locations.includes('reviewCount') && !hawalli.includes('reviewCount') && !computerRepair.includes('158+ reviews') && !computerRepair.includes('158+ customer reviews') && !arabicCommercial.includes('158+ مراجعة'));

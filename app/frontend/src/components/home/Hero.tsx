@@ -7,12 +7,10 @@ import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 import { buildWhatsAppLink } from '../../utils/whatsappIntent';
 
 const googleReviews = KCROC_GRAPH.business?.aggregateRating;
-// The owner confirmed at least 170 public reviews. Round down any newer count.
-const ownerConfirmedReviewMinimum = 170;
-const reviewVolume = Math.max(ownerConfirmedReviewMinimum, Math.floor((googleReviews?.reviewCount ?? 0) / 10) * 10);
+const reviewVolume = Math.floor((googleReviews?.reviewCount ?? 0) / 10) * 10;
 
 export default function Hero() {
-  const { ar, t, trackName } = useHomeLocale();
+  const { ar, t, path, trackName } = useHomeLocale();
   const { trackConversion } = useAnalytics();
 
   const hero = KCROC_GRAPH.pages?.find((page) => page.id === (ar ? 'page-ar-home' : 'page-home'))?.hero;
@@ -126,8 +124,8 @@ export default function Hero() {
               <span className="font-semibold text-white">{t('Hawalli workshop', 'مختبر حولي')}</span>
               <span>{t('Daily 10 AM–10 PM', 'يوميًا من 10 صباحًا إلى 10 مساءً')}</span>
             </span>
-            <Link to="/gallery" className="inline-flex min-h-12 items-center font-medium underline decoration-white/35 underline-offset-4 hover:text-white">
-              {t('Repair gallery', 'صور شغلنا بالمختبر (بالإنجليزي)')}
+            <Link to={path("/gallery")} className="inline-flex min-h-12 items-center font-medium underline decoration-white/35 underline-offset-4 hover:text-white">
+              {t('Repair gallery', 'صور شغلنا بالمختبر')}
             </Link>
           </figcaption>
         </figure>

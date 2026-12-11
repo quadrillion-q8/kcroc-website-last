@@ -59,7 +59,7 @@ try {
     await page.screenshot({path:'premium-visual-evidence/atlas-'+locale+'-'+width+'.png',fullPage:true});
     await page.type('#atlas-query',locale==='ar'?'شرق':'Sharq');
     await page.waitForFunction(()=>document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count')==='1',{timeout:10000});
-    const matched=await page.$eval('[data-directory-item]',els=>els.filter(e=>e.getClientRects().length>0).map(e=>e.getAttribute('data-directory-item')));
+    const matched=await page.$$eval('[data-directory-item]',els=>els.filter(e=>e.getClientRects().length>0).map(e=>e.getAttribute('data-directory-item')));
     if(matched.length!==1||matched[0]!=='kuwait-city')failures.push({route,width,error:'Atlas search alias',matched});
     await page.click('.atlas-reset');
     await page.waitForFunction(()=>document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count')==='26',{timeout:10000});

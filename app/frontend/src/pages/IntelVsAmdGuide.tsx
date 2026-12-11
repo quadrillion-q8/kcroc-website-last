@@ -111,7 +111,7 @@ const contextualVisuals: Record<string, [string, string, string]> = {
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   const visual = contextualVisuals[id];
-  return <section id={id} data-kcroc-editorial-section={id} data-kcroc-contextual-pair={visual ? 'true' : undefined} className="intel-amd-section"><div data-kcroc-section-copy="true"><h2 className="mb-5 text-2xl sm:text-3xl font-black tracking-tight text-white">{title}</h2>{children}</div>{visual && <figure data-kcroc-contextual-visual="true"><img src={visual[0]} alt={visual[1]} loading="lazy" decoding="async" /><figcaption>{visual[2]}</figcaption></figure>}</section>;
+  return <section id={id} data-kcroc-editorial-section={id} data-kcroc-contextual-pair={visual ? 'true' : undefined} data-kcroc-visual-layout={visual ? 'inline' : undefined} className="intel-amd-section"><div data-kcroc-section-copy="true"><h2 className="mb-5 text-2xl sm:text-3xl font-black tracking-tight text-white">{title}</h2>{children}</div>{visual && <figure data-kcroc-contextual-visual="true"><img src={visual[0]} alt={visual[1]} loading="lazy" decoding="async" /><figcaption>{visual[2]}</figcaption></figure>}</section>;
 }
 
 function P({ children }: { children: React.ReactNode }) {

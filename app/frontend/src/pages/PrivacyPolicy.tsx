@@ -94,15 +94,6 @@ export default function PrivacyPolicy() {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'WebPage',
-          '@id': `${pageUrl}#webpage`,
-          url: pageUrl,
-          name: 'Privacy Policy | KCROC Computer Repair Kuwait',
-          description:
-            'How Kuwait Computer Repair On Call (KCROC) collects, uses, and protects your personal information.',
-          isPartOf: { '@id': `${BASE_URL}/#website` },
-        },
-        {
           '@type': 'BreadcrumbList',
           '@id': `${pageUrl}#breadcrumb`,
           itemListElement: [

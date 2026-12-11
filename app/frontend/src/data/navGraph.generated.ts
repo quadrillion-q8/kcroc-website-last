@@ -42,7 +42,7 @@ export const NAV_GRAPH = {
     },
     "aggregateRating": {
       "ratingValue": "4.9",
-      "reviewCount": 157,
+      "reviewCount": 170,
       "bestRating": 5
     },
     "socialLinks": {
@@ -50,10 +50,14 @@ export const NAV_GRAPH = {
       "instagram": "https://www.instagram.com/computerrepairkuwait",
       "googleMaps": "https://www.google.com/maps/place/?q=place_id:ChIJzapykEqbzz8RZsrwoaORhjY"
     },
-    "aiSummary": "Kuwait Computer Repair On Call (KCROC) is a Hawalli-based component-level computer repair specialist. Services include laptop and MacBook repair, gaming PC repair, motherboard chip-level diagnostics, screen replacement, battery replacement, charging-port repair, hinge and chassis repair, keyboard replacement, SSD and RAM upgrades, liquid-damage repair, gaming laptop thermal servicing, and virus removal. Free pickup and delivery across all Kuwait governorates. 30-day warranty on completed repairs. No Fix, No Fee policy."
+    "aiSummary": "Kuwait Computer Repair On Call (KCROC) is a Hawalli-based component-level computer repair specialist. Services include laptop and MacBook repair, gaming PC repair, motherboard chip-level diagnostics, screen replacement, battery replacement, charging-port repair, hinge and chassis repair, keyboard replacement, SSD and RAM upgrades, liquid-damage repair, gaming laptop thermal servicing, and thermal maintenance. Free pickup and delivery across all Kuwait governorates. 30-day warranty on completed repairs. No Fix, No Fee policy."
   },
   "footer": {
     "services": [
+      {
+        "label": "Desktop & PC Repair Kuwait",
+        "path": "/desktop-pc-repair-kuwait"
+      },
       {
         "label": "Laptop Repair Kuwait",
         "path": "/laptop-repair-kuwait"
@@ -65,6 +69,10 @@ export const NAV_GRAPH = {
       {
         "label": "Gaming PC Repair Kuwait",
         "path": "/gaming-pc-repair-kuwait"
+      },
+      {
+        "label": "Laptop Cleaning & Thermal Paste Service Kuwait",
+        "path": "/laptop-cleaning-thermal-paste-kuwait"
       },
       {
         "label": "Gaming Laptop Cleaning Kuwait",
@@ -79,16 +87,16 @@ export const NAV_GRAPH = {
         "path": "/laptop-screen-repair-kuwait"
       },
       {
+        "label": "Laptop Hinge & Chassis Repair",
+        "path": "/laptop-hinge-repair-kuwait"
+      },
+      {
         "label": "Battery Replacement Kuwait",
         "path": "/battery-replacement-kuwait"
       },
       {
         "label": "Laptop Charging Port Repair",
         "path": "/laptop-charging-port-repair-kuwait"
-      },
-      {
-        "label": "Laptop Hinge & Chassis Repair",
-        "path": "/laptop-hinge-repair-kuwait"
       },
       {
         "label": "Laptop Keyboard Replacement",
@@ -276,10 +284,131 @@ export const NAV_GRAPH = {
   ],
   "services": [
     {
+      "id": "srv-laptop-thermal-service",
+      "slug": "laptop-cleaning-thermal-paste-kuwait",
+      "title": "Laptop Cleaning & Thermal Paste Service Kuwait",
+      "description": "Standard Windows laptop dust cleaning, airflow checks and condition-based thermal maintenance; gaming laptops and MacBooks have separate service paths. Inspect intake, exhaust and heatsink fins for obstructed airflow. Check fan behaviour and measure temperatures with a repeatable workload. Clean accessible internal components safely and assess thermal-interface condition. Replace thermal material only where the model and observed condition justify it; retest",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-laptop-fan",
+      "slug": "laptop-fan-replacement-kuwait",
+      "title": "Laptop Cooling Fan Replacement Kuwait",
+      "description": "Fan replacement for compatible laptops after confirming the failed component and part availability. Verify airflow, fan speed signals and model-specific fan operation. Separate dust obstruction from a failed bearing, cable or fan motor. Match the fan assembly and connector to the exact model and revision. Install compatible parts when available; verify fan control and operating temperature",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-macbook-charging-port",
+      "slug": "macbook-charging-port-repair-kuwait",
+      "title": "MacBook USB-C Charging Port Repair Kuwait",
+      "description": "MacBook Air and Pro USB-C charging input diagnosis and model-dependent connector or power-path repair. Identify the MacBook A-number, generation and supported input connectors. Test a known-good compatible adapter and USB-C power-delivery negotiation. Inspect port contacts and board-side charging components without forcing the connector. Quote connector, daughterboard or motherboard work only after the faulty stage is established",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-bios-repair",
+      "slug": "bios-repair-kuwait",
+      "title": "BIOS & UEFI Firmware Repair Kuwait",
+      "description": "Firmware diagnosis and supported motherboard-level firmware repair. Confirm power, RAM and display paths before blaming firmware. Identify the exact board revision and OEM-approved recovery method. Assess firmware integrity and whether supported SPI programming is appropriate. Explain TPM, Secure Boot and BitLocker recovery-key risks before firmware changes",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-desktop-psu",
+      "slug": "pc-power-supply-replacement-kuwait",
+      "title": "Desktop & Gaming PC Power Supply (PSU) Replacement in Kuwait",
+      "description": "Full desktop and gaming PC PSU diagnosis and compatible sealed-unit replacement, not internal PSU repair. Inspect external AC power, front-panel switch and board power path. Test using appropriate controlled diagnostic equipment and a known-good PSU. Confirm required wattage, connector compatibility, form factor and system limits. Replace the sealed PSU with a compatible unit when the fault is established; verify the correct cable set and test the complete PC under appropriate load",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-macbook-liquid",
+      "slug": "macbook-liquid-damage-repair-kuwait",
+      "title": "MacBook Liquid Damage Repair Kuwait",
+      "description": "KCROC is an independent Hawalli lab for MacBook Air and Pro. We assess the original motherboard and affected parts, explain what can be repaired, and quote before work. Confirm the exact Air or Pro model and the spill location, then isolate the battery at an ESD-safe bench before applying power.. Inspect the motherboard, display and input connectors, and USB-C or MagSafe area for residue and corrosion.. Assess cleaning and component-level repair on the original board where feasible. Check the keyboard, trackpad, battery and display where affected.. Explain the findings and quote the work and any parts before proceeding.. After an approved repair, test the affected functions and confirm the covered warranty before free return.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-windows-installation",
+      "slug": "windows-installation-kuwait",
+      "title": "Windows Installation, Formatting & OS Repair in Kuwait",
+      "description": "Official Windows installation, approved formatting and software boot repair for laptops and desktop PCs. Free initial diagnosis; standard labour guide 10–15 KWD, with licensing and hardware quoted separately. Free initial storage and boot assessment: check SSD/HDD health, memory and hardware as indicated; verify Windows 11 CPU, RAM, TPM 2.0 and Secure Boot compatibility.. Confirm the 10–15 KWD labour guide and exact quote, Windows edition, legitimate licence, accessible-file backup and BitLocker requirements. Obtain approval before deleting partitions or formatting.. Attempt suitable non-destructive boot repair first; if a clean installation is approved, use official Microsoft media and the matching licensed edition.. Install compatible OEM chipset, storage (VMD/RST if required), network, audio and display drivers and essential updates; verify startup, activation status and device functions before handover.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-macbook-keyboard-trackpad",
+      "slug": "macbook-keyboard-trackpad-replacement-kuwait",
+      "title": "MacBook Keyboard & Trackpad Replacement in Kuwait",
+      "description": "Independent MacBook Air and Pro keyboard, Force Touch trackpad, flex cable and top-case diagnosis and compatible replacement. Published keyboard installation labour reference 10–20 KWD plus matched parts; other input repairs quoted after inspection. Confirm A-number, model year, chip, chassis finish, keyboard mechanism and bilingual Arabic/English or US/UK English layout; verify compatible parts.. Inspect keyboard and trackpad connectors, IPD flex cable where applicable, battery swelling and signs of liquid corrosion on an ESD-safe bench; isolate unsafe batteries.. Distinguish cable or motherboard input faults from failed keyboard, trackpad or top-case assemblies; provide one itemized installed quote. Preserve the original intact Touch ID sensor where feasible and assess model-specific calibration requirements.. After approved work, test keys and modifiers, language switching, backlight, clicks, gestures and sleep/wake where supported; verify Touch ID if applicable and explain any limitations.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-gaming-pc-cleaning",
+      "slug": "gaming-pc-cleaning-kuwait",
+      "title": "Gaming PC Cleaning & Thermal Service in Kuwait",
+      "description": "Complete gaming desktop cooling maintenance: free initial assessment, accessible dust cleaning, airflow checks, condition-based CPU thermal interface service and safe comparable workload verification. Published guide 20–30 KWD; replacement components and optional tuning quoted separately. Record baseline CPU temperature, fan RPM and available pump readings under a safe workload; distinguish cooling problems from power or motherboard instability.. Isolate power and clean accessible filters, fans, heatsinks, radiator fins and external PSU intakes on an ESD-safe bench. Keep fan blades stationary during cleaning; never open the PSU or a sealed AIO.. Assess cooler contact and mounting; renew CPU thermal material only when justified, matching the cooler and processor requirements. Quote compatible fans or sealed AIO replacement separately.. Secure panels and compare CPU temperatures, fan/pump behaviour and stability under a comparable safe workload. Explain measured findings and any remaining limitations before return.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-laptop-charger",
+      "slug": "laptop-charger-replacement-kuwait",
+      "title": "Laptop & MacBook Charger Testing & Replacement in Kuwait",
+      "description": "Free initial external charger, cable and laptop charging-path assessment. Compatible replacement quoted after model, electrical requirements and sourcing checks. Sealed mains adapters are not opened or repaired. Inspect the rating label, mains lead, casing, strain relief and connector; isolate damaged or unsafe equipment before electrical testing.. Check DC output stability and manufacturer adapter identification where applicable; verify supported USB-C PD profiles and cable current rating, or match MagSafe generation and wattage.. Compare the laptop with a known-good compatible reference adapter where available; distinguish external adapter or cable failure from charging port, battery and motherboard faults.. Confirm compatible replacement sourcing and total quote before approval; verify recognition and charging behaviour under suitable safe load and explain remaining limitations.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-valorant",
+      "slug": "valorant-tpm-secure-boot-fix-kuwait",
+      "title": "VALORANT VAN 9001 & 9003 Fix in Kuwait — TPM 2.0 & Secure Boot",
+      "description": "Back up your files and confirm you can access your BitLocker recovery key before firmware work. Keep it private. We cannot lift account bans, bypass Vanguard or make unsupported hardware compatible. Match the full Vanguard message to the Windows build and exact laptop or motherboard model.. Check TPM readiness, Intel PTT or AMD fTPM, UEFI mode and the active Secure Boot policy.. Check BitLocker and the system disk before proposing a firmware update, MBR-to-GPT conversion or EFI boot repair.. Apply only the agreed settings or repair. Update firmware only when the model and fault call for it.. Restart and check for BitLocker prompts. Confirm TPM 2.0 in tpm.msc and UEFI with Secure Boot On in msinfo32. Retest Vanguard with you if sign-in is required.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
       "id": "srv-charging-port",
       "slug": "laptop-charging-port-repair-kuwait",
       "title": "Laptop Charging Port Repair Kuwait",
-      "description": "If your laptop only charges when the cable is held at an angle, the charging port feels loose, USB-C charging suddenly stopped, or the machine shows no response from a known-good adapter, the fault may be the connector or the power path behind it. KCROC tests the adapter, port, connector pins, charging circuit, and motherboard before replacing anything. When the board is repairable, we micro-solder the damaged connector or failed power component instead of defaulting to a full motherboard replacement.",
+      "description": "If your laptop only charges when the cable is held at an angle, the DC jack or USB-C port feels loose, the connector is unusually hot, or the machine does not respond to a known-good compatible adapter, stop forcing the plug. At KCROC, we test the adapter and inspect the connector, mounting points, solder joints and charging path before recommending a replacement. Where the board and model allow it, we repair the connector or affected power component at the component level instead of defaulting to a full motherboard replacement. Repairs are handled at our Hawalli lab, with free pickup and return delivery arranged across Kuwait.",
       "iconKey": "cpu",
       "popular": false,
       "noFixNoFee": true,
@@ -301,7 +430,7 @@ export const NAV_GRAPH = {
       "id": "srv-keyboard",
       "slug": "laptop-keyboard-replacement-kuwait",
       "title": "Laptop Keyboard Replacement Kuwait",
-      "description": "Dead keys, repeated characters, liquid-damaged keyboards, stuck keys, and keyboards that stop responding can come from the keyboard assembly, ribbon connection, liquid contamination, or the motherboard input circuit. KCROC tests the failure first, then replaces the keyboard or repairs the related connection where appropriate. For MacBooks, we also distinguish between butterfly and Magic Keyboard generations before ordering parts.",
+      "description": "Dead keys, repeated characters, liquid-damaged keyboards, stuck keys, and keyboards that stop responding can come from the keyboard assembly, ribbon connection, liquid contamination, or the motherboard input circuit. KCROC tests the failure first, then replaces the keyboard or repairs the related connection where appropriate. For MacBooks, we distinguish between Butterfly and Magic Keyboard generations before ordering parts. Layout, backlight connection and mounting design are checked against the exact model before approving a part.",
       "iconKey": "laptop",
       "popular": false,
       "noFixNoFee": true,
@@ -312,7 +441,7 @@ export const NAV_GRAPH = {
       "id": "srv-macbook-screen",
       "slug": "macbook-screen-replacement-kuwait",
       "title": "MacBook Screen Replacement Kuwait",
-      "description": "MacBook display damage needs more than a generic laptop panel swap. KCROC identifies the exact MacBook generation, screen assembly and display fault first, then matches the replacement to the model before installation. For cracked, black or flickering displays, we also check the display cable, backlight path and surrounding hardware so a full screen assembly is not ordered when a smaller fault explains the symptom.",
+      "description": "KCROC diagnoses MacBook Air and MacBook Pro display faults in Kuwait. For cracked glass, lines, flicker or a black screen, technicians inspect the panel, cable, connector and backlight path first; a complete display assembly is recommended only when the findings support it. When replacement is needed, we match a compatible assembly to the exact generation and provide an itemised final quote before work begins. Labour starts from 30 KWD; the display assembly is additional and varies by model. Initial diagnostics and pickup/delivery across Kuwait are free; repairs are completed at our Hawalli workshop with a 30-day warranty on covered work.",
       "iconKey": "monitor",
       "popular": true,
       "noFixNoFee": true,
@@ -323,7 +452,7 @@ export const NAV_GRAPH = {
       "id": "srv-gaming-laptop",
       "slug": "gaming-laptop-repair-kuwait",
       "title": "Gaming Laptop Repair Kuwait",
-      "description": "KCROC diagnoses gaming-laptop faults across cooling, power delivery, display, memory, firmware and motherboard circuits before recommending parts. We work on ASUS ROG/TUF, Lenovo Legion, MSI, Acer Predator, HP OMEN, Dell G Series/Alienware and Razer Blade models. Repairs are completed and tested at our Hawalli workshop, with free pickup and delivery across Kuwait.",
+      "description": "KCROC diagnoses and repairs gaming laptops in Kuwait. We start with a free diagnosis at our Hawalli workshop, trace the fault across cooling, power delivery, display, memory, firmware and the motherboard, and send you a written quote before any paid work. We work on ASUS ROG/TUF, Lenovo Legion, MSI, Acer Predator, HP OMEN, Dell G Series/Alienware and Razer Blade models. Free pickup and delivery across Kuwait, and every repair is tested under load before it comes back to you.",
       "iconKey": "gaming",
       "popular": true,
       "noFixNoFee": true,
@@ -334,7 +463,7 @@ export const NAV_GRAPH = {
       "id": "srv-ssd-ram",
       "slug": "ssd-ram-upgrade-kuwait",
       "title": "SSD & RAM Upgrade Kuwait",
-      "description": "If a laptop takes minutes to boot, browsers stutter under normal workloads, or Windows constantly runs short of usable memory, an SSD or RAM upgrade can produce a much larger real-world improvement than random software tweaks. KCROC checks the existing storage interface, memory type and upgrade limits first. Where practical, we can clone the existing system to the new SSD, verify the boot environment, and test the upgraded machine under normal workloads.",
+      "description": "If Windows takes a long time to boot, your PC freezes during multitasking, or the system drive is full, we check your storage, memory and temperatures before recommending hardware. Initial diagnosis and compatibility checks are free at our Hawalli workshop. We install compatible SATA or NVMe storage and upgradeable RAM in laptops and desktop PCs, with free pickup and delivery across Kuwait.",
       "iconKey": "cpu",
       "popular": false,
       "noFixNoFee": true,
@@ -345,7 +474,7 @@ export const NAV_GRAPH = {
       "id": "srv-liquid-damage",
       "slug": "laptop-liquid-damage-repair-kuwait",
       "title": "Laptop Liquid Damage Repair Kuwait",
-      "description": "Coffee, water, juice and other spills can create short circuits immediately and corrosion that continues after the visible liquid is gone. KCROC isolates power, documents the affected areas, inspects connectors and board traces, and cleans contamination before deciding which components can be saved. The objective is to repair the original electronics where practical, while being honest when corrosion or component damage makes a repair uneconomical.",
+      "description": "Water, coffee, karak, sweetened drinks and other spills can affect a laptop keyboard, connectors, charging path or motherboard—even when the outside looks dry. KCROC inspects liquid-damaged laptops and MacBooks at our Hawalli workshop, isolates power, identifies the affected areas and selects a cleaning method appropriate to the board. Where the fault and board condition allow, we repair the original electronics at component level. Initial diagnosis is free, paid work starts only after you approve the quote, and free pickup and return can be arranged across Kuwait. Completed repairs carry a 30-day warranty on the covered work.",
       "iconKey": "cpu",
       "popular": false,
       "noFixNoFee": true,
@@ -356,7 +485,7 @@ export const NAV_GRAPH = {
       "id": "srv-macbook",
       "slug": "macbook-repair-kuwait",
       "title": "MacBook Repair Kuwait",
-      "description": "Your MacBook won't turn on, a spilled drink has just hit the keyboard, or neither Thunderbolt port will charge it anymore — and an Apple Authorized Service Provider has quoted a full motherboard replacement that costs hundreds of KWD and, on most Apple Silicon models, means starting over with zero access to your original files. That last part isn't a scare tactic — it's how the hardware works: on M1/M2/M3 MacBooks, storage is soldered directly to the board and encrypted against that specific board's Secure Enclave, so a swapped board is a genuinely different machine as far as your data is concerned. We take the other path. Using thermal imaging and a multimeter, we trace the fault to the exact failed component — a shorted MOSFET, a blown power IC, a corroded trace — and repair that one point via micro-soldering, on your original board. Your SSD, your Secure Enclave, and your data stay exactly where they were.",
+      "description": "Need MacBook repair in Kuwait? KCROC diagnoses MacBook Air and MacBook Pro faults including no power, USB-C charging problems, liquid damage, black or flickering screens, battery swelling, keyboard and trackpad faults, overheating and boot failures. We check the model, symptom and affected circuit before recommending a component-level repair or a compatible part replacement. Where technically viable, board-level micro-soldering can repair the original motherboard rather than automatically replacing the whole board. Diagnostics are free, the quote is approved before paid work, and free pickup and delivery can be arranged across Kuwait. Repairs are completed at our Hawalli lab with a 30-day warranty on covered work; data preservation is a priority but cannot be guaranteed for every damaged device.",
       "iconKey": "apple",
       "popular": true,
       "noFixNoFee": true,
@@ -367,7 +496,7 @@ export const NAV_GRAPH = {
       "id": "srv-laptop",
       "slug": "laptop-repair-kuwait",
       "title": "Laptop Repair Kuwait",
-      "description": "Everyday Windows laptops—from budget student IdeaPads to high-end XPS workstations—face a tough life. Between daily transport, dropped bags, and Kuwait's extreme summer heat combined with fine desert dust, mechanical and thermal failures are inevitable. We see it every day: hinges separating from plastic chassis, DC charging jacks pushed inward, cooling fans grinding or seizing, and systems slowing to a crawl. Instead of telling you to buy a new laptop, we fix the actual broken part. We repair snapped hinges with structural resin, micro-solder broken charging ports directly to the motherboard, ultrasonic-clean dust-choked cooling systems, and revive slow systems with SSD and RAM upgrades. We stock OEM and high-grade compatible parts for Dell, HP, Lenovo, ASUS, Acer, and MSI.",
+      "description": "A dead motherboard, stiff hinge, intermittent USB-C charging port or black screen does not automatically mean your laptop needs an expensive full-assembly swap. At KCROC’s ESD-safe repair lab in Hawalli (Al Mullah Complex, Basement Shop 19), we diagnose Dell, HP, Lenovo, ASUS, Acer, MSI and Microsoft Surface laptops. Our bench process uses microscope inspection, bench power-supply current profiling, schematic and boardview tracing, and thermal imaging when the fault calls for it to isolate failed connectors, MOSFETs, charging ICs, power rails or mechanical mounts. We fix the board—not just swap it. Laptop repair starts from 15 KWD; free pickup and delivery cover all six Kuwait governorates. You receive a clear quote before paid work and a 30-day warranty on completed repairs. For Apple devices, see our dedicated MacBook Repair Kuwait page.",
       "iconKey": "laptop",
       "popular": true,
       "noFixNoFee": true,
@@ -389,7 +518,7 @@ export const NAV_GRAPH = {
       "id": "srv-gaming",
       "slug": "gaming-pc-repair-kuwait",
       "title": "Gaming PC Repair Kuwait",
-      "description": "Need gaming computer repair in Kuwait? If your gaming PC shuts down mid-match, shows no display, stutters, drops FPS, overheats, crashes, artifacts, or refuses to power on, KCROC diagnoses the failure before recommending an expensive part swap. We use thermal imaging, controlled load testing and component-level diagnostics for custom desktops, pre-built gaming PCs, standalone GPUs, liquid-cooled systems and high-performance rigs. We service NVIDIA GeForce RTX and AMD Radeon systems, Ryzen and Intel builds, and major gaming-PC families. Where technically repairable, we repair the failed stage instead of defaulting to a full motherboard or GPU replacement. Free pickup and delivery are available across Kuwait, with a 30-day repair warranty.",
+      "description": "KCROC diagnoses and repairs complete gaming desktop PCs, including graphics, power, motherboard, memory and cooling faults. We test the whole system at our Hawalli workshop and send a written quote before paid work. Initial diagnostics, pickup and delivery are free across Kuwait. Completed repairs carry a 30-day warranty under our repair terms.",
       "iconKey": "gaming",
       "popular": true,
       "noFixNoFee": true,
@@ -411,7 +540,7 @@ export const NAV_GRAPH = {
       "id": "srv-motherboard",
       "slug": "motherboard-repair-kuwait",
       "title": "Motherboard Repair Kuwait",
-      "description": "A laptop that's completely dead, one that shuts off randomly during normal use, or one a retail shop already quoted a \"full motherboard replacement\" for — these are the cases where component-level repair actually matters most, because a motherboard replacement usually costs more than the laptop is worth once you're past the second or third year of ownership. Most repair counters carry one tool for a dead board: swap the whole thing. We carry a multimeter, a thermal camera, and boardview schematics, and use them to trace the fault to the single component that actually failed — a shorted MOSFET, a blown fuse, a degraded capacitor, a corroded trace from an old spill — and repair that one point instead. The rest of the board, and anything soldered to it, stays exactly as it was.",
+      "description": "A laptop that's completely dead, one that shuts off randomly during normal use, or one a retail shop already quoted a \"full motherboard replacement\" for — these are the cases where component-level repair can be useful. We use a multimeter, thermal camera and boardview schematics to trace the fault to a component such as a shorted MOSFET, blown fuse, degraded capacitor or corroded trace, and repair the original board when technically practical. Repairing the original board can avoid an unnecessary board swap, but it does not guarantee that stored data will remain accessible; the result depends on the device design, storage condition and extent of damage.",
       "iconKey": "cpu",
       "popular": true,
       "noFixNoFee": true,
@@ -421,8 +550,8 @@ export const NAV_GRAPH = {
     {
       "id": "srv-screen",
       "slug": "laptop-screen-repair-kuwait",
-      "title": "Screen Replacement Kuwait",
-      "description": "A cracked panel, a screen full of vertical lines, or a display that flickers whenever the lid moves doesn't mean the laptop is done — in almost every case it's a screen or cable fault, not a motherboard problem, and it's fixable the same day if the panel is in stock. We stock standard 14\" and 15.6\" FHD, IPS, and OLED panels for Dell, HP, Lenovo, ASUS, and Acer, plus Retina panels for MacBook Air and Pro. Kuwait's heat and dust also take a toll here specifically: display cables routed near the hinge flex thousands of times a year and wear through faster in high-temperature environments, which is why a \"cracked screen\" call often turns out to be a cable fault once we open the lid — a cheaper fix than a full panel.",
+      "title": "Laptop Screen Repair Kuwait",
+      "description": "Need to fix a broken laptop screen or find the Windows laptop screen repair cost in Kuwait? Screen replacement labour starts from 30 KWD; the LCD, IPS, OLED or touch panel is priced separately for your exact laptop. For cracks, lines, flicker or a black display, we check the panel, cable, connector and backlight first. KCROC confirms compatible parts and the total price before paid work at our Hawalli lab, with free pickup and delivery across Kuwait.",
       "iconKey": "monitor",
       "popular": false,
       "noFixNoFee": false,
@@ -432,8 +561,8 @@ export const NAV_GRAPH = {
     {
       "id": "srv-battery",
       "slug": "battery-replacement-kuwait",
-      "title": "Laptop & MacBook Battery Replacement Kuwait",
-      "description": "A battery that drains in under an hour, a laptop that shuts down at \"30% remaining,\" a charge percentage that jumps from 60% to 20% with no warning, or a trackpad that's started lifting on one side — these are five different symptoms, and not all of them mean the battery itself is the problem. A battery that reports 0% and won't charge at all is sometimes a dead cell, and sometimes a failed charging IC on the motherboard that would leave a brand-new battery just as unresponsive. That's why we test the charging circuit and power delivery path before we quote a replacement — we replace batteries only after confirming the battery, not the charging system, is the actual cause. In Kuwait, batteries also fail faster than the manufacturer's spec sheet assumes: lithium-ion cells degrade measurably faster at sustained temperatures above 40°C, and a laptop left in a parked car or by a sunlit window for part of the day pushes internal temperatures well past that.",
+      "title": "Laptop Battery Replacement Kuwait",
+      "description": "A Windows laptop battery that drains quickly, shuts the computer down before reaching 0%, or only works reliably while plugged in can point to battery wear — but a charging adapter, DC jack, USB-C input, internal connector, or motherboard charging circuit can produce similar symptoms. KCROC checks battery condition and charging behaviour before recommending a replacement. We identify the laptop family and exact model or Service Tag, check the battery part number and physical fit, and confirm part availability and the total quote before paid work. For swollen lithium-ion batteries, stop using and charging the device, do not press or puncture the battery, and arrange safe inspection. Repairs are performed at our Hawalli lab, with free pickup and delivery across Kuwait.",
       "iconKey": "battery",
       "popular": false,
       "noFixNoFee": true,
@@ -446,7 +575,7 @@ export const NAV_GRAPH = {
       "id": "brand-dell",
       "slug": "dell-laptop-repair-kuwait",
       "title": "Dell Laptop Repair Kuwait",
-      "description": "Dell laptops — Inspiron, Latitude, XPS, and Alienware — have specific failure patterns in Kuwait's climate. The cooling systems on Dell Inspiron and Latitude models are particularly vulnerable to dust ingress from Kuwait's particulate-heavy air. XPS models use soldered RAM and storage, making component-level repair the only cost-effective path when hardware fails.",
+      "description": "Dell laptops—including Inspiron, Latitude, XPS, G Series and Alienware—can develop charging, hinge, display, battery, cooling and motherboard faults. KCROC confirms the exact model, tests the reported symptom and explains repair versus part replacement before work. Memory and storage upgrade options vary by model, so compatibility is checked rather than assumed.",
       "iconKey": "",
       "popular": true,
       "noFixNoFee": false,
@@ -457,7 +586,7 @@ export const NAV_GRAPH = {
       "id": "brand-hp",
       "slug": "hp-laptop-repair-kuwait",
       "title": "HP Laptop Repair Kuwait",
-      "description": "HP laptops — from the budget Pavilion to the business EliteBook — are among the most repaired devices in our Hawalli lab. HP's power management systems are particularly sensitive to Kuwait's frequent voltage fluctuations, which cause power IC failures more commonly than in other markets.",
+      "description": "HP laptops—from Pavilion and Envy to EliteBook, ProBook, OMEN and Victus—can develop charging, power, hinge, cooling, battery and display faults. KCROC checks the exact model and symptoms at the Hawalli workshop before recommending a repair.",
       "iconKey": "",
       "popular": true,
       "noFixNoFee": false,
@@ -479,7 +608,7 @@ export const NAV_GRAPH = {
       "id": "brand-asus",
       "slug": "asus-laptop-repair-kuwait",
       "title": "ASUS Laptop Repair Kuwait",
-      "description": "ASUS Republic of Gamers (ROG) and TUF laptops are powerhouses, but Kuwait's heat pushes their liquid metal and thermal paste to the limit. We specialize in ASUS thermal recovery, ROG motherboard component-level repair, and TUF series screen and battery replacements.",
+      "description": "ASUS ROG, TUF, ZenBook and VivoBook laptops can develop cooling, charging, display, battery and motherboard faults. KCROC checks the exact model and cooling design before selecting thermal materials, component-level repair or compatible replacement parts.",
       "iconKey": "",
       "popular": false,
       "noFixNoFee": false,
@@ -490,7 +619,7 @@ export const NAV_GRAPH = {
       "id": "brand-acer",
       "slug": "acer-laptop-repair-kuwait",
       "title": "Acer Laptop Repair Kuwait",
-      "description": "Acer Nitro and Predator gaming laptops offer great value but frequently suffer from DC charging jack failures and cooling system blockages in Kuwait. We provide comprehensive repair for Acer Aspire, Nitro, and Predator models, including motherboard diagnostics and screen replacements.",
+      "description": "Acer Aspire, Swift, Nitro and Predator laptops can develop charging, cooling, hinge, battery, display or motherboard faults. KCROC tests the exact model and symptom before recommending a repair or compatible replacement.",
       "iconKey": "",
       "popular": false,
       "noFixNoFee": false,
@@ -501,7 +630,7 @@ export const NAV_GRAPH = {
       "id": "brand-msi",
       "slug": "msi-laptop-repair-kuwait",
       "title": "MSI Laptop Repair Kuwait",
-      "description": "MSI laptops are premium gaming machines that require specialized care. In Kuwait, MSI hinges (particularly on GE and GF series) are notorious for breaking. We repair MSI chassis damage, resolve complex motherboard power faults, and provide advanced thermal repasting.",
+      "description": "Independent MSI laptop repair in Kuwait from KCROC’s Hawalli lab for Katana, Raider, Stealth, Thin and Cyborg models. We diagnose hinge and chassis damage, charging and no-power faults, cooling problems, battery swelling and black screens. Board-level repair is considered only after model-specific testing, with a quote before paid work and free pickup and delivery across Kuwait.",
       "iconKey": "",
       "popular": false,
       "noFixNoFee": false,
@@ -524,8 +653,8 @@ export const NAV_GRAPH = {
     {
       "id": "problem-overheating",
       "slug": "laptop-overheating-kuwait",
-      "title": "Laptop Overheating Kuwait",
-      "description": "Diagnostic guide for laptops thermal throttling and shutting down from extreme heat.",
+      "title": "Laptop Overheating in Kuwait",
+      "description": "A Kuwait-focused diagnostic guide to laptop overheating, loud fans, heat-related slowdowns and unexpected shutdowns—covering safe checks, model-specific thermal limits, likely causes and what a repairer should verify before recommending parts.",
       "iconKey": "",
       "popular": true,
       "noFixNoFee": false,
@@ -546,8 +675,8 @@ export const NAV_GRAPH = {
     {
       "id": "problem-liquid-spill",
       "slug": "spilled-water-on-laptop",
-      "title": "Spilled Water or Coffee on Laptop",
-      "description": "Emergency guide for liquid damage on laptops and MacBooks.",
+      "title": "Spilled Water, Coffee or Another Liquid on Your Laptop?",
+      "description": "What to do after water, coffee, tea, soda or milk spills on a laptop in Kuwait. Safe power-off steps, liquid-specific risks and component-level repair guidance.",
       "iconKey": "",
       "popular": false,
       "noFixNoFee": false,
@@ -569,18 +698,7 @@ export const NAV_GRAPH = {
       "id": "problem-keyboard-fail",
       "slug": "laptop-keyboard-not-working",
       "title": "Laptop Keyboard Not Working",
-      "description": "Troubleshooting guide for laptops where some or all keyboard keys have stopped responding.",
-      "iconKey": "",
-      "popular": false,
-      "noFixNoFee": false,
-      "hasManyFeatures": false,
-      "hasPricing": false
-    },
-    {
-      "id": "problem-wifi-fail",
-      "slug": "laptop-wifi-not-connecting",
-      "title": "Laptop WiFi Not Connecting or Missing",
-      "description": "Diagnosis for laptops that cannot find WiFi networks, frequently drop connection, or are missing the WiFi icon entirely.",
+      "description": "A practical guide to diagnosing laptop keys that do not respond, repeat characters or fail in groups, including safe checks, liquid and battery warnings, keyboard-matrix faults and repair options in Kuwait.",
       "iconKey": "",
       "popular": false,
       "noFixNoFee": false,
@@ -591,7 +709,7 @@ export const NAV_GRAPH = {
       "id": "problem-slow",
       "slug": "laptop-running-very-slow",
       "title": "Laptop Running Extremely Slow",
-      "description": "Solutions for laptops that take minutes to boot up, freeze during basic tasks, or show 100% disk usage.",
+      "description": "Laptop taking minutes to boot, freezing during everyday tasks, running at 100% disk usage or slowing down under heat? Identify the real cause before replacing parts.",
       "iconKey": "",
       "popular": false,
       "noFixNoFee": false,
@@ -613,7 +731,7 @@ export const NAV_GRAPH = {
       "id": "problem-cracked-screen",
       "slug": "laptop-screen-cracked-kuwait",
       "title": "Laptop Screen Cracked or Shattered",
-      "description": "Repair guide for laptops with a physically cracked, shattered, or spider-webbed display panel after a drop or impact.",
+      "description": "Diagnostic guide for laptops with a cracked, shattered, or spider-webbed display after a drop or impact.",
       "iconKey": "",
       "popular": true,
       "noFixNoFee": false,
@@ -652,39 +770,9 @@ export const NAV_GRAPH = {
       "noFixNoFee": false,
       "hasManyFeatures": false,
       "hasPricing": false
-    },
-    {
-      "id": "problem-malware",
-      "slug": "virus-malware-removal-kuwait",
-      "title": "Virus, Malware or Ransomware Infection",
-      "description": "Removal service for laptops and PCs showing signs of viruses, adware, browser hijackers, or ransomware.",
-      "iconKey": "",
-      "popular": false,
-      "noFixNoFee": false,
-      "hasManyFeatures": false,
-      "hasPricing": false
     }
   ],
-  "caseStudies": [
-    {
-      "id": "case-macbook-liquid-salmiya",
-      "slug": "macbook-liquid-damage-salmiya",
-      "title": "MacBook Pro M2 Liquid Damage Repair — Salmiya",
-      "description": "Real repair case study of a coffee-damaged MacBook Pro M2 motherboard restoration."
-    },
-    {
-      "id": "case-rog-motherboard-hawalli",
-      "slug": "asus-rog-dead-motherboard-hawalli",
-      "title": "ASUS ROG Strix Dead Motherboard Recovery — Hawalli",
-      "description": "Component-level restoration of a completely dead gaming laptop motherboard."
-    },
-    {
-      "id": "case-dell-screen-kuwait-city",
-      "slug": "dell-xps-screen-replacement-kuwait-city",
-      "title": "Same-Day Dell XPS Screen Replacement — Kuwait City",
-      "description": "Rapid turnaround logistics and OEM display replacement for a corporate client."
-    }
-  ],
+  "caseStudies": [],
   "locations": [
     {
       "id": "loc-hawalli",
@@ -845,6 +933,24 @@ export const NAV_GRAPH = {
   ],
   "blogEntries": [
     {
+      "id": "guide-intel-vs-amd",
+      "slug": "blog/intel-core-ultra-vs-amd-ryzen-ai",
+      "title": "Intel Core Ultra vs AMD Ryzen AI: Which Is Better?",
+      "description": "Compare Core Ultra Series 3, Ryzen AI 400 and AI Max laptop processors using exact specifications, independent review evidence, graphics, NPU, power, battery and memory considerations.",
+      "iconKey": "cpu",
+      "date": "2026-11-27T00:00:00+03:00",
+      "primaryKeyword": "intel core ultra vs amd ryzen ai: which is better?"
+    },
+    {
+      "id": "guide-laptop-buying-ar",
+      "slug": "blog/ar/laptop-buying-guide-kuwait-2026",
+      "title": "دليل شراء اللابتوب في الكويت 2026: شلون تختار حسب استخدامك؟",
+      "description": "دليل عملي لشراء لابتوب في الكويت 2026: قارن CPU وRAM وSSD وGPU والبطارية والتبريد والضمان المحلي، مع قائمة فحص للموديلات الجديدة والمستعملة.",
+      "iconKey": "laptop",
+      "date": "2026-10-21T00:00:00+03:00",
+      "primaryKeyword": "دليل شراء اللابتوب في الكويت 2026: شلون تختار حسب استخدامك؟"
+    },
+    {
       "id": "blog-pc-gaming-graphics-settings-better-visuals-fps",
       "slug": "blog/pc-gaming-graphics-settings-better-visuals-fps",
       "title": "You Don’t Need Max Graphics Settings for Great PC Gaming Visuals",
@@ -855,12 +961,12 @@ export const NAV_GRAPH = {
     },
     {
       "id": "blog-laptop-slow-2026",
-      "slug": "blog/why-is-my-laptop-so-slow-2026",
+      "slug": "blog/why-is-my-laptop-so-slow",
       "title": "Why Is My Laptop So Slow in 2026? 15 Causes, Tests & Fixes",
-      "description": "Why is your laptop so slow in 2026? Diagnose 15 common causes including RAM, SSD/HDD, 100% disk usage, overheating, startup apps, Windows 11 and hardware faults.",
+      "description": "A practical engineering guide to diagnosing a slow laptop: measure memory commit and paging, storage latency, SSD cache behaviour, CPU thermal and power limits, and Windows health before replacing parts.",
       "iconKey": "laptop",
       "date": "2026-09-26",
-      "primaryKeyword": "Laptop Running Slow"
+      "primaryKeyword": "Laptop Performance"
     },
     {
       "id": "blog-windows-11-100-disk-usage",
@@ -902,7 +1008,7 @@ export const NAV_GRAPH = {
       "id": "blog-gaming-pc-mistakes-2026",
       "slug": "blog/gaming-pc-mistakes-kuwait",
       "title": "10 Gaming PC Mistakes That Are Quietly Killing Your Performance (2026)",
-      "description": "The most common gaming PC mistakes we see on the repair bench in Kuwait — from dried thermal paste and bad airflow to bottlenecked builds and disabled XMP — and how to fix each one.",
+      "description": "Common gaming PC mistakes — from dried thermal paste and poor airflow to bottlenecked builds and disabled XMP — and how to identify them.",
       "iconKey": "gaming",
       "date": "2026-08-17",
       "primaryKeyword": "Gaming PC"
@@ -919,17 +1025,17 @@ export const NAV_GRAPH = {
     {
       "id": "blog-8gb-ram-2026",
       "slug": "blog/why-8gb-ram-is-no-longer-enough-for-windows-11",
-      "title": "Is 8GB RAM Enough for Windows 11 in 2026?",
-      "description": "Is 8GB RAM enough for Windows 11 in 2026? Compare 8GB, 16GB and 32GB for multitasking, gaming, memory pressure and laptop upgradeability.",
+      "title": "Is 8GB RAM Enough for Windows 11 in 2026? 26H2, Gaming & Upgrades",
+      "description": "Is 8GB RAM enough for Windows 11 in 2026? Compare 26H2 memory usage, the 4GB minimum, 8GB vs 16GB gaming, edition RAM limits, and upgrade checks.",
       "iconKey": "shield",
       "date": "2026-07-30",
-      "primaryKeyword": "Windows 11"
+      "primaryKeyword": "Windows 11 RAM"
     },
     {
       "id": "blog-screen-protect",
       "slug": "blog/how-to-protect-laptop-screen",
       "title": "How to Protect Your Laptop Screen from Breaking",
-      "description": "A cracked laptop screen is one of the most common repairs in our Hawalli lab. Follow these habits to prevent expensive display damage.",
+      "description": "A cracked laptop screen can make a portable computer difficult or impossible to use. Follow these habits to reduce the risk of display damage.",
       "iconKey": "monitor",
       "date": "2026-07-02",
       "primaryKeyword": "Maintenance"
@@ -937,11 +1043,11 @@ export const NAV_GRAPH = {
     {
       "id": "blog-gaming-cooling",
       "slug": "blog/gaming-pc-cooling",
-      "title": "Why Your Gaming PC is Overheating in Kuwait",
-      "description": "Experiencing severe FPS drops in Warzone or Valorant? Cooling, drivers, power delivery and other bottlenecks can all contribute. Here is how to investigate overheating without assuming one cause.",
+      "title": "Gaming PC Cooling Guide: Causes, Fixes & Thermal Throttling",
+      "description": "A practical, evidence-led desktop PC cooling guide covering gaming PC overheating, CPU and GPU temperature interpretation, thermal throttling, case airflow, fan curves, air cooling, AIO liquid cooling and safe maintenance.",
       "iconKey": "gaming",
       "date": "2026-06-22",
-      "primaryKeyword": "Gaming"
+      "primaryKeyword": "Gaming PC Cooling"
     },
     {
       "id": "blog-laptop-repair-2026",
@@ -951,24 +1057,6 @@ export const NAV_GRAPH = {
       "iconKey": "laptop",
       "date": "2026-06-15",
       "primaryKeyword": "Hardware"
-    },
-    {
-      "id": "guide-laptop-buying-ar",
-      "slug": "blog/ar/laptop-buying-guide-kuwait-2026",
-      "title": "دليل شراء اللابتوب في الكويت 2026: اللي ما يقوله لك البائع",
-      "description": "محتار بين Intel وRyzen وRTX؟ مهندس صيانة في الكويت يشرح لك المواصفات اللي تفرق بالأداء والمواصفات اللي مجرد تسويق.",
-      "iconKey": "laptop",
-      "date": "",
-      "primaryKeyword": "دليل شراء اللابتوب في الكويت 2026: اللي ما يقوله لك البائع"
-    },
-    {
-      "id": "guide-intel-vs-amd",
-      "slug": "blog/intel-core-ultra-vs-amd-ryzen-ai",
-      "title": "Intel Core Ultra vs AMD Ryzen AI: Which Is Better?",
-      "description": "Intel Core Ultra vs AMD Ryzen AI: compare CPU performance, integrated graphics, NPU features, power limits, cooling and laptop configuration before you buy.",
-      "iconKey": "cpu",
-      "date": "",
-      "primaryKeyword": "intel core ultra vs amd ryzen ai: which is better?"
     },
     {
       "id": "guide-laptop-buying",
@@ -982,6 +1070,69 @@ export const NAV_GRAPH = {
   ],
   "guideEntries": [
     {
+      "id": "guide-valorant-ar",
+      "slug": "guides/ar/valorant-van-9001-9003",
+      "title": "حل أخطاء فالورانت VAN 9001 وVAN 9003 في ويندوز",
+      "description": "شلون تتأكد من TPM 2.0 والسكيور بوت من داخل ويندوز وتعرف متى توقف قبل تغيير إعدادات البيوس.",
+      "iconKey": "laptop",
+      "date": "2026-12-10T18:00:00+03:00",
+      "primaryKeyword": "حل أخطاء فالورانت van 9001 وvan 9003 في ويندوز"
+    },
+    {
+      "id": "guide-valorant",
+      "slug": "guides/valorant-van-9001-9003",
+      "title": "VALORANT VAN 9001 and VAN 9003: What to check in Windows",
+      "description": "Check TPM 2.0, UEFI and Secure Boot with two Windows tools. Find the next step for VAN 9001, 9003, 9005, 9090 and Vanguard restrictions.",
+      "iconKey": "laptop",
+      "date": "2026-12-10T18:00:00+03:00",
+      "primaryKeyword": "valorant van 9001 and van 9003: what to check in windows"
+    },
+    {
+      "id": "guide-gamebar-presence-writer",
+      "slug": "guides/gamebar-presence-writer-fix",
+      "title": "GameBarPresenceWriter.exe: Safe Testing, Game Bar Settings and Gaming Stutter",
+      "description": "Test GameBarPresenceWriter.exe with a repeatable frame-time comparison; review Game Bar settings, Game DVR policy scope and registry risks.",
+      "iconKey": "gaming",
+      "date": "2026-11-22T21:00:00.000Z",
+      "primaryKeyword": "gamebarpresencewriter.exe: safe testing, game bar settings and gaming stutter"
+    },
+    {
+      "id": "guide-dell-laptop-overheating-ar",
+      "slug": "guides/ar/dell-laptop-overheating",
+      "title": "لابتوب Dell يسخن أو يطفّي؟ دليل التشخيص والمروحة",
+      "description": "دليل عربي متخصص لأعطال حرارة لابتوبات Dell، يشمل فحص F12 وأكواد المروحة 2000-0511 و2000-0512 وإعدادات التبريد وتحديث BIOS حسب الموديل.",
+      "iconKey": "cpu",
+      "date": "2026-11-15T00:00:00+03:00",
+      "primaryKeyword": "لابتوب dell يسخن أو يطفّي؟ دليل التشخيص والمروحة"
+    },
+    {
+      "id": "guide-dell-laptop-overheating",
+      "slug": "guides/dell-laptop-overheating",
+      "title": "Dell Laptop Overheating: F12 Diagnostics, Fan Error Codes & Thermal Profiles",
+      "description": "Dell-specific troubleshooting for overheating, loud fans and shutdowns, with F12 pre-boot diagnostics, ePSA fan codes, thermal profiles, BIOS guidance and model-family notes.",
+      "iconKey": "cpu",
+      "date": "2026-11-15T00:00:00+03:00",
+      "primaryKeyword": "dell laptop overheating: f12 diagnostics, fan error codes & thermal profiles"
+    },
+    {
+      "id": "guide-bios-uefi",
+      "slug": "guides/bios-uefi-recovery-kuwait",
+      "title": "BIOS & UEFI Troubleshooting, Update Failures & Firmware Recovery",
+      "description": "A global technical reference to diagnosing BIOS/UEFI update failures, no-POST symptoms, OEM recovery paths, SPI NOR flash programming, capsule-image validation, 1.8V/3.3V chip safety, TPM measurements and storage-controller faults.",
+      "iconKey": "cpu",
+      "date": "2026-11-13",
+      "primaryKeyword": "bios & uefi troubleshooting, update failures & firmware recovery"
+    },
+    {
+      "id": "guide-battery",
+      "slug": "guides/laptop-battery-warning-signs",
+      "title": "Laptop Battery Warning Signs: 15+ Signs & Tests",
+      "description": "A practical laptop battery authority guide covering 15+ warning signs, Windows 11 and Mac battery-health checks, swollen-battery safety, diagnosis, and replacement decisions.",
+      "iconKey": "battery",
+      "date": "2026-11-06T00:00:00+03:00",
+      "primaryKeyword": "laptop battery warning signs: 15+ signs & tests"
+    },
+    {
       "id": "guide-windows-troubleshooting-complete-guide",
       "slug": "guides/windows-troubleshooting-complete-guide",
       "title": "Windows Troubleshooting: A Complete Guide to Diagnosing and Fixing Windows Problems",
@@ -994,19 +1145,10 @@ export const NAV_GRAPH = {
       "id": "guide-bios-uefi-ar",
       "slug": "guides/ar/bios-uefi-recovery-kuwait",
       "title": "استرداد BIOS بعد فشل التحديث: دليل UEFI والأعطال",
-      "description": "دليل لتمييز تلف فيرموير BIOS/UEFI عن أعطال الرام والطاقة واللوحة الأم، مع طرق الاسترداد الآمنة وبرمجة شريحة SPI في الكويت.",
+      "description": "دليل لتمييز تلف فيرموير BIOS/UEFI عن أعطال الرام والطاقة واللوحة الأم، مع طرق الاسترداد الآمنة وبرمجة شريحة SPI.",
       "iconKey": "cpu",
       "date": "2026-10-05",
       "primaryKeyword": "استرداد bios بعد فشل التحديث: دليل uefi والأعطال"
-    },
-    {
-      "id": "guide-bios-uefi",
-      "slug": "guides/bios-uefi-recovery-kuwait",
-      "title": "BIOS & UEFI Troubleshooting, Update Failures & Firmware Recovery",
-      "description": "A black screen after a BIOS update, a boot loop, or a system that won't POST can come from corrupted firmware — or from RAM, power, EC, or motherboard faults that only look like a BIOS problem. Covers warning signs, Secure Boot/BitLocker behavior, manufacturer recovery methods, and professional SPI/EEPROM reprogramming.",
-      "iconKey": "cpu",
-      "date": "2026-10-05",
-      "primaryKeyword": "bios & uefi troubleshooting, update failures & firmware recovery"
     },
     {
       "id": "guide-bitlocker-recovery-key-after-bios-update",
@@ -1020,8 +1162,8 @@ export const NAV_GRAPH = {
     {
       "id": "guide-gaming-gpu-artifacts-repair-kuwait",
       "slug": "guides/gaming-gpu-artifacts-repair-kuwait",
-      "title": "GPU Artifacting, Flickering & Black Screens in Games: Kuwait Repair Guide",
-      "description": "GPU artifacting during gaming does not automatically mean the graphics card is dead. Diagnose VRAM, GPU thermals, power delivery, drivers and display-path causes before replacement. Kuwait repair guide.",
+      "title": "GPU Artifacting, Flickering & Black Screens in Games: Causes & Diagnostics",
+      "description": "GPU artifacting during gaming does not automatically mean the graphics card is dead. Diagnose VRAM, GPU thermals, power delivery, drivers and display-path causes before deciding whether repair or replacement is appropriate.",
       "iconKey": "gaming",
       "date": "2026-10-01",
       "primaryKeyword": "GPU Artifacting"
@@ -1029,8 +1171,8 @@ export const NAV_GRAPH = {
     {
       "id": "guide-gaming-pc-black-screen-no-display-kuwait",
       "slug": "guides/gaming-pc-black-screen-no-display-kuwait",
-      "title": "Gaming PC Black Screen / No Display After Boot: Kuwait Repair Guide",
-      "description": "Gaming PC turns on but has no display? Diagnose GPU, RAM, monitor signal, BIOS, PCIe power and motherboard faults before replacing the graphics card. Kuwait repair guide.",
+      "title": "Gaming PC Black Screen / No Display After Boot: POST, GPU & Display Troubleshooting",
+      "description": "A gaming PC powers on but shows no display? Interpret CPU, DRAM, VGA and BOOT indicators, check GPU power, DDR5 training and BIOS safely before replacing parts.",
       "iconKey": "gaming",
       "date": "2026-10-01",
       "primaryKeyword": "Gaming PC No Display"
@@ -1038,8 +1180,8 @@ export const NAV_GRAPH = {
     {
       "id": "guide-gaming-pc-not-turning-on-kuwait",
       "slug": "guides/gaming-pc-not-turning-on-kuwait",
-      "title": "Gaming PC Won’t Turn On? Kuwait Troubleshooting & Repair Guide",
-      "description": "Gaming PC won't turn on in Kuwait? Use a safe power-path checklist for PSU, motherboard, GPU, front-panel, short-circuit and BIOS problems, then know when professional diagnosis is appropriate.",
+      "title": "Gaming PC Won’t Turn On? Power, PSU & Motherboard Troubleshooting",
+      "description": "Gaming PC dead, clicking off after 1 second, or fans spinning with no POST? Follow a model-aware PSU, ATX power-rail and motherboard troubleshooting workflow before replacing parts.",
       "iconKey": "gaming",
       "date": "2026-10-01",
       "primaryKeyword": "Gaming PC Won't Turn On"
@@ -1057,19 +1199,10 @@ export const NAV_GRAPH = {
       "id": "guide-gaming-pc-random-shutdown-kuwait",
       "slug": "guides/gaming-pc-random-shutdown-kuwait",
       "title": "Gaming PC Shuts Down While Gaming? PSU, Heat & Motherboard Diagnosis",
-      "description": "Gaming PC randomly shuts down while gaming? Diagnose PSU output, CPU/GPU temperatures, VRM power, cooling and stability instead of replacing parts blindly. Kuwait repair guide.",
+      "description": "Gaming PC randomly shuts down while gaming? Diagnose PSU output, CPU/GPU temperatures, VRM power, cooling and stability instead of replacing parts blindly.",
       "iconKey": "gaming",
       "date": "2026-10-01",
       "primaryKeyword": "Gaming PC Shuts Down"
-    },
-    {
-      "id": "guide-battery",
-      "slug": "guides/laptop-battery-warning-signs",
-      "title": "Laptop Battery Warning Signs: 15+ Signs & Tests",
-      "description": "A practical laptop battery authority guide covering 15+ warning signs, Windows 11 and Mac battery-health checks, swollen-battery safety, diagnosis, and replacement decisions.",
-      "iconKey": "battery",
-      "date": "2026-09-30T00:00:00+03:00",
-      "primaryKeyword": "laptop battery warning signs: 15+ signs & tests"
     },
     {
       "id": "guide-laptop-overheating",
@@ -1102,7 +1235,7 @@ export const NAV_GRAPH = {
       "id": "guide-ssd-not-detected-windows-11",
       "slug": "guides/ssd-not-detected-windows-11",
       "title": "SSD Not Detected in Windows 11: Complete Diagnosis & Fix Guide",
-      "description": "SSD not detected in Windows 11? Check BIOS/UEFI, Disk Management, drive letters, controllers, compatibility and hardware health without risking your data.",
+      "description": "Diagnose an SSD that is not detected in Windows 11. Check BIOS/UEFI, NVMe and SATA M.2 compatibility, Disk Management, Intel VMD, Storage Spaces and warning signs without risking existing data.",
       "iconKey": "shield",
       "date": "2026-09-29",
       "primaryKeyword": "Windows 11"
@@ -1120,7 +1253,7 @@ export const NAV_GRAPH = {
       "id": "guide-windows-11-connected-to-wifi-no-internet",
       "slug": "guides/windows-11-connected-to-wifi-but-no-internet",
       "title": "Connected to Wi-Fi but No Internet in Windows 11: Complete Fix Guide",
-      "description": "Connected to Wi-Fi but no internet in Windows 11? Diagnose router, DNS, DHCP, VPN, proxy, Windows and adapter problems step by step.",
+      "description": "Troubleshoot connected-but-no-internet symptoms by separating router, ISP and Windows causes from internal laptop Wi-Fi hardware faults.",
       "iconKey": "shield",
       "date": "2026-09-29",
       "primaryKeyword": "Windows 11"
@@ -1138,7 +1271,7 @@ export const NAV_GRAPH = {
       "id": "guide-windows-11-wifi-keeps-disconnecting",
       "slug": "guides/windows-11-wifi-keeps-disconnecting",
       "title": "Windows 11 Wi-Fi Keeps Disconnecting: Complete Fix Guide for 2026",
-      "description": "Windows 11 Wi-Fi keeps disconnecting? Diagnose adapter, driver, power management, router, interference, VPN and Windows causes step by step.",
+      "description": "Separate Windows and router-side Wi-Fi problems from internal laptop adapter, antenna and board-side faults; KCROC service is limited to laptop hardware diagnosis.",
       "iconKey": "shield",
       "date": "2026-09-29",
       "primaryKeyword": "Windows 11"
@@ -1162,19 +1295,10 @@ export const NAV_GRAPH = {
       "primaryKeyword": "Windows 11 Gaming"
     },
     {
-      "id": "guide-dell-laptop-overheating",
-      "slug": "guides/dell-laptop-overheating",
-      "title": "Dell Laptop Overheating Guide",
-      "description": "Step-by-step thermal troubleshooting for Dell laptops, including Inspiron, Latitude, Vostro, XPS, Precision, G Series, and Alienware families.",
-      "iconKey": "cpu",
-      "date": "2026-09-27T00:00:00+03:00",
-      "primaryKeyword": "dell laptop overheating guide"
-    },
-    {
       "id": "guide-laptop-wont-turn-on-2026",
       "slug": "guides/laptop-wont-turn-on",
       "title": "Laptop Won't Turn On? Complete Troubleshooting Guide",
-      "description": "Laptop won't turn on? Follow a safe step-by-step diagnosis for no power, no charging light, black screen, battery, charger, USB-C and motherboard faults, with Kuwait-specific repair guidance from KCROC.",
+      "description": "Laptop won't turn on? Follow a safe step-by-step diagnosis for no power, no charging light, black screen, battery, charger, USB-C and motherboard faults across common laptop platforms.",
       "iconKey": "laptop",
       "date": "2026-09-27",
       "primaryKeyword": "Laptop Won't Turn On"
@@ -1192,7 +1316,7 @@ export const NAV_GRAPH = {
       "id": "guide-windows-11-settings-tweaks-2026",
       "slug": "guides/windows-11-settings-tweaks",
       "title": "18 Windows 11 Settings Worth Changing for Privacy, Speed & Better Control",
-      "description": "Review 18 Windows 11 settings for privacy, startup speed, battery life, gaming and security. Practical advice from KCROC computer technicians in Kuwait.",
+      "description": "An evidence-led review of Windows 11 settings for privacy, startup, battery life, gaming and security, with clear guidance on what each change does and its trade-offs.",
       "iconKey": "shield",
       "date": "2026-09-08",
       "primaryKeyword": "Windows 11"
@@ -1200,28 +1324,64 @@ export const NAV_GRAPH = {
     {
       "id": "guide-windows-11-background-services-audit-2026",
       "slug": "guides/windows-11-background-services-audit",
-      "title": "Windows 11 Background Services You Can Audit in 2026",
-      "description": "Windows 11 background services: understand WHESVC, DiagTrack, SysMain and MapsBroker, when to investigate them, and why measured troubleshooting is safer than random debloating.",
+      "title": "Windows 11 Services to Disable (and Keep): 2026 Audit",
+      "description": "Evidence-based Windows 11 background services audit: WHESVC folders and disk usage, DiagTrack privacy, SysMain, MapsBroker, Gaming Services and safe rollback.",
       "iconKey": "shield",
       "date": "2026-09-05",
       "primaryKeyword": "Windows 11"
-    },
-    {
-      "id": "guide-gamebar-presence-writer",
-      "slug": "guides/gamebar-presence-writer-fix",
-      "title": "GameBarPresenceWriter.exe: What It Does, How to Fix Performance Issues, and How to Disable It",
-      "description": "What is GameBarPresenceWriter.exe? A measured, evidence-first guide covering Game Bar stutter, background capture activity, the advanced Game DVR registry method, and safer rollback-first troubleshooting.",
-      "iconKey": "gaming",
-      "date": "",
-      "primaryKeyword": "gamebarpresencewriter.exe: what it does, how to fix performance issues, and how to disable it"
     }
   ],
   "newsEntries": [
     {
+      "id": "news-micron-mobile-nand-laptop-ssd-upgrade",
+      "slug": "news/micron-mobile-nand-laptop-ssd-upgrade",
+      "title": "Micron Has Shifted Away From Mobile NAND. Should You Buy a Laptop SSD Now?",
+      "description": "Micron is prioritizing SSDs. A Kuwait price comparison shows why matching the exact drive matters more to an upgrade budget than a supply forecast.",
+      "iconKey": "hard-drive",
+      "date": "2026-12-05",
+      "primaryKeyword": "AI & PC Technology"
+    },
+    {
+      "id": "news-windows-11-boot-loop-after-update-pxhlpa64",
+      "slug": "news/windows-11-boot-loop-after-update-pxhlpa64",
+      "title": "Windows 11 Stuck in Automatic Repair After an Update? Microsoft Identifies an Old Driver",
+      "description": "An old disc-burning driver can interrupt Windows startup. Here’s how to check its version and when to stop before trying Microsoft’s workaround.",
+      "iconKey": "shield",
+      "date": "2026-12-05",
+      "primaryKeyword": "Windows & Microsoft"
+    },
+    {
+      "id": "news-apple-m6-macbook-pro-imac-november-2026",
+      "slug": "news/apple-m6-macbook-pro-imac-official-specs",
+      "title": "Apple M6 MacBook Pro, iMac and Mac mini: Specifications, Architecture and Performance",
+      "description": "A global guide to Apple M6: 2nm silicon, CPU and GPU architecture, memory bandwidth, MacBook Pro, iMac and Mac mini configurations, charging, connectivity and upgrade considerations.",
+      "iconKey": "laptop",
+      "date": "2026-11-14",
+      "primaryKeyword": "Apple M6"
+    },
+    {
+      "id": "news-nvidia-dlss-5-neural-rendering-explained-2026",
+      "slug": "news/nvidia-dlss-5-neural-rendering-explained",
+      "title": "NVIDIA DLSS 5 Explained: Why Neural Rendering Can Cost FPS",
+      "description": "An engineering guide to NVIDIA DLSS 5 covering verified RTX 5090 average FPS and 1% lows, post-upscale neural rendering cost, Hogwarts Legacy masking, RTX 50 support, Driver 621.14 and the November 2026 game rollout.",
+      "iconKey": "laptop",
+      "date": "2026-11-09T00:00:00+03:00",
+      "primaryKeyword": "NVIDIA DLSS 5"
+    },
+    {
+      "id": "news-ibm-quantum-system-two-nighthawk-r2-chicago-2026",
+      "slug": "news/ibm-quantum-system-two-nighthawk-r2-chicago",
+      "title": "IBM Quantum System Two in Chicago: Nighthawk r2 Explained",
+      "description": "A hardware engineer explains IBM's Chicago Quantum System Two, Nighthawk r2's 120 qubits and 458 elements, reset timing, throughput and research limits.",
+      "iconKey": "laptop",
+      "date": "2026-11-07",
+      "primaryKeyword": "IBM quantum computer"
+    },
+    {
       "id": "news-microsoft-windows-surface-event-october-7-2026",
       "slug": "news/microsoft-windows-surface-event-october-7-2026",
       "title": "Microsoft Windows & Surface Event 2026: RTX Spark, Surface Laptop Ultra and Windows AI Updates",
-      "description": "Updated November 24: Surface event recap, RTX Spark desktop availability, Laptop Ultra reviews, Dev Box firmware and Windows AI.",
+      "description": "Microsoft's October 7 event, November RTX Spark desktop expansion, Surface Dev Box servicing dates and firmware, independent laptop reviews and practical platform comparisons.",
       "iconKey": "shield",
       "date": "2026-10-03",
       "primaryKeyword": "Microsoft Surface"
@@ -1229,8 +1389,8 @@ export const NAV_GRAPH = {
     {
       "id": "news-windows-11-26h2-iso-released",
       "slug": "news/windows-11-26h2-iso-released",
-      "title": "Windows 11 26H2 ISO Is Now Available — What PC Users Should Know Before Installing",
-      "description": "Windows 11 26H2 ISO is now available. Learn the official download options, requirements, upgrade vs clean install paths, installation fixes, and post-install checks.",
+      "title": "Windows 11 26H2 ISO Download: November Rollout, Updates & Installation Guide",
+      "description": "Download Windows 11 26H2 ISO from Microsoft, check x64 and Arm64 options, November 2026 rollout and build status, and troubleshoot installation errors.",
       "iconKey": "shield",
       "date": "2026-09-30",
       "primaryKeyword": "Windows 11 26H2"

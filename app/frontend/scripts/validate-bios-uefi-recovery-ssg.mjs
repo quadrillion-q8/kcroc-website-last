@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { load } from 'cheerio';
 
 const dist = path.join(process.cwd(), 'dist');
 const candidates = [
@@ -47,8 +48,22 @@ for (const [index, match] of details.entries()) {
   assert.ok(strip(question).length > 15, 'FAQ ' + (index + 1) + ' has no complete question.');
   assert.ok(strip(answer).length > 70, 'FAQ ' + (index + 1) + ' has no complete answer.');
 }
-const schemaQuestionCount = (html.match(/"@type"\s*:\s*"Question"/g) ?? []).length;
-assert.equal(schemaQuestionCount, 18, 'FAQPage JSON-LD must contain all eighteen questions.');
+const $ = load(html);
+const faqSchemas = $('script[type="application/ld+json"]').toArray()
+  .flatMap(script => {
+    const schema = JSON.parse($(script).text());
+    return schema['@graph'] ?? [schema];
+  })
+  .filter(schema => schema['@type'] === 'FAQPage');
+assert.equal(faqSchemas.length, 1, 'Expected one FAQPage definition.');
+const renderedFaq = $('section#faq details').toArray().map(item => ({
+  name: $(item).find('summary').text().trim(),
+  answer: $(item).find('p').text().trim(),
+}));
+assert.deepEqual(faqSchemas[0].mainEntity.map(item => ({
+  name: item.name,
+  answer: item.acceptedAnswer.text,
+})), renderedFaq, 'Every FAQ question and answer must match the rendered copy.');
 
 assert.equal((html.match(/aria-label="Table of contents"/g) ?? []).length, 1, 'Expected one labelled Table of Contents landmark.');
 assert.ok(html.includes('list-none'), 'Custom visual counters/checklists must suppress native list markers.');

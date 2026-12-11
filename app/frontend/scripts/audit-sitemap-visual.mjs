@@ -20,6 +20,8 @@ const browser = await puppeteer.launch({ args: chromium.args, executablePath: pr
 
 try {
   const page = await browser.newPage();
+  // Verify a fresh document response at each viewport.
+  await page.setCacheEnabled(false);
   for (const width of widths) {
     await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
     for (const route of paths) {

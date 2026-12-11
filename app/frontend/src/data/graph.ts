@@ -9,6 +9,13 @@ import { IMAGES } from '../constants/images.js';
 import { KCROC_POLICY } from '../constants/businessPolicy.js';
 import { REPAIR_EXPANSION_ENTITIES } from './repairExpansion';
 
+// The owner confirmed at least 170 public reviews. Treat this as a display minimum.
+export const KCROC_AGGREGATE_RATING = {
+  ratingValue: '4.9',
+  reviewCount: 170,
+  bestRating: 5,
+};
+
 export const rawGraphData: RawGraphData = {
   metadata: {
     version: '3.8.5',
@@ -31,7 +38,7 @@ export const rawGraphData: RawGraphData = {
       logoUrl: 'https://www.computerrepairkuwait.com/logo.webp', email: 'info@computerrepairkuwait.com',
       priceRange: '$$', openingHours: 'Open daily 10:00 AM – 10:00 PM',
       schemaOpeningHours: { dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '10:00', closes: '22:00' },
-      aggregateRating: { ratingValue: '4.9', reviewCount: 161, bestRating: 5 },
+      aggregateRating: KCROC_AGGREGATE_RATING,
       socialLinks: { facebook: 'https://www.facebook.com/computerrepairkuwait', instagram: 'https://www.instagram.com/computerrepairkuwait', googleMaps: 'https://www.google.com/maps/place/?q=place_id:ChIJzapykEqbzz8RZsrwoaORhjY' },
       aiSummary: 'Kuwait Computer Repair On Call (KCROC) is a Hawalli-based component-level computer repair specialist. Services include laptop and MacBook repair, gaming PC repair, motherboard chip-level diagnostics, screen replacement, battery replacement, charging-port repair, hinge and chassis repair, keyboard replacement, SSD and RAM upgrades, liquid-damage repair, gaming laptop thermal servicing, and thermal maintenance. Free pickup and delivery across all Kuwait governorates. 30-day warranty on completed repairs. No Fix, No Fee policy.',
     } as BusinessEntity,
@@ -288,7 +295,7 @@ export const rawGraphData: RawGraphData = {
           'x-default': 'https://www.computerrepairkuwait.com/computer-repair-kuwait'
         },
         ogType: 'website',
-        schemaTypes: ['WebPage', 'BreadcrumbList', 'FAQPage'],
+        schemaTypes: ['WebPage', 'BreadcrumbList'],
         lastModified: '2026-10-22T00:00:00+03:00',
         breadcrumbs: [
           { name: 'Home', url: '/' },
@@ -868,6 +875,8 @@ export const rawGraphData: RawGraphData = {
         "description": "Compare the 2027 NAND price forecast, Crucial warranty support, Kingston NV3 sizes and five laptop M.2 compatibility checks before buying an SSD.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/news/micron-mobile-nand-laptop-ssd-upgrade",
         "ogImage": "https://www.computerrepairkuwait.com/images/lexar-nm620-m2-nvme-ssd-installation.webp",
+        "ogImageWidth": 1000,
+        "ogImageHeight": 1000,
         "ogType": "article",
         "schemaTypes": [
           "WebPage",
@@ -1095,28 +1104,8 @@ export const rawGraphData: RawGraphData = {
           'x-default': 'https://www.computerrepairkuwait.com/guides/bios-uefi-recovery-kuwait'
         },
         lastModified: '2026-11-13',
-        schemaTypes: ['TechArticle', 'FAQPage', 'BreadcrumbList']
+        schemaTypes: ['TechArticle', 'BreadcrumbList']
       },
-      featuredFAQIds: [
-        'faq-bios-bricked-repairable',
-        'faq-bios-failed-update-chip-damaged',
-        'faq-bios-eeprom-programmer',
-        'faq-bios-reprogramming-serial',
-        'faq-bios-keep-trying-files',
-        'faq-bios-recovery-time',
-        'faq-bios-update-vs-recovery',
-        'faq-bios-cmos-reset-fix',
-        'faq-bios-bitlocker-key-prompt',
-        'faq-bios-damage-hard-drive',
-        'faq-bios-similar-model-file',
-        'faq-bios-hp-sure-start',
-        'faq-bios-post-beep-codes',
-        'faq-bios-dual-bios-chip',
-        'faq-bios-mac-firmware-flash',
-        'faq-bios-security-risk',
-        'faq-bios-bitlocker-after-success',
-        'faq-bios-intake-before-technician'
-      ],
       relatedServiceIds: ['srv-motherboard', 'srv-laptop', 'srv-gaming'],
       datePublished: '2026-10-05',
       dateModified: '2026-11-13',
@@ -7740,7 +7729,7 @@ export const rawGraphData: RawGraphData = {
        REVIEWS
     ═══════════════════════════════════════════════════════════════ */
     'reviews-row': { 
-      id: 'reviews-row', entityType: 'Reviews', isActive: true, title: 'Google Business Profile reviews', aggregateRating: { ratingValue: '4.9', reviewCount: 161 }, 
+      id: 'reviews-row', entityType: 'Reviews', isActive: true, title: 'Google Business Profile reviews', aggregateRating: KCROC_AGGREGATE_RATING,
       items: [
         // Source and wording checked against the public Google Business Profile on 5 November 2026.
         // Only reviews whose own text explicitly names Hawalli/Hawally are assigned to the Hawalli page.
@@ -9794,10 +9783,4 @@ export const KCROC_GRAPH = {
   brands:      allEntities.filter((e): e is BrandEntity     => e.entityType === 'Brand'     && e.isActive) ?? [],
   problems:    allEntities.filter((e): e is ProblemEntity   => e.entityType === 'Problem'   && e.isActive) ?? [],
   caseStudies: allEntities.filter((e): e is CaseStudyEntity => e.entityType === 'CaseStudy' && e.isActive) ?? [],
-};
-
-export const KCROC_AGGREGATE_RATING = {
-  ratingValue: '4.9',
-  reviewCount: 161,
-  bestRating:   5,
 };

@@ -302,6 +302,11 @@
       "permanent": true
     },
     {
+      "source": "/services/screen-replacement-kuwait",
+      "destination": "/laptop-screen-repair-kuwait",
+      "permanent": true
+    },
+    {
       "source": "/services/:serviceSlug",
       "destination": "/:serviceSlug",
       "permanent": true

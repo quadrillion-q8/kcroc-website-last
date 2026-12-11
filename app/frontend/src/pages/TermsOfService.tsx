@@ -94,15 +94,6 @@ export default function TermsOfService() {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'WebPage',
-          '@id': `${pageUrl}#webpage`,
-          url: pageUrl,
-          name: 'Terms of Service | KCROC Computer Repair Kuwait',
-          description:
-            'The terms and conditions that apply when you book a computer or laptop repair with Kuwait Computer Repair On Call (KCROC).',
-          isPartOf: { '@id': `${BASE_URL}/#website` },
-        },
-        {
           '@type': 'BreadcrumbList',
           '@id': `${pageUrl}#breadcrumb`,
           itemListElement: [

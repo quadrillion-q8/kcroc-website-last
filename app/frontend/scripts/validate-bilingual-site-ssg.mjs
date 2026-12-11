@@ -272,6 +272,20 @@ const alts=galleryButtons.map((_,x)=>arGallery(x).find('img').attr('alt')).get()
 assert.ok(alts.every(alt=>/[\u0600-\u06ff]/.test(alt)),'Arabic photo descriptions');
 assert.ok(new Set(alts).size>=Math.ceil(alts.length*.8),'Photo-specific descriptions, not generic categories');
 for(const $ of [authorEN,authorAR])assert.equal($('main [data-author-article-language]').length,3,'Author editorial link inventory');
+assert.equal(authorAR('html').attr('lang'), 'ar-KW', 'Arabic author document language');
+assert.equal(authorAR('html').attr('dir'), 'rtl', 'Arabic author document direction');
+assert.equal(authorEN('html').attr('lang'), 'en-KW', 'English author document language');
+assert.equal(authorEN('html').attr('dir'), 'ltr', 'English author document direction');
+for (const [route, english, arabic] of [
+  ['/ar', '/gallery', '/ar/gallery'],
+  ['/ar/near-me', '/laptop-wont-turn-on', '/ar/laptop-wont-turn-on'],
+  ['/ar/near-me', '/laptop-overheating-kuwait', '/ar/laptop-overheating-kuwait'],
+  ['/ar/laptop-charging-port-repair-kuwait', '/laptop-plugged-in-not-charging', '/ar/laptop-plugged-in-not-charging'],
+]) {
+  const $ = read(route);
+  assert.equal($(`main a[href="${english}"]`).length, 0, route + ' English link ' + english);
+  assert.ok($(`main a[href="${arabic}"]`).length, route + ' localized link ' + arabic);
+}
 assert.ok(authorAR('main a[href="/ar/book"]').length,'Localized author booking');
 assert.ok(authorAR('meta[property="og:locale"][content="ar_KW"]').length,'Arabic author social locale');
 console.log('Phase 7C: Arabic contact, FAQ links, accessible gallery thumbnails and author metadata verified.');
