@@ -72,6 +72,16 @@ for (const [locale, $, booking, pricing] of [
 
   const reviews = home.find('section[aria-labelledby="homepage-reviews-title"]');
   assert.equal(reviews.find('figure blockquote[cite]').length, 3);
+  const mark = reviews.find('img[src="/images/google-g-full-color.webp"]');
+  assert.equal(mark.length, 1);
+  assert.equal(mark.attr('alt'), '');
+  assert.equal(reviews.find('figure img').length, 0, 'Keep Google branding outside the rating cards');
+  const ratings = reviews.find('figure [role="img"]');
+  assert.equal(ratings.length, 3);
+  for (const rating of ratings.toArray()) {
+    assert.equal($(rating).attr('aria-label'), locale === 'ar' ? '5 من 5' : '5 out of 5');
+    assert.equal($(rating).find('svg.fill-current[aria-hidden="true"]').length, 5);
+  }
   assert.equal(reviews.find('blockquote q[lang="' + locale + '"]').length, 3);
   assert.equal(reviews.find('a[href="' + booking + '"]').length, 1);
   assert.equal(reviews.find('a[href^="https://wa.me/96555301913?text="]').length, 1);
