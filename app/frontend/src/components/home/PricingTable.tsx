@@ -16,7 +16,7 @@ const featuredPricingIds = [
 ];
 
 export const PricingTable = () => {
-  const { t, path, serviceCopy, priceLabel: localizedPrice, trackName } = useHomeLocale();
+  const { ar, t, path, serviceCopy, priceLabel: localizedPrice, trackName } = useHomeLocale();
   const { trackConversion } = useAnalytics();
   const featuredServices = featuredPricingIds.flatMap((id) => {
     const service = KCROC_GRAPH.services.find((item) => item.id === id);
@@ -45,6 +45,7 @@ export const PricingTable = () => {
           <tbody>
             {featuredServices.map(({ service, label }) => {
               const englishPrice = label.split(' — ')[0].replace(/\bKD\b/g, 'KWD').replace(/\bLabor\b/g, 'Labour');
+              const displayPrice = localizedPrice(service, englishPrice);
               return (
                 <tr key={service.id} data-home-pricing-service={service.id} className="align-middle">
                   <th scope="row" className="border-t border-[#e3dace] px-3 text-start text-sm font-semibold text-[#172022] sm:px-5 sm:text-base">
@@ -61,7 +62,9 @@ export const PricingTable = () => {
                     </Link>
                   </th>
                   <td className="break-words border-t border-[#e3dace] px-3 py-2.5 text-sm leading-relaxed tabular-nums text-[#263234] sm:px-5 sm:text-base">
-                    {localizedPrice(service, englishPrice)}
+                    {ar ? displayPrice.split(/(\d+–\d+)/).map((part, index) => (
+                      index % 2 ? <bdi key={index} dir="ltr">{part}</bdi> : part
+                    )) : displayPrice}
                   </td>
                 </tr>
               );
