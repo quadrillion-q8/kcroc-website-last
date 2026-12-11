@@ -6,10 +6,9 @@ import { KCROC_GRAPH } from '../../data/graph';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 import { buildWhatsAppLink } from '../../utils/whatsappIntent';
 
-// Snapshot from the public Hawalli Google Business Profile.
-const googleReviewRating = { score: '4.9', checkedOn: '2026-12-11' };
-const googleReviewDate = new Date(googleReviewRating.checkedOn);
-const reviewDateOptions = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kuwait', numberingSystem: 'latn' } as const;
+const googleReviews = KCROC_GRAPH.business?.aggregateRating;
+// Round down so the display is a conservative lower bound.
+const reviewVolume = Math.floor((googleReviews?.reviewCount ?? 0) / 10) * 10;
 
 export default function Hero() {
   const { ar, t, trackName } = useHomeLocale();
@@ -17,7 +16,6 @@ export default function Hero() {
 
   const hero = KCROC_GRAPH.pages?.find((page) => page.id === (ar ? 'page-ar-home' : 'page-home'))?.hero;
   const heroWhatsAppLink = buildWhatsAppLink(t('Hi KCROC, I need computer repair in Kuwait. Can I get a free diagnosis and pickup?', 'هلا KCROC، عندي جهاز يحتاج تصليح. ممكن ترتبون فحص واستلام مجاني؟'));
-  const reviewCheckedOn = new Intl.DateTimeFormat(ar ? 'ar-KW' : 'en-GB', reviewDateOptions).format(googleReviewDate);
 
   if (!hero) return null;
 
@@ -67,14 +65,24 @@ export default function Hero() {
           <div className="mt-3">
             <a
               href="#google-reviews"
-              className="inline-flex min-h-12 max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#2a3238] bg-[#161b1f] px-3 py-2 text-sm font-medium text-[#e5e7eb] transition-colors hover:border-[#f59e0b] hover:bg-[#1d2429] focus-visible:border-[#f59e0b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfa86f] motion-reduce:transition-none"
+              className="group inline-flex min-h-12 max-w-full items-center gap-2 rounded-full border border-[#2a3238] bg-[#161b1f] px-3.5 py-2 text-[13px] font-medium leading-tight text-[#e5e7eb] transition-colors hover:border-[#f59e0b] hover:bg-[#1d2429] focus-visible:border-[#f59e0b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfa86f] motion-reduce:transition-none"
             >
-              <bdi dir="ltr" className="font-semibold tabular-nums text-[#fbbc05]">{googleReviewRating.score}/5</bdi>
-              <span>
-                {t('Read Google reviews', 'اقرأ تقييمات Google')}
-                <span className="block text-xs font-normal text-[#aeb8be]">
-                  {t('As of', 'بتاريخ')}{' '}<time dateTime={googleReviewRating.checkedOn}>{reviewCheckedOn}</time>
-                </span>
+              {googleReviews?.ratingValue && (
+                <>
+                  <span className="inline-flex shrink-0 items-center gap-1 font-bold tabular-nums text-white">
+                    <bdi dir="ltr">{googleReviews.ratingValue}</bdi>
+                    <span className="sr-only">{t('out of 5', 'من 5')}</span>
+                    <span aria-hidden="true" className="text-sm text-[#fbbc05]">★</span>
+                  </span>
+                  <span aria-hidden="true" className="text-[#9ca3af]">·</span>
+                </>
+              )}
+              <span className="underline decoration-[#69737d] underline-offset-[3px] group-hover:text-white group-hover:decoration-[#f59e0b] group-focus-visible:decoration-[#f59e0b]">
+                {reviewVolume > 0 ? (
+                  <>
+                    <bdi dir="ltr">{reviewVolume}+</bdi>{' '}{t('Google reviews', 'تقييم على Google')}
+                  </>
+                ) : t('Read Google reviews', 'اقرأ تقييمات Google')}
               </span>
             </a>
           </div>

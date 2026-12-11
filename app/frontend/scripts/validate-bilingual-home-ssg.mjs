@@ -32,8 +32,10 @@ for (const [home, bookingPath, bookingLabel, whatsappLabel] of [
   assert.equal(hero.find('a[href^="https://wa.me/96555301913?text="]').text().trim(), whatsappLabel);
   const reviewLink = hero.find('a[href="#google-reviews"]');
   assert.equal(reviewLink.length, 1);
-  assert.match(reviewLink.find('bdi').text(), /^[1-5](?:\.\d)?\/5$/);
-  assert.match(reviewLink.find('time').attr('datetime'), /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(reviewLink.find('bdi').first().text(), /^[1-5](?:\.\d)?$/);
+  assert.match(reviewLink.find('bdi').last().text(), /^[1-9]\d*0\+$/);
+  assert.equal(reviewLink.find('time').length, 0);
+  assert.equal(reviewLink.find('[aria-hidden="true"]').first().text(), '★');
   assert.equal(home.find('section#google-reviews[aria-labelledby="homepage-reviews-title"]').length, 1);
   assert.equal(hero.find('a[href="/ar"]').length, 0);
   assert.equal(hero.find('a[href="/ar/computer-repair-kuwait"]').length, bookingPath === '/ar/book' ? 1 : 0);
