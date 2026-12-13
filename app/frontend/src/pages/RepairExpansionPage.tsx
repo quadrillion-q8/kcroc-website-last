@@ -1,4 +1,4 @@
-import { ValorantDiagnostics, ValorantPricing } from './ValorantDiagnostics';
+import { ValorantDiagnostics, ValorantPricing, ValorantSymptomChoices } from './ValorantDiagnostics';
 import React from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import {
@@ -231,6 +231,8 @@ export default function RepairExpansionPage() {
             </div>
           </div>
         </section>
+
+        {isValorant && <ValorantSymptomChoices ar={ar} />}
 
         <section className="kcroc-repair-confidence" aria-label={t('Our customer commitments', 'التزاماتنا للعملاء')}>
           <div className="kcroc-repair-confidence-inner" data-windows-trust={hasEnhancedConversion || isValorant ? "true" : undefined}>

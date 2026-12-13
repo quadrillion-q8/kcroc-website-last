@@ -16,3 +16,15 @@
   .val-checks tbody th { background:#ece7df; }
   .val-checks td strong { display:block; font-weight:600; }
 }
+
+.kcroc-repair .val-choices { padding-block:clamp(1.5rem,4vw,3rem); background:#f7f6f2; color:#293238; }
+.val-choices-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-block-start:1rem; }
+.val-choices article { display:flex; flex-direction:column; gap:.75rem; padding:clamp(1rem,3vw,1.5rem); border:1px solid #d3d6d6; border-radius:1rem; background:#fff; }
+.kcroc-repair .val-choices h3 { margin:0; color:#202a30; font-size:clamp(1.125rem,2vw,1.375rem); }
+.val-choice-actions { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem; margin-block-start:auto; }
+.kcroc-repair .val-choice-actions a { display:inline-flex; min-height:44px; align-items:center; color:#763913; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+.kcroc-repair .val-choice-actions .val-choice-whatsapp { padding:.5rem .875rem; border-radius:.5rem; background:#166534; color:#fff; text-decoration:none; }
+.kcroc-repair .val-choice-whatsapp:hover { background:#14532d; }
+.val-choice-actions a:focus-visible { outline:2px solid #763913; outline-offset:4px; }
+.val-checks :is(#valorant-error-check,#valorant-boot-check) { scroll-margin-block-start:8rem; }
+@media(max-width:760px){ .val-choices-grid { grid-template-columns:1fr; } }
