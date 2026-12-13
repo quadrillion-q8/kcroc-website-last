@@ -1,4 +1,5 @@
 import { ValorantDiagnostics, ValorantPricing, ValorantSymptomChoices } from './ValorantDiagnostics';
+import { ValorantWorkshopCase } from './ValorantWorkshopCase';
 import React from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import {
@@ -368,6 +369,8 @@ export default function RepairExpansionPage() {
             </aside>
           </div>
         </section>
+
+        {isValorant && <ValorantWorkshopCase ar={ar} />}
 
         {isMacSpill && (
           <section className="kcroc-repair-premium" aria-labelledby="mac-spill-pricing">
