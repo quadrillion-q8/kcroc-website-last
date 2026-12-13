@@ -6,6 +6,7 @@ import './BilingualServices.css';
 import './KCROCEditorialRollout.css';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { IMAGES } from '../constants/images';
 import { KCROC_GRAPH } from '../data/graph';
 import { SERVICE_DIRECTORY_IMAGE_ALTS_AR } from '../data/serviceDirectoryImages';
 import type { ServiceEntity } from '../types/knowledgeGraph';
@@ -119,9 +120,12 @@ export default function Services({ locale = 'en' }: { locale?: SiteLocale } = {}
   const serviceCardPhotos = new Map<string, { src: string; alt: string; width?: number; height?: number }>();
   const usedServicePhotos = new Set<string>();
   services.forEach((service) => {
-    const choices = 'contentImages' in service
-      ? (service.contentImages ?? [])
-      : [{ src: '/images/swollen-macbook-battery-replacement-2.webp', alt: 'Swollen battery inside an opened MacBook', width: 1200, height: 800 }];
+    // The MacBook and laptop screen cards already use both shared display photos.
+    const choices = service.id === 'srv-macbook-screen'
+      ? [{ ...IMAGES.macbook.macbookProOpenMacosScreen, alt: 'MacBook Pro display showing the macOS Dock above the keyboard' }]
+      : 'contentImages' in service
+        ? (service.contentImages ?? [])
+        : [{ src: '/images/swollen-macbook-battery-replacement-2.webp', alt: 'Swollen battery inside an opened MacBook', width: 1200, height: 800 }];
     const photo = choices.find((candidate) => Boolean(candidate.src && candidate.alt) && !usedServicePhotos.has(candidate.src!));
     if (photo?.src && photo.alt) {
       serviceCardPhotos.set(service.id, { src: photo.src, alt: photo.alt, width: photo.width, height: photo.height });
