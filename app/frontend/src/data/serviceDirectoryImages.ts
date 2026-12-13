@@ -2,6 +2,7 @@
 export const SERVICE_DIRECTORY_IMAGE_ALTS_AR: Partial<Record<string, string>> = {
   '/images/laptop-repair-kuwait.webp': 'لابتوب مفتوح تظهر فيه البطارية واللوحة الأم',
   '/images/desktop-pc-tower-repair-kuwait.webp': 'كمبيوتر لينوفو مكتبي على طاولة الصيانة',
+  '/images/macbook-pro-open-macos-screen.webp': 'شاشة ماك بوك برو يظهر فيها شريط التطبيقات فوق لوحة المفاتيح',
   '/images/technician-holding-opened-macbook-for-repair.webp': 'جهاز ماك بوك مفتوح تظهر فيه المروحة والبطارية',
   '/images/gaming-pc-thermal-throttling-kuwait.webp': 'رسم يوضح انخفاض أداء بي سي الألعاب بسبب الحرارة',
   '/images/msi-gaming-laptop-and-gpu-repair-workstation.webp': 'لابتوب ألعاب MSI وقطع داخلية على طاولة الصيانة',
