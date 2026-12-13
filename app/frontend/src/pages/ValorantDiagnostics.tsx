@@ -47,7 +47,14 @@ export function ValorantSymptomChoices({ ar }: { ar: boolean }) {
               <h3>{title}</h3>
               <p>{description}</p>
               <div className="val-choice-actions">
-                <a href={'#' + id}>{jump}</a>
+                <a href={'#' + id} onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  requestAnimationFrame(() => {
+                    const heading = document.getElementById(id);
+                    heading?.focus({ preventScroll: true });
+                    heading?.scrollIntoView({ block: 'start', behavior: 'instant' });
+                  });
+                }}>{jump}</a>
                 <a
                   className="val-choice-whatsapp"
                   href={buildWhatsAppLink(message)}
