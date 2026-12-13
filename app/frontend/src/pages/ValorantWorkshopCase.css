@@ -1,0 +1,44 @@
+.kcroc-repair .val-workshop-case {
+  background: #f7f6f2;
+  color: #293238;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.val-workshop-case .val-workshop-intro {
+  max-inline-size: 70ch;
+  margin-block: .75rem 1.5rem;
+}
+
+.val-workshop-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.kcroc-repair .val-workshop-photos figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d3d6d6;
+  border-radius: .75rem;
+  background: #fff;
+}
+
+.val-workshop-photos img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 30rem;
+  object-fit: contain;
+  background: #202a30;
+}
+
+.val-workshop-photos figcaption {
+  padding: .75rem 1rem;
+  font-size: .9375rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .val-workshop-photos { grid-template-columns: minmax(0, 1fr); }
+}
