@@ -244,7 +244,7 @@ export default function Services({ locale = 'en' }: { locale?: SiteLocale } = {}
                         height={photo.height}
                         loading="lazy"
                         decoding="async"
-                        className="mb-4 aspect-[16/10] w-full rounded-xl bg-slate-950 object-cover object-center"
+                        className={`mb-4 aspect-[16/10] w-full rounded-xl bg-slate-950 object-cover ${service.id === 'srv-macbook-screen' ? 'object-top' : 'object-center'}`}
                       />
                     )}
                     <h3 id={titleId} className={DIRECTORY_LINK_TITLE}>{localized?.title ?? service.title}</h3>
