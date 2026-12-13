@@ -462,6 +462,15 @@ const ProblemTemplate: React.FC = () => {
             </div>
           </section>
 
+          {slug === 'windows-wont-boot-kuwait' && (
+            <aside data-problem-editorial-panel="related-resources">
+              <p>Did Windows stop booting or start returning to BIOS after changing Secure Boot or CSM? Check which setting changed before adjusting anything else.</p>
+              <Link to="/valorant-tpm-secure-boot-fix-kuwait" className="mt-2 inline-flex min-h-11 items-center font-bold text-cyan-300 underline underline-offset-4">
+                Secure Boot and VALORANT diagnostics in Kuwait
+              </Link>
+            </aside>
+          )}
+
           {problem.liquidRiskMatrix && problem.liquidRiskMatrix.length > 0 && (
             <section aria-labelledby="liquid-risk-matrix">
               <div className="mb-6">

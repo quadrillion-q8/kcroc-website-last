@@ -27,6 +27,7 @@ const diagnosticServiceLinks: Record<string, { path: string; label: string; cond
   {path:'/ar/laptop-fan-replacement-kuwait', label:'فحص وتبديل مروحة اللابتوب', condition:'إذا المروحة ما تدور أو صوتها غير طبيعي، نفحصها قبل اقتراح تبديلها.'},
  ],
  'windows-wont-boot-kuwait': [
+  {path:'/ar/valorant-tpm-secure-boot-fix-kuwait', label:'فحص مشاكل السكيور بوت وفالورانت بالكويت', condition:'إذا ويندوز وقف يقلع أو الجهاز قام يرد للبيوس عقب تغيير السكيور بوت أو CSM، شوف شنو تتأكد منه قبل لا تغيّر إعداد ثاني.'},
   {path:'/ar/bios-repair-kuwait', label:'فحص وإصلاح BIOS', condition:'إذا العطل بدأ بعد تحديث الفيرموير والجهاز ما يكمل مرحلة التشغيل الأولية، نفحص BIOS حسب الموديل. تعطل ويندوز بروحه ما يعني أن BIOS تالف.'},
  ],
  'blue-screen-of-death-bsod-fix-kuwait': [
