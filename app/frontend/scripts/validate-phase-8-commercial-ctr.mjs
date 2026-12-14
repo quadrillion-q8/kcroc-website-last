@@ -25,7 +25,7 @@ const targets={
     "description": "Independent Lenovo laptop repair in Kuwait—not Lenovo-authorized. ThinkPad, Legion, IdeaPad, Yoga and LOQ diagnosis. Selected repairs from 15 KWD where applicable, free diagnosis, pickup and a quote before work."
   },
   "/location/hawalli": {
-    "title": "Computer & Laptop Repair Hawalli | Walk-In Lab | KCROC",
+    "title": "Computer & Laptop Repair Hawalli | Ibn Khaldoun St | KCROC",
     "description": "Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup."
   },
   "/location/salmiya": {

@@ -4,7 +4,7 @@ import '../KCROCEditorialRollout.css';
 import { useLocation, Navigate, Link } from 'react-router-dom';
 import { KCROC_GRAPH } from '../../data/graph';
 import { SEOEngine } from '../../core/components/SEOEngine';
-import { buildWhatsAppLink, getIntentWhatsAppLink } from '../../utils/whatsappIntent';
+import { buildWhatsAppLink, getPageWhatsAppLink } from '../../utils/whatsappIntent';
 import CoreRepairPillars from '../../components/content/CoreRepairPillars';
 import ArabicBrandContent from './ArabicBrandContent';
 import ServiceConversionActions from '../../components/content/ServiceConversionActions';
@@ -60,7 +60,7 @@ const BrandTemplate: React.FC = () => {
     .map((id) => KCROC_GRAPH.problems.find((problem) => problem.id === id))
     .filter(Boolean);
 
-  const whatsappLink = getIntentWhatsAppLink('service', brand.title);
+  const whatsappLink = getPageWhatsAppLink(`/${brand.slug}`);
   // Map each brand-specific symptom card to an existing KCROC problem entity.
   // This keeps brand pages as useful hubs without creating thin duplicate pages
   // for every brand/problem combination.

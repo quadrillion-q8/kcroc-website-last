@@ -6,7 +6,7 @@ const expectations = {
   "/ar": "KCROC الكويت | مختبر تصليح الكمبيوتر واللابتوب في حولي",
   "/ar/computer-repair-kuwait": "تصليح كمبيوتر في الكويت | فحص واستلام مجاني | KCROC",
   "/laptop-repair-kuwait": "Laptop Repair Kuwait | Board-Level Lab & Free Pickup | KCROC",
-  "/ar/computer-repair-hawalli": "تصليح كمبيوتر حولي | فني كمبيوتر ولابتوب | KCROC"
+  "/ar/computer-repair-hawalli": "تصليح كمبيوتر ولابتوب في حولي | شارع ابن خلدون | KCROC"
 };
 const domain='https://www.computerrepairkuwait.com';
 for(const [route,title] of Object.entries(expectations)){
@@ -27,3 +27,31 @@ assert.ok(config.redirects.some(r=>r.source==='/&'&&r.destination==='/'&&r.perma
 const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
 assert.ok(!sitemap.includes(domain+'/&amp;</loc>'),'Malformed route present in sitemap');
 console.log('Phase 8.2 keyword ownership, canonical, locale and redirect checks passed.');
+
+// Confirm the pre-rendered links before hydration, without contacting WhatsApp.
+for (const arabic of [false, true]) {
+  const prefix = arabic ? '/ar' : '';
+  const routes = [
+    [prefix || '/', '[aria-labelledby="home-hero-heading"] a[href^="https://wa.me/"]', arabic ? 'استلام' : 'pickup'],
+    [arabic ? '/ar/computer-repair-hawalli' : '/location/hawalli', '[data-location-action="whatsapp"]', arabic ? 'بحولي' : 'Hawalli'],
+    ...['Acer', 'ASUS', 'Dell', 'HP', 'Lenovo', 'MSI'].map(brand => [
+      (arabic ? '/ar/brands/' : '/') + brand.toLowerCase() + '-laptop-repair-kuwait',
+      '[data-service-action="whatsapp"]', brand
+    ]),
+  ];
+  for (const [route, selector, context] of routes) {
+    const slug = route.slice(1) || 'index';
+    const file = [slug + '.html', slug + '/index.html'].map(name => path.join('dist', name)).find(name => fs.existsSync(name));
+    assert.ok(file, 'Missing repair landing page ' + route);
+    const $ = load(fs.readFileSync(file, 'utf8'));
+    const href = $(selector).first().attr('href');
+    assert.ok(href, route + ' missing WhatsApp action');
+    const url = new URL(href);
+    assert.equal(url.origin + url.pathname, 'https://wa.me/96555301913', route);
+    const message = url.searchParams.get('text') || '';
+    assert.ok(message.toLowerCase().includes(context.toLowerCase()), route + ' repair context');
+    assert.match(message, arabic ? /الموديل.*(العطل|المشكلة).*منطق/ : /model.*(problem|symptoms).*area/i, route);
+    const sticky = $('.kcroc-mobile-sticky-cta a[href^="https://wa.me/"]').attr('href');
+    if (sticky) assert.equal(sticky, href, route + ' mobile repair context');
+  }
+}

@@ -1410,7 +1410,7 @@ export const SEO_GRAPH = {
       "slug": "",
       "seo": {
         "title": "Laptop & Computer Repair Kuwait | KCROC Repair Lab",
-        "description": "Computer and laptop repair at KCROC’s Hawalli component-level lab, with free Kuwait-wide pickup, a quote before paid work and a 30-day repair warranty.",
+        "description": "Need laptop or PC repair? Get free pickup across Kuwait and a free initial check at KCROC’s Hawalli lab. Quote before work and a 30-day repair warranty.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/",
         "locale": "en_KW",
         "alternates": {
@@ -1493,7 +1493,7 @@ export const SEO_GRAPH = {
       "slug": "ar",
       "seo": {
         "title": "KCROC الكويت | مختبر تصليح الكمبيوتر واللابتوب في حولي",
-        "description": "مختبر KCROC المستقل في حولي، الكويت. فحص وتصليح الكمبيوتر واللابتوب، استلام وتوصيل مجاني، سعر قبل العمل وضمان 30 يومًا على الإصلاح المكتمل.",
+        "description": "تبي تصلّح لابتوبك أو كمبيوترك؟ نستلمه ونوصله مجاناً بكل الكويت. الفحص الأولي مجاني بمختبر KCROC بحولي. نعطيك السعر قبل التصليح وضمان 30 يوم على التصليح.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar",
         "locale": "ar_KW",
         "alternates": {
@@ -1516,7 +1516,7 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "مختبر KCROC المستقل في حولي، الكويت. فحص وتصليح الكمبيوتر واللابتوب، استلام وتوصيل مجاني، سعر قبل العمل وضمان 30 يومًا على الإصلاح المكتمل.",
+      "description": "تبي تصلّح لابتوبك أو كمبيوترك؟ نستلمه ونوصله مجاناً بكل الكويت. الفحص الأولي مجاني بمختبر KCROC بحولي. نعطيك السعر قبل التصليح وضمان 30 يوم على التصليح.",
       "featuredFAQIds": [
         "faq-ar-home-motherboard",
         "faq-ar-home-pickup",
@@ -2879,7 +2879,7 @@ export const SEO_GRAPH = {
       "title": "تصليح كمبيوتر حولي | فني لابتوب وموقع المختبر",
       "slug": "ar/computer-repair-hawalli",
       "seo": {
-        "title": "تصليح كمبيوتر حولي | فني كمبيوتر ولابتوب | KCROC",
+        "title": "تصليح كمبيوتر ولابتوب في حولي | شارع ابن خلدون | KCROC",
         "description": "تصليح كمبيوتر حولي في مختبر KCROC، شارع ابن خلدون، مجمع الملا، السرداب محل 19. يوميًا 10 ص–10 م، فحص واستلام مجاني.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-hawalli",
         "locale": "ar_KW",
@@ -7336,7 +7336,7 @@ export const SEO_GRAPH = {
       "title": "Hawalli Repair Center",
       "slug": "hawalli",
       "seo": {
-        "title": "Computer & Laptop Repair Hawalli | Walk-In Lab | KCROC",
+        "title": "Computer & Laptop Repair Hawalli | Ibn Khaldoun St | KCROC",
         "description": "Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/location/hawalli",
         "alternates": {

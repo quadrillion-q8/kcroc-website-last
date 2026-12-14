@@ -68,8 +68,27 @@ export const getIntentWhatsAppLink = (context: IntentContext, entityName?: strin
 export const getPageWhatsAppLink = (pathname: string): string => {
   const path = `/${pathname.replace(/^\/+|\/+$/g, '')}`;
 
+  if (path === '/' || path === '/ar') {
+    return buildWhatsAppLink(path === '/ar'
+      ? 'هلا KCROC، أبي فحص مجاني لجهازي. الموديل إذا أعرفه: ____. المشكلة: ____. منطقتي: ____. متى تقدرون ترتبون الاستلام؟'
+      : 'Hi KCROC, can I arrange a free diagnosis and pickup? Model if known: ____. Problem: ____. Area: ____.');
+  }
+
+  if (path === '/location/hawalli' || path === '/ar/computer-repair-hawalli') {
+    return buildWhatsAppLink(path === '/location/hawalli'
+      ? 'Hi KCROC, I need a repair at your Hawalli lab. Model if known: ____. Problem: ____. Area: ____. Can I visit Shop 19 or arrange free pickup?'
+      : 'هلا KCROC، أبي أفحص جهازي بمختبركم بحولي. الموديل إذا أعرفه: ____. المشكلة: ____. أقدر أمرّكم بمحل 19 أو أبي استلام مجاني من منطقة: ____.');
+  }
+
   if (path === '/hp-laptop-repair-kuwait') {
     return buildWhatsAppLink('Hi KCROC, I need HP laptop diagnosis in Kuwait. Exact HP model / product number: ____. Symptoms or warning shown: ____. Charger type if relevant: ____. Kuwait area: ____. Please advise on the diagnosis and confirm the total quote before paid work.');
+  }
+
+  const brand = KCROC_GRAPH.brands.find(({ slug }) => path === `/${slug}` || path === `/ar/brands/${slug}`);
+  if (brand) {
+    return buildWhatsAppLink(isArabicPath(path)
+      ? `هلا KCROC، أبي أفحص لابتوب ${brand.brandName}. الموديل إذا أعرفه: ____. العطل: ____. منطقتي: ____. عطوني السعر بعد الفحص وقبل التصليح.`
+      : `Hi KCROC, I need help with my ${brand.brandName} laptop. Model if known: ____. Symptoms: ____. Area: ____. Please confirm the quote after diagnosis and before repair.`);
   }
 
   if (path === '/computer-repair-kuwait') {
@@ -96,7 +115,6 @@ export const getPageWhatsAppLink = (pathname: string): string => {
       'laptop-battery-replacement-kuwait': 'تبديل بطارية اللابتوب في الكويت',
       'ssd-ram-upgrade-kuwait': 'ترقية SSD وRAM في الكويت',
       'gaming-laptop-repair-kuwait': 'تصليح Gaming Laptop في الكويت',
-      'computer-repair-hawalli': 'تصليح كمبيوتر حولي',
     };
     if (slug === 'macbook-repair-kuwait') {
       return buildWhatsAppLink('السلام عليكم KCROC، أحتاج فحص وتصليح MacBook في الكويت. النوع: MacBook Air / Pro. الشريحة إن عُرفت: M1 / M2 / M3 / M4 / M5 / Intel: ____. رقم الموديل A-number: ____. الأعراض: ____. هل حصل سقوط أو انسكاب سائل؟ ____. هل توجد بيانات مهمة أحتاج الحفاظ على إمكانية الوصول إليها؟ ____. منطقتي بالكويت: ____. فضلاً وضحوا خيار التشخيص والسعر والمدة قبل أي عمل مدفوع.');
