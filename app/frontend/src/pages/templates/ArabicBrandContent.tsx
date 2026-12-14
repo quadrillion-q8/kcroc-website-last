@@ -5,7 +5,7 @@ import type { BrandEntity } from '../../types/knowledgeGraph';
 import { SEOEngine } from '../../core/components/SEOEngine';
 import SchemaMarkup from '../../components/seo/SchemaMarkup';
 import ServiceConversionActions from '../../components/content/ServiceConversionActions';
-import { buildWhatsAppLink } from '../../utils/whatsappIntent';
+import { buildWhatsAppLink, getPageWhatsAppLink } from '../../utils/whatsappIntent';
 import { localizedSitePath } from '../../utils/locale';
 import { arabicLocationInventory } from '../../utils/arabicLocationRoutes';
 import { ARABIC_SERVICE_COPY, arabicHomePrice } from '../../components/home/homeLocale';
@@ -19,7 +19,7 @@ export default function ArabicBrandContent({ brand }: { brand: BrandEntity }) {
     const service = KCROC_GRAPH.services.find(s => s.id === id);
     return service && ARABIC_SERVICE_COPY[service.slug] ? [{ service, copy: ARABIC_SERVICE_COPY[service.slug] }] : [];
   });
-  const wa = buildWhatsAppLink('السلام عليكم KCROC، أحتاج فحص لابتوب ' + brand.brandName + '. رقم الموديل: ____. العطل: ____. المنطقة: ____. أرجو تأكيد طريقة الاستلام والسعر بعد الفحص.');
+  const wa = getPageWhatsAppLink(`/ar/brands/${brand.slug}`);
   const images = brand.contentImages ?? [];
   const diagnosticQuestions: Record<string, string> = {
     'brand-dell': 'أرسل Service Tag ورمز تشخيص F12 إذا ظهر، بدون مشاركة كلمات المرور.',

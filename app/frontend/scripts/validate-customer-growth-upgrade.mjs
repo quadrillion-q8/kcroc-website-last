@@ -174,7 +174,7 @@ add('Arabic pricing page exists and has a native Arabic H1', pricingPage.include
 add('Arabic pricing SEO entity and canonical URL are present', graph.includes("id: 'page-ar-pricing'") && graph.includes(`canonicalUrl: '${url}'`));
 add('Generated SEO projection contains the Arabic page', seoProjection.includes('"id": "page-ar-pricing"') && seoProjection.includes(`"canonicalUrl": "${url}"`));
 add('High-impression page snippets stay concise in the canonical graph source',
-  has(graph, "description: 'Computer and laptop repair at KCROC’s Hawalli component-level lab, with free Kuwait-wide pickup, a quote before paid work and a 30-day repair warranty.'") &&
+  has(graph, "description: 'Need laptop or PC repair? Get free pickup across Kuwait and a free initial check at KCROC’s Hawalli lab. Quote before work and a 30-day repair warranty.'") &&
   has(graph, "description: 'Spot laptop battery failure with 15 warning signs, Windows and Mac health tests, swollen-battery safety advice, and replacement guidance.'") &&
   has(graph, "description: 'Test GameBarPresenceWriter.exe with a repeatable frame-time comparison; review Game Bar settings, Game DVR policy scope and registry risks.'") &&
   has(graph, 'description: "Diagnose failed BIOS and UEFI updates, black screens and no-POST faults. Compare OEM recovery methods, SPI programming, TPM and BitLocker risks."') &&
@@ -884,18 +884,18 @@ add('Arabic computer repair pricing distinguishes laptop starting prices from al
 add('Arabic commercial FAQ explicitly states that repairs are workshop-only', arabicCommercial.includes('نفحص الجهاز ونصلحه في مختبر KCROC في حولي') && arabicCommercial.includes('نقدر نستلمه من البيت أو المكتب'));
 add('Arabic commercial phone CTA displays a Kuwait country code, not a stray currency symbol', arabicCommercial.includes('+965 {business.telephone.replace(') && !arabicCommercial.includes('                  ${business.telephone.replace'));
 add('Arabic nearby page targets proximity intent and links to the main service page', graph.includes("title: 'تصليح كمبيوتر ولابتوب قريب منك | استلام مجاني بالكويت | KCROC'") && nearMeAr.includes('تصليح وصيانة كمبيوتر ولابتوب') && nearMeAr.includes('to="/ar/computer-repair-kuwait"'));
-add('Arabic Hawalli snippet reflects technician queries, the basement workshop, daily hours and free pickup', has(graph, "title: 'تصليح كمبيوتر حولي | فني كمبيوتر ولابتوب | KCROC") && has(graph, "تصليح كمبيوتر حولي في مختبر KCROC، شارع ابن خلدون، مجمع الملا، السرداب محل 19. يوميًا 10 ص–10 م، فحص واستلام مجاني.") && has(seoProjection, 'تصليح كمبيوتر حولي | فني كمبيوتر ولابتوب | KCROC') && has(seoProjection, 'يوميًا 10 ص–10 م، فحص واستلام مجاني.'));
+add('Arabic Hawalli snippet identifies the street, the basement workshop, daily hours and free pickup', has(graph, "title: 'تصليح كمبيوتر ولابتوب في حولي | شارع ابن خلدون | KCROC") && has(graph, "تصليح كمبيوتر حولي في مختبر KCROC، شارع ابن خلدون، مجمع الملا، السرداب محل 19. يوميًا 10 ص–10 م، فحص واستلام مجاني.") && has(seoProjection, 'تصليح كمبيوتر ولابتوب في حولي | شارع ابن خلدون | KCROC') && has(seoProjection, 'يوميًا 10 ص–10 م، فحص واستلام مجاني.'));
 add('HP laptop-repair snippet identifies an independent provider and a qualified from-price', graph.includes("title: 'HP Laptop Service & Repair Kuwait | Independent Lab | KCROC'") && seoProjection.includes('HP Laptop Service & Repair Kuwait | Independent Lab | KCROC') && graph.includes('not an official HP-authorized service center') && graph.includes('Selected repairs from 15 KWD where applicable'));
 
 add('Homepage metadata positions KCROC as the Hawalli repair lab while the dedicated computer page keeps the commercial hub title',
   graph.includes("title: 'Laptop & Computer Repair Kuwait | KCROC Repair Lab'") &&
   seoProjection.includes('"title": "Laptop & Computer Repair Kuwait | KCROC Repair Lab"') &&
-  seoProjection.includes('Computer and laptop repair at KCROC’s Hawalli component-level lab') &&
+  seoProjection.includes('Get free pickup across Kuwait and a free initial check at KCROC’s Hawalli lab') &&
   graph.includes("title: 'Computer Repair Kuwait | PC, Laptop & MacBook | KCROC'"));
 add('Arabic homepage metadata keeps broad repair intent and states Hawalli lab, free pickup and 30-day warranty',
-  graph.includes('مختبر KCROC المستقل في حولي، الكويت. فحص وتصليح الكمبيوتر واللابتوب، استلام وتوصيل مجاني') &&
-  seoProjection.includes('مختبر KCROC المستقل في حولي، الكويت') &&
-  seoProjection.includes('ضمان 30 يومًا على الإصلاح المكتمل'));
+  graph.includes('نستلمه ونوصله مجاناً بكل الكويت. الفحص الأولي مجاني بمختبر KCROC بحولي') &&
+  seoProjection.includes('نستلمه ونوصله مجاناً بكل الكويت. الفحص الأولي مجاني بمختبر KCROC بحولي') &&
+  seoProjection.includes('نعطيك السعر قبل التصليح وضمان 30 يوم على التصليح'));
 add('Arabic computer and laptop pages expose a qualified from-price without implying every repair costs 15 KWD',
   graph.includes('بعض الإصلاحات تبدأ من 15 د.ك حسب الموديل والعطل') &&
   seoProjection.includes('بعض الإصلاحات تبدأ من 15 د.ك حسب الموديل والعطل') &&
@@ -1059,7 +1059,7 @@ add('English MacBook FAQs qualify board repair, data recovery, parts and pricing
 const arabicHawalli = await read('pages/ArabicHawalliLocationPage.tsx');
 add('English and Arabic Hawalli language switch is reciprocal', locale.includes("'/location/hawalli': '/ar/computer-repair-hawalli'") && locale.includes("'/ar/computer-repair-hawalli': '/location/hawalli'"));
 add('Dedicated Arabic Hawalli location route is registered and localized', app.includes("path: 'ar/computer-repair-hawalli'") && app.indexOf("path: 'ar/computer-repair-hawalli'") < app.indexOf("path: 'ar/:slug'") && arabicHawalli.includes('dir="rtl" lang="ar-KW"') && arabicHawalli.includes('DIRECTIONS_URL') && arabicHawalli.includes('FAQPage'));
-add('Hawalli location metadata is synchronized between graph and SEO projection', graph.includes("title: 'Computer & Laptop Repair Hawalli | Walk-In Lab | KCROC'") && graph.includes('Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup.') && seoProjection.includes('Computer & Laptop Repair Hawalli | Walk-In Lab | KCROC') && seoProjection.includes('Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup.') && has(graph, "title: 'تصليح كمبيوتر حولي | فني كمبيوتر ولابتوب | KCROC") && seoProjection.includes('تصليح كمبيوتر حولي | فني كمبيوتر ولابتوب | KCROC'));
+add('Hawalli location metadata is synchronized between graph and SEO projection', graph.includes("title: 'Computer & Laptop Repair Hawalli | Ibn Khaldoun St | KCROC'") && graph.includes('Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup.') && seoProjection.includes('Computer & Laptop Repair Hawalli | Ibn Khaldoun St | KCROC') && seoProjection.includes('Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup.') && has(graph, "title: 'تصليح كمبيوتر ولابتوب في حولي | شارع ابن خلدون | KCROC") && seoProjection.includes('تصليح كمبيوتر ولابتوب في حولي | شارع ابن خلدون | KCROC'));
 add('Hawalli hero retains workshop directions without case-study promotion', hawalli.includes("cta_name: 'hawalli_directions'") && !hawalli.includes('case-rog-motherboard-hawalli'));
 add('Hawalli workshop page links directly to published repair prices with quote-before-work guidance', hawalli.includes('id="hawalli-pricing-cta"') && hawalli.includes('to="/pricing"') && hawalli.includes('View Repair Prices') && hawalli.includes('confirm your quote before paid repair work begins'));
 

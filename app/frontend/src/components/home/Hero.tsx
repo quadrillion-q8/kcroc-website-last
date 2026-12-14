@@ -4,7 +4,7 @@ import { homeHeroImage } from './homeHeroImage';
 import { Link } from 'react-router-dom';
 import { KCROC_GRAPH } from '../../data/graph';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
-import { buildWhatsAppLink } from '../../utils/whatsappIntent';
+import { getPageWhatsAppLink } from '../../utils/whatsappIntent';
 
 const googleReviews = KCROC_GRAPH.business?.aggregateRating;
 const reviewVolume = Math.floor((googleReviews?.reviewCount ?? 0) / 10) * 10;
@@ -14,7 +14,7 @@ export default function Hero() {
   const { trackConversion } = useAnalytics();
 
   const hero = KCROC_GRAPH.pages?.find((page) => page.id === (ar ? 'page-ar-home' : 'page-home'))?.hero;
-  const heroWhatsAppLink = buildWhatsAppLink(t('Hi KCROC, I need computer repair in Kuwait. Can I get a free diagnosis and pickup?', 'هلا KCROC، عندي جهاز يحتاج تصليح. ممكن ترتبون فحص واستلام مجاني؟'));
+  const heroWhatsAppLink = getPageWhatsAppLink(ar ? '/ar' : '/');
 
   if (!hero) return null;
 

@@ -32,6 +32,7 @@ import { SEOEngine } from '../core/components/SEOEngine';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import HawalliMapPanel from '../components/content/HawalliMapPanel';
 import { KCROC_GRAPH } from '../data/graph';
+import { getPageWhatsAppLink } from '../utils/whatsappIntent';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import CoreRepairPillars from '../components/content/CoreRepairPillars';
 import { isReviewPublishable } from '../utils/publicationEligibility';
@@ -160,9 +161,7 @@ export default function HawalliLocationPage() {
 
   const phone = business.telephone; // read from KCROC_GRAPH, e.g. Kuwait mobile in international format
   const phoneDisplay = phone.startsWith('965') ? `+965 ${phone.slice(3)}` : `+${phone}`;
-  const WA_LINK = `https://wa.me/${phone}?text=${encodeURIComponent(
-    'Hi KCROC, I am in Hawalli and need a device repaired. Can we arrange a pickup?'
-  )}`;
+  const WA_LINK = getPageWhatsAppLink('/location/hawalli');
   const HANDOVER_WA_LINK = `https://wa.me/${phone}?text=${encodeURIComponent(
     'Hi KCROC, I am planning a walk-in at your Hawalli lab. Can you guide me to Basement Shop 19 or confirm whether a quick curbside handover is available?'
   )}`;

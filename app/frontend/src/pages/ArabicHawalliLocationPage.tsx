@@ -25,7 +25,7 @@ import SchemaMarkup from '../components/seo/SchemaMarkup';
 import HawalliMapPanel from '../components/content/HawalliMapPanel';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import { IMAGES } from '../constants/images';
-import { buildWhatsAppLink } from '../utils/whatsappIntent';
+import { buildWhatsAppLink, getPageWhatsAppLink } from '../utils/whatsappIntent';
 import { ENGLISH_TO_ARABIC } from '../utils/locale';
 import { arabicLocationInventory } from '../utils/arabicLocationRoutes';
 import { isReviewPublishable } from '../utils/publicationEligibility';
@@ -160,7 +160,7 @@ export default function ArabicHawalliLocationPage() {
   const openingHoursAr = business.schemaOpeningHours
     ? 'يوميًا من ' + formatArabicTime(business.schemaOpeningHours.opens) + ' إلى ' + formatArabicTime(business.schemaOpeningHours.closes)
     : 'يرجى التواصل معنا لتأكيد ساعات العمل';
-  const waLink = buildWhatsAppLink('السلام عليكم KCROC، أحتاج تصليح كمبيوتر أو لابتوب في حولي. أرجو ترتيب الفحص أو الاستلام.');
+  const waLink = getPageWhatsAppLink('/ar/computer-repair-hawalli');
   const symptomIntents = [
     {
       id: 'no-power',
