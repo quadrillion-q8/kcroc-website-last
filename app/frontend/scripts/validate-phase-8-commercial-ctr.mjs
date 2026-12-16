@@ -4,6 +4,18 @@ import path from 'node:path';
 import { load } from 'cheerio';
 const domain='https://www.computerrepairkuwait.com';
 const targets={
+  "/ar/brands/hp-laptop-repair-kuwait": {
+    "title": "تصليح لابتوب HP في الكويت – مختبر مستقل | KCROC",
+    "description": "لابتوب HP ما يشحن أو يطفي فجأة؟ نفحصه مجاناً في مختبرنا المستقل بحولي، غير المعتمد من HP. بعض التصليحات تبدأ من 15 د.ك مع استلام وتوصيل مجاني."
+  },
+  "/laptop-liquid-damage-repair-kuwait": {
+    "title": "Laptop Liquid Damage Repair Kuwait – Free Diagnosis",
+    "description": "Spilled water or coffee on your laptop? Turn it off and unplug the charger. Free pickup and diagnosis in Kuwait. Repairs from 35 KWD after you approve the quote."
+  },
+  "/ar/laptop-liquid-damage-repair-kuwait": {
+    "title": "تصليح لابتوب بعد انسكاب السوائل في الكويت – فحص مجاني",
+    "description": "انكب ماي أو قهوة على اللابتوب؟ طفّه وافصل الشاحن ولا تشغّله للتجربة. الاستلام والفحص مجاناً في الكويت. التصليح يبدأ من 35 د.ك بعد موافقتك على السعر."
+  },
   "/laptop-screen-repair-kuwait": {
     "title": "Laptop Screen Repair Kuwait | Labour from 30 KWD | KCROC",
     "description": "Cracked, flickering or black laptop screen? Replacement labour starts at 30 KWD; the compatible panel is quoted separately. Free diagnosis, Kuwait-wide pickup and a full quote before repair."
@@ -17,8 +29,8 @@ const targets={
     "description": "Windows laptop battery replacement cost in Kuwait: external removable batteries from 15 KD and internal from 25 KD, with free installation. We check battery health, charging and model fit before confirming availability and your quote. Free pickup and delivery."
   },
   "/hp-laptop-repair-kuwait": {
-    "title": "HP Laptop Service & Repair Kuwait | Independent Lab | KCROC",
-    "description": "Independent HP laptop repair in Kuwait, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable; free pickup."
+    "title": "HP Laptop Repair Kuwait – Independent Specialists | KCROC",
+    "description": "HP laptop not charging? Independent lab, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable. Free pickup."
   },
   "/lenovo-laptop-repair-kuwait": {
     "title": "Lenovo Laptop Service & Repair Kuwait | Independent Lab | KCROC",
@@ -103,4 +115,4 @@ assert.match(faqText,/OLED, Full HD and laptop touch screens/i);
 assert.match(faqText,/screen repair near me/i);
 console.log('Laptop screen query intent: bilingual visible pricing, WhatsApp quotes, brand/panel FAQs and canonical URLs passed.');
 
-console.log('Phase 8.3: seven CTR target snippets, canonical URLs, hreflang, single H1 and truthful business qualifiers passed.');
+console.log(`Phase 8.3: ${Object.keys(targets).length} CTR target snippets, canonical URLs, hreflang, single H1 and truthful business qualifiers passed.`);

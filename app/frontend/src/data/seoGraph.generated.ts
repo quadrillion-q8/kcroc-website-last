@@ -3581,8 +3581,8 @@ export const SEO_GRAPH = {
       "title": "تصليح لابتوب اتش بي (HP) في الكويت",
       "slug": "ar/brands/hp-laptop-repair-kuwait",
       "seo": {
-        "title": "تصليح لابتوب اتش بي (HP) في الكويت | KCROC",
-        "description": "تشخيص أعطال الطاقة والمفصلات والتبريد، بما فيها تحذيرات HP 90b وBattery Alert 601 ورموز Caps Lock حسب الموديل. موديلات Pavilion وEnvy وEliteBook وProBook وOMEN وVictus. فحص مجاني واستلام وتوصيل وإصلاح في مختبر KCROC المستقل بحولي.",
+        "title": "تصليح لابتوب HP في الكويت – مختبر مستقل | KCROC",
+        "description": "لابتوب HP ما يشحن أو يطفي فجأة؟ نفحصه مجاناً في مختبرنا المستقل بحولي، غير المعتمد من HP. بعض التصليحات تبدأ من 15 د.ك مع استلام وتوصيل مجاني.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/brands/hp-laptop-repair-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -5959,8 +5959,8 @@ export const SEO_GRAPH = {
       "title": "تصليح اللابتوب بعد انسكاب ماي أو قهوة في الكويت",
       "slug": "ar/laptop-liquid-damage-repair-kuwait",
       "seo": {
-        "title": "تصليح لابتوب بعد انسكاب ماي أو قهوة بالكويت | KCROC",
-        "description": "انكب ماي أو قهوة على اللابتوب؟ خلّه مطفي ولا تشغّله للتجربة. نفحص آثار السوائل والكيبورد والمذربورد في مختبر حولي، مع استلام مجاني بالكويت وعرض سعر قبل الإصلاح.",
+        "title": "تصليح لابتوب بعد انسكاب السوائل في الكويت – فحص مجاني",
+        "description": "انكب ماي أو قهوة على اللابتوب؟ طفّه وافصل الشاحن ولا تشغّله للتجربة. الاستلام والفحص مجاناً في الكويت. التصليح يبدأ من 35 د.ك بعد موافقتك على السعر.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/laptop-liquid-damage-repair-kuwait",
         "ogImage": "/images/laptop-motherboard-diagnostic-bench-repair.webp",
         "ogImageAlt": "لابتوب مفتوح على طاولة فحص KCROC وتظهر داخله اللوحة الأم والبطارية والمكونات",
@@ -6501,8 +6501,8 @@ export const SEO_GRAPH = {
       "title": "Laptop Liquid Damage Repair Kuwait",
       "slug": "laptop-liquid-damage-repair-kuwait",
       "seo": {
-        "title": "Laptop Liquid Damage Repair Kuwait | From 35 KWD | KCROC",
-        "description": "Laptop and MacBook liquid-damage repair in Kuwait from 35 KWD. Free diagnosis and pickup, board cleaning and component-level repair at our Hawalli lab. Quote before work.",
+        "title": "Laptop Liquid Damage Repair Kuwait – Free Diagnosis",
+        "description": "Spilled water or coffee on your laptop? Turn it off and unplug the charger. Free pickup and diagnosis in Kuwait. Repairs from 35 KWD after you approve the quote.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/laptop-liquid-damage-repair-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -9044,8 +9044,8 @@ export const SEO_GRAPH = {
       "title": "HP Laptop Repair Kuwait",
       "slug": "hp-laptop-repair-kuwait",
       "seo": {
-        "title": "HP Laptop Service & Repair Kuwait | Independent Lab | KCROC",
-        "description": "Independent HP laptop repair in Kuwait, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable; free pickup.",
+        "title": "HP Laptop Repair Kuwait – Independent Specialists | KCROC",
+        "description": "HP laptop not charging? Independent lab, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable. Free pickup.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -12446,8 +12446,8 @@ export const SEO_GRAPH = {
         "title": "HP Laptop Repair Kuwait",
         "officialWebsite": "https://www.hp.com",
         "seo": {
-          "title": "HP Laptop Service & Repair Kuwait | Independent Lab | KCROC",
-          "description": "Independent HP laptop repair in Kuwait, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable; free pickup.",
+          "title": "HP Laptop Repair Kuwait – Independent Specialists | KCROC",
+          "description": "HP laptop not charging? Independent lab, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable. Free pickup.",
           "canonicalUrl": "https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait",
           "locale": "en_KW",
           "alternates": {
