@@ -4,7 +4,7 @@ import path from 'node:path';
 import { load } from 'cheerio';
 const expectations = {
   "/ar": "KCROC الكويت | مختبر تصليح الكمبيوتر واللابتوب في حولي",
-  "/ar/computer-repair-kuwait": "تصليح كمبيوتر في الكويت | فحص واستلام مجاني | KCROC",
+  "/ar/computer-repair-kuwait": "تصليح كمبيوتر في الكويت | فني كمبيوتر واستلام مجاني | KCROC",
   "/laptop-repair-kuwait": "Laptop Repair Kuwait | Board-Level Lab & Free Pickup | KCROC",
   "/ar/computer-repair-hawalli": "تصليح كمبيوتر ولابتوب في حولي | شارع ابن خلدون | KCROC"
 };

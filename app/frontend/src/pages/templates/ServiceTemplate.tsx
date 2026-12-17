@@ -6,7 +6,7 @@ import { ShieldCheck, MessageCircle, ChevronDown, AlertTriangle, ArrowRight } fr
 import { KCROC_GRAPH } from '../../data/graph';
 import { SEOEngine } from '../../core/components/SEOEngine';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
-import { buildWhatsAppLink } from '../../utils/whatsappIntent';
+import { buildWhatsAppLink, repairRequestFor } from '../../utils/whatsappIntent';
 import CoreRepairPillars from '../../components/content/CoreRepairPillars';
 import ServiceConversionActions from '../../components/content/ServiceConversionActions';
 import LaptopRepairAdditions from '../../components/content/LaptopRepairAdditions';
@@ -174,7 +174,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
         ? 'Hi KCROC, I need gaming-laptop repair in Kuwait. Brand and exact model: ____. Main symptom: ____. Kuwait area: ____. I can share photos or a short video if useful. Please advise on diagnosis, the expected turnaround and the quote before repair.'
         : entity.id === 'srv-macbook'
           ? 'Hi KCROC, I need MacBook repair in Kuwait. Model and year: ____. A-number if known: ____. Chip: Apple silicon M1/M2/M3/M4/M5 or Intel: ____. Symptoms: ____. Liquid/drop/impact history: ____. Is existing data especially important? ____. Kuwait pickup area: ____. Please confirm the diagnostic path, total quote and expected timing before paid work.'
-          : `Hi KCROC, I'd like a free estimate for ${entity.title}.`);
+          : repairRequestFor(`/${entity.slug}`) ?? `Hi KCROC, I'd like a free estimate for ${entity.title}.`);
 
   const severityStyles: Record<string, string> = {
     critical: 'border-red-500/40 bg-red-950/20 text-red-300',

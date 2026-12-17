@@ -4,6 +4,26 @@ import { isArabicPath } from './locale';
 
 const business = KCROC_GRAPH.business!;
 
+// Shared by the main repair action and mobile contact link.
+const repairRequests: Partial<Record<string, string>> = {
+  "/laptop-repair-kuwait": "Hi KCROC, my laptop model is ____. Problem: ____. When it started: ____. Charging light, if noticed: ____. Pickup area: ____. Please confirm the quote before repair.",
+  "/motherboard-repair-kuwait": "Hi KCROC, can you check my motherboard? Device and model: ____. Problem and power lights: ____. Any spill or impact: ____. Pickup area: ____. Please quote for repair of the original board if possible.",
+  "/desktop-pc-repair-kuwait": "Hi KCROC, I need a desktop tower checked. Model or build: ____. Problem: ____. Fans, lights or screen message at startup: ____. Pickup area: ____. Please confirm the quote before repair.",
+  "/gaming-pc-repair-kuwait": "Hi KCROC, I need my complete gaming PC checked. CPU and graphics card if known: ____. Problem: ____. At startup or during which game: ____. Pickup area: ____. Please confirm the quote before repair.",
+  "/location/surra": "Hi KCROC, can you collect my device from Surra, Jabriya, Qadsiya or Shaab? Area and block: ____. Device model: ____. Problem: ____. Please confirm a free pickup time.",
+  "/location/rumaithiya": "Hi KCROC, can you arrange free pickup in Rumaithiya? Block: ____. Device model: ____. Problem and when it happens: ____. Preferred time: ____.",
+  "/location/salmiya": "Hi KCROC, can you arrange free pickup in Salmiya, Bidaa or Salwa? Area and block: ____. Device model: ____. Problem: ____. Preferred handover point: ____.",
+  "/ar/computer-repair-surra": "هلا، أبي استلام مجاني من السرة أو الجابرية أو القادسية أو الشعب. المنطقة والقطعة: ____. موديل الجهاز: ____. العطل: ____. متى تقدرون تستلمونه؟",
+  "/ar/computer-repair-rumaithiya": "هلا، أبي استلام مجاني من الرميثية. القطعة: ____. موديل الجهاز: ____. العطل ومتى يصير: ____. الوقت المناسب: ____.",
+  "/ar/computer-repair-salmiya": "هلا، أبي استلام مجاني من السالمية أو البدع أو سلوى. المنطقة والقطعة: ____. موديل الجهاز: ____. العطل: ____. مكان التسليم المناسب: ____.",
+  "/ar/laptop-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص لابتوب. الماركة والموديل الكامل: ____. العطل: ما يشتغل / ما يشحن / شاشة / حرارة / مفصلة / غيره: ____. متى بدأ العطل؟ ____. المنطقة: ____. أرجو تأكيد الفحص والسعر قبل التصليح.",
+  "/ar/motherboard-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص مذربورد. نوع الجهاز والماركة والموديل: ____. العطل: ____. حالة لمبة الشحن والتشغيل: ____. هل تعرض لسائل أو صدمة؟ ____. المنطقة: ____. أرجو تحديد العطل وإمكانية إصلاح اللوحة والسعر بعد الفحص.",
+  "/ar/gaming-pc-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص Gaming PC كامل. مواصفات المعالج والمذربورد وكرت الشاشة إن عرفت: ____. الأعراض: ____. هل المشكلة تظهر وقت اللعب أو من بداية التشغيل؟ ____. المنطقة: ____. أرجو تأكيد استلام الجهاز الكامل والفحص والسعر قبل التصليح.",
+  "/ar/desktop-pc-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص وتصليح كمبيوتر مكتبي كامل (Tower) في الكويت. الماركة والموديل أو مواصفات التجميعة: ____. المشكلة: لا يعمل / يعمل من دون صورة / إغلاق أو إعادة تشغيل / حرارة / شاشة زرقاء / مشكلة تخزين أو RAM / أخرى: ____. هل كرت الشاشة مركب داخل الكمبيوتر الكامل؟ نعم / لا. منطقتي: ____. فضلاً نسقوا استلام الكمبيوتر الكامل، وأكدوا التشخيص والسعر والمدة قبل أي إصلاح مدفوع."
+};
+
+export const repairRequestFor = (path: string) => repairRequests[path];
+
 type IntentContext = "blog" | "faq" | "location" | "service" | "general";
 
 /**
@@ -67,6 +87,9 @@ export const getIntentWhatsAppLink = (context: IntentContext, entityName?: strin
  */
 export const getPageWhatsAppLink = (pathname: string): string => {
   const path = `/${pathname.replace(/^\/+|\/+$/g, '')}`;
+
+  const request = repairRequestFor(path);
+  if (request) return buildWhatsAppLink(request);
 
   if (path === '/' || path === '/ar') {
     return buildWhatsAppLink(path === '/ar'

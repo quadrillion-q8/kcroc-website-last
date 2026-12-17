@@ -291,7 +291,7 @@ export default function ArabicHawalliLocationPage() {
                 تصليح كمبيوتر ولابتوب في <span className="text-cyan-400">حولي، الكويت</span>
               </h1>
               <p className="text-base leading-8 text-slate-300 sm:text-lg">
-                تحتاج فني كمبيوتر في حولي؟ في KCROC نفحص الكمبيوتر واللابتوب ونحدد سبب العطل قبل اقتراح الإصلاح. تقدر تزور مختبرنا في مجمع الملا، أو ترتب استلام وتوصيل مجاني من البيت أو المكتب في مناطق الكويت التي نخدمها.
+                تحتاج فني كمبيوتر في حولي؟ تقدر تمرّنا بشارع ابن خلدون، مجمع الملا، السرداب، محل 19، أو نرتّب لك استلام وتوصيل مجاني. نفحص جهازك ونقول لك شنو العطل وكم يكلف قبل التصليح.
               </p>
 
               <LocationHeroActions locale="ar" locationSlug="hawalli" whatsappHref={waLink} onBook={() => track('book_pickup_click', 'hawalli_ar_book', 'hero')} onWhatsApp={() => track('whatsapp_click', 'hawalli_ar_whatsapp', 'hero')} showPricing />

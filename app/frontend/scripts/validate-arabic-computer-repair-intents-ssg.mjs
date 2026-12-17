@@ -14,7 +14,7 @@ const $ = load(fs.readFileSync(html, 'utf8'));
 const mainText = $('main').text().replace(/\s+/g, ' ');
 const canonical = 'https://www.computerrepairkuwait.com' + route;
 assert.equal($('head link[rel="canonical"]').attr('href'), canonical);
-assert.equal($('head title').text(), 'تصليح كمبيوتر في الكويت | فحص واستلام مجاني | KCROC');
+assert.equal($('head title').text(), 'تصليح كمبيوتر في الكويت | فني كمبيوتر واستلام مجاني | KCROC');
 assert.match($('head meta[name="description"]').attr('content') || '', /فني كمبيوتر بالكويت/);
 assert.equal($('main h1').length, 1, 'Preserve a single national repair H1');
 assert.match($('main h1').text(), /تصليح كمبيوتر في الكويت/);
