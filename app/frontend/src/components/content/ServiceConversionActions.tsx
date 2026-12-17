@@ -1,4 +1,5 @@
 import React from 'react';
+import MotherboardEnquiry from './MotherboardEnquiry';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle, Tag, Truck } from 'lucide-react';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
@@ -13,7 +14,16 @@ type Props = {
   showPricing?: boolean;
   className?: string;
 };
-export default function ServiceConversionActions({ locale, entityId, whatsappHref, whatsappLabel, bookingLabel, showPricing = false, className }: Props) {
+export default function ServiceConversionActions(props: Props) {
+  if (props.entityId !== 'srv-motherboard') return <Actions {...props} />;
+  return (
+    <MotherboardEnquiry key={props.locale} locale={props.locale} defaultHref={props.whatsappHref}>
+      {href => <Actions {...props} whatsappHref={href} whatsappLabel={props.locale === 'ar' ? 'اطلب فحص المذربورد على واتساب' : 'Request a board check on WhatsApp'} />}
+    </MotherboardEnquiry>
+  );
+}
+
+function Actions({ locale, entityId, whatsappHref, whatsappLabel, bookingLabel, showPricing = false, className }: Props) {
   const { trackConversion } = useAnalytics();
   const ar = locale === 'ar';
   const t = (en: string, arabic: string) => ar ? arabic : en;
