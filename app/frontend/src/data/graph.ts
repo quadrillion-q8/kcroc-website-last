@@ -525,7 +525,7 @@ export const rawGraphData: RawGraphData = {
       description: "تصليح كمبيوتر ولابتوب في السالمية مع استلام وتوصيل مجاني من الرميثية وسلوى والبدع، والإصلاح في مختبر KCROC بحولي.",
       seo: {
         title: "تصليح لابتوب وكمبيوتر السالمية | استلام مجاني | KCROC",
-        description: "لابتوبك انكب عليه ماي أو الماك بوك ما يشتغل؟ نستلمه من السالمية أو البدع أو سلوى ونرجعه مجاناً. نفحصه بحولي ونعطيك السعر قبل التصليح.",
+        description: "لابتوبك انكب عليه ماي أو الماك بوك ما يشتغل؟ نستلمه من السالمية أو البدع أو سلوى ونرجعه مجاناً. نفحصه في مختبر KCROC بحولي ونعطيك السعر قبل التصليح.",
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/computer-repair-salmiya',
         locale: 'ar_KW', alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/computer-repair-salmiya', 'en-KW': 'https://www.computerrepairkuwait.com/location/salmiya', 'x-default': 'https://www.computerrepairkuwait.com/location/salmiya' },
         ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-10-04T00:00:00+03:00',
@@ -4989,7 +4989,7 @@ export const rawGraphData: RawGraphData = {
       },
       seo: {
         title: 'Laptop & Computer Repair Salmiya | Free Pickup | KCROC',
-        description: 'Liquid spill or MacBook won’t turn on? Free pickup and return in Salmiya, Bidaa and Salwa. Our Hawalli lab checks the fault and quotes before repair.',
+        description: 'Liquid spill or MacBook won’t turn on? Free pickup and return in Salmiya, Bidaa and Salwa. Get a quote from our Hawalli lab before repair.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/location/salmiya',
         alternates: {
           'en-KW': 'https://www.computerrepairkuwait.com/location/salmiya',

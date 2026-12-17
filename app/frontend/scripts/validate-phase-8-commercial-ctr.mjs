@@ -42,7 +42,7 @@ const targets={
   },
   "/location/salmiya": {
     "title": "Laptop & Computer Repair Salmiya | Free Pickup | KCROC",
-    "description": "Laptop, MacBook and gaming PC repair for Salmiya, Bidaa and Salwa. Free pickup and delivery to our Hawalli lab; diagnosis and quote before repair."
+    "description": "Liquid spill or MacBook won’t turn on? Free pickup and return in Salmiya, Bidaa and Salwa. Get a quote from our Hawalli lab before repair."
   },
   "/location/farwaniya": {
     "title": "Computer & Laptop Repair Farwaniya | Free Pickup | KCROC",
@@ -54,7 +54,7 @@ const targets={
   },
   "/ar/computer-repair-salmiya": {
     "title": "تصليح لابتوب وكمبيوتر السالمية | استلام مجاني | KCROC",
-    "description": "تصليح لابتوب وكمبيوتر بالسالمية والرميثية وسلوى والبدع. استلام وتوصيل مجاني، وفحص أولي وعرض سعر قبل التصليح في مختبر KCROC بحولي."
+    "description": "لابتوبك انكب عليه ماي أو الماك بوك ما يشتغل؟ نستلمه من السالمية أو البدع أو سلوى ونرجعه مجاناً. نفحصه في مختبر KCROC بحولي ونعطيك السعر قبل التصليح."
   }
 };
 for (const [route, expected] of Object.entries(targets)) {
@@ -116,3 +116,23 @@ assert.match(faqText,/screen repair near me/i);
 console.log('Laptop screen query intent: bilingual visible pricing, WhatsApp quotes, brand/panel FAQs and canonical URLs passed.');
 
 console.log(`Phase 8.3: ${Object.keys(targets).length} CTR target snippets, canonical URLs, hreflang, single H1 and truthful business qualifiers passed.`);
+
+for (const [route, phrase] of Object.entries({
+  '/location/surra': 'Jabriya', '/ar/computer-repair-surra': 'الجابرية',
+  '/location/salmiya': 'Bidaa', '/ar/computer-repair-salmiya': 'البدع',
+  '/location/rumaithiya': 'Rumaithiya', '/ar/computer-repair-rumaithiya': 'الرميثية',
+  '/laptop-repair-kuwait': 'Charging light', '/ar/laptop-repair-kuwait': 'متى بدأ العطل',
+  '/motherboard-repair-kuwait': 'original board', '/ar/motherboard-repair-kuwait': 'لمبة الشحن',
+  '/desktop-pc-repair-kuwait': 'desktop tower', '/ar/desktop-pc-repair-kuwait': 'كمبيوتر مكتبي كامل',
+  '/gaming-pc-repair-kuwait': 'complete gaming PC', '/ar/gaming-pc-repair-kuwait': 'وقت اللعب'
+})) {
+  const slug = route.slice(1);
+  const file = [slug+'.html',slug+'/index.html'].map(p=>path.join('dist',p)).find(p=>fs.existsSync(p));
+  assert.ok(file, 'Missing SSG '+route);
+  const $ = load(fs.readFileSync(file, 'utf8'));
+  const links = $('main a[href^="https://wa.me/"]').toArray();
+  assert.ok(links.some(link => {
+    const url = new URL($(link).attr('href'));
+    return url.pathname === '/96555301913' && url.searchParams.get('text')?.includes(phrase);
+  }), route+' missing bilingual repair or pickup prompt');
+}
