@@ -38,11 +38,34 @@ try {
    await recovery.close();
  }
  const page=await browser.newPage();
+ // Use the centre of the visible control, away from sticky headers and
+ // bottom bars. Wait for a real pointer target after layout changes.
+ async function centreControl(tab, selector) {
+   await tab.waitForSelector(selector, {visible:true,timeout:10000});
+   await tab.$eval(selector, el => el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+   await tab.waitForFunction(sel => {
+     const el = document.querySelector(sel);
+     if (!el || el.disabled) return false;
+     const rect = el.getBoundingClientRect();
+     return el.contains(document.elementFromPoint(rect.x+rect.width/2, rect.y+rect.height/2));
+   }, {timeout:10000}, selector);
+ }
+
  // Atlas smoke: exercise the hydrated filters as well as the initial layout.
  for(const width of [360,768,1440]){
   await page.setViewport({width,height:900,deviceScaleFactor:1});
   for(const route of ['/locations','/ar/locations']){
    const locale=route.startsWith('/ar')?'ar':'en';
+   let stage='load';
+   const expectCount = async count => {
+     await page.waitForFunction(expected => document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count') === String(expected), {timeout:10000}, count);
+   };
+   const reset = async () => {
+     await centreControl(page,'.atlas-reset');
+     await page.locator('.atlas-reset').setTimeout(10000).click();
+     await expectCount(26);
+     assert.ok(await page.evaluate(() => document.querySelector('#atlas-query').value === '' && document.querySelector('#atlas-governorate').value === 'all'), 'Both filters should clear');
+   };
    try {
     await page.goto(new URL(route,base).href,{waitUntil:'networkidle2',timeout:60000});
     await page.waitForSelector('[data-atlas-locale="'+locale+'"]');
@@ -57,22 +80,80 @@ try {
     });
     if(layout.count!==26||layout.physical!==1||layout.dir!==(locale==='ar'?'rtl':'ltr')||layout.overflow>2||layout.shortLinks||!layout.photo||layout.photoFit!=='contain')failures.push({route,width,error:'Atlas layout regression',layout});
     await page.screenshot({path:'premium-visual-evidence/atlas-'+locale+'-'+width+'.png',fullPage:true});
+    stage='search alias';
+    await centreControl(page,'#atlas-query');
     await page.type('#atlas-query',locale==='ar'?'شرق':'Sharq');
-    await page.waitForFunction(()=>document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count')==='1',{timeout:10000});
+    await expectCount(1);
     const matched=await page.$$eval('[data-directory-item]',els=>els.filter(e=>e.getClientRects().length>0).map(e=>e.getAttribute('data-directory-item')));
     if(matched.length!==1||matched[0]!=='kuwait-city')failures.push({route,width,error:'Atlas search alias',matched});
-    await page.click('.atlas-reset');
-    await page.waitForFunction(()=>document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count')==='26',{timeout:10000});
+    stage='reset after alias';
+    await reset();
+    stage='governorate';
     await page.select('#atlas-governorate','ahmadi');
-    await page.waitForFunction(()=>document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count')==='5',{timeout:10000});
+    await expectCount(5);
+    stage='empty state';
+    await centreControl(page,'#atlas-query');
     await page.type('#atlas-query','zz-no-match-zz');
+    await expectCount(0);
     await page.waitForSelector('[data-atlas-empty]',{visible:true,timeout:10000});
-    await page.click('.atlas-reset');
-    await page.waitForFunction(()=>document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count')==='26',{timeout:10000});
+    stage='reset after empty results';
+    await reset();
     console.log(JSON.stringify({route,width,atlas:layout,search:'passed',filter:'passed',reset:'passed',empty:'passed'}));
-   }catch(error){failures.push({route,width,error:'Atlas interaction test: '+String(error)});}
+   } catch (error) {
+     const state = await page.evaluate(() => ({
+       query:document.querySelector('#atlas-query')?.value,
+       governorate:document.querySelector('#atlas-governorate')?.value,
+       count:document.querySelector('[data-atlas-result-count]')?.getAttribute('data-atlas-result-count'),
+       active:document.activeElement?.id,
+     })).catch(()=>null);
+     failures.push({route,width,stage,state,error:'Atlas interaction test: '+String(error)});
+   }
   }
  }
+
+ // Exercise the existing GA4 handoff without opening WhatsApp or sending
+ // analytics traffic. Only the local preview can receive network requests.
+ const board = await browser.newPage();
+ try {
+   await board.setRequestInterception(true);
+   board.on('request', request => {
+     const url = new URL(request.url());
+     if (url.origin === new URL(base).origin || url.protocol === 'data:' || url.protocol === 'blob:') void request.continue();
+     else void request.abort();
+   });
+   for (const width of [360,1440]) {
+     await board.setViewport({width,height:900,deviceScaleFactor:1});
+     for (const ar of [false,true]) {
+       const route = (ar ? '/ar' : '') + '/motherboard-repair-kuwait';
+       const action = '[data-service-entity="srv-motherboard"] a[data-service-action="whatsapp"]';
+       try {
+         await board.goto(new URL(route,base).href,{waitUntil:'networkidle2',timeout:60000});
+         const original = await board.$eval(action,a=>a.href);
+         const options = await board.$$eval('[data-board-enquiry] option',items=>items.map(el=>[el.value,el.textContent]));
+         assert.equal(options.length,7);
+         for (const [value,label] of [...options.slice(1),options[0],options[1]]) {
+           await board.select('[data-board-enquiry]',value);
+           const dest = new URL(await board.$eval(action,a=>a.href));
+           assert.equal(dest.origin+dest.pathname,'https://wa.me/96555301913');
+           if (value) assert.ok(dest.searchParams.get('text').includes(label),label);
+           else assert.equal(dest.href,original);
+         }
+         await centreControl(board,action);
+         await board.screenshot({path:'premium-visual-evidence/motherboard-'+(ar?'ar':'en')+'-'+width+'.png'});
+         await board.$eval(action,el=>el.addEventListener('click',ev=>ev.preventDefault(),{once:true}));
+         const events = () => board.evaluate(()=>Array.from(window.dataLayer||[]).filter(x=>x[0]==='event'&&x[1]==='whatsapp_click').map(x=>x[2]));
+         assert.equal((await events()).length,0,'Choosing a symptom should not count as an enquiry');
+         await board.click(action);
+         const clicks = await events();
+         assert.equal(clicks.length,1,'Expected exactly one GA4 WhatsApp handoff');
+         assert.equal(clicks[0].cta_name,'service_hero_whatsapp_srv-motherboard'+(ar?'_ar':''));
+         assert.equal(clicks[0].language,ar?'ar':'en');
+         assert.ok(!JSON.stringify(clicks).includes('wa.me/'),'No message URL in event');
+         console.log(JSON.stringify({route,width,symptoms:6,whatsappEvents:1}));
+       } catch (error) { failures.push({route,width,error:'Motherboard enquiry: '+String(error)}); }
+     }
+   }
+ } finally { await board.close(); }
 
  for(const width of [360,390,768,1024,1440,1920]){
   await page.setViewport({width,height:900,deviceScaleFactor:1});
