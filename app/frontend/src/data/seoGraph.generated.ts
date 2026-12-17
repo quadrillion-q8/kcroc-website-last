@@ -1707,8 +1707,8 @@ export const SEO_GRAPH = {
       "title": "تصليح كمبيوتر ولابتوب في الرميثية",
       "slug": "ar/computer-repair-rumaithiya",
       "seo": {
-        "title": "تصليح كمبيوتر ولابتوب في الرميثية | KCROC",
-        "description": "استلام وتوصيل مجاني من الرميثية، مع فحص وتصليح في مختبر KCROC المركزي بحولي وتأكيد السعر قبل العمل.",
+        "title": "تصليح كمبيوتر ولابتوب في الرميثية | استلام مجاني | KCROC",
+        "description": "اللابتوب يسخن أو الكمبيوتر يطفي وقت اللعب؟ نستلمه من الرميثية ونرجعه مجاناً. نفحص التبريد والطاقة بحولي ونعطيك السعر قبل التصليح.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-rumaithiya",
         "locale": "ar_KW",
         "alternates": {
@@ -1737,7 +1737,7 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "استلام وتوصيل مجاني من الرميثية، مع فحص وتصليح في مختبر KCROC المركزي بحولي وتأكيد السعر قبل العمل.",
+      "description": "اللابتوب يسخن أو الكمبيوتر يطفي وقت اللعب؟ نستلمه من الرميثية ونرجعه مجاناً. نفحص التبريد والطاقة بحولي ونعطيك السعر قبل التصليح.",
       "featuredFAQIds": [],
       "about": [],
       "keywords": []
@@ -1749,8 +1749,8 @@ export const SEO_GRAPH = {
       "title": "تصليح كمبيوتر ولابتوب في السرة",
       "slug": "ar/computer-repair-surra",
       "seo": {
-        "title": "تصليح كمبيوتر ولابتوب في السرة | KCROC",
-        "description": "استلام وتوصيل مجاني من السرة، مع فحص وتصليح في مختبر KCROC المركزي بحولي وتأكيد السعر قبل العمل.",
+        "title": "تصليح كمبيوتر في السرة والجابرية | استلام مجاني | KCROC",
+        "description": "نستلم اللابتوب أو الكمبيوتر من السرة والجابرية والقادسية والشعب ونرجعه مجاناً. نفحصه بمختبرنا بحولي ونعطيك السعر قبل التصليح.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-surra",
         "locale": "ar_KW",
         "alternates": {
@@ -1779,7 +1779,7 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "استلام وتوصيل مجاني من السرة، مع فحص وتصليح في مختبر KCROC المركزي بحولي وتأكيد السعر قبل العمل.",
+      "description": "نستلم اللابتوب أو الكمبيوتر من السرة والجابرية والقادسية والشعب ونرجعه مجاناً. نفحصه بمختبرنا بحولي ونعطيك السعر قبل التصليح.",
       "featuredFAQIds": [],
       "about": [],
       "keywords": []
@@ -2560,7 +2560,7 @@ export const SEO_GRAPH = {
       "title": "تصليح كمبيوتر في الكويت",
       "slug": "ar/computer-repair-kuwait",
       "seo": {
-        "title": "تصليح كمبيوتر في الكويت | فحص واستلام مجاني | KCROC",
+        "title": "تصليح كمبيوتر في الكويت | فني كمبيوتر واستلام مجاني | KCROC",
         "description": "تدور على فني كمبيوتر بالكويت؟ نصلح الكمبيوتر واللابتوب في مختبرنا بحولي. فحص أولي واستلام وتوصيل مجاني، سعر قبل التصليح وضمان 30 يومًا على الإصلاح.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-kuwait",
         "locale": "ar_KW",
@@ -2642,8 +2642,8 @@ export const SEO_GRAPH = {
       "title": "تصليح اللوحة الأم في الكويت",
       "slug": "ar/motherboard-repair-kuwait",
       "seo": {
-        "title": "تصليح المذربورد واللوحة الأم الكويت | إصلاح تشيب ليفل | KCROC",
-        "description": "تشخيص وإصلاح أعطال اللوحة الأم والـ motherboard في الكويت، بما فيها دوائر الطاقة والشحن والأعطال الناتجة عن السوائل، مع استلام مجاني.",
+        "title": "تصليح المذربورد في الكويت | لابتوب وكمبيوتر وماك بوك | KCROC",
+        "description": "نفحص دوائر الشحن والطاقة وآثار السوائل على اللوحة الأم. بعض إصلاحات المذربورد تبدأ من 25 د.ك حسب العطل. فحص أولي واستلام مجاني وسعر قبل التصليح.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/motherboard-repair-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -2918,7 +2918,7 @@ export const SEO_GRAPH = {
       "slug": "ar/computer-repair-salmiya",
       "seo": {
         "title": "تصليح لابتوب وكمبيوتر السالمية | استلام مجاني | KCROC",
-        "description": "تصليح لابتوب وكمبيوتر بالسالمية والرميثية وسلوى والبدع. استلام وتوصيل مجاني، وفحص أولي وعرض سعر قبل التصليح في مختبر KCROC بحولي.",
+        "description": "لابتوبك انكب عليه ماي أو الماك بوك ما يشتغل؟ نستلمه من السالمية أو البدع أو سلوى ونرجعه مجاناً. نفحصه بحولي ونعطيك السعر قبل التصليح.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-salmiya",
         "locale": "ar_KW",
         "alternates": {
@@ -3387,7 +3387,7 @@ export const SEO_GRAPH = {
       "slug": "ar/desktop-pc-repair-kuwait",
       "seo": {
         "title": "تصليح الكمبيوتر المكتبي في الكويت | Desktop & PC | KCROC",
-        "description": "تصليح الكمبيوتر المكتبي وPC في الكويت لأعطال الطاقة والشاشة والحرارة والمذربورد. بعض الإصلاحات تبدأ من 15 د.ك، مع فحص أولي مجاني واستلام وتوصيل وضمان 30 يومًا.",
+        "description": "الكمبيوتر المكتبي ما يشتغل أو المراوح تدور وما تطلع صورة؟ نستلم الكيس كامل مجاناً ونفحصه بحولي. نعطيك السعر قبل التصليح وضمان 30 يوم على الإصلاح.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/desktop-pc-repair-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -6788,7 +6788,7 @@ export const SEO_GRAPH = {
       "slug": "desktop-pc-repair-kuwait",
       "seo": {
         "title": "Desktop & PC Repair Kuwait | Free Pickup | KCROC",
-        "description": "Desktop and PC repair in Kuwait for no power, no display, crashes, overheating, PSU, motherboard, storage and upgrades. Free pickup, diagnosis first and 30-day warranty.",
+        "description": "PC won’t start or fans spin with no display? We check the complete tower in Hawalli. Free pickup across Kuwait, quote before repair and a 30-day repair warranty.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/desktop-pc-repair-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -7350,7 +7350,7 @@ export const SEO_GRAPH = {
         ],
         "lastModified": "2026-11-05T00:00:00+03:00"
       },
-      "description": "Precision micro-soldering, motherboard recovery and hardware repair for MacBooks, gaming PCs and laptops at our Hawalli lab. We fix the board. We don't just swap it. Walk in on Ibn Khaldoun St or book free pickup and delivery across Kuwait.",
+      "description": "Bring your laptop, MacBook or PC to Shop 19, basement of Al Mullah Complex on Ibn Khaldoun Street, or book free pickup. We check the fault and quote before repair. We fix the board. We don't just swap it.",
       "isPhysicalLocation": true,
       "landmark": "Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19",
       "coords": {
@@ -7462,7 +7462,7 @@ export const SEO_GRAPH = {
       "slug": "salmiya",
       "seo": {
         "title": "Laptop & Computer Repair Salmiya | Free Pickup | KCROC",
-        "description": "Laptop, MacBook and gaming PC repair for Salmiya, Bidaa and Salwa. Free pickup and delivery to our Hawalli lab; diagnosis and quote before repair.",
+        "description": "Liquid spill or MacBook won’t turn on? Free pickup and return in Salmiya, Bidaa and Salwa. Our Hawalli lab checks the fault and quotes before repair.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/location/salmiya",
         "alternates": {
           "en-KW": "https://www.computerrepairkuwait.com/location/salmiya",
@@ -8054,7 +8054,7 @@ export const SEO_GRAPH = {
       "slug": "rumaithiya",
       "seo": {
         "title": "Computer Repair Rumaithiya | Free Pickup | KCROC",
-        "description": "Laptop and computer repair for Rumaithiya and nearby Salwa and Jabriya. Free pickup and delivery to and from our Hawalli lab.",
+        "description": "Laptop overheating or PC shutting down during games? Free pickup and return in Rumaithiya. Our Hawalli lab checks cooling and power and quotes before repair.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/location/rumaithiya",
         "locale": "en_KW",
         "alternates": {

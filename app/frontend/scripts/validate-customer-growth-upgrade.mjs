@@ -874,7 +874,7 @@ add('Computer Repair Kuwait title, description, image and update date stay in th
 add('Unverified customer/repair totals removed from sales copy', !about.includes("number: '500+'") && !booking.includes('500+ professionals') && !arabicCommercial.includes("['500+', 'جهاز تم إصلاحه']"));
 
 // Arabic computer-repair intent: keep the national repair destination distinct from proximity and technician-visit intent.
-const arTitle = 'تصليح كمبيوتر في الكويت | فحص واستلام مجاني | KCROC';
+const arTitle = 'تصليح كمبيوتر في الكويت | فني كمبيوتر واستلام مجاني | KCROC';
 const arH1 = 'تصليح كمبيوتر في الكويت';
 add('Arabic commercial page title targets technician and repair intent in Kuwait', has(graph, `title: '${arTitle}'`) && seoProjection.includes(arTitle));
 add('Arabic commercial metadata describes lab repair, free intake and customer approval', has(graph, `title: 'تصليح كمبيوتر في الكويت'`) && has(graph, `تدور على فني كمبيوتر بالكويت؟ نصلح الكمبيوتر واللابتوب في مختبرنا بحولي. فحص أولي واستلام وتوصيل مجاني، سعر قبل التصليح وضمان 30 يومًا على الإصلاح.`) && seoProjection.includes(arTitle));

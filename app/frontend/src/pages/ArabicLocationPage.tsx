@@ -9,7 +9,7 @@ import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import ArabicLocationQuality from '../components/content/ArabicLocationQuality';
 import { ARABIC_LOCATION_QUALITY } from '../data/arabicLocationQuality';
 import LocationHeroActions from '../components/content/LocationHeroActions';
-import { buildWhatsAppLink } from '../utils/whatsappIntent';
+import { buildWhatsAppLink, repairRequestFor } from '../utils/whatsappIntent';
 import { arabicLocationDestination } from '../utils/arabicLocationRoutes';
 import { localizedSitePath } from '../utils/locale';
 import './KCROCEditorialRollout.css';
@@ -31,7 +31,7 @@ export default function ArabicLocationPage(){
  const problemTitle = (problemSlug: string) => problemSlug === 'laptop-plugged-in-not-charging' ? 'اللابتوب متصل بالشاحن ولا يشحن' : ARABIC_PROBLEMS[problemSlug]?.title ?? 'اللابتوب ما يشحن';
  const brands=KCROC_GRAPH.brands.filter(b=>loc.relatedBrandIds?.includes(b.id));
  const nearby=KCROC_GRAPH.locations.filter(l=>l.id!==loc.id&&loc.relatedLocationIds?.includes(l.id)).map(l=>arabicLocationDestination(l.slug));
- const wa=buildWhatsAppLink('السلام عليكم KCROC، أبي أرتب استلام جهاز من '+copy.name+'. الموديل: ____. العطل: ____. القطعة والشارع والمبنى: ____. الموقع والوقت المفضل: ____.');
+ const wa=buildWhatsAppLink(repairRequestFor('/ar/computer-repair-'+slug) ?? 'السلام عليكم KCROC، أبي أرتب استلام جهاز من '+copy.name+'. الموديل: ____. العطل: ____. القطعة والشارع والمبنى: ____. الموقع والوقت المفضل: ____.');
  const track=(event:'book_pickup_click'|'whatsapp_click'|'phone_call_click')=>trackConversion(event,{entity_id:loc.id,location_context:slug,cta_name:'location_hero',button_position:'hero'});
  const panel='rounded-2xl border border-slate-800 bg-slate-900/50 p-6 sm:p-8';
  const faqs=[...copy.faqs,...(ARABIC_LOCATION_QUALITY[slug]??[]).map(([q,a])=>({q,a})),{q:'وين يتم تصليح الجهاز؟',a:'في مختبر KCROC المركزي في حولي، شارع ابن خلدون، مجمع الملا، السرداب محل 19. هذي منطقة استلام وتوصيل وليست فرعًا.'},{q:'هل أعرف السعر قبل التصليح؟',a:'إي، الفحص الأولي مجاني ونوضح لك نتيجة الفحص والسعر قبل أي شغل مدفوع. الاستلام والتوصيل مجانيان وفق نطاق الخدمة.'}];
