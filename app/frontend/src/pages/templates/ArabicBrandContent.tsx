@@ -4,6 +4,7 @@ import { KCROC_GRAPH } from '../../data/graph';
 import type { BrandEntity } from '../../types/knowledgeGraph';
 import { SEOEngine } from '../../core/components/SEOEngine';
 import SchemaMarkup from '../../components/seo/SchemaMarkup';
+import { BrandFaultAdvice, WarrantyCheck } from '../../components/content/BrandRepairAdvice';
 import ServiceConversionActions from '../../components/content/ServiceConversionActions';
 import { buildWhatsAppLink, getPageWhatsAppLink } from '../../utils/whatsappIntent';
 import { localizedSitePath } from '../../utils/locale';
@@ -50,7 +51,7 @@ export default function ArabicBrandContent({ brand }: { brand: BrandEntity }) {
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-900/70 bg-cyan-950/40 px-4 py-2 text-sm font-semibold text-cyan-300"><ShieldCheck className="h-4 w-4" aria-hidden="true"/> مختبر مستقل لتصليح {copy.name} بالكويت</p>
             <h1 className="max-w-4xl text-4xl font-black tracking-tight text-white md:text-6xl">{page.title}</h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300 md:text-xl">{copy.description}</p>
-            <p className="mt-3 text-sm leading-7 text-cyan-100/80">KCROC مختبر صيانة مستقل، مو مركز رسمي معتمد من {brand.brandName}. إذا ضمان الشركة ما زال ساري، راجع شروطه قبل اختيار الإصلاح.</p>
+            <p className="mt-3 text-sm leading-7 text-cyan-100/80">KCROC مختبر صيانة مستقل، مو مركز رسمي معتمد من {brand.brandName}. إذا ضمان الشركة ما زال ساري، راجع شروطه قبل اختيار الإصلاح.{' '}<WarrantyCheck id={brand.id} locale="ar" /></p>
             <div className="mt-7 flex flex-wrap gap-3 text-sm font-semibold">{['فحص أولي مجاني','استلام وتوصيل مجاني','إذا ما صلحناه ما تدفع أجرة التصليح حسب الشروط','ضمان 30 يوم على الإصلاحات المشمولة'].map(t=><span key={t} className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-4 py-2"><CheckCircle className="h-4 w-4 text-cyan-400" aria-hidden="true"/>{t}</span>)}</div>
             <ServiceConversionActions locale="ar" entityId={brand.id} whatsappHref={wa} showPricing className="mt-9 flex flex-wrap gap-3" />
           </div>
@@ -77,7 +78,7 @@ export default function ArabicBrandContent({ brand }: { brand: BrandEntity }) {
         </div>
         <p className="mt-4 leading-7">بعد التصليح المتفق عليه، نختبر الوظائف المتأثرة بالعطل حسب الموديل ونوضح أي قيود قبل تسليم الجهاز.</p>
       </section>
-      <section className="mb-10" aria-labelledby="brand-ar-faults"><h2 id="brand-ar-faults" className="text-3xl font-black">الأعطال الشائعة وطريقة الفحص</h2><div data-brand-grid={arIssues.length} className="mt-6 grid gap-4 md:grid-cols-2">{arIssues.map(i=><article data-brand-issue={i.id} key={i.id} className="rounded-2xl border border-slate-800 bg-slate-900/45 p-6"><h3 className="text-lg font-black">{i.copy[0]}</h3><p className="mt-3 leading-7">{i.copy[1]}</p>{i.copy[2] && <Link to={localizedSitePath('/'+i.copy[2],'ar')} className="mt-4 inline-flex items-center gap-2 font-bold text-cyan-300">تفاصيل التصليح <ArrowLeft className="h-4 w-4" aria-hidden="true"/></Link>}</article>)}</div></section>
+      <section className="mb-10" aria-labelledby="brand-ar-faults"><h2 id="brand-ar-faults" className="text-3xl font-black">الأعطال الشائعة وطريقة الفحص</h2><p className="mt-4 max-w-3xl leading-7"><BrandFaultAdvice id={brand.id} locale="ar" /></p><div data-brand-grid={arIssues.length} className="mt-6 grid gap-4 md:grid-cols-2">{arIssues.map(i=><article data-brand-issue={i.id} key={i.id} className="rounded-2xl border border-slate-800 bg-slate-900/45 p-6"><h3 className="text-lg font-black">{i.copy[0]}</h3><p className="mt-3 leading-7">{i.copy[1]}</p>{i.copy[2] && <Link to={localizedSitePath('/'+i.copy[2],'ar')} className="mt-4 inline-flex items-center gap-2 font-bold text-cyan-300">تفاصيل التصليح <ArrowLeft className="h-4 w-4" aria-hidden="true"/></Link>}</article>)}</div></section>
       <section className="mb-10" aria-labelledby="brand-ar-diagnostics" data-brand-diagnostic-prep={brand.id}>
         <h2 id="brand-ar-diagnostics" className="text-3xl font-black">شنو المعلومات اللي تساعدنا نفحص جهازك؟</h2>
         <p className="mt-3 leading-7">{diagnosticQuestions[brand.id]}</p>
