@@ -109,6 +109,18 @@ export const getPageWhatsAppLink = (pathname: string): string => {
 
   const brand = KCROC_GRAPH.brands.find(({ slug }) => path === `/${slug}` || path === `/ar/brands/${slug}`);
   if (brand) {
+    const details: Partial<Record<string, [string, string]>> = {
+      'brand-hp': ['Product number and any warning shown', 'رقم المنتج وأي تنبيه ظهر'],
+      'brand-lenovo': ['Machine type or model code if known', 'رقم الموديل الكامل أو نوع الجهاز إذا متوفر'],
+      'brand-dell': ['Adapter wattage and any diagnostic code shown', 'قدرة الشاحن بالواط وأي رمز فحص ظهر'],
+      'brand-asus': ['When the fault appears (startup, idle or gaming)', 'متى يصير العطل (عند التشغيل أو الاستخدام العادي أو اللعب)'],
+    };
+    const detail = details[brand.id];
+    if (detail) {
+      return buildWhatsAppLink(isArabicPath(path)
+        ? `هلا، أبي أفحص لابتوب ${brand.brandName}. الموديل: ____. العطل: ____. ${detail[1]}: ____. منطقتي: ____. أبي أعرف السعر قبل التصليح.`
+        : `Hi KCROC, I need help with my ${brand.brandName} laptop. Model: ____. Symptoms: ____. ${detail[0]}: ____. Pickup area: ____. Please confirm the quote before repair.`);
+    }
     return buildWhatsAppLink(isArabicPath(path)
       ? `هلا KCROC، أبي أفحص لابتوب ${brand.brandName}. الموديل إذا أعرفه: ____. العطل: ____. منطقتي: ____. عطوني السعر بعد الفحص وقبل التصليح.`
       : `Hi KCROC, I need help with my ${brand.brandName} laptop. Model if known: ____. Symptoms: ____. Area: ____. Please confirm the quote after diagnosis and before repair.`);

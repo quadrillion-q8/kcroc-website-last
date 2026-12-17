@@ -7,6 +7,7 @@ import { SEOEngine } from '../../core/components/SEOEngine';
 import { buildWhatsAppLink, getPageWhatsAppLink } from '../../utils/whatsappIntent';
 import CoreRepairPillars from '../../components/content/CoreRepairPillars';
 import ArabicBrandContent from './ArabicBrandContent';
+import { BrandFaultAdvice, WarrantyCheck } from '../../components/content/BrandRepairAdvice';
 import ServiceConversionActions from '../../components/content/ServiceConversionActions';
 import {
   Wrench,
@@ -124,7 +125,8 @@ const BrandTemplate: React.FC = () => {
                 {brand.description}
               </p>
               <p className="mt-3 max-w-3xl text-sm leading-7 text-cyan-100/75">
-                KCROC is an independent repair provider, not an official {brand.brandName} service centre. We offer an independent repair option for out-of-warranty devices and for customers who choose non-OEM repair. Check the manufacturer&apos;s warranty terms before proceeding if coverage may still apply.
+                KCROC is an independent repair provider, not an official {brand.brandName} service centre. We diagnose out-of-warranty devices in Hawalli and quote before repair. If coverage may still apply, check with the manufacturer first.{' '}
+                <WarrantyCheck id={brand.id} locale="en" />
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
@@ -271,9 +273,7 @@ const BrandTemplate: React.FC = () => {
               {brand.brandName} laptop problems we repair
             </h2>
             <p className="mt-4 leading-7 text-slate-400">
-              We diagnose the symptom first, then follow the appropriate repair path. The links
-              below point to KCROC's existing problem entities rather than creating thin,
-              duplicate {brand.brandName} problem pages.
+              <BrandFaultAdvice id={brand.id} locale="en" />
             </p>
           </div>
 

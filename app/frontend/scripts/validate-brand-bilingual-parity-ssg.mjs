@@ -84,3 +84,27 @@ assert.equal(hp('[aria-labelledby="brand-service-areas"]').length,1,'Consolidate
 assert.equal(hp('[aria-labelledby="lenovo-kuwait"]').length,0,'No duplicate HP location section');
 assert.ok(hp('[data-brand-content] a[href="/near-me"]').length>=1,'Preserved nearby repair link');
 console.log('HP Signature Brand reference markup validated (rendered browser checks still required).');
+
+const supportHosts = {
+  hp: 'support.hp.com', lenovo: 'pcsupport.lenovo.com',
+  dell: 'www.dell.com', asus: 'www.asus.com',
+};
+for (const arabic of [false, true]) {
+  const laptop = read((arabic ? '/ar' : '') + '/laptop-repair-kuwait');
+  for (const id of ids) {
+    const route = (arabic ? '/ar/brands/' : '/') + id + '-laptop-repair-kuwait';
+    assert.equal(laptop('[data-laptop-additive="models"] a[href="'+route+'"]').length, 1, route+' model link');
+    if (!supportHosts[id]) continue;
+    const $ = read(route);
+    const warranty = $('main a[data-brand-warranty="brand-'+id+'"]');
+    assert.equal(warranty.length, 1, route+' manufacturer coverage');
+    assert.equal(new URL(warranty.attr('href')).origin, 'https://'+supportHosts[id]);
+    const links = $(arabic ? '[aria-labelledby="brand-ar-faults"] p a' : '[aria-labelledby="lenovo-problems"] p a');
+    assert.ok(links.length >= 2, route+' symptom links');
+    links.each((_, el) => {
+      const path = $(el).attr('href');
+      assert.equal(path.startsWith('/ar/'), arabic, route+' symptom locale');
+      read(path);
+    });
+  }
+}

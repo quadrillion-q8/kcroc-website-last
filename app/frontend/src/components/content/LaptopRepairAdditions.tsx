@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom';
 import { LAPTOP_EXTRA_PRICE_ROWS } from '../../data/laptopRepairAdditions';
 
 type Module = 'pricing' | 'comparison' | 'models' | 'trust' | 'intake' | 'location';
+const brandPages: Partial<Record<string, string>> = {
+  HP: 'hp', Dell: 'dell', Lenovo: 'lenovo', ASUS: 'asus', Acer: 'acer', MSI: 'msi',
+};
+
 const models = [
   ['Dell','XPS, Latitude, Inspiron, Precision, Vostro, Alienware','Charging, hinges, cooling','الشحن والمفصلات والتبريد'],
   ['HP','EliteBook, Spectre, Envy, Pavilion, ProBook, OMEN, Victus','Power input, battery, fan and chassis','مدخل الطاقة والبطارية والمروحة والهيكل'],
@@ -36,7 +40,13 @@ export default function LaptopRepairAdditions({locale, module}: {locale:'en'|'ar
     </>}
     {module==='models' && <>
       <p className="mt-3 leading-7 text-slate-300">{t('Representative model families and examples of checks, not a claim of common failure rates or guaranteed parts availability.','أمثلة على الموديلات والفحوصات المحتملة، مو معناته إن هالأعطال شائعة بكل موديل أو إن القطع متوفرة دائماً.')}</p>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{models.map(([brand,families,eng,arb])=><article key={brand} className="rounded-xl border border-slate-700 p-4"><h3 className="font-black text-white" dir="ltr">{brand}</h3><p dir="ltr" className="mt-2 text-sm text-slate-300">{families}</p><p className="mt-2 text-sm leading-6 text-slate-400">{ar?arb:eng}</p></article>)}</div>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{models.map(([brand,families,eng,arb])=><article key={brand} className="rounded-xl border border-slate-700 p-4"><h3 className="font-black text-white" dir="ltr">
+        {brandPages[brand] ? (
+          <Link className="inline-flex min-h-11 items-center text-cyan-300 underline underline-offset-4 focus-visible:outline focus-visible:outline-2"
+            to={`${ar ? '/ar/brands' : ''}/${brandPages[brand]}-laptop-repair-kuwait`}
+            aria-label={ar ? `تصليح لابتوب ${brand}` : `${brand} laptop repair`}>{brand}</Link>
+        ) : brand}
+      </h3><p dir="ltr" className="mt-2 text-sm text-slate-300">{families}</p><p className="mt-2 text-sm leading-6 text-slate-400">{ar?arb:eng}</p></article>)}</div>
       <p className="mt-4 text-sm leading-7 text-slate-300">{t('KCROC is an independent repair lab, not an authorized manufacturer service center. Selected Surface laptop models only; confirm exact model before work. Check your manufacturer warranty terms.','KCROC مختبر مستقل وليس مركزاً معتمداً من الشركات. نقبل موديلات محددة من لابتوبات Surface بعد التأكد من الموديل. راجع شروط ضمان الشركة قبل التصليح.')}</p>
     </>}
     {module==='trust' && <div className="mt-4 space-y-3 text-sm leading-7 text-slate-300"><p>{t('Bench diagnostics are led by founder and lead technician','الفحص في المختبر بإشراف المؤسس والفني الرئيسي')} <Link to={ar?'/ar/author/imran':'/author/imran'} className="font-bold text-cyan-300 underline">{t('Imran Natiq','عمران ناطق')}</Link>.</p><p>{t('We collect devices for repair at our ESD-safe Hawalli lab, where microscopy, bench power supplies and component-level equipment support diagnosis. No repairs are performed at customer homes.','نستلم الجهاز للفحص في مختبر حولي المجهز للحماية من الكهرباء الساكنة والمجهر ومعدات قياس الطاقة واللحام الدقيق. ما نقدم تصليح داخل المنزل.')}</p><p>{t('We check exact part compatibility and availability before confirming the quote and timing. No paid work begins without approval.','نتأكد من توافق القطعة وتوفرها قبل تأكيد السعر والمدة، وما نبدأ شغل مدفوع إلا بعد موافقتك.')}</p></div>}
