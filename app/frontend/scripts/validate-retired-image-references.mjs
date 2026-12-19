@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const retired = [
+  'computer-repair-shop-hawalli-kuwait',
   'kcroc-technician-portrait-computer-repair-kuwait',
   'kcroc-technician-at-repair-workstation-hawalli-kuwait',
   'kcroc-imran-natiq-laptop-repair-workshop-owner',

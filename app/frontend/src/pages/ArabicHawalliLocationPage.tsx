@@ -119,7 +119,7 @@ const HAWALLI_AR_PROBLEM_LABELS: Record<string, string> = {
 };
 
 const GALLERY = [
-  { ...IMAGES.brand.shopInterior, altAr: 'داخل مختبر صيانة KCROC في حولي', caption: 'داخل مختبر الصيانة' },
+  { ...IMAGES.workshop.macbookBench, caption: 'فحص ماك بوك برو في مختبر حولي' },
 ];
 
 function formatArabicTime(value: string) {

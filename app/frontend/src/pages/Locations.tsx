@@ -52,7 +52,7 @@ const COPY = {
     lab:'Hawalli repair lab', count:'Listed locations', governorates:'Governorates', physical:'Physical workshop',
     workshopTitle:'One workshop. Centralized expertise.', workshopText:'Every device is diagnosed and repaired at our central Hawalli laboratory. Visit the workshop or arrange free collection from your location.',
     address:'Ibn Khaldoun Street, Al Mullah Complex, Basement Shop 19, Hawalli', hours:'Daily, 10 AM–10 PM',
-    workshopLink:'Explore the Hawalli workshop', photo:'Inside the KCROC repair workshop in Hawalli',
+    workshopLink:'Explore the Hawalli workshop', photo:'Technician inspecting an open MacBook Pro on the Hawalli repair bench',
     directory:'Find computer repair in your area', directoryIntro:'Choose your governorate or search in English or Arabic. Every listed area has its own repair-service page.',
     search:'Area name', placeholder:'e.g. Salmiya or Sharq', group:'Governorate', all:'All governorates', clear:'Clear filters',
     noResults:'No matching listed area. We still offer pickup across Kuwait; contact us to confirm collection.',
@@ -69,7 +69,7 @@ const COPY = {
     lab:'مختبر حولي', count:'منطقة مدرجة', governorates:'محافظات', physical:'مختبر فعلي',
     workshopTitle:'مختبر واحد وخبرة متخصصة', workshopText:'نفحص ونصلح كل الأجهزة بمختبرنا المركزي بحولي. تقدر تزور المختبر أو ترتب استلام مجاني من منطقتك.',
     address:'شارع ابن خلدون، مجمع الملا، السرداب، محل 19، حولي', hours:'يوميًا من 10 صباحًا إلى 10 مساءً',
-    workshopLink:'تعرف على مختبر حولي', photo:'داخل مختبر KCROC لتصليح الكمبيوتر في حولي',
+    workshopLink:'تعرف على مختبر حولي', photo:'فنّي يفحص اللوحة الأم لجهاز ماك بوك برو مفتوح في مختبر حولي',
     directory:'دور على خدمة التصليح بمنطقتك', directoryIntro:'اختار المحافظة أو اكتب اسم منطقتك بالعربي أو الإنجليزي. لكل منطقة مدرجة صفحة خدمة خاصة فيها.',
     search:'اسم المنطقة', placeholder:'مثل السالمية أو شرق', group:'المحافظة', all:'كل المحافظات', clear:'امسح الفلاتر',
     noResults:'ما لقينا منطقة مطابقة بالقائمة. نوفر الاستلام بكل الكويت؛ تواصل معانا لتأكيد الاستلام.',
@@ -104,7 +104,7 @@ export function GeographicServiceAtlas({ locale = 'en' }: { locale?: 'en' | 'ar'
   const matches = (item: typeof items[number]) => (selected==='all'||selected===item.group) && normalize(query).split(' ').every(word=>item.search.includes(word));
   const visible = ordered.filter(matches).length;
   const lab = items.find(item=>item.physical);
-  const photo = IMAGES.brand.shopInterior;
+  const photo = IMAGES.workshop.macbookBench;
   const booking = ar ? '/ar/book' : '/book';
   const home = ar ? '/ar' : '/';
   const repair = ar ? '/ar/computer-repair-kuwait' : '/computer-repair-kuwait';

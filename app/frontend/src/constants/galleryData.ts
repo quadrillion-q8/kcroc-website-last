@@ -33,14 +33,12 @@ export interface GalleryItem {
 // 🩹 FIX: requested removal of these photos from the /gallery page.
 // Filtered by src (not deleted from constants/images.ts) because several of
 // these same image objects are reused elsewhere on the site — e.g.
-// shopInterior appears on the Hawalli location page,
-// and the battery/heatsink/thermal-paste shots are used as contentImages on
+// the battery/heatsink/thermal-paste shots are used as contentImages on
 // individual service/problem pages in data/graph.ts. Removing the IMAGES
 // entries outright would have broken those pages; excluding by src here
 // only affects what shows up in the gallery grid.
 const GALLERY_EXCLUDED_SRCS = new Set([
   '/images/kcroc-team-member-imran-hat-fun.webp',
-  '/images/computer-repair-shop-hawalli-kuwait.webp',
   '/images/swollen-macbook-internal-battery-replacement.webp',
   '/images/macbook-pro-battery-removal-repair.webp',
   '/images/asus-laptop-battery-heatpipe-fan-open.webp',

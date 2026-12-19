@@ -97,7 +97,7 @@ interface LocalFAQ { id: string; question: string; answer: string; }
 // Real photos of the physical Hawalli lab — distinct from location.contentImage
 // (the hero shot) so the gallery below doesn't just repeat it.
 const HAWALLI_GALLERY_IMAGES = [
-  { ...IMAGES.brand.shopInterior, caption: 'Inside the Hawalli lab' },
+  { ...IMAGES.workshop.macbookBench, caption: 'MacBook Pro inspection at our Hawalli workbench' },
 ];
 
 // This workflow is intentionally Hawalli-specific: service-area pages remain
