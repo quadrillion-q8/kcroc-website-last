@@ -46,7 +46,7 @@ const targets={
   },
   "/location/farwaniya": {
     "title": "Computer & Laptop Repair Farwaniya | Free Pickup | KCROC",
-    "description": "Laptop won’t start or charge? Free pickup and return in Farwaniya, Khaitan, Riggae and Ardiya. Free initial diagnosis and a quote from our Hawalli workshop."
+    "description": "Laptop won’t start or charge in Farwaniya, Khaitan, Riggae or Ardiya? Free pickup to our Hawalli lab, free initial diagnosis and a quote before repair."
   },
   "/ar/computer-repair-jahra": {
     "title": "تصليح كمبيوتر ولابتوب الجهراء | استلام مجاني | KCROC",
