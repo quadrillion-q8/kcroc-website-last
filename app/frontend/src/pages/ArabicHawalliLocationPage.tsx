@@ -291,7 +291,7 @@ export default function ArabicHawalliLocationPage() {
                 تصليح كمبيوتر ولابتوب في <span className="text-cyan-400">حولي، الكويت</span>
               </h1>
               <p className="text-base leading-8 text-slate-300 sm:text-lg">
-                تحتاج فني كمبيوتر في حولي؟ تقدر تمرّنا بشارع ابن خلدون، مجمع الملا، السرداب، محل 19، أو نرتّب لك استلام وتوصيل مجاني. نفحص جهازك ونقول لك شنو العطل وكم يكلف قبل التصليح.
+                تدور على فني كمبيوتر في حولي؟ تلقانا في شارع ابن خلدون، مجمع الملا، السرداب، <strong>محل 19</strong>، يوميًا من 10 الصبح إلى 10 بالليل. تقدر تمرّنا أو نرتّب لك استلام وتوصيل مجاني. نفحص جهازك ونبلغك بالسعر قبل التصليح.
               </p>
 
               <LocationHeroActions locale="ar" locationSlug="hawalli" whatsappHref={waLink} onBook={() => track('book_pickup_click', 'hawalli_ar_book', 'hero')} onWhatsApp={() => track('whatsapp_click', 'hawalli_ar_whatsapp', 'hero')} showPricing />

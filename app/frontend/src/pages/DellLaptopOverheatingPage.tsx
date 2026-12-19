@@ -24,11 +24,11 @@ export const DellLaptopOverheatingPage = () => {
   const PAGE_URL = EN_PAGE_URL;
   const AUTHOR_ID = `${business.websiteUrl}/author/imran#person`;
   const PUBLISHED_DATE = '2026-09-27';
-  const DATE_MODIFIED = '2026-11-15';
-  const LAST_UPDATED = 'November 15, 2026';
+  const DATE_MODIFIED = '2026-12-19';
+  const LAST_UPDATED = 'December 19, 2026';
   const OG_IMAGE_URL = `${business.websiteUrl}${IMAGES.laptopHardware.cloggedFan.src}`;
-  const PAGE_TITLE = 'Dell Laptop Overheating, Loud Fan & Thermal Shutdown Guide | KCROC';
-  const PAGE_DESCRIPTION = 'Diagnose Dell laptop overheating, loud fans and thermal shutdowns with F12 ePSA codes, Dell Optimizer and AWCC profiles, BIOS, charger-identification and sleep-state checks.';
+  const PAGE_TITLE = 'Dell Laptop Overheating? F12 Fan Test & Thermal Settings | KCROC';
+  const PAGE_DESCRIPTION = 'Loud fan while gaming or sudden shutdowns? Run Dell F12 diagnostics, check fan codes 2000-0511 and 2000-0512, and find the thermal settings for your model.';
   
 
   const FAQS = [
@@ -198,7 +198,7 @@ export const DellLaptopOverheatingPage = () => {
             </span>
           </h1>
           <p className="text-sm sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-8">
-            Is your Dell laptop running loud, getting unusually hot, or shutting down under load? Learn Dell-specific diagnostics, fan error codes, thermal profiles and model-family checks.
+            A louder fan during gaming can be normal. If your Dell shuts down, slows sharply during light work or makes a grinding noise, stop the game and check the cooling system.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-400">
             <span>Written by <a href={`${business.websiteUrl}/author/imran`} className="text-cyan-300 hover:underline">Imran Natiq</a>, Founder &amp; Lead Technician</span>
@@ -216,10 +216,10 @@ export const DellLaptopOverheatingPage = () => {
             <AlertTriangle className="text-red-400 w-6 h-6" /> The Quick Answer
           </h2>
           <p className="text-slate-300 leading-relaxed text-lg m-0">
-            A Dell laptop that becomes unusually hot can be affected by restricted airflow, dust buildup, high CPU usage, fan problems, thermal-interface condition, or another hardware or software issue. This guide stays focused on Dell hardware, firmware and utilities. For platform-independent temperature interpretation, sensor explanations and general cooling checks, continue to the <Link to="/guides/why-is-my-laptop-so-hot" className="text-cyan-300 hover:underline">universal laptop overheating guide</Link>; it is the main resource for all laptop brands. Start with the low-risk checks below. If the laptop repeatedly shuts down, the fan behaves abnormally, or temperatures remain high after basic checks, the cooling system should be professionally inspected rather than assuming thermal paste is the answer.
+            <strong>Does the fan quiet down after you close the game?</strong> If it does and performance stays steady, check the <a className="text-cyan-300 underline" href="#dell-thermal-profiles">thermal settings for your model</a> before changing anything. If it stays loud at idle, check Task Manager for background CPU activity and make sure the vents are clear.
           </p>
           <p className="text-slate-400 leading-relaxed mt-5 mb-0">
-            This guide applies across Dell laptop families including Inspiron, Latitude, Vostro, XPS, Precision, G Series, and Alienware. The exact cooling design varies by model and generation, so internal repair steps should always be matched to the specific service manual and hardware configuration.
+            If the laptop is cool and stable, tap F12 at the Dell logo and select <a className="text-cyan-300 underline" href="#dell-preboot-diagnostics">Diagnostics</a>. Save any error and validation codes. A pass cannot rule out a cooling problem that only appears under sustained load. If shutdowns repeat, stop testing and have the laptop inspected.
           </p>
           <div className="mt-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5">
             <h3 className="font-bold text-amber-200 mb-2">Normal or not?</h3>

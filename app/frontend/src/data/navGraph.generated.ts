@@ -938,7 +938,7 @@ export const NAV_GRAPH = {
       "title": "Intel Core Ultra vs AMD Ryzen AI: Which Is Better?",
       "description": "Compare Core Ultra Series 3, Ryzen AI 400 and AI Max laptop processors using exact specifications, independent review evidence, graphics, NPU, power, battery and memory considerations.",
       "iconKey": "cpu",
-      "date": "2026-11-27T00:00:00+03:00",
+      "date": "2026-12-19T00:00:00+03:00",
       "primaryKeyword": "intel core ultra vs amd ryzen ai: which is better?"
     },
     {
@@ -1070,6 +1070,24 @@ export const NAV_GRAPH = {
   ],
   "guideEntries": [
     {
+      "id": "guide-dell-laptop-overheating-ar",
+      "slug": "guides/ar/dell-laptop-overheating",
+      "title": "لابتوب Dell يسخن أو يطفّي؟ دليل التشخيص والمروحة",
+      "description": "دليل عربي متخصص لأعطال حرارة لابتوبات Dell، يشمل فحص F12 وأكواد المروحة 2000-0511 و2000-0512 وإعدادات التبريد وتحديث BIOS حسب الموديل.",
+      "iconKey": "cpu",
+      "date": "2026-12-19T00:00:00+03:00",
+      "primaryKeyword": "لابتوب dell يسخن أو يطفّي؟ دليل التشخيص والمروحة"
+    },
+    {
+      "id": "guide-dell-laptop-overheating",
+      "slug": "guides/dell-laptop-overheating",
+      "title": "Dell Laptop Overheating: F12 Diagnostics, Fan Error Codes & Thermal Profiles",
+      "description": "Dell-specific troubleshooting for overheating, loud fans and shutdowns, with F12 pre-boot diagnostics, ePSA fan codes, thermal profiles, BIOS guidance and model-family notes.",
+      "iconKey": "cpu",
+      "date": "2026-12-19T00:00:00+03:00",
+      "primaryKeyword": "dell laptop overheating: f12 diagnostics, fan error codes & thermal profiles"
+    },
+    {
       "id": "guide-valorant-ar",
       "slug": "guides/ar/valorant-van-9001-9003",
       "title": "حل أخطاء فالورانت VAN 9001 وVAN 9003 في ويندوز",
@@ -1095,24 +1113,6 @@ export const NAV_GRAPH = {
       "iconKey": "gaming",
       "date": "2026-11-22T21:00:00.000Z",
       "primaryKeyword": "gamebarpresencewriter.exe: safe testing, game bar settings and gaming stutter"
-    },
-    {
-      "id": "guide-dell-laptop-overheating-ar",
-      "slug": "guides/ar/dell-laptop-overheating",
-      "title": "لابتوب Dell يسخن أو يطفّي؟ دليل التشخيص والمروحة",
-      "description": "دليل عربي متخصص لأعطال حرارة لابتوبات Dell، يشمل فحص F12 وأكواد المروحة 2000-0511 و2000-0512 وإعدادات التبريد وتحديث BIOS حسب الموديل.",
-      "iconKey": "cpu",
-      "date": "2026-11-15T00:00:00+03:00",
-      "primaryKeyword": "لابتوب dell يسخن أو يطفّي؟ دليل التشخيص والمروحة"
-    },
-    {
-      "id": "guide-dell-laptop-overheating",
-      "slug": "guides/dell-laptop-overheating",
-      "title": "Dell Laptop Overheating: F12 Diagnostics, Fan Error Codes & Thermal Profiles",
-      "description": "Dell-specific troubleshooting for overheating, loud fans and shutdowns, with F12 pre-boot diagnostics, ePSA fan codes, thermal profiles, BIOS guidance and model-family notes.",
-      "iconKey": "cpu",
-      "date": "2026-11-15T00:00:00+03:00",
-      "primaryKeyword": "dell laptop overheating: f12 diagnostics, fan error codes & thermal profiles"
     },
     {
       "id": "guide-bios-uefi",

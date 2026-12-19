@@ -242,12 +242,12 @@ export default function IntelVsAmdGuide() {
                 Intel Core Ultra vs. AMD Ryzen AI: What Actually Differs in a Laptop
               </h1>
               <p className="mt-6 max-w-4xl text-lg sm:text-xl leading-8 text-slate-300">
-                A November 2026 model-first guide to Panther Lake, Ryzen AI 400 and AI Max: compare CPU and graphics performance, local AI, memory, battery life, power limits and repairability before choosing a laptop.
+                Choosing between two laptops? Find the full processor number on each listing, then compare memory, graphics and battery life for the models you can actually buy.
               </p>
               <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-xs font-semibold text-slate-500">
                 <span className="flex items-center gap-1.5"><User size={14} /> Imran Natiq</span>
                 <span className="flex items-center gap-1.5"><Calendar size={14} /> Published August 7, 2026</span>
-                <span className="flex items-center gap-1.5"><Calendar size={14} /> Updated November 27, 2026</span>
+                <span className="flex items-center gap-1.5"><Calendar size={14} /> Updated December 19, 2026</span>
                 <span className="flex items-center gap-1.5"><Clock size={14} /> 20–24 min read</span>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -270,8 +270,11 @@ export default function IntelVsAmdGuide() {
 
             <Section id="short-answer" title="The short answer">
               <div className="rounded-2xl border border-cyan-500/30 bg-cyan-500/5 p-6 sm:p-8">
-                <P><strong className="text-white">Neither Intel Core Ultra nor AMD Ryzen AI is universally superior.</strong> The right choice depends on the exact processor, power limits, cooling, integrated graphics, neural processing unit (NPU), memory configuration, laptop chassis and workload.</P>
-                <p className="mb-0 text-lg font-black text-cyan-200">The buying rule: compare the exact laptop and its power configuration, not just “Intel vs. AMD.”</p>
+                <h3 className="mb-2 text-lg font-bold text-white">Ryzen AI 400 vs Intel Core Ultra 7 Series 2</h3>
+                <P>Check the letters after the Intel model number. A Core Ultra 7 258V has fixed memory. If you need more RAM than the listing offers, rule it out. On the Ryzen laptop, check the manufacturer’s memory specification before counting on an upgrade. An Intel H or HX model needs its own comparison.</P>
+                <h3 className="mb-2 text-lg font-bold text-white">Intel Core Ultra Series 3 vs Ryzen AI 300</h3>
+                <P>For gaming without a dedicated GPU, look up the graphics chip first. A Ryzen AI 9 HX 370 includes Radeon 890M. Only some Series 3 models have Arc B390, so a B390 review may be irrelevant to the laptop in your cart. Compare the same game at the same resolution and settings on both machines.</P>
+                <P>For travel, compare battery tests at matching brightness. If one laptop has a much larger battery, a longer runtime alone tells you little about processor efficiency.</P>
               </div>
             </Section>
 
@@ -558,7 +561,7 @@ export default function IntelVsAmdGuide() {
               </div>
             </section>
 
-            <p className="mt-8 text-xs leading-6 text-slate-600">Editorial note: This November 27, 2026 update adds verified 2026 platform announcements, the HX 470 comparison, and published independent review evidence. Manufacturer specifications are distinguished from third-party tests and illustrative calculations; no new KCROC laboratory benchmarks are claimed. Processor maximums are not a promise of sustained laptop performance; verify the OEM configuration, BIOS power policy and service manual before purchase.</p>
+            <p className="mt-8 text-xs leading-6 text-slate-600">Editorial note: The November 27, 2026 update added verified 2026 platform announcements, the HX 470 comparison, and published independent review evidence. Manufacturer specifications are distinguished from third-party tests and illustrative calculations; no new KCROC laboratory benchmarks are claimed. Processor maximums are not a promise of sustained laptop performance; verify the OEM configuration, BIOS power policy and service manual before purchase.</p>
             <aside data-kcroc-editorial-author="true" className="mt-8 rounded-2xl border p-6">
               <p className="text-xs font-black uppercase tracking-wider">Author and technical perspective</p>
               <Link to="/author/imran" className="mt-2 block text-lg font-bold">Imran Natiq</Link>

@@ -513,7 +513,7 @@ export const rawGraphData: RawGraphData = {
       seo: { title: "تصليح كمبيوتر ولابتوب في حولي | شارع ابن خلدون | KCROC", description: "تصليح كمبيوتر حولي في مختبر KCROC، شارع ابن خلدون، مجمع الملا، السرداب محل 19. يوميًا 10 ص–10 م، فحص واستلام مجاني.",
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/computer-repair-hawalli',
         locale: 'ar_KW', alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/computer-repair-hawalli', 'en-KW': 'https://www.computerrepairkuwait.com/location/hawalli', 'x-default': 'https://www.computerrepairkuwait.com/location/hawalli' },
-        ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-11-13T00:00:00+03:00',
+        ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-12-19T00:00:00+03:00',
         breadcrumbs: [{ name: 'الرئيسية', url: '/' }, { name: 'تصليح كمبيوتر حولي', url: '/ar/computer-repair-hawalli' }]
       },
       relatedServiceIds: ['srv-laptop', 'srv-motherboard', 'srv-screen', 'srv-battery', 'srv-macbook', 'srv-gaming', 'srv-gaming-laptop']
@@ -555,10 +555,10 @@ export const rawGraphData: RawGraphData = {
       description: "خدمة تصليح كمبيوتر ولابتوب وماك بوك (MacBook) وكمبيوتر قيمنق في الفروانية وخيطان والرقعي والعارضية وجليب الشيوخ وعبدالله المبارك وصباح الناصر، مع استلام مجاني من المنزل أو المكتب وفحص في مختبر KCROC بحولي وعرض سعر قبل الإصلاح.",
       seo: {
         title: "تصليح كمبيوتر الفروانية | فحص مجاني واستلام | KCROC",
-        description: "تصليح كمبيوتر ولابتوب وماك بوك (MacBook) وكمبيوتر قيمنق في الفروانية وخيطان والرقعي والعارضية وعبدالله المبارك وصباح الناصر. استلام مجاني وفحص في مختبر حولي.",
+        description: "اللابتوب ما يشتغل أو ما يشحن؟ استلام وتوصيل مجاني في الفروانية وخيطان والرقعي والعارضية. فحص أولي مجاني بمختبرنا بحولي ونعطيك السعر قبل التصليح.",
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/computer-repair-farwaniya',
         locale: 'ar_KW', alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/computer-repair-farwaniya', 'en-KW': 'https://www.computerrepairkuwait.com/location/farwaniya', 'x-default': 'https://www.computerrepairkuwait.com/location/farwaniya' },
-        ogType: 'website', ogImage: 'https://www.computerrepairkuwait.com/images/laptop-repair-kuwait.webp', ogImageAlt: 'تصليح كمبيوتر ولابتوب في الفروانية مع استلام مجاني', ogImageWidth: 1200, ogImageHeight: 630, schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-10-29T00:00:00+03:00',
+        ogType: 'website', ogImage: 'https://www.computerrepairkuwait.com/images/laptop-repair-kuwait.webp', ogImageAlt: 'تصليح كمبيوتر ولابتوب في الفروانية مع استلام مجاني', ogImageWidth: 1200, ogImageHeight: 630, schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-12-19T00:00:00+03:00',
         breadcrumbs: [{ name: 'الرئيسية', url: '/' }, { name: "تصليح كمبيوتر ولابتوب في الفروانية", url: '/ar/computer-repair-farwaniya' }]
       },
       featuredImage: { ogImage: 'https://www.computerrepairkuwait.com/images/laptop-repair-kuwait.webp', altText: 'صورة توضيحية لفحص وتصليح اللابتوب لدى KCROC' },
@@ -1128,11 +1128,11 @@ export const rawGraphData: RawGraphData = {
       description: 'Compare Core Ultra Series 3, Ryzen AI 400 and AI Max laptop processors using exact specifications, independent review evidence, graphics, NPU, power, battery and memory considerations.',
       seo: {
         title: 'Intel Core Ultra vs Ryzen AI: 2026 Laptop Guide | KCROC',
-        description: 'Compare Intel Core Ultra Series 3 vs Ryzen AI 400 and AI Max in 2026: CPU, Arc vs Radeon graphics, AI, battery, memory and real laptop tests.',
+        description: 'Compare Intel Core Ultra Series 2 and 3 with AMD Ryzen AI 300 and 400. Check fixed RAM, Arc vs Radeon graphics and battery tests before choosing a laptop.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/blog/intel-core-ultra-vs-amd-ryzen-ai',
         ogImage: 'https://www.computerrepairkuwait.com/images/blog/intel-core-ultra-vs-amd-ryzen-ai-comparison.webp',
         ogType: 'article',
-        lastModified: '2026-11-27T00:00:00+03:00',
+        lastModified: '2026-12-19T00:00:00+03:00',
         schemaTypes: ['TechArticle', 'BreadcrumbList', 'Person'],
         breadcrumbs: [
           { name: 'Home', url: '/' },
@@ -1142,7 +1142,7 @@ export const rawGraphData: RawGraphData = {
         ]
       },
       datePublished: '2026-08-07',
-      dateModified: '2026-11-27T00:00:00+03:00',
+      dateModified: '2026-12-19T00:00:00+03:00',
       articleSection: 'Hardware Comparisons & Laptop Buying Guides'
     } as WebPageEntity,
     'guide-laptop-buying': {
@@ -1250,8 +1250,8 @@ export const rawGraphData: RawGraphData = {
       title: 'Dell Laptop Overheating: F12 Diagnostics, Fan Error Codes & Thermal Profiles',
       description: 'Dell-specific troubleshooting for overheating, loud fans and shutdowns, with F12 pre-boot diagnostics, ePSA fan codes, thermal profiles, BIOS guidance and model-family notes.',
       seo: {
-        title: 'Dell Laptop Overheating: Diagnostics & Fan Fixes | KCROC',
-        description: 'Dell laptop overheating? Run F12 diagnostics, decode fan errors 2000-0511 and 2000-0512, compare thermal modes and check BIOS guidance for your exact model.',
+        title: 'Dell Laptop Overheating? F12 Fan Test & Thermal Settings | KCROC',
+        description: 'Loud fan while gaming or sudden shutdowns? Run Dell F12 diagnostics, check fan codes 2000-0511 and 2000-0512, and find the thermal settings for your model.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/guides/dell-laptop-overheating',
         locale: 'en',
         alternates: {
@@ -1261,7 +1261,7 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'article',
         schemaTypes: ['WebPage', 'BreadcrumbList'],
-        lastModified: '2026-11-15T00:00:00+03:00'
+        lastModified: '2026-12-19T00:00:00+03:00'
       },
       navigationPriority: 92,
       isFeatured: true,
@@ -1275,8 +1275,8 @@ export const rawGraphData: RawGraphData = {
       title: 'لابتوب Dell يسخن أو يطفّي؟ دليل التشخيص والمروحة',
       description: 'دليل عربي متخصص لأعطال حرارة لابتوبات Dell، يشمل فحص F12 وأكواد المروحة 2000-0511 و2000-0512 وإعدادات التبريد وتحديث BIOS حسب الموديل.',
       seo: {
-        title: 'لابتوب Dell يسخن؟ فحص F12 وأكواد المروحة والحلول',
-        description: 'تعرف على تشخيص حرارة لابتوبات Dell، فحص F12، معنى أكواد 2000-0511 و2000-0512، إعدادات MyDell وPower Manager وAlienware وBIOS.',
+        title: 'لابتوب Dell يسخن؟ اختبار المروحة وإعدادات التبريد | KCROC',
+        description: 'صوت المروحة يعلى وقت اللعب أو اللابتوب يطفي؟ شوف طريقة فحص مروحة Dell من F12 ومعنى أكواد 2000-0511 و2000-0512 وإعدادات التبريد حسب موديلك.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/guides/ar/dell-laptop-overheating',
         locale: 'ar_KW',
         alternates: {
@@ -1286,7 +1286,7 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'article',
         schemaTypes: ['WebPage', 'BreadcrumbList'],
-        lastModified: '2026-11-15T00:00:00+03:00'
+        lastModified: '2026-12-19T00:00:00+03:00'
       },
       navigationPriority: 91,
       isFeatured: false,
@@ -4580,7 +4580,7 @@ export const rawGraphData: RawGraphData = {
     /* ═══════════════════════════════════════════════════════════════
        LOCATION
     ═══════════════════════════════════════════════════════════════ */
-    'loc-hawalli': { id: 'loc-hawalli', slug: 'hawalli', entityType: 'Location', isActive: true, isPhysicalLocation: true, title: 'Hawalli Repair Center', description: "Bring your laptop, MacBook or PC to Shop 19, basement of Al Mullah Complex on Ibn Khaldoun Street, or book free pickup. We check the fault and quote before repair. We fix the board. We don't just swap it.", landmark: 'Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19', coords: { lat: 29.3416921515256, lng: 48.00761257498341 }, serviceRadiusKm: 40, serviceAreas: ['Hawalli', 'Salmiya', 'Kuwait City', 'Farwaniya', 'Ahmadi', 'Jahra', 'Fahaheel', 'Mishref', 'Shuwaikh Residential', 'Abdullah Al-Salem', 'Shamiya', 'Nuzha', 'Adailiya', 'Kaifan', 'Yarmouk', 'Qortuba'], contentImage: { src: IMAGES.brand.shopExteriorDay.src, alt: IMAGES.brand.shopExteriorDay.alt, width: IMAGES.brand.shopExteriorDay.width, height: IMAGES.brand.shopExteriorDay.height, caption: 'Our repair center at Al Mullah Complex, Ibn Khaldoun St, Hawalli.' }, seo: { title: 'Computer & Laptop Repair Hawalli | Ibn Khaldoun St | KCROC', description: 'Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup.', canonicalUrl: 'https://www.computerrepairkuwait.com/location/hawalli', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/location/hawalli', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/computer-repair-hawalli', 'x-default': 'https://www.computerrepairkuwait.com/location/hawalli' }, ogType: 'website', schemaTypes: ['LocalBusiness'], lastModified: '2026-11-05T00:00:00+03:00' }, relatedServiceIds: ['srv-gaming', 'srv-laptop', 'srv-motherboard', 'srv-gaming-laptop-cleaning'], navigationPriority: 100 } as LocationEntity,
+    'loc-hawalli': { id: 'loc-hawalli', slug: 'hawalli', entityType: 'Location', isActive: true, isPhysicalLocation: true, title: 'Hawalli Repair Center', description: "Visit Shop 19 in the basement of Al Mullah Complex on Ibn Khaldoun Street, daily from 10 AM to 10 PM. Bring your laptop, MacBook or PC, or arrange free pickup and return. We diagnose the fault and quote before repair. We fix the board. We don't just swap it.", landmark: 'Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19', coords: { lat: 29.3416921515256, lng: 48.00761257498341 }, serviceRadiusKm: 40, serviceAreas: ['Hawalli', 'Salmiya', 'Kuwait City', 'Farwaniya', 'Ahmadi', 'Jahra', 'Fahaheel', 'Mishref', 'Shuwaikh Residential', 'Abdullah Al-Salem', 'Shamiya', 'Nuzha', 'Adailiya', 'Kaifan', 'Yarmouk', 'Qortuba'], contentImage: { src: IMAGES.brand.shopExteriorDay.src, alt: IMAGES.brand.shopExteriorDay.alt, width: IMAGES.brand.shopExteriorDay.width, height: IMAGES.brand.shopExteriorDay.height, caption: 'Our repair center at Al Mullah Complex, Ibn Khaldoun St, Hawalli.' }, seo: { title: 'Computer & Laptop Repair Hawalli | Ibn Khaldoun St | KCROC', description: 'Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup.', canonicalUrl: 'https://www.computerrepairkuwait.com/location/hawalli', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/location/hawalli', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/computer-repair-hawalli', 'x-default': 'https://www.computerrepairkuwait.com/location/hawalli' }, ogType: 'website', schemaTypes: ['LocalBusiness'], lastModified: '2026-12-19T00:00:00+03:00' }, relatedServiceIds: ['srv-gaming', 'srv-laptop', 'srv-motherboard', 'srv-gaming-laptop-cleaning'], navigationPriority: 100 } as LocationEntity,
 
     'loc-kuwait-city': {
       id: 'loc-kuwait-city',
@@ -5010,7 +5010,7 @@ export const rawGraphData: RawGraphData = {
       isActive: true,
       isPhysicalLocation: false,
       title: 'Farwaniya',
-      description: 'Computer, laptop, MacBook and motherboard repair for Farwaniya, Khaitan, Riggae, Ardiya and Jleeb Al-Shuyoukh. Free pickup to our Hawalli lab, free initial diagnostic and repair quotes from 15 KWD before paid work.',
+      description: 'Laptop won’t start, charge or show a picture? Send your model, symptom and Farwaniya block on WhatsApp for free pickup and return. We check your device at our Hawalli workshop. Initial diagnosis is free. Selected laptop repairs start at 15 KWD, with your approval before paid work.',
       heroBadge: 'Now Serving Farwaniya · Khaitan · Riggae · Ardiya · Jleeb Al-Shuyoukh',
       heroHeadline: 'Computer Repair in Farwaniya, Kuwait',
       localValueHeading: 'Computer & Laptop Repair for Farwaniya',
@@ -5277,7 +5277,7 @@ export const rawGraphData: RawGraphData = {
       ],
       seo: {
         title: 'Computer & Laptop Repair Farwaniya | Free Pickup | KCROC',
-        description: 'Laptop and computer repair for Farwaniya, Khaitan, Riggae and Ardiya. Free pickup to our Hawalli lab, free initial diagnosis and a quote before paid work.',
+        description: 'Laptop won’t start or charge in Farwaniya, Khaitan, Riggae or Ardiya? Free pickup to our Hawalli lab, free initial diagnosis and a quote before repair.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/location/farwaniya',
         locale: 'en_KW',
         alternates: {
@@ -5292,7 +5292,7 @@ export const rawGraphData: RawGraphData = {
         ],
         ogType: 'website',
         schemaTypes: ['LocalBusiness', 'WebPage'],
-        lastModified: '2026-12-09T00:00:00+03:00'
+        lastModified: '2026-12-19T00:00:00+03:00'
       },
       navigationPriority: 80
     } as LocationEntity,

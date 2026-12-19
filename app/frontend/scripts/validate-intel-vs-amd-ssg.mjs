@@ -15,8 +15,8 @@ assert.ok(
   'The existing canonical URL is missing from prerendered HTML',
 );
 assert.ok(html.includes('Intel Core Ultra vs. AMD Ryzen AI: What Actually Differs in a Laptop'), 'Article H1 is missing');
-assert.ok(html.includes('Updated November 27, 2026'), 'Visible Kuwait-local update date is missing');
-assert.ok(html.includes('2026-11-27T00:00:00+03:00') || html.includes('2026-11-26T21:00:00.000Z'), 'Article dateModified timestamp is missing');
+assert.ok(html.includes('Updated December 19, 2026'), 'Visible Kuwait-local update date is missing');
+assert.ok(html.includes('2026-12-19T00:00:00+03:00') || html.includes('2026-12-18T21:00:00.000Z'), 'Article dateModified timestamp is missing');
 
 const faqStart = html.indexOf('id="faq"');
 const referencesStart = html.indexOf('id="references"', faqStart);
