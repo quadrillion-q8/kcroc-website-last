@@ -253,7 +253,7 @@ export default function Pricing() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-lg sm:leading-8">
-            Compare starting prices for laptop, MacBook and PC repairs. We diagnose your device for free at our Hawalli lab and confirm the total before any paid work.
+            Initial diagnosis is free. Selected <Link to="/laptop-repair-kuwait" className="font-semibold underline underline-offset-4">laptop repairs</Link> start at 15 KWD and <Link to="/motherboard-repair-kuwait" className="font-semibold underline underline-offset-4">motherboard repairs</Link> at 25 KWD. We confirm the full cost of parts and labour before you approve the work.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">

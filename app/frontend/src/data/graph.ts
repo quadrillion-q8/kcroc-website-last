@@ -88,11 +88,11 @@ export const rawGraphData: RawGraphData = {
     'page-home': {
       id: 'page-home', slug: '', entityType: 'WebPage', isActive: true,
       title: 'Home', description: 'KCROC Homepage — Component-level computer repair in Kuwait',
-      seo: { title: 'Laptop & Computer Repair Kuwait | KCROC Repair Lab', description: 'Need laptop or PC repair? Get free pickup across Kuwait and a free initial check at KCROC’s Hawalli lab. Quote before work and a 30-day repair warranty.', canonicalUrl: 'https://www.computerrepairkuwait.com/', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/', 'ar-KW': 'https://www.computerrepairkuwait.com/ar', 'x-default': 'https://www.computerrepairkuwait.com/' }, ogType: 'website', schemaTypes: ['LocalBusiness', 'WebSite', 'WebPage'], lastModified: '2026-11-17T00:00:00+03:00' },
+      seo: { title: 'Laptop & Computer Repair Kuwait | KCROC Repair Lab', description: 'Need laptop or PC repair? Get free pickup across Kuwait and a free initial check at KCROC’s Hawalli lab. Quote before work and a 30-day repair warranty.', canonicalUrl: 'https://www.computerrepairkuwait.com/', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/', 'ar-KW': 'https://www.computerrepairkuwait.com/ar', 'x-default': 'https://www.computerrepairkuwait.com/' }, ogType: 'website', schemaTypes: ['LocalBusiness', 'WebSite', 'WebPage'], lastModified: '2026-12-19T00:00:00+03:00' },
       hero: {
         headline: 'Laptop and Computer Repair in Kuwait',
         subheadline: 'Free pickup and delivery across Kuwait',
-        description: 'Laptop won’t charge or PC won’t start? Our Hawalli lab checks your device for free and quotes the repair before work begins. We repair individual motherboard components where possible.',
+        description: 'Laptop won’t charge or PC won’t start? Tell us the model and what happens when you press the power button. Our Hawalli lab checks the fault for free and quotes the repair before you decide.',
         primaryCTA: { text: 'Book Free Pickup', route: '/book' },
         secondaryCTA: { text: 'Chat on WhatsApp', route: 'https://wa.me/96555301913' },
       },
@@ -135,7 +135,7 @@ export const rawGraphData: RawGraphData = {
       hero: {
         headline: 'مختبر KCROC لتصليح الكمبيوتر واللابتوب',
         subheadline: 'استلام وتوصيل مجاني بكل الكويت',
-        description: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت من مختبر KCROC بحولي. نفحص جهازك ونعطيك السعر قبل أي تصليح مدفوع. الفحص الأولي مجاني ونصلح القطعة التالفة بالمذربورد إذا أمكن.',
+        description: 'تصليح وصيانة الكمبيوتر واللابتوب في الكويت من مختبر KCROC بحولي. دز لنا الموديل وشنو يصير لما تضغط زر التشغيل. الفحص الأولي مجاني. نفحص جهازك ونعطيك السعر قبل أي تصليح مدفوع.',
         primaryCTA: { text: 'احجز استلام مجاني', route: '/ar/book' },
         secondaryCTA: { text: 'راسلنا على واتساب', route: 'https://wa.me/96555301913' },
       },
@@ -151,7 +151,7 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'website',
         schemaTypes: ['LocalBusiness', 'WebPage', 'FAQPage', 'BreadcrumbList'],
-        lastModified: '2026-12-03T00:00:00+03:00',
+        lastModified: '2026-12-19T00:00:00+03:00',
         breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }]
       },
       featuredFAQIds: [
@@ -296,7 +296,7 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'website',
         schemaTypes: ['WebPage', 'BreadcrumbList'],
-        lastModified: '2026-10-22T00:00:00+03:00',
+        lastModified: '2026-12-19T00:00:00+03:00',
         breadcrumbs: [
           { name: 'Home', url: '/' },
           { name: 'Computer Repair Kuwait', url: '/computer-repair-kuwait' }
@@ -324,7 +324,7 @@ export const rawGraphData: RawGraphData = {
           'x-default': 'https://www.computerrepairkuwait.com/computer-repair-kuwait'
         },
         ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList', 'FAQPage', 'Service'],
-        lastModified: '2026-12-03T00:00:00+03:00',
+        lastModified: '2026-12-19T00:00:00+03:00',
         breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'تصليح كمبيوتر في الكويت', url: '/ar/computer-repair-kuwait' }]
       },
       relatedServiceIds: ['srv-laptop', 'srv-motherboard', 'srv-gaming', 'srv-macbook', 'srv-screen']
@@ -346,8 +346,8 @@ export const rawGraphData: RawGraphData = {
         ogImageWidth: 1200,
         ogImageHeight: 630,
         schemaTypes: ['WebPage', 'BreadcrumbList'],
-        lastModified: '2026-11-13T00:00:00+03:00',
-        breadcrumbs: [{ name: 'الرئيسية', url: '/' }, { name: 'تصليح لابتوب في الكويت', url: '/ar/laptop-repair-kuwait' }]
+        lastModified: '2026-12-19T00:00:00+03:00',
+        breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'تصليح لابتوب في الكويت', url: '/ar/laptop-repair-kuwait' }]
       },
       relatedServiceIds: ['srv-laptop', 'srv-motherboard', 'srv-screen', 'srv-battery', 'srv-charging-port', 'srv-keyboard', 'srv-liquid-damage', 'srv-ssd-ram', 'srv-gaming-laptop']
     } as WebPageEntity,
@@ -399,7 +399,7 @@ export const rawGraphData: RawGraphData = {
       description: 'تصليح شاشة لابتوب في الكويت لأجهزة HP وDell وLenovo وASUS وAcer وMSI. أجرة تبديل الشاشة من 30 د.ك + سعر الشاشة حسب الموديل؛ فحص أولي واستلام وتوصيل مجاني.',
       seo: {
         title: 'تبديل وتصليح شاشة اللابتوب في الكويت | استلام مجاني | KCROC',
-        description: 'شاشة اللابتوب مكسورة أو فيها خطوط؟ نفحص الشاشة والكابل والإضاءة مجاناً في مختبر حولي. استلام وتوصيل مجاني بكل الكويت، ونعطيك السعر قبل التصليح.',
+        description: 'شاشة اللابتوب مكسورة أو فيها خطوط؟ أجرة تبديل الشاشة من 30 د.ك، وسعر الشاشة منفصل حسب الموديل. نفحص الكابل والإضاءة أول. استلام وتوصيل مجاني بكل الكويت.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/laptop-screen-repair-kuwait',
         locale: 'ar_KW',
         alternates: {
@@ -409,9 +409,9 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'website',
         schemaTypes: ['WebPage', 'BreadcrumbList', 'FAQPage', 'Service', 'OfferCatalog', 'ImageObject'],
-        lastModified: '2026-12-02T12:00:00+03:00',
+        lastModified: '2026-12-19T00:00:00+03:00',
         breadcrumbs: [
-          { name: 'الرئيسية', url: '/' },
+          { name: 'الرئيسية', url: '/ar' },
           { name: 'تصليح شاشة اللابتوب', url: '/ar/laptop-screen-repair-kuwait' }
         ]
       },
@@ -774,7 +774,7 @@ export const rawGraphData: RawGraphData = {
 
     'page-ar-brands': { id: 'page-ar-brands', slug: 'ar/brands', entityType: 'WebPage', isActive: true, title: "ماركات اللابتوب اللي نصلحها في الكويت", description: "تصفح تصليح لابتوبات Dell وHP وLenovo وASUS وAcer وMSI وماك بوك. فحص مجاني واستلام وتوصيل من مناطق الكويت.", seo: { title: "ماركات اللابتوب اللي نصلحها في الكويت | KCROC", description: "تصفح تصليح لابتوبات Dell وHP وLenovo وASUS وAcer وMSI وماك بوك. فحص مجاني واستلام وتوصيل من مناطق الكويت.", canonicalUrl: 'https://www.computerrepairkuwait.com/ar/brands', locale: 'ar_KW', alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands', 'en-KW': 'https://www.computerrepairkuwait.com/brands', 'x-default': 'https://www.computerrepairkuwait.com/brands' }, ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-11-18T00:00:00+03:00', breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الماركات', url: '/ar/brands' }] } } as WebPageEntity,
     'page-ar-brand-dell': { id: 'page-ar-brand-dell', slug: 'ar/brands/dell-laptop-repair-kuwait', entityType: 'WebPage', isActive: true, title: "تصليح لابتوب ديل (Dell) في الكويت", description: "فحص مفصلات ديل، مشاكل شحن DC Jack وUSB-C، الحرارة والشاشة والبطارية قبل اختيار القطعة. موديلات Inspiron وLatitude وXPS وG Series وAlienware. فحص مجاني واستلام وتوصيل وإصلاح في مختبر KCROC المستقل بحولي.", seo: { title: "تصليح لابتوب ديل (Dell) في الكويت | KCROC", description: "فحص مفصلات ديل، مشاكل شحن DC Jack وUSB-C، الحرارة والشاشة والبطارية قبل اختيار القطعة. موديلات Inspiron وLatitude وXPS وG Series وAlienware. فحص مجاني واستلام وتوصيل وإصلاح في مختبر KCROC المستقل بحولي.", canonicalUrl: 'https://www.computerrepairkuwait.com/ar/brands/dell-laptop-repair-kuwait', locale: 'ar_KW', alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands/dell-laptop-repair-kuwait', 'en-KW': 'https://www.computerrepairkuwait.com/dell-laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/dell-laptop-repair-kuwait' }, ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-11-18T00:00:00+03:00', breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الماركات', url: '/ar/brands' }, { name: "تصليح لابتوب ديل (Dell) في الكويت", url: '/ar/brands/dell-laptop-repair-kuwait' }] }, relatedServiceIds: ['srv-gaming-laptop', 'srv-laptop', 'srv-motherboard', 'srv-screen', 'srv-battery', 'srv-charging-port', 'srv-hinge', 'srv-gaming-laptop-cleaning'] } as WebPageEntity,
-    'page-ar-brand-hp': { id: 'page-ar-brand-hp', slug: 'ar/brands/hp-laptop-repair-kuwait', entityType: 'WebPage', isActive: true, title: "تصليح لابتوب اتش بي (HP) في الكويت", description: "تشخيص أعطال الطاقة والمفصلات والتبريد، بما فيها تحذيرات HP 90b وBattery Alert 601 ورموز Caps Lock حسب الموديل. موديلات Pavilion وEnvy وEliteBook وProBook وOMEN وVictus. فحص مجاني واستلام وتوصيل وإصلاح في مختبر KCROC المستقل بحولي.", seo: { title: "تصليح لابتوب HP في الكويت – مختبر مستقل | KCROC", description: "لابتوب HP ما يشحن أو يطفي فجأة؟ نفحصه مجاناً في مختبرنا المستقل بحولي، غير المعتمد من HP. بعض التصليحات تبدأ من 15 د.ك مع استلام وتوصيل مجاني.", canonicalUrl: 'https://www.computerrepairkuwait.com/ar/brands/hp-laptop-repair-kuwait', locale: 'ar_KW', alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands/hp-laptop-repair-kuwait', 'en-KW': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait' }, ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-11-18T00:00:00+03:00', breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الماركات', url: '/ar/brands' }, { name: "تصليح لابتوب اتش بي (HP) في الكويت", url: '/ar/brands/hp-laptop-repair-kuwait' }] }, relatedServiceIds: ['srv-gaming-laptop', 'srv-laptop', 'srv-motherboard', 'srv-hinge', 'srv-gaming-laptop-cleaning', 'srv-charging-port', 'srv-screen', 'srv-battery'] } as WebPageEntity,
+    'page-ar-brand-hp': { id: 'page-ar-brand-hp', slug: 'ar/brands/hp-laptop-repair-kuwait', entityType: 'WebPage', isActive: true, title: "تصليح لابتوب اتش بي (HP) في الكويت", description: "تشخيص أعطال الطاقة والمفصلات والتبريد، بما فيها تحذيرات HP 90b وBattery Alert 601 ورموز Caps Lock حسب الموديل. موديلات Pavilion وEnvy وEliteBook وProBook وOMEN وVictus. فحص مجاني واستلام وتوصيل وإصلاح في مختبر KCROC المستقل بحولي.", seo: { title: "تصليح لابتوب HP في الكويت – مختبر مستقل | KCROC", description: "لابتوب HP ما يشحن أو يطفي فجأة؟ نفحصه مجاناً في مختبرنا المستقل بحولي، غير المعتمد من HP. بعض التصليحات تبدأ من 15 د.ك مع استلام وتوصيل مجاني.", canonicalUrl: 'https://www.computerrepairkuwait.com/ar/brands/hp-laptop-repair-kuwait', locale: 'ar_KW', alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands/hp-laptop-repair-kuwait', 'en-KW': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait' }, ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-12-19T00:00:00+03:00', breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الماركات', url: '/ar/brands' }, { name: "تصليح لابتوب اتش بي (HP) في الكويت", url: '/ar/brands/hp-laptop-repair-kuwait' }] }, relatedServiceIds: ['srv-gaming-laptop', 'srv-laptop', 'srv-motherboard', 'srv-hinge', 'srv-gaming-laptop-cleaning', 'srv-charging-port', 'srv-screen', 'srv-battery'] } as WebPageEntity,
     'page-ar-brand-lenovo': { id: 'page-ar-brand-lenovo', slug: 'ar/brands/lenovo-laptop-repair-kuwait', entityType: 'WebPage', isActive: true, title: "تصليح لابتوب لينوفو (Lenovo) في الكويت", description: "فحص مسار شحن USB-C، المذربورد، المفصلات والحرارة حسب عائلة اللابتوب ومواصفاته. موديلات ThinkPad وIdeaPad وYoga وLegion وLOQ وThinkBook. فحص مجاني واستلام وتوصيل وإصلاح في مختبر KCROC المستقل بحولي.", seo: { title: "تصليح لابتوب لينوفو (Lenovo) في الكويت | KCROC", description: "فحص مسار شحن USB-C، المذربورد، المفصلات والحرارة حسب عائلة اللابتوب ومواصفاته. موديلات ThinkPad وIdeaPad وYoga وLegion وLOQ وThinkBook. فحص مجاني واستلام وتوصيل وإصلاح في مختبر KCROC المستقل بحولي.", canonicalUrl: 'https://www.computerrepairkuwait.com/ar/brands/lenovo-laptop-repair-kuwait', locale: 'ar_KW', alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands/lenovo-laptop-repair-kuwait', 'en-KW': 'https://www.computerrepairkuwait.com/lenovo-laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/lenovo-laptop-repair-kuwait' }, ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-11-18T00:00:00+03:00', breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الماركات', url: '/ar/brands' }, { name: "تصليح لابتوب لينوفو (Lenovo) في الكويت", url: '/ar/brands/lenovo-laptop-repair-kuwait' }] }, relatedServiceIds: ['srv-gaming-laptop', 'srv-laptop', 'srv-motherboard', 'srv-screen', 'srv-battery', 'srv-gaming-laptop-cleaning', 'srv-hinge', 'srv-charging-port'] } as WebPageEntity,
     'page-ar-brand-asus': { id: 'page-ar-brand-asus', slug: 'ar/brands/asus-laptop-repair-kuwait', entityType: 'WebPage', isActive: true, title: "تصليح لابتوب أسوس (ASUS) في الكويت", description: "تشخيص أعطال الطاقة والتبريد والشاشة، وفحص تصميم المشتت والمواد الحرارية في أجهزة ROG وTUF. موديلات ROG وTUF وZenBook وVivoBook. فحص مجاني واستلام وتوصيل وإصلاح في مختبر KCROC المستقل بحولي.", seo: { title: "تصليح لابتوب أسوس (ASUS) في الكويت | KCROC", description: "تشخيص أعطال الطاقة والتبريد والشاشة، وفحص تصميم المشتت والمواد الحرارية في أجهزة ROG وTUF. موديلات ROG وTUF وZenBook وVivoBook. فحص مجاني واستلام وتوصيل وإصلاح في مختبر KCROC المستقل بحولي.", canonicalUrl: 'https://www.computerrepairkuwait.com/ar/brands/asus-laptop-repair-kuwait', locale: 'ar_KW', alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands/asus-laptop-repair-kuwait', 'en-KW': 'https://www.computerrepairkuwait.com/asus-laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/asus-laptop-repair-kuwait' }, ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-11-18T00:00:00+03:00', breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الماركات', url: '/ar/brands' }, { name: "تصليح لابتوب أسوس (ASUS) في الكويت", url: '/ar/brands/asus-laptop-repair-kuwait' }] }, relatedServiceIds: ['srv-laptop', 'srv-gaming-laptop', 'srv-gaming-laptop-cleaning', 'srv-motherboard', 'srv-screen', 'srv-hinge', 'srv-battery', 'srv-charging-port'] } as WebPageEntity,
     'page-ar-brand-acer': { id: 'page-ar-brand-acer', slug: 'ar/brands/acer-laptop-repair-kuwait', entityType: 'WebPage', isActive: true, title: "تصليح لابتوب أيسر (Acer) في الكويت", description: "فحص مدخل الشحن والمروحة والمشتت وقواعد المفصلات واللوحة الأم حسب الموديل. موديلات Nitro وPredator وAspire وSwift. فحص مجاني واستلام وتوصيل وإصلاح في مختبر KCROC المستقل بحولي.", seo: { title: "تصليح لابتوب أيسر (Acer) في الكويت | KCROC", description: "فحص مدخل الشحن والمروحة والمشتت وقواعد المفصلات واللوحة الأم حسب الموديل. موديلات Nitro وPredator وAspire وSwift. فحص مجاني واستلام وتوصيل وإصلاح في مختبر KCROC المستقل بحولي.", canonicalUrl: 'https://www.computerrepairkuwait.com/ar/brands/acer-laptop-repair-kuwait', locale: 'ar_KW', alternates: { 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands/acer-laptop-repair-kuwait', 'en-KW': 'https://www.computerrepairkuwait.com/acer-laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/acer-laptop-repair-kuwait' }, ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-11-18T00:00:00+03:00', breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الماركات', url: '/ar/brands' }, { name: "تصليح لابتوب أيسر (Acer) في الكويت", url: '/ar/brands/acer-laptop-repair-kuwait' }] }, relatedServiceIds: ['srv-gaming-laptop', 'srv-laptop', 'srv-gaming-laptop-cleaning', 'srv-charging-port', 'srv-hinge', 'srv-motherboard', 'srv-screen', 'srv-battery'] } as WebPageEntity,
@@ -990,7 +990,7 @@ export const rawGraphData: RawGraphData = {
     'page-faq': { id: 'page-faq', slug: 'faq', entityType: 'WebPage', isActive: true, title: 'FAQ', description: 'Frequently asked questions.', seo: { title: 'Frequently Asked Questions | KCROC Kuwait', description: 'Answers to common questions about our laptop repair services, pricing, warranty, and data privacy.', canonicalUrl: 'https://www.computerrepairkuwait.com/faq', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/faq', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/faq', 'x-default': 'https://www.computerrepairkuwait.com/faq' }, ogType: 'website', schemaTypes: ['FAQPage'] } } as WebPageEntity,
     'page-ar-gallery': { id: 'page-ar-gallery', slug: 'ar/gallery', entityType: 'WebPage', isActive: true, title: "معرض صور التصليح", description: "صور فعلية من مختبر KCROC وأعمال تشخيص وتصليح المكونات.", seo: { title: "معرض صور التصليح | KCROC", description: "صور فعلية من مختبر KCROC وأعمال تشخيص وتصليح المكونات.", canonicalUrl: 'https://www.computerrepairkuwait.com/ar/gallery', locale: 'ar_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/gallery', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/gallery', 'x-default': 'https://www.computerrepairkuwait.com/gallery' }, ogType: 'website', schemaTypes: ['WebPage', 'BreadcrumbList'], lastModified: '2026-11-18T00:00:00+03:00', breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: "معرض صور التصليح", url: '/ar/gallery' }] } } as WebPageEntity,
     'page-gallery': { id: 'page-gallery', slug: 'gallery', entityType: 'WebPage', isActive: true, title: 'Gallery', description: 'Lab and repair gallery.', seo: { title: 'Repair Gallery | KCROC Hawalli Lab', description: 'View our ESD-safe repair lab in Hawalli and real examples of our component-level micro-soldering.', canonicalUrl: 'https://www.computerrepairkuwait.com/gallery', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/gallery', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/gallery', 'x-default': 'https://www.computerrepairkuwait.com/gallery' }, ogType: 'website', schemaTypes: ['CollectionPage'] } } as WebPageEntity,
-    'page-pricing': { id: 'page-pricing', slug: 'pricing', entityType: 'WebPage', isActive: true, title: 'Computer Repair Prices in Kuwait', description: 'Compare laptop, MacBook and gaming PC repair prices in Kuwait, including labour and parts, typical turnaround guidance, free initial diagnosis and a quote before paid work.', seo: { title: 'Computer Repair Prices in Kuwait | Laptop, MacBook & Board Repair | KCROC', description: 'Laptop screen labor from 30 KWD + panel; laptop batteries from 15 KD external and 25 KD internal, installation included. Free initial diagnosis and a quote before repair in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/pricing', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/pricing', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/pricing', 'x-default': 'https://www.computerrepairkuwait.com/pricing' }, ogType: 'website', schemaTypes: ['WebPage'], lastModified: '2026-11-09T01:45:00+03:00', breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Pricing', url: '/pricing' }] } } as WebPageEntity,
+    'page-pricing': { id: 'page-pricing', slug: 'pricing', entityType: 'WebPage', isActive: true, title: 'Computer Repair Prices in Kuwait', description: 'Compare laptop, MacBook and gaming PC repair prices in Kuwait, including labour and parts, typical turnaround guidance, free initial diagnosis and a quote before paid work.', seo: { title: 'Computer Repair Prices in Kuwait | Laptop, MacBook & Board Repair | KCROC', description: 'Laptop screen labor from 30 KWD + panel; laptop batteries from 15 KD external and 25 KD internal, installation included. Free initial diagnosis and a quote before repair in Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/pricing', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/pricing', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/pricing', 'x-default': 'https://www.computerrepairkuwait.com/pricing' }, ogType: 'website', schemaTypes: ['WebPage'], lastModified: '2026-12-19T00:00:00+03:00', breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Pricing', url: '/pricing' }] } } as WebPageEntity,
     'page-ar-pricing': {
       id: 'page-ar-pricing',
       slug: 'ar/pricing',
@@ -1000,7 +1000,7 @@ export const rawGraphData: RawGraphData = {
       description: 'قائمة أسعار تصليح الكمبيوتر واللابتوب في الكويت لدى KCROC: فحص أولي مجاني، أجور عمل مبدئية للشاشة والبطارية والكيبورد وSSD وRAM، وأسعار إرشادية لإصلاح اللوحة الأم مع توضيح تكلفة القطع قبل الموافقة.',
       seo: {
         title: 'أسعار تصليح الكمبيوتر واللابتوب في الكويت | KCROC',
-        description: 'تعرف على أسعار تصليح الكمبيوتر واللابتوب في الكويت لدى KCROC. أجور عمل الشاشة تبدأ من 30 د.ك دون سعر الشاشة، وبطارية اللابتوب الخارجية من 15 د.ك والداخلية من 25 د.ك مع تركيب مجاني، والكيبورد من 10 د.ك مع تحديد تكلفة القطعة حسب الموديل. فحص أولي مجاني واستلام وتوصيل مجاني وعرض سعر قبل الإصلاح.',
+        description: 'أسعار التصليح بالكويت. أجرة تبديل الشاشة من 30 د.ك والسعر لا يشمل الشاشة. بطارية خارجية من 15 د.ك وداخلية من 25 د.ك مع التركيب. الفحص الأولي مجاني.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/pricing',
         locale: 'ar_KW',
         alternates: {
@@ -1010,9 +1010,9 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'website',
         schemaTypes: ['WebPage'],
-        lastModified: '2026-10-24T00:00:00+03:00',
+        lastModified: '2026-12-19T00:00:00+03:00',
         breadcrumbs: [
-          { name: 'الرئيسية', url: '/' },
+          { name: 'الرئيسية', url: '/ar' },
           { name: 'أسعار التصليح', url: '/ar/pricing' }
         ]
       },
@@ -3133,7 +3133,7 @@ export const rawGraphData: RawGraphData = {
       title: 'Laptop Repair Kuwait', primaryKeyword: "laptop repair Kuwait", secondaryKeywords: ["laptop repair Hawalli","laptop screen repair Kuwait","laptop battery replacement Kuwait"], 
       iconKey: 'laptop', 
       shortDescription: 'Component-level laptop diagnostics, micro-soldering and hardware restoration — free pickup across Kuwait, a clear quote before paid work and a 30-day warranty.', 
-      description: 'A dead motherboard, stiff hinge, intermittent USB-C charging port or black screen does not automatically mean your laptop needs an expensive full-assembly swap. At KCROC’s ESD-safe repair lab in Hawalli (Al Mullah Complex, Basement Shop 19), we diagnose Dell, HP, Lenovo, ASUS, Acer, MSI and Microsoft Surface laptops. Our bench process uses microscope inspection, bench power-supply current profiling, schematic and boardview tracing, and thermal imaging when the fault calls for it to isolate failed connectors, MOSFETs, charging ICs, power rails or mechanical mounts. We fix the board—not just swap it. Laptop repair starts from 15 KWD; free pickup and delivery cover all six Kuwait governorates. You receive a clear quote before paid work and a 30-day warranty on completed repairs. For Apple devices, see our dedicated MacBook Repair Kuwait page.',
+      description: 'Laptop won’t start, charge or display a picture? Our Hawalli lab checks the fault for free. Selected repairs start at 15 KWD. We quote before work and offer free pickup and return across Kuwait.',
       idealCustomer: 'Students, professionals, families and businesses across Kuwait who need evidence-led laptop fault diagnosis, clear repair approval before paid work, and careful handling of their device and data.',
       deviceTypes: [
         'Business Ultrabooks (XPS, ThinkPad, EliteBook)',
@@ -3384,7 +3384,7 @@ export const rawGraphData: RawGraphData = {
         description: 'Laptop repair in Kuwait for power, charging, screen and hinge faults. Selected repairs from 15 KWD. Free diagnosis, pickup and 30-day repair warranty.', canonicalUrl: 'https://www.computerrepairkuwait.com/laptop-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/laptop-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/laptop-repair-kuwait' }, 
         ogType: 'article', 
         schemaTypes: ['Service', 'FAQPage'],
-        lastModified: '2026-10-26T00:00:00+03:00'
+        lastModified: '2026-12-19T00:00:00+03:00'
       },
       navigationPriority: 90, 
       isFeatured: true, 
@@ -4155,7 +4155,7 @@ export const rawGraphData: RawGraphData = {
       title: 'Laptop Screen Repair Kuwait', primaryKeyword: "laptop screen repair Kuwait", secondaryKeywords: ["laptop screen replacement Kuwait","Windows laptop screen repair cost","laptop screen replacement price Kuwait","laptop display repair cost","laptop LCD replacement","cracked laptop screen repair","HP laptop screen replacement cost","Acer laptop cracked screen","laptop OLED and touchscreen replacement","laptop screen repair near me"],
       iconKey: 'monitor',
       shortDescription: 'Windows laptop screen repair and replacement in Kuwait. Cracked LCD, IPS, OLED and touch displays: we check the panel, cable and backlight first. Screen fitting labour from 30 KWD plus the compatible panel.',
-      description: 'Need to fix a broken laptop screen or find the Windows laptop screen repair cost in Kuwait? Screen replacement labour starts from 30 KWD; the LCD, IPS, OLED or touch panel is priced separately for your exact laptop. For cracks, lines, flicker or a black display, we check the panel, cable, connector and backlight first. KCROC confirms compatible parts and the total price before paid work at our Hawalli lab, with free pickup and delivery across Kuwait.',
+      description: 'Screen replacement labour starts from 30 KWD plus the price of the panel. For a black or flickering screen, we check the cable and backlight first. Send the laptop model and a photo for a quote. Pickup and return are free across Kuwait.',
       idealCustomer: 'Laptop owners in Kuwait with a cracked, flickering, lined or blank display who want the fault checked and a model-matched repair quote before authorizing work.',
       deviceTypes: [
         'Windows laptops with Full HD and IPS displays',
@@ -4286,7 +4286,7 @@ export const rawGraphData: RawGraphData = {
         canonicalUrl: 'https://www.computerrepairkuwait.com/laptop-screen-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/laptop-screen-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/laptop-screen-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/laptop-screen-repair-kuwait' },
         ogType: 'article',
         schemaTypes: ['Service', 'FAQPage'],
-        lastModified: '2026-12-09T00:00:00+03:00'
+        lastModified: '2026-12-19T00:00:00+03:00'
       },
       navigationPriority: 60,
       isFeatured: false,
@@ -8020,7 +8020,7 @@ export const rawGraphData: RawGraphData = {
     'brand-hp': {
       id: 'brand-hp', slug: 'hp-laptop-repair-kuwait', entityType: 'Brand', isActive: true,
       title: 'HP Laptop Repair Kuwait', brandName: 'HP', officialWebsite: 'https://www.hp.com',
-      description: 'HP laptops—from Pavilion and Envy to EliteBook, ProBook, OMEN and Victus—can develop charging, power, hinge, cooling, battery and display faults. KCROC checks the exact model and symptoms at the Hawalli workshop before recommending a repair.',
+      description: 'Is your HP laptop blinking but failing to start? Send the product number from the label and the pattern of long and short Caps Lock flashes, if any. We use those clues to decide what to test. Selected HP repairs start at 15 KWD after diagnosis.',
       commonModels: ['Pavilion', 'EliteBook', 'ProBook', 'Spectre x360', 'Envy', 'OMEN', 'Victus'],
       commonIssues: [
         { id: 'hp-power', title: 'HP laptop no-power or power-management fault', severity: 'high', description: 'A no-power symptom can involve the adapter, input circuit, charging path, power-management IC or another board fault. Testing identifies the cause before a component or board replacement is recommended.' },
@@ -8087,7 +8087,7 @@ export const rawGraphData: RawGraphData = {
         { id: 'hp-data', title: 'Will HP laptop repair require formatting or accessing my files?', answer: 'Routine hardware diagnosis does not require browsing personal files, and formatting is not an automatic repair step. If a proposed step could affect storage or the operating system, we explain it and ask before proceeding. Data access cannot be guaranteed for every hardware fault.' }
       ],
       pricing: { startingFrom: 15, currency: 'KWD', quoteRequired: true, displayLabel: 'From 15 KWD — free diagnostic first' },
-      seo: { title: 'HP Laptop Repair Kuwait – Independent Specialists | KCROC', description: 'HP laptop not charging? Independent lab, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable. Free pickup.', canonicalUrl: 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands/hp-laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait' },  ogType: 'article', schemaTypes: ['Brand', 'Service', 'FAQPage', 'BreadcrumbList'], lastModified: '2026-12-09T00:00:00+03:00' },
+      seo: { title: 'HP Laptop Repair Kuwait – Independent Specialists | KCROC', description: 'HP laptop not charging? Independent lab, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable. Free pickup.', canonicalUrl: 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/brands/hp-laptop-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait' },  ogType: 'article', schemaTypes: ['Brand', 'Service', 'FAQPage', 'BreadcrumbList'], lastModified: '2026-12-19T00:00:00+03:00' },
       navigationPriority: 80, popular: true 
     } as BrandEntity,
 
