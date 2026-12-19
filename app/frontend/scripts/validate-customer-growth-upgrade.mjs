@@ -968,7 +968,7 @@ add('Arabic routes localize mobile navigation, sticky contact CTA and footer lin
 add('Arabic Farwaniya service-area structured data points to the Hawalli workshop, not a fake branch', arabicCommercial.includes("const farwaniyaServiceSchema = slug === 'computer-repair-farwaniya'") && arabicCommercial.includes("name: 'KCROC repair workshop — Hawalli'") && arabicCommercial.includes("name: 'Al Farwaniyah Governorate, Kuwait'") && graph.includes('title: "تصليح كمبيوتر الفروانية | فحص مجاني واستلام | KCROC"'));
 add('Farwaniya metadata, pickup-only entity and existing Arabic alternate stay synchronized',
   has(graph, "title: 'Computer & Laptop Repair Farwaniya | Free Pickup | KCROC'")
-  && graph.includes('Laptop and computer repair for Farwaniya, Khaitan, Riggae and Ardiya. Free pickup to our Hawalli lab, free initial diagnosis and a quote before paid work.')
+  && graph.includes('Laptop won’t start or charge? Free pickup and return in Farwaniya, Khaitan, Riggae and Ardiya. Free initial diagnosis and a quote from our Hawalli workshop.')
   && graph.includes("'loc-farwaniya': {")
   && graph.includes("isPhysicalLocation: false")
   && graph.includes("'ar-KW': 'https://www.computerrepairkuwait.com/ar/computer-repair-farwaniya'")

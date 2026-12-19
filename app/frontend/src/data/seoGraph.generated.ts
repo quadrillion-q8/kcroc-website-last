@@ -2893,7 +2893,7 @@ export const SEO_GRAPH = {
           "WebPage",
           "BreadcrumbList"
         ],
-        "lastModified": "2026-11-13T00:00:00+03:00",
+        "lastModified": "2026-12-19T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "الرئيسية",
@@ -2994,7 +2994,7 @@ export const SEO_GRAPH = {
       "slug": "ar/computer-repair-farwaniya",
       "seo": {
         "title": "تصليح كمبيوتر الفروانية | فحص مجاني واستلام | KCROC",
-        "description": "تصليح كمبيوتر ولابتوب وماك بوك (MacBook) وكمبيوتر قيمنق في الفروانية وخيطان والرقعي والعارضية وعبدالله المبارك وصباح الناصر. استلام مجاني وفحص في مختبر حولي.",
+        "description": "اللابتوب ما يشتغل أو ما يشحن؟ استلام وتوصيل مجاني في الفروانية وخيطان والرقعي والعارضية. فحص أولي مجاني بمختبرنا بحولي ونعطيك السعر قبل التصليح.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-farwaniya",
         "locale": "ar_KW",
         "alternates": {
@@ -3011,7 +3011,7 @@ export const SEO_GRAPH = {
           "WebPage",
           "BreadcrumbList"
         ],
-        "lastModified": "2026-10-29T00:00:00+03:00",
+        "lastModified": "2026-12-19T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "الرئيسية",
@@ -5412,11 +5412,11 @@ export const SEO_GRAPH = {
       "slug": "blog/intel-core-ultra-vs-amd-ryzen-ai",
       "seo": {
         "title": "Intel Core Ultra vs Ryzen AI: 2026 Laptop Guide | KCROC",
-        "description": "Compare Intel Core Ultra Series 3 vs Ryzen AI 400 and AI Max in 2026: CPU, Arc vs Radeon graphics, AI, battery, memory and real laptop tests.",
+        "description": "Compare Intel Core Ultra Series 2 and 3 with AMD Ryzen AI 300 and 400. Check fixed RAM, Arc vs Radeon graphics and battery tests before choosing a laptop.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/blog/intel-core-ultra-vs-amd-ryzen-ai",
         "ogImage": "https://www.computerrepairkuwait.com/images/blog/intel-core-ultra-vs-amd-ryzen-ai-comparison.webp",
         "ogType": "article",
-        "lastModified": "2026-11-27T00:00:00+03:00",
+        "lastModified": "2026-12-19T00:00:00+03:00",
         "schemaTypes": [
           "TechArticle",
           "BreadcrumbList",
@@ -5447,7 +5447,7 @@ export const SEO_GRAPH = {
       "about": [],
       "keywords": [],
       "datePublished": "2026-08-07",
-      "dateModified": "2026-11-27T00:00:00+03:00"
+      "dateModified": "2026-12-19T00:00:00+03:00"
     },
     {
       "id": "guide-laptop-buying",
@@ -5573,8 +5573,8 @@ export const SEO_GRAPH = {
       "title": "Dell Laptop Overheating: F12 Diagnostics, Fan Error Codes & Thermal Profiles",
       "slug": "guides/dell-laptop-overheating",
       "seo": {
-        "title": "Dell Laptop Overheating: Diagnostics & Fan Fixes | KCROC",
-        "description": "Dell laptop overheating? Run F12 diagnostics, decode fan errors 2000-0511 and 2000-0512, compare thermal modes and check BIOS guidance for your exact model.",
+        "title": "Dell Laptop Overheating? F12 Fan Test & Thermal Settings | KCROC",
+        "description": "Loud fan while gaming or sudden shutdowns? Run Dell F12 diagnostics, check fan codes 2000-0511 and 2000-0512, and find the thermal settings for your model.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/guides/dell-laptop-overheating",
         "locale": "en",
         "alternates": {
@@ -5587,7 +5587,7 @@ export const SEO_GRAPH = {
           "WebPage",
           "BreadcrumbList"
         ],
-        "lastModified": "2026-11-15T00:00:00+03:00"
+        "lastModified": "2026-12-19T00:00:00+03:00"
       },
       "description": "Dell-specific troubleshooting for overheating, loud fans and shutdowns, with F12 pre-boot diagnostics, ePSA fan codes, thermal profiles, BIOS guidance and model-family notes.",
       "featuredFAQIds": [],
@@ -5601,8 +5601,8 @@ export const SEO_GRAPH = {
       "title": "لابتوب Dell يسخن أو يطفّي؟ دليل التشخيص والمروحة",
       "slug": "guides/ar/dell-laptop-overheating",
       "seo": {
-        "title": "لابتوب Dell يسخن؟ فحص F12 وأكواد المروحة والحلول",
-        "description": "تعرف على تشخيص حرارة لابتوبات Dell، فحص F12، معنى أكواد 2000-0511 و2000-0512، إعدادات MyDell وPower Manager وAlienware وBIOS.",
+        "title": "لابتوب Dell يسخن؟ اختبار المروحة وإعدادات التبريد | KCROC",
+        "description": "صوت المروحة يعلى وقت اللعب أو اللابتوب يطفي؟ شوف طريقة فحص مروحة Dell من F12 ومعنى أكواد 2000-0511 و2000-0512 وإعدادات التبريد حسب موديلك.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/guides/ar/dell-laptop-overheating",
         "locale": "ar_KW",
         "alternates": {
@@ -5615,7 +5615,7 @@ export const SEO_GRAPH = {
           "WebPage",
           "BreadcrumbList"
         ],
-        "lastModified": "2026-11-15T00:00:00+03:00"
+        "lastModified": "2026-12-19T00:00:00+03:00"
       },
       "description": "دليل عربي متخصص لأعطال حرارة لابتوبات Dell، يشمل فحص F12 وأكواد المروحة 2000-0511 و2000-0512 وإعدادات التبريد وتحديث BIOS حسب الموديل.",
       "featuredFAQIds": [],
@@ -7348,9 +7348,9 @@ export const SEO_GRAPH = {
         "schemaTypes": [
           "LocalBusiness"
         ],
-        "lastModified": "2026-11-05T00:00:00+03:00"
+        "lastModified": "2026-12-19T00:00:00+03:00"
       },
-      "description": "Bring your laptop, MacBook or PC to Shop 19, basement of Al Mullah Complex on Ibn Khaldoun Street, or book free pickup. We check the fault and quote before repair. We fix the board. We don't just swap it.",
+      "description": "Visit Shop 19 in the basement of Al Mullah Complex on Ibn Khaldoun Street, daily from 10 AM to 10 PM. Bring your laptop, MacBook or PC, or arrange free pickup and return. We diagnose the fault and quote before repair. We fix the board. We don't just swap it.",
       "isPhysicalLocation": true,
       "landmark": "Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19",
       "coords": {
@@ -7652,7 +7652,7 @@ export const SEO_GRAPH = {
       "slug": "farwaniya",
       "seo": {
         "title": "Computer & Laptop Repair Farwaniya | Free Pickup | KCROC",
-        "description": "Laptop and computer repair for Farwaniya, Khaitan, Riggae and Ardiya. Free pickup to our Hawalli lab, free initial diagnosis and a quote before paid work.",
+        "description": "Laptop won’t start or charge? Free pickup and return in Farwaniya, Khaitan, Riggae and Ardiya. Free initial diagnosis and a quote from our Hawalli workshop.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/location/farwaniya",
         "locale": "en_KW",
         "alternates": {
@@ -7679,9 +7679,9 @@ export const SEO_GRAPH = {
           "LocalBusiness",
           "WebPage"
         ],
-        "lastModified": "2026-12-09T00:00:00+03:00"
+        "lastModified": "2026-12-19T00:00:00+03:00"
       },
-      "description": "Computer, laptop, MacBook and motherboard repair for Farwaniya, Khaitan, Riggae, Ardiya and Jleeb Al-Shuyoukh. Free pickup to our Hawalli lab, free initial diagnostic and repair quotes from 15 KWD before paid work.",
+      "description": "Laptop won’t start, charge or show a picture? Send your model, symptom and Farwaniya block on WhatsApp for free pickup and return. We check your device at our Hawalli workshop. Initial diagnosis is free. Selected laptop repairs start at 15 KWD, with your approval before paid work.",
       "isPhysicalLocation": false,
       "landmark": "Mobile Dispatch Area (Equipment processed at our central Hawalli workshop: Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19)",
       "coords": {

@@ -15,8 +15,8 @@ const PAGE_URL = `${business.websiteUrl}/guides/ar/dell-laptop-overheating`;
 const EN_PAGE_URL = `${business.websiteUrl}/guides/dell-laptop-overheating`;
 const OG_IMAGE_URL = `${business.websiteUrl}${IMAGES.laptopHardware.cloggedFan.src}`;
 const AUTHOR_ID = `${business.websiteUrl}/author/imran#person`;
-const DATE_MODIFIED = '2026-11-15';
-const LAST_UPDATED = '15 نوفمبر 2026';
+const DATE_MODIFIED = '2026-12-19';
+const LAST_UPDATED = '19 ديسمبر 2026';
 
 const faq = [
   { q: 'شلون أشغّل فحص Dell من بداية التشغيل؟', a: 'طفّ اللابتوب، شغّله واضغط F12 أكثر من مرة أول ما يظهر شعار Dell، وبعدها اختَر Diagnostics. الفحص يشتغل قبل دخول ويندوز. صوّر كود الخطأ ورقم التحقق إذا ظهروا.' },
@@ -42,7 +42,7 @@ const SCHEMA = {
       '@type': 'TechArticle',
       '@id': `${PAGE_URL}#article`,
       headline: 'لابتوب Dell يسخن؟ دليل فحص المروحة والتشخيص',
-      description: 'شرح فحص Dell من F12 وأكواد المروحة وإعدادات التبريد وBIOS حسب الموديل.',
+      description: 'صوت المروحة يعلى وقت اللعب أو اللابتوب يطفي؟ شوف طريقة فحص مروحة Dell من F12 ومعنى أكواد 2000-0511 و2000-0512 وإعدادات التبريد حسب موديلك.',
       url: PAGE_URL,
       author: { '@id': AUTHOR_ID },
       publisher: { '@id': `${business.websiteUrl}/#business` },
@@ -94,8 +94,8 @@ export default function DellLaptopOverheatingPageAR() {
   return (
     <>
       <Head htmlAttributes={{ lang: 'ar', dir: 'rtl' }}>
-        <title>لابتوب Dell يسخن؟ فحص F12 وأكواد المروحة والحلول | KCROC</title>
-        <meta name="description" content="دليل عربي لحرارة لابتوبات Dell: فحص F12، معنى أكواد 2000-0511 و2000-0512، إعدادات MyDell وPower Manager وAlienware وتحديث BIOS." />
+        <title>لابتوب Dell يسخن؟ اختبار المروحة وإعدادات التبريد | KCROC</title>
+        <meta name="description" content="صوت المروحة يعلى وقت اللعب أو اللابتوب يطفي؟ شوف طريقة فحص مروحة Dell من F12 ومعنى أكواد 2000-0511 و2000-0512 وإعدادات التبريد حسب موديلك." />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <link rel="canonical" href={PAGE_URL} />
         <link rel="alternate" hrefLang="ar-KW" href={PAGE_URL} />
@@ -103,8 +103,8 @@ export default function DellLaptopOverheatingPageAR() {
         <link rel="alternate" hrefLang="x-default" href={EN_PAGE_URL} />
         <meta property="og:type" content="article" />
         <meta property="og:locale" content="ar_KW" />
-        <meta property="og:title" content="لابتوب Dell يسخن؟ فحص F12 وأكواد المروحة والحلول" />
-        <meta property="og:description" content="دليل عربي لحرارة لابتوبات Dell: فحص F12، أكواد المروحة، إعدادات التبريد وتحديث BIOS حسب الموديل." />
+        <meta property="og:title" content="لابتوب Dell يسخن؟ اختبار المروحة وإعدادات التبريد" />
+        <meta property="og:description" content="صوت المروحة يعلى وقت اللعب أو اللابتوب يطفي؟ شوف طريقة فحص مروحة Dell من F12 ومعنى أكواد 2000-0511 و2000-0512 وإعدادات التبريد حسب موديلك." />
         <meta property="og:url" content={PAGE_URL} />
         <meta property="og:image" content={OG_IMAGE_URL} />
         <meta property="og:image:width" content="800" />
@@ -128,7 +128,7 @@ export default function DellLaptopOverheatingPageAR() {
             <p className="text-xs sm:text-sm text-cyan-300 mb-3">دليل خاص بأجهزة Dell · آخر تحديث {LAST_UPDATED}</p>
             <h1 className="text-3xl sm:text-5xl font-black leading-tight text-white mb-5">لابتوب Dell يسخن أو يطفي؟ دليل التشخيص والمروحة حسب الموديل</h1>
             <p className="text-lg sm:text-xl leading-8 text-slate-300 mb-5">
-              إذا لابتوب Dell صار حار بشكل ملحوظ، أو المروحة صوتها عالي، أو الجهاز يبطّئ ويطفي مع الضغط، هالدليل يشرح فحوصات Dell الرسمية وإعدادات التبريد وأكواد المروحة بدون ما نفترض إن كل موديل نفس الشي.
+              صوت المروحة يعلى وقت اللعب ويهدأ لما تسكّر اللعبة؟ هذا غالبًا طبيعي. إذا اللابتوب يطفي، يبطّئ مع شغل خفيف أو تسمع صوت احتكاك، وقّف اللعب وافحص التبريد.
             </p>
             <p className="text-xs text-slate-500">
               كتابة: <a href={`${business.websiteUrl}/author/imran`} className="text-cyan-300 hover:underline">Imran Natiq</a>، Founder &amp; Lead Technician · <time dateTime={DATE_MODIFIED}>آخر تحديث {LAST_UPDATED}</time>
@@ -145,7 +145,13 @@ export default function DellLaptopOverheatingPageAR() {
           <section className="rounded-3xl border border-amber-500/30 bg-amber-500/10 p-6 mb-9">
             <h2 className="text-xl font-bold text-amber-200 mb-3">متى تكون حرارة Dell طبيعية ومتى نقلق؟</h2>
             <p className="leading-8 text-slate-300 mb-0">
-              إذا المروحة تعلي وقت اللعب أو الرندر أو تحديثات النظام، هذا غالباً تصرّف طبيعي للتحكم بالحرارة. لكن الطحن أو الطقطقة، أو فشل فحص المروحة، أو الإطفاء المفاجئ، أو استمرار صوت عالي مع استخدام خفيف، كلها علامات تحتاج فحص. ما في رقم حرارة واحد ينطبق على كل أجهزة Dell؛ لقراءة حرارة المعالج وكرت الشاشة بشكل صحيح، راجع <Link to="/guides/why-is-my-laptop-so-hot" className="text-cyan-300 hover:underline">الدليل العام لحرارة اللابتوبات</Link>.
+              إذا الصوت يهدأ والأداء ثابت، شوف <a href="#dell-ar-profiles" className="text-cyan-300 underline">إعدادات مروحة اللابتوب والتبريد</a> حسب موديلك. إذا الصوت يظل عالي والجهاز فاضي، شيّك على استهلاك المعالج بمدير المهام وتأكد إن فتحات التهوية مو مسدودة.
+            </p>
+            <p className="mt-3 leading-8 text-slate-300">
+              إذا الجهاز برد وصار مستقر، اضغط <bdi>F12</bdi> أول ما يطلع شعار <bdi>Dell</bdi> واختر <a href="#dell-ar-f12" className="text-cyan-300 underline"><bdi>Diagnostics</bdi></a>. صوّر كود الخطأ ورمز التحقق. حتى لو نجح الفحص، ممكن المشكلة تظهر بس مع الضغط المستمر. إذا تكرر الإطفاء، وقّف التجربة وخلّ فني يفحصه.
+            </p>
+            <p className="mt-3 leading-8 text-slate-300">
+              ما في رقم حرارة واحد ينطبق على كل أجهزة Dell؛ لقراءة حرارة المعالج وكرت الشاشة بشكل صحيح، راجع <Link to="/guides/why-is-my-laptop-so-hot" className="text-cyan-300 hover:underline">الدليل العام لحرارة اللابتوبات</Link>.
             </p>
           </section>
 
