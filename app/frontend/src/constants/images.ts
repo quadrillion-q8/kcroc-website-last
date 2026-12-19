@@ -1,6 +1,9 @@
 // File: src/constants/images.ts
 
 export const IMAGES = {
+  workshop: {
+    macbookBench: { src: "/images/gallery/technician-opening-macbook-pro-logic-board-workbench-kuwait.webp", alt: "Technician inspecting an open MacBook Pro on the Hawalli repair bench", altAr: "فنّي يفحص اللوحة الأم لجهاز ماك بوك برو مفتوح في مختبر حولي", width: 1200, height: 1200 },
+  },
   // --- GUIDES: BIOS/UEFI RECOVERY (sourced stock imagery, see images.ts comments for licenses) ---
   guides: {
     // Unsplash License \u2014 free for commercial use, no attribution required
@@ -27,7 +30,6 @@ export const IMAGES = {
     shopExteriorDay: { src: "/images/kcroc-al-mullah-complex-hawalli-exterior.webp", alt: "KCROC shop front daytime", width: 1200, height: 800 },
     shopExteriorNight: { src: "/images/kcroc-al-mullah-complex-hawalli-night-view.webp", alt: "KCROC shop night view", width: 1200, height: 800 },
     shopEntrance: { src: "/images/kcroc-al-mullah-complex-basement-shop-entrance.webp", alt: "KCROC shop entrance", width: 800, height: 600 },
-    shopInterior: { src: "/images/computer-repair-shop-hawalli-kuwait.webp", alt: "Interior of KCROC shop", width: 1200, height: 800 },
     inventory: { src: "/images/kcroc-laptop-repair-parts-inventory-shelves.webp", alt: "Spare parts inventory", width: 1000, height: 800 },
     technicians: { src: "/images/kcroc-pc-doctor-windows-repair-services.webp", alt: "Technicians at work", width: 1200, height: 800 },
     pcDoctor: { src: "/images/kcroc-pc-doctor-windows-repair-services.webp", alt: "PC Doctor services", width: 800, height: 600 },

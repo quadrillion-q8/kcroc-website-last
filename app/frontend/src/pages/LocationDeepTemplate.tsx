@@ -103,7 +103,7 @@ interface LocalFAQ { id: string; question: string; answer: string; }
 // repaired, so the gallery is honest about location while still giving
 // visitors a look at the team and lab behind the pickup.
 const WORKSHOP_GALLERY_IMAGES = [
-  { ...IMAGES.brand.shopInterior, caption: 'Inside our central repair workshop' },
+  { ...IMAGES.workshop.macbookBench, caption: 'Inside our central repair workshop' },
   { ...IMAGES.brand.technicians, caption: 'Technicians diagnosing a device' },
   { ...IMAGES.brand.inventory, caption: 'Tested replacement components, checked for model compatibility' },
 ];

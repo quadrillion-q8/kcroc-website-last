@@ -87,7 +87,7 @@ export default function NearMeAR() {
         url: page.seo.canonicalUrl,
         image: [
           business.websiteUrl + IMAGES.brand.shopExteriorDay.src,
-          business.websiteUrl + IMAGES.brand.shopInterior.src,
+          business.websiteUrl + IMAGES.workshop.macbookBench.src,
           business.websiteUrl + IMAGES.brand.technicians.src
         ],
         provider: { '@id': business.websiteUrl + '/#business' },
@@ -244,7 +244,7 @@ export default function NearMeAR() {
                 <figcaption className="border-t border-slate-800 px-4 py-3 text-sm leading-6 text-slate-400">مدخل موقع العمل في مجمع الملا.</figcaption>
               </figure>
               <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-                <img src={IMAGES.brand.shopInterior.src} alt="داخل مختبر وورشة إصلاح الكمبيوتر واللابتوب في KCROC" width={IMAGES.brand.shopInterior.width} height={IMAGES.brand.shopInterior.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+                <img src={IMAGES.workshop.macbookBench.src} alt={IMAGES.workshop.macbookBench.altAr} width={IMAGES.workshop.macbookBench.width} height={IMAGES.workshop.macbookBench.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
                 <figcaption className="border-t border-slate-800 px-4 py-3 text-sm leading-6 text-slate-400">داخل الورشة حيث يتم فحص الجهاز والعمل عليه.</figcaption>
               </figure>
             </div>

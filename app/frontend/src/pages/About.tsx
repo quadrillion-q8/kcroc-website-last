@@ -1,3 +1,4 @@
+import { IMAGES } from '../constants/images';
 // File: app/frontend/src/pages/About.tsx
 import { Head } from 'vite-react-ssg';
 import './KCROCEditorialRollout.css';
@@ -105,7 +106,7 @@ export default function About() {
             
             {/* Abstract Tech Hero Visual */}
             <div className="relative h-64 sm:h-96 rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/50 hidden lg:block">
-              <div className="absolute inset-0 bg-[url('/images/computer-repair-shop-hawalli-kuwait.webp')] bg-cover bg-center" role="img" aria-label="KCROC component-level repair laboratory in Hawalli" />
+              <img className="absolute inset-0 h-full w-full object-cover" src={IMAGES.workshop.macbookBench.src} alt={IMAGES.workshop.macbookBench.alt} width={IMAGES.workshop.macbookBench.width} height={IMAGES.workshop.macbookBench.height} />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090c0f]/55 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
               <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0d171b]/80 px-4 py-2 text-xs font-bold text-white backdrop-blur-sm">
                 <Cpu className="h-4 w-4 text-[#efc697]" aria-hidden="true" /> Hawalli Hardware Lab
