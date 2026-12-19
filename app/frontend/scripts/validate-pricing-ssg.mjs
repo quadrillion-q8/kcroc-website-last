@@ -1,3 +1,4 @@
+import { load } from "cheerio";
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -41,3 +42,19 @@ assert.ok(html.includes('Free initial diagnosis'),'Customer-protection diagnosti
 assert.ok(html.includes('Written quote before work'),'Customer-protection quote promise missing');
 assert.ok(html.includes('30-day parts &amp; labour warranty'),'Customer-protection warranty promise missing');
 console.log('Pricing SSG validation passed: 4 tables, 17 rows, 17 pre-filled WhatsApp quotes, 8 static FAQs and matching FAQPage schema.');
+
+const ar = load(readFileSync('dist/ar/pricing.html', 'utf8'));
+const quotes = ar('main li a[aria-label^="اسأل عن سعر"]');
+assert.equal(quotes.length, 17, 'Each Arabic pricing row needs its own WhatsApp quote');
+const services = new Set();
+quotes.each((_, link) => {
+  const service = ar(link).closest('li').find('h4').text().trim();
+  assert.ok(service && !services.has(service), 'Every quote must belong to a distinct repair');
+  services.add(service);
+  const url = new URL(ar(link).attr('href'));
+  assert.equal(url.origin + url.pathname, 'https://wa.me/96555301913');
+  const message = url.searchParams.get('text') ?? '';
+  for (const field of [service, 'الموديل', 'المشكلة', 'المنطقة', 'السعر الإجمالي']) {
+    assert.ok(message.includes(field), 'Missing Arabic quote detail for ' + service + ' — ' + field);
+  }
+});

@@ -1424,7 +1424,7 @@ export const SEO_GRAPH = {
           "WebSite",
           "WebPage"
         ],
-        "lastModified": "2026-11-17T00:00:00+03:00"
+        "lastModified": "2026-12-19T00:00:00+03:00"
       },
       "description": "KCROC Homepage — Component-level computer repair in Kuwait",
       "featuredFAQIds": [
@@ -1508,7 +1508,7 @@ export const SEO_GRAPH = {
           "FAQPage",
           "BreadcrumbList"
         ],
-        "lastModified": "2026-12-03T00:00:00+03:00",
+        "lastModified": "2026-12-19T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "الرئيسية",
@@ -2532,7 +2532,7 @@ export const SEO_GRAPH = {
           "WebPage",
           "BreadcrumbList"
         ],
-        "lastModified": "2026-10-22T00:00:00+03:00",
+        "lastModified": "2026-12-19T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "Home",
@@ -2576,7 +2576,7 @@ export const SEO_GRAPH = {
           "FAQPage",
           "Service"
         ],
-        "lastModified": "2026-12-03T00:00:00+03:00",
+        "lastModified": "2026-12-19T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "الرئيسية",
@@ -2618,11 +2618,11 @@ export const SEO_GRAPH = {
           "WebPage",
           "BreadcrumbList"
         ],
-        "lastModified": "2026-11-13T00:00:00+03:00",
+        "lastModified": "2026-12-19T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "الرئيسية",
-            "url": "/"
+            "url": "/ar"
           },
           {
             "name": "تصليح لابتوب في الكويت",
@@ -2724,7 +2724,7 @@ export const SEO_GRAPH = {
       "slug": "ar/laptop-screen-repair-kuwait",
       "seo": {
         "title": "تبديل وتصليح شاشة اللابتوب في الكويت | استلام مجاني | KCROC",
-        "description": "شاشة اللابتوب مكسورة أو فيها خطوط؟ نفحص الشاشة والكابل والإضاءة مجاناً في مختبر حولي. استلام وتوصيل مجاني بكل الكويت، ونعطيك السعر قبل التصليح.",
+        "description": "شاشة اللابتوب مكسورة أو فيها خطوط؟ أجرة تبديل الشاشة من 30 د.ك، وسعر الشاشة منفصل حسب الموديل. نفحص الكابل والإضاءة أول. استلام وتوصيل مجاني بكل الكويت.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/laptop-screen-repair-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -2741,11 +2741,11 @@ export const SEO_GRAPH = {
           "OfferCatalog",
           "ImageObject"
         ],
-        "lastModified": "2026-12-02T12:00:00+03:00",
+        "lastModified": "2026-12-19T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "الرئيسية",
-            "url": "/"
+            "url": "/ar"
           },
           {
             "name": "تصليح شاشة اللابتوب",
@@ -3595,7 +3595,7 @@ export const SEO_GRAPH = {
           "WebPage",
           "BreadcrumbList"
         ],
-        "lastModified": "2026-11-18T00:00:00+03:00",
+        "lastModified": "2026-12-19T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "الرئيسية",
@@ -4936,7 +4936,7 @@ export const SEO_GRAPH = {
         "schemaTypes": [
           "WebPage"
         ],
-        "lastModified": "2026-11-09T01:45:00+03:00",
+        "lastModified": "2026-12-19T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "Home",
@@ -4961,7 +4961,7 @@ export const SEO_GRAPH = {
       "slug": "ar/pricing",
       "seo": {
         "title": "أسعار تصليح الكمبيوتر واللابتوب في الكويت | KCROC",
-        "description": "تعرف على أسعار تصليح الكمبيوتر واللابتوب في الكويت لدى KCROC. أجور عمل الشاشة تبدأ من 30 د.ك دون سعر الشاشة، وبطارية اللابتوب الخارجية من 15 د.ك والداخلية من 25 د.ك مع تركيب مجاني، والكيبورد من 10 د.ك مع تحديد تكلفة القطعة حسب الموديل. فحص أولي مجاني واستلام وتوصيل مجاني وعرض سعر قبل الإصلاح.",
+        "description": "أسعار التصليح بالكويت. أجرة تبديل الشاشة من 30 د.ك والسعر لا يشمل الشاشة. بطارية خارجية من 15 د.ك وداخلية من 25 د.ك مع التركيب. الفحص الأولي مجاني.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/pricing",
         "locale": "ar_KW",
         "alternates": {
@@ -4973,11 +4973,11 @@ export const SEO_GRAPH = {
         "schemaTypes": [
           "WebPage"
         ],
-        "lastModified": "2026-10-24T00:00:00+03:00",
+        "lastModified": "2026-12-19T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "الرئيسية",
-            "url": "/"
+            "url": "/ar"
           },
           {
             "name": "أسعار التصليح",
@@ -6718,9 +6718,9 @@ export const SEO_GRAPH = {
           "Service",
           "FAQPage"
         ],
-        "lastModified": "2026-10-26T00:00:00+03:00"
+        "lastModified": "2026-12-19T00:00:00+03:00"
       },
-      "description": "A dead motherboard, stiff hinge, intermittent USB-C charging port or black screen does not automatically mean your laptop needs an expensive full-assembly swap. At KCROC’s ESD-safe repair lab in Hawalli (Al Mullah Complex, Basement Shop 19), we diagnose Dell, HP, Lenovo, ASUS, Acer, MSI and Microsoft Surface laptops. Our bench process uses microscope inspection, bench power-supply current profiling, schematic and boardview tracing, and thermal imaging when the fault calls for it to isolate failed connectors, MOSFETs, charging ICs, power rails or mechanical mounts. We fix the board—not just swap it. Laptop repair starts from 15 KWD; free pickup and delivery cover all six Kuwait governorates. You receive a clear quote before paid work and a 30-day warranty on completed repairs. For Apple devices, see our dedicated MacBook Repair Kuwait page.",
+      "description": "Laptop won’t start, charge or display a picture? Our Hawalli lab checks the fault for free. Selected repairs start at 15 KWD. We quote before work and offer free pickup and return across Kuwait.",
       "pricing": {
         "startingFrom": 15,
         "currency": "KWD",
@@ -7173,9 +7173,9 @@ export const SEO_GRAPH = {
           "Service",
           "FAQPage"
         ],
-        "lastModified": "2026-12-09T00:00:00+03:00"
+        "lastModified": "2026-12-19T00:00:00+03:00"
       },
-      "description": "Need to fix a broken laptop screen or find the Windows laptop screen repair cost in Kuwait? Screen replacement labour starts from 30 KWD; the LCD, IPS, OLED or touch panel is priced separately for your exact laptop. For cracks, lines, flicker or a black display, we check the panel, cable, connector and backlight first. KCROC confirms compatible parts and the total price before paid work at our Hawalli lab, with free pickup and delivery across Kuwait.",
+      "description": "Screen replacement labour starts from 30 KWD plus the price of the panel. For a black or flickering screen, we check the cable and backlight first. Send the laptop model and a photo for a quote. Pickup and return are free across Kuwait.",
       "pricing": {
         "startingFrom": 30,
         "currency": "KWD",
@@ -9060,7 +9060,7 @@ export const SEO_GRAPH = {
           "FAQPage",
           "BreadcrumbList"
         ],
-        "lastModified": "2026-12-09T00:00:00+03:00"
+        "lastModified": "2026-12-19T00:00:00+03:00"
       },
       "brandName": "HP",
       "officialWebsite": "https://www.hp.com",
@@ -12379,7 +12379,7 @@ export const SEO_GRAPH = {
       {
         "id": "srv-laptop",
         "title": "Laptop Repair Kuwait",
-        "description": "A dead motherboard, stiff hinge, intermittent USB-C charging port or black screen does not automatically mean your laptop needs an expensive full-assembly swap. At KCROC’s ESD-safe repair lab in Hawalli (Al Mullah Complex, Basement Shop 19), we diagnose Dell, HP, Lenovo, ASUS, Acer, MSI and Microsoft Surface laptops. Our bench process uses microscope inspection, bench power-supply current profiling, schematic and boardview tracing, and thermal imaging when the fault calls for it to isolate failed connectors, MOSFETs, charging ICs, power rails or mechanical mounts. We fix the board—not just swap it. Laptop repair starts from 15 KWD; free pickup and delivery cover all six Kuwait governorates. You receive a clear quote before paid work and a 30-day warranty on completed repairs. For Apple devices, see our dedicated MacBook Repair Kuwait page."
+        "description": "Laptop won’t start, charge or display a picture? Our Hawalli lab checks the fault for free. Selected repairs start at 15 KWD. We quote before work and offer free pickup and return across Kuwait."
       },
       {
         "id": "srv-desktop-pc",
@@ -12404,7 +12404,7 @@ export const SEO_GRAPH = {
       {
         "id": "srv-screen",
         "title": "Laptop Screen Repair Kuwait",
-        "description": "Need to fix a broken laptop screen or find the Windows laptop screen repair cost in Kuwait? Screen replacement labour starts from 30 KWD; the LCD, IPS, OLED or touch panel is priced separately for your exact laptop. For cracks, lines, flicker or a black display, we check the panel, cable, connector and backlight first. KCROC confirms compatible parts and the total price before paid work at our Hawalli lab, with free pickup and delivery across Kuwait."
+        "description": "Screen replacement labour starts from 30 KWD plus the price of the panel. For a black or flickering screen, we check the cable and backlight first. Send the laptop model and a photo for a quote. Pickup and return are free across Kuwait."
       },
       {
         "id": "srv-battery",
@@ -12462,7 +12462,7 @@ export const SEO_GRAPH = {
             "FAQPage",
             "BreadcrumbList"
           ],
-          "lastModified": "2026-12-09T00:00:00+03:00"
+          "lastModified": "2026-12-19T00:00:00+03:00"
         }
       },
       {

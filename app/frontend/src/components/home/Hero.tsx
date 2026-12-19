@@ -95,13 +95,21 @@ export default function Hero() {
             </a>
           </div>
 
-          {ar && (
+          {ar ? (
             <Link
               to="/ar/computer-repair-kuwait"
               onClick={() => trackConversion('cta_click', { cta_name: trackName('hero_arabic_computer_repair'), button_position: 'hero' })}
               className="mt-1 inline-flex min-h-12 items-center rounded-sm text-sm font-medium text-[#d4dbde] underline decoration-white/35 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfa86f]"
             >
               تصليح كمبيوتر ولابتوب في الكويت
+            </Link>
+          ) : (
+            <Link
+              to="/computer-repair-kuwait"
+              onClick={() => trackConversion('cta_click', { cta_name: trackName('hero_computer_repair'), button_position: 'hero' })}
+              className="mt-1 inline-flex min-h-12 items-center rounded-sm text-sm font-medium text-[#d4dbde] underline decoration-white/35 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfa86f]"
+            >
+              Computer and laptop repair options in Kuwait
             </Link>
           )}
         </div>
@@ -121,7 +129,9 @@ export default function Hero() {
           />
           <figcaption className="flex flex-wrap items-center justify-between gap-x-4 pt-2 text-sm text-[#c3cccd]">
             <span className="flex flex-wrap items-baseline gap-x-2">
-              <span className="font-semibold text-white">{t('Hawalli workshop', 'مختبر حولي')}</span>
+              <Link to={ar ? '/ar/computer-repair-hawalli' : '/location/hawalli'} className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-white/35 underline-offset-4 hover:decoration-white">
+                {t('Hawalli workshop', 'مختبر حولي')}
+              </Link>
               <span>{t('Daily 10 AM–10 PM', 'يوميًا من 10 صباحًا إلى 10 مساءً')}</span>
             </span>
             <Link to={path("/gallery")} className="inline-flex min-h-12 items-center font-medium underline decoration-white/35 underline-offset-4 hover:text-white">

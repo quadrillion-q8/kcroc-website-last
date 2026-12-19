@@ -219,7 +219,7 @@ export default function ComputerRepairKuwait() {
                 Computer Repair in Kuwait
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-                We diagnose laptops, MacBooks, desktops and gaming PCs for free at our Hawalli workshop. We explain the fault and price before you approve the repair, then test the device before returning it. Pickup and delivery are free across Kuwait.
+                Tell us which device you have and what happens when you press the power button. We collect laptops, desktops, gaming PCs and MacBooks across Kuwait, check them at our Hawalli workshop and quote before repair. Pickup, initial diagnosis and return are free.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

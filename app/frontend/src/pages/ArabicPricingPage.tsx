@@ -138,7 +138,7 @@ const FAQS = [
 
 const canonicalUrl = 'https://www.computerrepairkuwait.com/ar/pricing';
 const business = KCROC_GRAPH.business!;
-const waQuote = buildWhatsAppLink('السلام عليكم KCROC، أريد معرفة سعر تصليح جهازي. نوع الجهاز والموديل والعطل: ');
+const waQuote = buildWhatsAppLink('السلام عليكم KCROC، أبي سعر التصليح. نوع الجهاز والموديل: ____. العطل: ____. المنطقة: ____. ممكن تأكدون لي التكلفة مع القطع والتركيب قبل التصليح؟');
 
 const schema = {
   '@graph': [
@@ -146,7 +146,7 @@ const schema = {
       '@type': 'BreadcrumbList',
       '@id': `${canonicalUrl}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${business.websiteUrl}/` },
+        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${business.websiteUrl}/ar` },
         { '@type': 'ListItem', position: 2, name: 'أسعار التصليح', item: canonicalUrl },
       ],
     },
@@ -193,7 +193,7 @@ export default function ArabicPricingPage() {
               أسعار تصليح الكمبيوتر واللابتوب في الكويت
             </h1>
             <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
-              شوف الأسعار الإرشادية لخدمات التصليح. الفحص الأولي مجاني، ونأكد لك السعر بعد الفحص وقبل أي شغل مدفوع.
+              الفحص الأولي مجاني. بعض <Link to="/ar/laptop-repair-kuwait" className="font-semibold underline underline-offset-4">تصليحات اللابتوب</Link> تبدأ من 15 د.ك و<Link to="/ar/motherboard-repair-kuwait" className="font-semibold underline underline-offset-4">تصليح المذربورد</Link> من 25 د.ك. نبلغك بالسعر الإجمالي مع القطع وأجرة الشغل قبل ما توافق.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a data-premium-action="whatsapp" href={waQuote} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 transition hover:bg-cyan-400">
@@ -256,10 +256,19 @@ export default function ArabicPricingPage() {
                         <p className="mt-2 text-sm leading-6 text-slate-400">{item.note}</p>
                         <div className="mt-3 flex flex-wrap gap-x-5">
                           {links.map((link) => (
-                            <Link key={link.href} to={link.href} className="inline-flex min-h-9 items-center gap-1 text-sm font-bold text-cyan-300 underline-offset-4 hover:text-cyan-200 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                            <Link key={link.href} to={link.href} className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-cyan-300 underline-offset-4 hover:text-cyan-200 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
                               {link.label} <span aria-hidden="true">←</span>
                             </Link>
                           ))}
+                          <a
+                            href={buildWhatsAppLink(`السلام عليكم KCROC، أبي أستفسر عن ${item.name}. الموديل: ____. المشكلة: ____. المنطقة: ____. ممكن تأكدون لي السعر الإجمالي مع القطع وأجرة الشغل قبل التصليح؟`)}
+                            aria-label={`اسأل عن سعر ${item.name} على واتساب`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-current"
+                          >
+                            اسأل على واتساب
+                          </a>
                         </div>
                       </li>
                     );
