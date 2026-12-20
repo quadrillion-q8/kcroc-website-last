@@ -5082,6 +5082,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "type": "list",
         "ordered": true,
         "items": [
+          "First separate the two questions. The service check above shows whether WHESVC is registered. The folder shows what is on disk. If the service is stopped, the folder can still be present.",
           "Open the folder only to inspect. Record file names, timestamps and permissions; do not delete or rename service-managed files as a performance experiment.",
           "If a whesvc file or executable looks suspicious, check the process PathName and digital signature and run a Microsoft Defender scan. Unexpected user-writable files need investigation, not an automatic all-clear.",
           "Keep the device on the latest supported cumulative security update. CVE-2025-59241 involved unsafe link handling before file access; do not treat the mere existence of this folder as proof of an active exploit."
@@ -8480,7 +8481,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Check the SSD in BIOS/UEFI first, then open Disk Management (diskmgmt.msc). Use the two results together; neither File Explorer nor a single Device Manager entry tells the whole story."
+        "text": "If your SSD disappeared after working in Windows 11, note the last successful boot and any recent update or hardware change. If you just installed a second SSD, identify it by model and capacity before selecting any disk. Check the SSD in BIOS/UEFI first, then open Disk Management (diskmgmt.msc). Use the two results together; neither File Explorer nor a single Device Manager entry tells the whole story."
       },
       {
         "type": "comparisonTable",

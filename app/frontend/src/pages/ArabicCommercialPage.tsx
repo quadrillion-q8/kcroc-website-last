@@ -24,6 +24,9 @@ import LocationHeroActions from '../components/content/LocationHeroActions';
 import './KCROCEditorialRollout.css';
 
 const LOCAL_LINKS = [
+  { label: 'الرميثية', path: arabicLocationPath('rumaithiya') },
+  { label: 'بيان', path: arabicLocationPath('bayan') },
+  { label: 'الجابرية', path: arabicLocationPath('jabriya') },
   { label: 'حولي', path: arabicLocationPath('hawalli') },
   { label: 'الفروانية', path: arabicLocationPath('farwaniya') },
   { label: 'السالمية', path: arabicLocationPath('salmiya') },
@@ -1997,7 +2000,7 @@ function ArabicComputerRepairPage({
               <h2 id="local-service" className="mt-2 text-3xl font-black text-white sm:text-4xl">ما تحتاج تودي الجهاز بنفسك إلى حولي</h2>
               <p className="mt-4 max-w-3xl leading-8 text-slate-400">مختبر KCROC موجود في حولي، في شارع ابن خلدون، مجمع الملا، محل 19 في البدروم. وإذا ما يناسبك تروح للمختبر، نرتب استلام جهازك من البيت أو المكتب في مناطق الكويت، ونرجعه لك بعد الإصلاح والاختبار. سواء تحتاج مصلح كمبيوتر أو مصلح لابتوبات، دز لنا موديل الجهاز ومنطقتك على واتساب ونوضح لك طريقة الاستلام.</p>
               <p className="mt-3 max-w-3xl leading-8 text-slate-400">
-                تدور على <Link to="/ar/computer-repair-hawalli" className="font-bold text-cyan-300 hover:text-cyan-200">فني كمبيوتر حولي</Link> أو خدمة تصليح لابتوب حولي؟ تقدر تسلم الجهاز في مختبرنا الوحيد بحولي. وإذا تبحث عن أقرب محل صيانة وما يناسبك المشوار، عندنا استلام وتوصيل مجاني من مناطق الخدمة، ومنها الجهراء والسالمية والفروانية.
+                تدور على <Link to="/ar/computer-repair-hawalli" className="font-bold text-cyan-300 hover:text-cyan-200">فني كمبيوتر حولي</Link> أو خدمة تصليح لابتوب حولي؟ تقدر تسلم الجهاز في مختبرنا الوحيد بحولي. وإذا تبحث عن أقرب محل صيانة وما يناسبك المشوار، عندنا استلام وتوصيل مجاني من مناطق الخدمة، ومنها الجهراء والسالمية والفروانية. اذكر القطعة وشنو يصير لما تضغط زر التشغيل عشان نحدد شنو نستلم مع الجهاز.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {LOCAL_LINKS.map((item) => (

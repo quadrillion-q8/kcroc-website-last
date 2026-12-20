@@ -199,6 +199,14 @@ export const NAV_GRAPH = {
         "path": "/location/sabah-al-salem"
       },
       {
+        "label": "Computer Repair Jabriya",
+        "path": "/location/jabriya"
+      },
+      {
+        "label": "Computer Repair Bayan",
+        "path": "/location/bayan"
+      },
+      {
         "label": "Computer Repair Rumaithiya",
         "path": "/location/rumaithiya"
       },
@@ -839,6 +847,18 @@ export const NAV_GRAPH = {
       "slug": "sabah-al-salem",
       "title": "Sabah Al-Salem",
       "navigationPriority": 25
+    },
+    {
+      "id": "loc-jabriya",
+      "slug": "jabriya",
+      "title": "Jabriya",
+      "navigationPriority": 40
+    },
+    {
+      "id": "loc-bayan",
+      "slug": "bayan",
+      "title": "Bayan",
+      "navigationPriority": 40
     },
     {
       "id": "loc-rumaithiya",

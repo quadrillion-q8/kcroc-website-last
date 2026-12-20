@@ -653,6 +653,7 @@ export default function GameBarPresenceWriterGuide() {
               <p className="mt-3 text-sm leading-7 text-slate-300">The System log may report:</p>
               <blockquote className="mt-4 border-l-4 border-cyan-500/60 pl-4 text-sm leading-7 text-slate-200">The server Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter did not register with DCOM within the required timeout.</blockquote>
               <p className="mt-4 text-sm leading-7 text-slate-300">This is a <strong>DistributedCOM Event ID 10010</strong> registration timeout, not a crash diagnosis. A delayed component, damaged app registration, a recent Game Bar configuration change or a wider Windows hang are hypotheses to investigate. An error near the time of a crash can be a consequence rather than a trigger.</p>
+              <p className="mt-3 text-sm leading-7 text-slate-300">Compare two sessions of the same game. Record the time of each freeze, the timeout and any application error. If the timeout also appears during a smooth session, it cannot explain the difference on its own.</p>
               <p className="mt-3 text-sm leading-7 text-slate-300">If you previously changed ActivationType, removed Xbox components or restricted Game Bar, restore only your recorded settings and retest. Do not change protected registry permissions to silence an event.</p>
             </article>
             <article className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6">

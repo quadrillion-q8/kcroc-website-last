@@ -269,6 +269,7 @@ export default function IntelVsAmdGuide() {
             </details>
 
             <Section id="short-answer" title="The short answer">
+              <P>Choosing between Intel and AMD versions of a Zenbook or IdeaPad? Compare the full model numbers. For office use, check battery tests at the same screen brightness and fan noise on calls. For video work, compare export times in your editing app with the same source footage. A faster export may justify a price premium even when everyday tasks feel identical.</P>
               <div className="rounded-2xl border border-cyan-500/30 bg-cyan-500/5 p-6 sm:p-8">
                 <h3 className="mb-2 text-lg font-bold text-white">Ryzen AI 400 vs Intel Core Ultra 7 Series 2</h3>
                 <P>Check the letters after the Intel model number. A Core Ultra 7 258V has fixed memory. If you need more RAM than the listing offers, rule it out. On the Ryzen laptop, check the manufacturer’s memory specification before counting on an upgrade. An Intel H or HX model needs its own comparison.</P>

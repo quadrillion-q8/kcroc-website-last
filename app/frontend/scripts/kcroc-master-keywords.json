@@ -450,22 +450,40 @@
       "ownership": "candidate; verify query-page evidence before changing live SEO"
     },
     {
+      "id": "loc-ar-bayan",
+      "priority": "P1",
+      "owner": "/ar/computer-repair-bayan",
+      "aliases": [
+        "فني كمبيوتر near bayan"
+      ],
+      "ownership": "Dedicated pickup area with bilingual service pages"
+    },
+    {
       "id": "loc-ar-jabriya",
       "priority": "P1",
-      "owner": "/ar/computer-repair-surra",
+      "owner": "/ar/computer-repair-jabriya",
       "aliases": [
         "فني كمبيوتر near jabriya"
       ],
-      "ownership": "consolidated geographic subintent; preserve established hub and permanent redirects; verify query-page evidence before live SEO changes"
+      "ownership": "Dedicated pickup area with bilingual service pages"
+    },
+    {
+      "id": "loc-en-bayan",
+      "priority": "P1",
+      "owner": "/location/bayan",
+      "aliases": [
+        "computer repair bayan"
+      ],
+      "ownership": "Dedicated pickup area with bilingual service pages"
     },
     {
       "id": "loc-en-jabriya",
       "priority": "P1",
-      "owner": "/location/surra",
+      "owner": "/location/jabriya",
       "aliases": [
         "computer repair jabriya"
       ],
-      "ownership": "consolidated geographic subintent; preserve established hub and permanent redirects; verify query-page evidence before live SEO changes"
+      "ownership": "Dedicated pickup area with bilingual service pages"
     },
     {
       "id": "loc-ar-salmiya",
@@ -667,12 +685,6 @@
   ],
   "additionalExclusionPattern": "(?:24\\s*(?:hours?|hrs?|/7)|٢٤\\s*ساعة|24\\s*ساعة|\\bused\\s+(?:laptops?|computers?|pcs?|apple laptop)\\b|\\bsecond[ -]hand\\s+(?:laptops?|computers?|pcs?|gaming pc)\\b|\\b(?:laptop|computer)\\s+home\\s+service\\b|\\bhome\\s+sevice\\b|\\b(?:authorised|authorized)\\s+(?:service|repair)\\s+center\\b|\\bwarranty\\s+check\\b|تصليح\\s+كمبيوتر\\s+(?:بالمنزل|فس البيت)|خدمة\\s+منازل|بيع\\s+.*(?:لابتوب|اللابات)|شراء\\s+.*(?:لابتوب|كمبيوتر))",
   "consolidatedAreas": [
-    {
-      "area": "jabriya",
-      "retiredEnglishPath": "/location/jabriya",
-      "englishOwner": "/location/surra",
-      "arabicOwner": "/ar/computer-repair-surra"
-    },
     {
       "area": "rawda",
       "retiredEnglishPath": "/location/rawda",

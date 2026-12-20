@@ -111,6 +111,9 @@ const COMMON_ISSUES = [
 const AREAS = [
   ['Hawalli', '/location/hawalli'],
   ['Salmiya', '/location/salmiya'],
+  ['Rumaithiya', '/location/rumaithiya'],
+  ['Jabriya', '/location/jabriya'],
+  ['Bayan', '/location/bayan'],
   ['Farwaniya', '/location/farwaniya'],
   ['Computer repair pickup in Kuwait City', '/location/kuwait-city'],
   ['Jahra', '/location/jahra'],
@@ -389,7 +392,7 @@ export default function ComputerRepairKuwait() {
               <p className="text-sm font-black uppercase tracking-[0.15em] text-cyan-300">Local service</p>
               <h2 id="kuwait-service-areas" className="mt-2 text-3xl font-black text-white sm:text-4xl">Computer repair pickup across Kuwait</h2>
               <p className="mt-3 max-w-3xl leading-7 text-slate-400">
-                KCROC’s physical workshop is in Hawalli. Other areas below are pickup and delivery service areas, not separate walk-in branches.
+                KCROC’s physical workshop is in Hawalli. Other areas below are pickup and delivery service areas, not separate walk-in branches. Send your block, device model and what happens when you press power so we can confirm what to collect.
               </p>
             </div>
             <Link to="/locations" className="inline-flex min-h-11 shrink-0 items-center gap-2 font-bold text-cyan-300 transition hover:text-cyan-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">

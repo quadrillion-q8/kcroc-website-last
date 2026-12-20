@@ -20,6 +20,8 @@ const AR_LOCATION_NAMES: Record<string, string> = {
   "surra": "السرة",
   "adailiya": "العديلية",
   "yarmouk": "اليرموك",
+  "jabriya": "الجابرية",
+  "bayan": "بيان",
   "rumaithiya": "الرميثية",
   "messila": "المسيلة",
   "abdullah-al-salem": "ضاحية عبدالله السالم",

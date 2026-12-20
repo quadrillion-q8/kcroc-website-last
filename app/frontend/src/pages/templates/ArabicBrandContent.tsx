@@ -51,7 +51,10 @@ export default function ArabicBrandContent({ brand }: { brand: BrandEntity }) {
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-900/70 bg-cyan-950/40 px-4 py-2 text-sm font-semibold text-cyan-300"><ShieldCheck className="h-4 w-4" aria-hidden="true"/> مختبر مستقل لتصليح {copy.name} بالكويت</p>
             <h1 className="max-w-4xl text-4xl font-black tracking-tight text-white md:text-6xl">{page.title}</h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300 md:text-xl">{copy.description}</p>
-            <p className="mt-3 text-sm leading-7 text-cyan-100/80">KCROC مختبر صيانة مستقل، مو مركز رسمي معتمد من {brand.brandName}. إذا ضمان الشركة ما زال ساري، راجع شروطه قبل اختيار الإصلاح.{' '}<WarrantyCheck id={brand.id} locale="ar" /></p>
+            <p className="mt-3 text-sm leading-7 text-cyan-100/80">KCROC مختبر صيانة مستقل، مو مركز رسمي معتمد من {brand.brandName}. إذا ضمان الشركة ما زال ساري، راجع شروطه قبل اختيار الإصلاح.{' '}<WarrantyCheck id={brand.id} locale="ar" />
+              {brand.id === 'brand-hp' && <span className="mt-2 block">للتسعير دز رقم منتج <bdi>HP</bdi> ورسالة التشغيل إذا ظهرت. إذا لمبة <bdi>Caps Lock</bdi> تومض، اذكر نمط الومضات. خل الرقم التسلسلي خاص.</span>}
+              {brand.id === 'brand-lenovo' && <span className="mt-2 block">للتسعير دز نوع جهاز <bdi>Lenovo</bdi> ورقم الموديل. إذا ما يشحن من القاعدة، قول لنا إذا يشحن مباشرة بالشاحن الأصلي. خل الرقم التسلسلي خاص.</span>}
+            </p>
             <div className="mt-7 flex flex-wrap gap-3 text-sm font-semibold">{['فحص أولي مجاني','استلام وتوصيل مجاني','إذا ما صلحناه ما تدفع أجرة التصليح حسب الشروط','ضمان 30 يوم على الإصلاحات المشمولة'].map(t=><span key={t} className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-4 py-2"><CheckCircle className="h-4 w-4 text-cyan-400" aria-hidden="true"/>{t}</span>)}</div>
             <ServiceConversionActions locale="ar" entityId={brand.id} whatsappHref={wa} showPricing className="mt-9 flex flex-wrap gap-3" />
           </div>

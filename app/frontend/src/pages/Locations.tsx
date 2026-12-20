@@ -12,7 +12,7 @@ import './GeographicServiceAtlas.css';
 
 const GROUPS = [
   { id: 'capital', en: 'Capital', ar: 'العاصمة', slugs: ['kuwait-city','shuwaikh-residential','abdullah-al-salem','shamiya','nuzha','adailiya','kaifan','qortuba','yarmouk','surra'] },
-  { id: 'hawalli', en: 'Hawalli', ar: 'حولي', slugs: ['hawalli','salmiya','rumaithiya','mishref'] },
+  { id: 'hawalli', en: 'Hawalli', ar: 'حولي', slugs: ['hawalli','salmiya','jabriya','bayan','rumaithiya','mishref'] },
   { id: 'farwaniya', en: 'Farwaniya', ar: 'الفروانية', slugs: ['farwaniya','khaitan','riggae'] },
   { id: 'jahra', en: 'Jahra', ar: 'الجهراء', slugs: ['jahra'] },
   { id: 'ahmadi', en: 'Ahmadi', ar: 'الأحمدي', slugs: ['ahmadi','fahaheel','mangaf','mahboula','abu-halifa'] },
@@ -29,6 +29,8 @@ const AREA_ALIASES: Record<string,string> = {
   'riggae': 'riggai riqqae الرقعي',
   'hawalli': 'hawally hawali حولي',
   'salmiya': 'salmiyah السالمية',
+  'jabriya': 'الجابرية jabriyyah jabriya',
+  'bayan': 'بيان bayan',
   'rumaithiya': 'rumaitheya rumaithiyah الرميثية',
   'jahra': 'jahraa الجهراء',
   'ahmadi': 'al ahmadi الاحمدي',
