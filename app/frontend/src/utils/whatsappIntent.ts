@@ -6,8 +6,8 @@ const business = KCROC_GRAPH.business!;
 
 // Shared by the main repair action and mobile contact link.
 export const macSpillRequest = {
-  en: 'Hi KCROC, I spilled liquid on my MacBook. Can you arrange free pickup for inspection?',
-  ar: 'السلام عليكم، انكب سائل على الماك بوك. ممكن ترتبون استلام مجاني للفحص؟',
+  en: 'Hi KCROC, I spilled liquid on my MacBook. Can you arrange free pickup for inspection? I can share the model, liquid, time of spill and whether it was on afterward.',
+  ar: 'السلام عليكم، انكب سائل على الماك بوك. ممكن ترتبون استلام مجاني للفحص؟ بعطيكم الموديل وشنو انكب ومتى صار وإذا اشتغل عقبها.',
 };
 
 const repairRequests: Partial<Record<string, string>> = {

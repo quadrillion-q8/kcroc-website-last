@@ -612,8 +612,8 @@ export const SEO_GRAPH = {
       "title": "MacBook Liquid Damage Repair Kuwait",
       "slug": "macbook-liquid-damage-repair-kuwait",
       "seo": {
-        "title": "Spilled Water or Coffee on a MacBook? Repair in Kuwait | KCROC",
-        "description": "Spilled water, coffee or tea on a MacBook Air or Pro? See what to do first. Free initial inspection at our Hawalli lab and free pickup across Kuwait.",
+        "title": "MacBook Water & Liquid Damage Repair Kuwait | 35–90+ KWD | KCROC",
+        "description": "Spilled water, coffee or karak on a MacBook Air or Pro? Keep it off. Free Kuwait pickup and inspection at our Hawalli lab. Board cleaning and micro-soldering.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/macbook-liquid-damage-repair-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -661,8 +661,8 @@ export const SEO_GRAPH = {
         },
         {
           "id": "srv-macbook-liquid-faq-2",
-          "title": "Does a working MacBook still need an inspection?",
-          "answer": "Yes. Moisture and residue may remain inside even when the case looks dry. Problems can appear later."
+          "title": "My MacBook Air still works after a spill. Does it need cleaning?",
+          "answer": "Have it inspected first. Residue under chips or around the battery connector can cause delayed corrosion even on a working M1, M2, M3, M4 or M5 Air. We check where the liquid reached before recommending cleaning."
         },
         {
           "id": "srv-macbook-liquid-faq-3",
@@ -677,7 +677,7 @@ export const SEO_GRAPH = {
         {
           "id": "srv-macbook-liquid-faq-5",
           "title": "What happens to my files?",
-          "answer": "Board repair does not normally involve erasing the storage. Access to existing files depends on the damage. KCROC provides hardware repair and does not offer standalone data recovery."
+          "answer": "Our work covers hardware only. Repairing the original board usually leaves storage in place, but severe damage can make files inaccessible. We cannot guarantee file preservation or retrieve files separately."
         },
         {
           "id": "srv-macbook-liquid-faq-6",
@@ -688,6 +688,21 @@ export const SEO_GRAPH = {
           "id": "srv-macbook-liquid-faq-7",
           "title": "Is the repair covered by warranty?",
           "answer": "Covered completed repairs carry a 30-day warranty. We explain repair feasibility, the warranty and the No Fix, No Fee terms before paid work."
+        },
+        {
+          "id": "srv-macbook-liquid-faq-8",
+          "title": "Why are coffee, karak and juice harder to clean than water?",
+          "answer": "Sugar and milk can leave a sticky film under the keys. Acids and dissolved salts can damage connector pins even after the surface dries. Plain water can also reach live circuits."
+        },
+        {
+          "id": "srv-macbook-liquid-faq-9",
+          "title": "Apple quoted a board or whole MacBook replacement. Can you repair mine?",
+          "answer": "Our independent Hawalli lab checks whether damage is confined to a connector, trace or power circuit. If repair is feasible, compare our itemised quote and warranty with the replacement offer before deciding."
+        },
+        {
+          "id": "srv-macbook-liquid-faq-10",
+          "title": "What if the original board is beyond repair?",
+          "answer": "If corrosion has damaged several layers or critical chips, a reliable repair may be impractical. We explain the findings and apply our No Fix, No Fee policy. No replacement goes ahead without approval."
         }
       ]
     },
@@ -698,8 +713,8 @@ export const SEO_GRAPH = {
       "title": "انكب ماي أو قهوة على الماك بوك؟ تصليح أضرار السوائل بالكويت",
       "slug": "ar/macbook-liquid-damage-repair-kuwait",
       "seo": {
-        "title": "انكب ماي أو قهوة على الماك بوك؟ تصليح بالكويت | KCROC",
-        "description": "انكب ماي أو قهوة أو كرك على ماك بوك Air أو Pro؟ شوف شنو تسوي أول. فحص أولي مجاني بمختبر حولي واستلام وتوصيل مجاني بكل الكويت.",
+        "title": "تصليح أضرار السوائل للماك بوك بالكويت | 35–90+ د.ك | KCROC",
+        "description": "انكب ماي أو قهوة أو كرك على ماك بوك إير أو برو؟ خلّه مطفي. نستلم جهازك مجاناً بكل الكويت ونفحصه بمختبر حولي قبل تنظيف المذربورد أو تصليح مكوناتها.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/macbook-liquid-damage-repair-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -732,7 +747,7 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "إذا انكب ماي أو قهوة أو كرك على ماك بوك Air أو Pro، خله مطفي ولا تشحنه للتجربة. نفحص أثر السائل في مختبر حولي ونرتب استلام وتوصيل مجاني بكل الكويت. KCROC مختبر مستقل بحولي يفحص ماك بوك Air وPro. نقيّم المذربورد الأصلية والقطع المتأثرة ونوضح شنو ينصلح والسعر قبل الشغل.",
+      "description": "انكب ماي أو قهوة أو شاي أو كرك على ماك بوك إير أو برو؟ خلّه مطفي وافصل الشاحن إذا تقدر بأمان. نفحص موديلات Intel وApple Silicon من M1 إلى M5 بمختبر حولي. KCROC مختبر مستقل بحولي يفحص ماك بوك Air وPro. نقيّم المذربورد الأصلية والقطع المتأثرة ونوضح شنو ينصلح والسعر قبل الشغل.",
       "featuredFAQIds": [],
       "about": [],
       "keywords": []

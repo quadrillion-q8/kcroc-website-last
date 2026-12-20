@@ -1,3 +1,4 @@
+import MacSpillGuide from './MacSpillGuide';
 import { ValorantDiagnostics, ValorantPricing, ValorantSymptomChoices } from './ValorantDiagnostics';
 import { ValorantWorkshopCase } from './ValorantWorkshopCase';
 import React from 'react';
@@ -59,7 +60,7 @@ const VISUALS: Record<string, VisualCopy> = {
     detail: { en: 'Power supply inside a compact desktop computer', ar: 'مزود طاقة داخل كمبيوتر مكتبي صغير الحجم' },
   },
   'macbook-liquid-damage-repair-kuwait': {
-    intro: 'Spilled water, coffee or tea on a MacBook Air or Pro? Keep it switched off and unplugged. Our Hawalli lab checks the spill damage before any power test, with free pickup and return across Kuwait.',
+    intro: 'Spilled water, coffee, tea or karak on a MacBook Air or Pro? Keep it off and unplug it if safe. Our Hawalli lab checks Intel and Apple Silicon models (M1–M5).',
     hero: { en: 'MacBook motherboard removed for component-level inspection', ar: 'مذربورد ماك بوك مفكوكة لفحص المكونات' },
     detail: { en: 'Inside a 13-inch MacBook Pro Retina (A1502) with the battery removed', ar: 'ماك بوك برو ريتنا 13 إنش (A1502) من داخل عقب فك البطارية' },
   },
@@ -126,7 +127,7 @@ export default function RepairExpansionPage() {
   const extraIntake = intakePrompts[slug]?.[ar ? 1 : 0];
   const wa = 'https://wa.me/' + business.telephone + '?text=' + encodeURIComponent(waText + (extraIntake ? ' ' + extraIntake : ''));
   const relatedPaths = isMacSpill
-    ? [item.parent, '/motherboard-repair-kuwait', '/macbook-battery-replacement-kuwait', '/macbook-keyboard-trackpad-replacement-kuwait']
+    ? [item.parent, '/laptop-liquid-damage-repair-kuwait', '/macbook-battery-replacement-kuwait', '/macbook-keyboard-trackpad-replacement-kuwait']
     : [...new Set([
     item.parent,
     ...item.related
@@ -200,10 +201,13 @@ export default function RepairExpansionPage() {
                     <span>{t('Typical: same day / 24h*', 'المدة المعتادة: نفس اليوم أو 24 ساعة*')}</span>
                   </>}
                 </div>}
-                <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} whatsappLabel={isValorant ? t("Send the VAN error photo on WhatsApp", "دز صورة الخطأ على واتساب") : isMacSpill ? t('WhatsApp now', 'راسلنا واتساب') : undefined} showPricing className="kcroc-repair-actions" />
+                <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} whatsappLabel={isValorant ? t("Send the VAN error photo on WhatsApp", "دز صورة الخطأ على واتساب") : isMacSpill ? t('Free WhatsApp triage', 'استشارة مجانية على واتساب') : undefined} showPricing className="kcroc-repair-actions" />
                 {hasEnhancedConversion && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
                 <p className="kcroc-repair-microcopy">
-                  {isValorant ? t('Free initial check. Crop out private details. Never send passwords or recovery keys.', 'الفحص الأولي مجاني. غطّ بياناتك الخاصة ولا تدز كلمة السر أو مفتاح الاسترداد.') : isPsu ? t('Free initial diagnosis. We confirm compatible parts, total price and timing before paid work.', 'الفحص الأولي مجاني. نأكد توافق القطعة والسعر الكامل والمدة قبل أي شغل مدفوع.') : isCharger ? t('Send the laptop and charger together. Replacement cost and timing are confirmed after compatibility and sourcing checks; no stock guarantee.', 'جهز الجهاز والشاحن مع بعض. نأكد سعر البديل والمدة عقب التوافق والتوفر؛ ما نضمن المخزون.') : isGamingThermal ? t('20–30 KWD service guide; exact quote and timing confirmed after inspection. Replacement fans, sealed AIOs and optional tuning quoted separately.', 'السعر الإرشادي 20–30 د.ك ونأكد السعر والمدة عقب الفحص. المراوح وAIO المغلق والضبط الاختياري بعرض منفصل.') : isMacInput ? t('One complete installed quote after model and part checks. Trackpad and complex top-case work quoted separately; timing confirmed after inspection.', 'عرض سعر شامل عقب فحص الموديل والقطعة. التراك باد والتوب كيس المعقد بعرض منفصل والمدة عقب الفحص.') : isWindows ? t('Standard OS labour guide; exact quote and timing confirmed after diagnosis. Licence and hardware costs are separate.', 'السعر إرشادي لأجرة شغل ويندوز؛ نأكد السعر والمدة عقب الفحص. الترخيص والقطع بعرض منفصل.') : t(
+                  {isMacSpill ? t(
+                    'Send the A-number on the base if known, what spilled, when it happened and whether the MacBook was on afterward. Leave it off.',
+                    'دز لنا رقم الموديل المكتوب تحت الجهاز إذا تعرفه، شنو انكب، متى صار، وهل اشتغل الماك بوك عقبها. خلّه مطفي.'
+                  ) : isValorant ? t('Free initial check. Crop out private details. Never send passwords or recovery keys.', 'الفحص الأولي مجاني. غطّ بياناتك الخاصة ولا تدز كلمة السر أو مفتاح الاسترداد.') : isPsu ? t('Free initial diagnosis. We confirm compatible parts, total price and timing before paid work.', 'الفحص الأولي مجاني. نأكد توافق القطعة والسعر الكامل والمدة قبل أي شغل مدفوع.') : isCharger ? t('Send the laptop and charger together. Replacement cost and timing are confirmed after compatibility and sourcing checks; no stock guarantee.', 'جهز الجهاز والشاحن مع بعض. نأكد سعر البديل والمدة عقب التوافق والتوفر؛ ما نضمن المخزون.') : isGamingThermal ? t('20–30 KWD service guide; exact quote and timing confirmed after inspection. Replacement fans, sealed AIOs and optional tuning quoted separately.', 'السعر الإرشادي 20–30 د.ك ونأكد السعر والمدة عقب الفحص. المراوح وAIO المغلق والضبط الاختياري بعرض منفصل.') : isMacInput ? t('One complete installed quote after model and part checks. Trackpad and complex top-case work quoted separately; timing confirmed after inspection.', 'عرض سعر شامل عقب فحص الموديل والقطعة. التراك باد والتوب كيس المعقد بعرض منفصل والمدة عقب الفحص.') : isWindows ? t('Standard OS labour guide; exact quote and timing confirmed after diagnosis. Licence and hardware costs are separate.', 'السعر إرشادي لأجرة شغل ويندوز؛ نأكد السعر والمدة عقب الفحص. الترخيص والقطع بعرض منفصل.') : t(
                     'Exact repair scope, compatible parts and turnaround are confirmed after diagnosis of your model. No automatic replacement or unverified availability promises.',
                     'نحدد طريقة التصليح وتوافق القطعة والمدة عقب فحص موديل جهازك. ما نبدّل قطع أو نؤكد توفرها قبل التأكد.'
                   )}
@@ -236,7 +240,7 @@ export default function RepairExpansionPage() {
         {isValorant && <ValorantSymptomChoices ar={ar} />}
 
         <section className="kcroc-repair-confidence" aria-label={t('Our customer commitments', 'التزاماتنا للعملاء')}>
-          <div className="kcroc-repair-confidence-inner" data-windows-trust={hasEnhancedConversion || isValorant ? "true" : undefined}>
+          <div className="kcroc-repair-confidence-inner" data-windows-trust={hasEnhancedConversion || isValorant || isMacSpill ? "true" : undefined}>
             <div>
               <ClipboardCheck aria-hidden="true" />
               <span><strong>{t('Free initial diagnosis', 'الفحص الأولي مجاني')}</strong><small>{t('Understand the fault first', 'نعرف سبب العطل أول')}</small></span>
@@ -249,7 +253,7 @@ export default function RepairExpansionPage() {
               <BadgeCheck aria-hidden="true" />
               <span><strong>{t('30-day repair warranty', 'ضمان تصليح 30 يوم')}</strong><small>{t('On covered completed repairs', 'على الإصلاحات المكتملة المشمولة')}</small></span>
             </div>
-            {(hasEnhancedConversion || isValorant) && KCROC_POLICY.noFixNoFee && <div><ShieldCheck aria-hidden="true" /><span><strong>{t("No Fix, No Fee", "إذا ما صلحنا ما تدفع")}</strong><small>{t("Under our repair policy", "حسب سياسة التصليح")}</small></span></div>}
+            {(hasEnhancedConversion || isValorant || isMacSpill) && KCROC_POLICY.noFixNoFee && <div><ShieldCheck aria-hidden="true" /><span><strong>{t("No Fix, No Fee", "إذا ما صلحنا ما تدفع")}</strong><small>{t("Under our repair policy", "حسب سياسة التصليح")}</small></span></div>}
           </div>
         </section>
 
@@ -372,26 +376,7 @@ export default function RepairExpansionPage() {
 
         {isValorant && <ValorantWorkshopCase ar={ar} />}
 
-        {isMacSpill && (
-          <section className="kcroc-repair-premium" aria-labelledby="mac-spill-pricing">
-            <div className="kcroc-repair-container">
-              <h2 id="mac-spill-pricing">{t('Inspection and repair price guide', 'الفحص وأسعار التصليح الإرشادية')}</h2>
-              <div className="kcroc-repair-handover-grid">
-                <article><h3>{t('Free initial inspection', 'الفحص الأولي مجاني')}</h3><p>{t('We identify the model, affected areas and next diagnostic step.', 'نحدد الموديل ومكان الضرر وخطوة الفحص المناسبة.')}</p></article>
-                <article><h3>{t('Liquid-damage work', 'معالجة أضرار السوائل')}</h3><p><bdi>{t('35–90+ KWD', '35–90+ د.ك')}</bdi> · {t('Depends on the extent of the residue, corrosion and damage.', 'حسب انتشار الرواسب والتآكل وحجم الضرر.')}</p></article>
-                <article><h3>{t('MacBook board-level repair', 'تصليح مكونات مذربورد الماك بوك')}</h3><p><bdi>{t('45–100+ KWD', '45–100+ د.ك')}</bdi> · {t('Depends on the model, fault and whether the original board can be repaired.', 'حسب الموديل والعطل وإذا المذربورد الأصلية تقبل التصليح.')}</p></article>
-              </div>
-              <p>{t('These ranges describe different repair scopes. We give one quote for the agreed work and identify any replacement parts separately before you approve it.',
-                    'هذي أسعار إرشادية لنطاقات شغل مختلفة. نعطيك عرض واحد للشغل المتفق عليه ونوضح سعر أي قطعة تحتاج تبديل قبل موافقتك.')}</p>
-              <h3 className="mt-5 font-bold">{t('MacBook won’t turn on after a water or coffee spill?', 'الماك بوك ما يشتغل عقب ما انكب عليه ماي أو قهوة؟')}</h3>
-              <p>{t('Leave the charger disconnected. Tell us where the liquid landed and whether the MacBook shut down immediately or later. We check the charging port, battery connection and motherboard for residue or corrosion before deciding whether cleaning or component repair is needed.',
-                    'خلّ الشاحن مفصول. قول لنا وين انكب السائل وإذا الماك بوك طفى بنفس الوقت أو عقب فترة. نفحص مدخل الشحن وموصل البطارية والمذربورد ونشوف إذا فيها رواسب أو تآكل عشان نحدد إذا تحتاج تنظيف أو تصليح مكونات.')}</p>
-              <h3 className="mt-5 font-bold">{t('MacBook Air and Pro models', 'موديلات ماك بوك Air وPro')}</h3>
-              <p>{t('We assess Intel and Apple silicon models by their exact generation. If you already know the A-number from the underside, send it with the spill details. Leave the MacBook off.',
-                    'نفحص موديلات Intel وApple silicon حسب الجيل والموديل. إذا تعرف رقم A المكتوب تحت الجهاز، دزه مع تفاصيل الانسكاب. خلّ الماك بوك مطفي.')}</p>
-            </div>
-          </section>
-        )}
+        {isMacSpill && <MacSpillGuide ar={ar} />}
 
         {isEverydayThermal && <ThermalHandover ar={ar} />}
         {isEverydayThermal && <ThermalServiceDetails ar={ar} />}
@@ -447,7 +432,8 @@ export default function RepairExpansionPage() {
               )}</p>
               {isMacSpill && <ol className="list-decimal ps-5 space-y-2 my-4">
                 <li>{t('MacBook Air or Pro and the A-number, if you already know it.', 'ماك بوك Air أو Pro ورقم A إذا تعرفه.')}</li>
-                <li>{t('What spilled, when it happened and what stopped working.', 'شنو انكب، متى صار، وشنو وقف يشتغل.')}</li>
+                <li>{t('What spilled and when.', 'شنو انكب ومتى صار.')}</li>
+                <li>{t('Was it on or connected to power afterward? Do not test it.', 'اشتغل أو كان موصول بالشاحن عقبها؟ لا تجرّبه.')}</li>
                 <li>{t('Your pickup area in Kuwait.', 'منطقتك بالكويت للاستلام المجاني.')}</li>
               </ol>}
               {isWindows && <ol className="list-decimal ps-5 space-y-2 my-4"><li>{t("Exact model (e.g. Dell Latitude 5420)", "موديل الجهاز (مثل Dell Latitude 5420)")}</li><li>{t("Error-screen photo or requested Windows version (hide personal details)", "صورة الخطأ أو نسخة ويندوز المطلوبة (اخفِ البيانات الشخصية)")}</li><li>{t("Kuwait pickup area", "منطقة الاستلام بالكويت")}</li></ol>}
