@@ -5,7 +5,14 @@ import { isArabicPath } from './locale';
 const business = KCROC_GRAPH.business!;
 
 // Shared by the main repair action and mobile contact link.
+export const macSpillRequest = {
+  en: 'Hi KCROC, I spilled liquid on my MacBook. Can you arrange free pickup for inspection?',
+  ar: 'السلام عليكم، انكب سائل على الماك بوك. ممكن ترتبون استلام مجاني للفحص؟',
+};
+
 const repairRequests: Partial<Record<string, string>> = {
+  '/macbook-liquid-damage-repair-kuwait': macSpillRequest.en,
+  '/ar/macbook-liquid-damage-repair-kuwait': macSpillRequest.ar,
   "/laptop-repair-kuwait": "Hi KCROC, my laptop model is ____. Problem: ____. When it started: ____. Charging light, if noticed: ____. Pickup area: ____. Please confirm the quote before repair.",
   "/motherboard-repair-kuwait": "Hi KCROC, can you check my motherboard? Device and model: ____. Problem and power lights: ____. Any spill or impact: ____. Pickup area: ____. Please quote for repair of the original board if possible.",
   "/desktop-pc-repair-kuwait": "Hi KCROC, I need a desktop tower checked. Model or build: ____. Problem: ____. Fans, lights or screen message at startup: ____. Pickup area: ____. Please confirm the quote before repair.",

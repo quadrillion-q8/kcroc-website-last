@@ -471,7 +471,7 @@ const LABELS: Record<string,Pair> = {
   'windows-installation-kuwait':['Windows installation, formatting and OS repair','فورمات كمبيوتر وتنزيل ويندوز'],
   'macbook-keyboard-trackpad-replacement-kuwait':['MacBook keyboard and trackpad replacement','تبديل كيبورد وتراك باد ماك بوك'],
   'gaming-pc-cleaning-kuwait':['Gaming PC cleaning and thermal service','تنظيف وتبريد بي سي قيمنق'],
-  'macbook-liquid-damage-repair-kuwait':['MacBook spill inspection and repair','فحص وتصليح الماك بوك عقب انسكاب ماي أو قهوة']
+  'macbook-liquid-damage-repair-kuwait':['MacBook water and coffee spill repair','فحص وتصليح الماك بوك عقب انسكاب ماي أو قهوة']
 };
 export function ExpansionContextLinks({ pathname, ar }: { pathname: string; ar: boolean }) {
   const normalized = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
@@ -481,8 +481,9 @@ export function ExpansionContextLinks({ pathname, ar }: { pathname: string; ar: 
   const links = Object.entries(CONTENT)
     .filter(([, spec]) => spec.inbound.includes(clean) || clean === '/computer-repair-kuwait')
     .map(([slug]) => slug);
-  if (['/macbook-repair-kuwait', '/laptop-liquid-damage-repair-kuwait', '/motherboard-repair-kuwait'].includes(clean)) {
-    links.push('macbook-liquid-damage-repair-kuwait');
+  if (['/', '/ar', '/computer-repair-kuwait', '/macbook-repair-kuwait', '/laptop-liquid-damage-repair-kuwait',
+    '/motherboard-repair-kuwait', '/location/hawalli', '/location/salmiya', '/spilled-water-on-laptop'].includes(clean)) {
+    links.unshift('macbook-liquid-damage-repair-kuwait');
   }
   // Surra also serves Jabriya. Its former standalone route is inactive.
   if (['/gaming-laptop-repair-kuwait', '/location/hawalli', '/location/salmiya',
