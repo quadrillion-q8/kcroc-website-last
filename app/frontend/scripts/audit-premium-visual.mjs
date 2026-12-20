@@ -10,6 +10,41 @@ const browser = await puppeteer.launch({args:chromium.args,executablePath:proces
 const failures=[];
 await fs.mkdir('premium-visual-evidence',{recursive:true});
 try {
+ // Verify both MacBook screen quote paths without starting a call or sending a message.
+ for (const locale of ['en','ar']) {
+   const prefix = locale === 'ar' ? '/ar' : '';
+   const route = prefix + '/macbook-screen-replacement-kuwait';
+   const page = await browser.newPage();
+   try {
+     for (const width of [360,390,768,1024,1440]) {
+       await page.setViewport({width,height:900});
+       await page.goto(new URL(route,base).href,{waitUntil:'domcontentloaded'});
+       await page.waitForSelector('[data-service-entity="srv-macbook-screen"]');
+       await page.evaluate(() => document.fonts.ready);
+       const result = await page.evaluate(() => {
+         const hero = document.querySelector('[data-service-entity="srv-macbook-screen"]');
+         const controls = [...hero.querySelectorAll('a')];
+         return {
+           overflow: document.documentElement.scrollWidth - innerWidth,
+           actions: controls.map(a => [a.dataset.serviceAction,a.getAttribute('href')]),
+           fits: controls.every(a => {
+             const r = a.getBoundingClientRect();
+             return r.left >= -1 && r.right <= innerWidth + 1 && r.height >= 43;
+           })
+         };
+       });
+       await page.screenshot({path:'premium-visual-evidence/macbook-screen-'+locale+'-'+width+'.png'});
+       const links = Object.fromEntries(result.actions);
+       const wa = new URL(links.whatsapp);
+       if (result.overflow > 1 || !result.fits || links.booking !== prefix+'/book' ||
+           links.call !== 'tel:+96555301913' || wa.origin !== 'https://wa.me' ||
+           wa.pathname !== '/96555301913' || !wa.searchParams.get('text')) {
+         failures.push({route,width,result});
+       }
+       console.log(JSON.stringify({route,width,quoteControls:result.fits,overflow:result.overflow}));
+     }
+   } finally { await page.close(); }
+ }
  // Simulate an old HTML document whose Arabic route chunk has expired.
  // Block automatic reload so a second attempt cannot hide a broken fallback.
  const recovery = await browser.newPage();

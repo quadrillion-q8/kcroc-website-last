@@ -6303,8 +6303,8 @@ export const SEO_GRAPH = {
       "title": "MacBook Screen Replacement Kuwait",
       "slug": "macbook-screen-replacement-kuwait",
       "seo": {
-        "title": "MacBook Screen Replacement Kuwait | From 30 KWD + Part | KCROC",
-        "description": "MacBook Air/Pro screen replacement Kuwait: M1–M5 & Intel, cracked Retina, black screen, lines and True Tone checks. From 30 KWD + panel. Free pickup: 55301913.",
+        "title": "MacBook Screen Replacement Kuwait | Air & Pro Repair | KCROC",
+        "description": "Cracked or black MacBook Air or Pro screen? Labour from 30 KWD plus the display. Send a photo for a quote. Free diagnosis and pickup across Kuwait.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/macbook-screen-replacement-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -6317,14 +6317,14 @@ export const SEO_GRAPH = {
           "Service",
           "FAQPage"
         ],
-        "lastModified": "2026-10-30T00:00:00+03:00"
+        "lastModified": "2026-12-20T00:00:00+03:00"
       },
-      "description": "KCROC diagnoses MacBook Air and MacBook Pro display faults in Kuwait. For cracked glass, lines, flicker or a black screen, technicians inspect the panel, cable, connector and backlight path first; a complete display assembly is recommended only when the findings support it. When replacement is needed, we match a compatible assembly to the exact generation and provide an itemised final quote before work begins. Labour starts from 30 KWD; the display assembly is additional and varies by model. Initial diagnostics and pickup/delivery across Kuwait are free; repairs are completed at our Hawalli workshop with a 30-day warranty on covered work.",
+      "description": "Cracked MacBook Air or Pro screen, lines or no picture? Send a photo and the A-number on the underside if you can read it. You can leave the MacBook off. We check the cable and backlight before quoting a replacement.",
       "pricing": {
         "startingFrom": 30,
         "currency": "KWD",
         "quoteRequired": true,
-        "displayLabel": "Labor from 30 KWD + display assembly"
+        "displayLabel": "Labour from 30 KWD + the model-specific display price"
       },
       "commercialAnswers": [
         {
@@ -12500,7 +12500,7 @@ export const SEO_GRAPH = {
       {
         "id": "srv-macbook-screen",
         "title": "MacBook Screen Replacement Kuwait",
-        "description": "KCROC diagnoses MacBook Air and MacBook Pro display faults in Kuwait. For cracked glass, lines, flicker or a black screen, technicians inspect the panel, cable, connector and backlight path first; a complete display assembly is recommended only when the findings support it. When replacement is needed, we match a compatible assembly to the exact generation and provide an itemised final quote before work begins. Labour starts from 30 KWD; the display assembly is additional and varies by model. Initial diagnostics and pickup/delivery across Kuwait are free; repairs are completed at our Hawalli workshop with a 30-day warranty on covered work."
+        "description": "Cracked MacBook Air or Pro screen, lines or no picture? Send a photo and the A-number on the underside if you can read it. You can leave the MacBook off. We check the cable and backlight before quoting a replacement."
       },
       {
         "id": "srv-gaming-laptop",
