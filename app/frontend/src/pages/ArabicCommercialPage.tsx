@@ -3947,16 +3947,16 @@ export default function ArabicCommercialPage() {
                 </figure>
                 <figure className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
                   <img
-                    src={IMAGES.laptopHardware.laptopScreenAssemblyDisassemblyRepair.src}
-                    alt="فك وفحص تجميعة شاشة لابتوب وكابل العرض قبل تركيب شاشة متوافقة"
-                    width={IMAGES.laptopHardware.laptopScreenAssemblyDisassemblyRepair.width}
-                    height={IMAGES.laptopHardware.laptopScreenAssemblyDisassemblyRepair.height}
+                    src="/images/gallery/macbook-pro-retina-13-inch-opened-on-repair-bench.webp"
+                    alt="ماك بوك برو ريتنا 13 بوصة بعد إزالة الغطاء السفلي والشاشة ممددة على طاولة الصيانة"
+                    width={1400}
+                    height={1400}
                     loading="lazy"
                     decoding="async"
                     className="aspect-[16/9] w-full object-cover"
                   />
                   <figcaption className="border-t border-slate-800 px-4 py-3 text-sm leading-6 text-slate-400">
-                    صورة توضيحية لفك وفحص تجميعة شاشة لابتوب؛ تختلف خطوات إصلاح MacBook حسب الموديل، وتُختبر الصورة قبل التسليم.
+                    ماك بوك برو ريتنا 13 بوصة مفتوح على طاولة الصيانة. نختبر الصورة قبل التسليم.
                   </figcaption>
                 </figure>
               </div>
