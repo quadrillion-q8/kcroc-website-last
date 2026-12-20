@@ -51,7 +51,8 @@ for (const [en,ar] of pairs) {
   assert.equal(main.attr('dir'),'rtl',ar+' RTL');
   assert.equal(main.find('[data-service-conversion="ar"]').length,1,ar+' shared conversion');
   assert.equal(main.find('[data-service-action="booking"][href="/ar/book"]').length,1,ar+' local booking');
-  assert.equal(main.find('[data-service-action="pricing"][href="/ar/pricing"]').length,1,ar+' local pricing');
+  const pricingTarget = en === "/macbook-liquid-damage-repair-kuwait" ? "#mac-spill-pricing" : "/ar/pricing";
+  assert.equal(main.find(`[data-service-action="pricing"][href="${pricingTarget}"]`).length,1,ar+" local pricing");
   const wa=main.find('[data-service-action="whatsapp"]').attr('href') || '';
   assert.ok(/^https:\/\/wa\.me\//.test(wa),ar+' WhatsApp URL');
   assert.ok(/[\u0600-\u06ff]/.test(decodeURIComponent(wa)),ar+' Arabic WhatsApp intent');
