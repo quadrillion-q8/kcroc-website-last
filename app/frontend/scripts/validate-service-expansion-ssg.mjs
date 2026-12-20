@@ -63,6 +63,12 @@ for (const spec of specs) {
     assert.ok(main.find('details[data-kcroc-faq-item]').length >= 3,url+' questions');
     if (spec.slug === 'macbook-liquid-damage-repair-kuwait') {
       assert.equal(main.find('.kcroc-repair-hero #mac-spill-first').length, 1, url + ' safety advice in the hero');
+      const actions = main.find('.kcroc-repair-hero [data-service-action]');
+      assert.equal(actions.filter('[data-service-action="call"]').attr('href'), 'tel:+96555301913', url + ' direct call');
+      const spillLink = new URL(actions.filter('[data-service-action="whatsapp"]').attr('href'));
+      assert.equal(spillLink.origin + spillLink.pathname, 'https://wa.me/96555301913', url + ' spill WhatsApp');
+      const message = spillLink.searchParams.get('text') ?? '';
+      assert.ok(message.includes(lang === 'ar' ? 'الماك بوك' : 'MacBook') && !message.includes('____'), url + ' ready to send');
       const prices = main.find('#mac-spill-pricing').parent().text();
       assert.ok(prices.includes('35–90+') && prices.includes('45–100+'), url + ' separate guide ranges');
       const visible = main.find('details[data-kcroc-faq-item]').toArray().map(el => [

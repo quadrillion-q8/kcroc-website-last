@@ -450,7 +450,7 @@ export const REPAIR_EXPANSION = [
     "arabicTitle": "انكب ماي أو قهوة على الماك بوك؟ تصليح أضرار السوائل بالكويت",
     "primary": "MacBook liquid damage repair Kuwait",
     "photo": "/images/gallery/macbook-pro-16-m1-logic-board-motherboard-repair.webp",
-    "pricingPhoto": "/images/gallery/macbook-pro-logic-board-power-section-usb-c-controller-chips.webp",
+    "pricingPhoto": "/images/gallery/macbook-pro-retina-13-inch-a1502-inside-battery-removed.webp",
     "parent": "/macbook-repair-kuwait",
     "related": [
       "srv-macbook",
@@ -1136,7 +1136,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
         canonicalUrl: enUrl, locale: 'en_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.title + ' - KCROC technical service image',
         schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', ...(item.id === 'srv-macbook-liquid' ? ['FAQPage'] : [])],
-        lastModified: item.id === 'srv-valorant' ? '2026-12-10T18:00:00+03:00' : item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-10T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
+        lastModified: item.id === 'srv-valorant' ? '2026-12-10T18:00:00+03:00' : item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-20T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }, { name: item.title, url: '/' + item.slug }] }
     } as ServiceEntity;
     const arPage = {
@@ -1148,7 +1148,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
         canonicalUrl: arUrl, locale: 'ar_KW', alternates, ogType: 'website',
         ogImage: item.photo, ogImageAlt: item.arabicTitle,
         schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['WebPage', 'BreadcrumbList', 'LocalBusiness', ...(item.id === 'srv-macbook-liquid' ? ['FAQPage'] : [])],
-        lastModified: item.id === 'srv-valorant' ? '2026-12-10T18:00:00+03:00' : item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-10T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
+        lastModified: item.id === 'srv-valorant' ? '2026-12-10T18:00:00+03:00' : item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-20T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الخدمات', url: '/ar/services' }, { name: item.arabicTitle, url: '/ar/' + item.slug }] }
     } as WebPageEntity;
     return [[service.id, service], [arPage.id, arPage]];

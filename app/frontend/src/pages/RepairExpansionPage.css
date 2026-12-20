@@ -41,6 +41,8 @@
 .kcroc-repair-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; margin-top:1.9rem; margin-bottom:1rem; }
 .kcroc-repair-actions > :first-child { grid-column:1 / -1; }
 .kcroc-repair-actions > * { min-width:0; width:100%; text-align:center; line-height:1.5; white-space:normal; overflow-wrap:anywhere; transition:background-color .18s ease,border-color .18s ease; }
+.kcroc-repair-actions[data-service-entity$="srv-macbook-liquid"] > :first-child { grid-column:auto; }
+.kcroc-repair-actions[data-service-entity$="srv-macbook-liquid"] > a { padding-inline:.625rem; flex-wrap:wrap; }
 .kcroc-repair-actions > svg, .kcroc-repair-actions > * > svg { flex-shrink:0; }
 .kcroc-repair [data-service-action="booking"] { background:#fff; border:1px solid #fff; color:#162731; }
 .kcroc-repair [data-service-action="booking"]:hover { background:#e8f0f2; color:#162731; }

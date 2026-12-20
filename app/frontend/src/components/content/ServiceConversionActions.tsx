@@ -35,7 +35,7 @@ function Actions({ locale, entityId, whatsappHref, whatsappLabel, bookingLabel, 
       <a data-service-action="whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion('whatsapp_click', { cta_name: eventName('whatsapp'), button_position: 'service_hero' })} className={common + ' bg-[#25D366] text-slate-950 shadow-lg shadow-emerald-950/20 hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300'}>
         <MessageCircle className="h-5 w-5" aria-hidden="true" /> {whatsappLabel ?? t('Get a Free Quote on WhatsApp', 'راسل فني على واتساب واطلب عرض سعر')}
       </a>
-      {entityId === 'srv-macbook-screen' && KCROC_GRAPH.business?.telephone && (
+      {['srv-macbook-screen', 'srv-macbook-liquid', 'page-ar-srv-macbook-liquid'].includes(entityId) && KCROC_GRAPH.business?.telephone && (
         <a data-service-action="call" href={'tel:+' + KCROC_GRAPH.business.telephone.replace(/\D/g, '')}
           onClick={() => trackConversion('phone_call_click', { cta_name: eventName('call'), button_position: 'service_hero' })}
           className={common + ' min-h-11 border border-current text-white underline-offset-4 hover:underline'}>
