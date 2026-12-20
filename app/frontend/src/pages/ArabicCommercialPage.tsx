@@ -3410,10 +3410,9 @@ export default function ArabicCommercialPage() {
               {slug === 'macbook-screen-replacement-kuwait' && (
                 <>
                   <p className="my-4 font-semibold leading-7 text-white">أجرة التركيب من 30 د.ك وسعر الشاشة منفصل حسب الموديل. الفحص والاستلام والتوصيل مجاناً بكل الكويت.</p>
-                  <ServiceConversionActions locale="ar" entityId="srv-macbook-screen" whatsappHref={wa} whatsappLabel="أرسل صورة الشاشة والجهاز عبر واتساب" />
+                  <ServiceConversionActions locale="ar" entityId="srv-macbook-screen" whatsappHref={wa} whatsappLabel="أرسل صورة الشاشة والجهاز عبر واتساب" showPricing />
                   <p className="text-sm leading-7 text-slate-300">ضمان 30 يوم على التصليح. ممكن نخلّص بنفس اليوم إذا الشاشة المناسبة متوفرة.</p>
                   <div className="flex flex-wrap gap-x-5">
-                    <Link to="/ar/pricing" className="inline-flex min-h-11 items-center text-sm text-cyan-300 underline">أسعار التصليح</Link>
                     <Link to="/ar/macbook-repair-kuwait" className="inline-flex min-h-11 items-center text-sm text-cyan-300 underline">جميع خدمات تصليح ماك بوك</Link>
                   </div>
                 </>

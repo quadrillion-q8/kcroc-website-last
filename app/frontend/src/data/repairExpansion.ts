@@ -680,6 +680,7 @@ export const REPAIR_EXPANSION = [
   "parent": "/macbook-repair-kuwait",
   "related": [
     "srv-macbook",
+    "srv-macbook-screen",
     "srv-motherboard"
   ],
   "scope": "Independent MacBook Air and Pro keyboard, Force Touch trackpad, flex cable and top-case diagnosis and compatible replacement. Published keyboard installation labour reference 10–20 KWD plus matched parts; other input repairs quoted after inspection.",
