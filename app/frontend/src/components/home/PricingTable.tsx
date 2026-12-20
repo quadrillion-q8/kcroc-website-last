@@ -60,6 +60,12 @@ export const PricingTable = () => {
                     >
                       {serviceCopy(service)?.title ?? service.title.replace(/ Kuwait$/, '')}
                     </Link>
+                    {service.id === 'srv-screen' && (
+                      <Link to={path('/macbook-screen-replacement-kuwait')}
+                        className="flex min-h-11 items-center rounded-sm pb-1 text-sm font-semibold underline decoration-[#9d735a] underline-offset-4 hover:text-[#8f4f2c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8f4f2c]">
+                        {t('MacBook Air & Pro screens', 'تبديل شاشة ماك بوك إير وبرو')}
+                      </Link>
+                    )}
                   </th>
                   <td className="break-words border-t border-[#e3dace] px-3 py-2.5 text-sm leading-relaxed tabular-nums text-[#263234] sm:px-5 sm:text-base">
                     {ar ? displayPrice.split(/(\d+–\d+)/).map((part, index) => (
