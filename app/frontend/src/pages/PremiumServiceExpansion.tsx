@@ -474,7 +474,7 @@ const LABELS: Record<string,Pair> = {
   'macbook-liquid-damage-repair-kuwait':['MacBook water and coffee spill repair','فحص وتصليح الماك بوك عقب انسكاب ماي أو قهوة']
 };
 export function ExpansionContextLinks({ pathname, ar }: { pathname: string; ar: boolean }) {
-  const normalized = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const normalized = pathname.replace(/\/+$/, '') || '/';
   const clean = localizedSitePath(normalized, 'en');
   // The spill page renders its keyboard handoff with its other repair links.
   if (clean === '/macbook-liquid-damage-repair-kuwait') return null;
