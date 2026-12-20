@@ -13,7 +13,7 @@ import './templates/ServiceTemplateLaptopLayout.css';
 import { DESKTOP_FAQS, DESKTOP_HEADING, DESKTOP_INTRO } from '../data/desktopServiceContent';
 import { DesktopCommercialSections, DesktopFAQ } from '../components/content/DesktopCommercialSections';
 import { IMAGES } from '../constants/images';
-import { buildWhatsAppLink, repairRequestFor } from '../utils/whatsappIntent';
+import { buildWhatsAppLink, macbookScreenRequest, repairRequestFor } from '../utils/whatsappIntent';
 import { ArabicHeadTermLinks } from '@/components/content/ArabicHeadTermLinks';
 import ServiceConversionActions from '../components/content/ServiceConversionActions';
 import LaptopRepairAdditions from '../components/content/LaptopRepairAdditions';
@@ -388,7 +388,7 @@ const CONFIG: Record<string, {
       { label: 'تصليح مذربورد', path: '/ar/motherboard-repair-kuwait' },
       { label: 'فني كمبيوتر بالقرب مني', path: '/ar/near-me' }
     ],
-    serviceIds: ['srv-laptop', 'srv-macbook', 'srv-motherboard', 'srv-screen', 'srv-battery'],
+    serviceIds: ['srv-laptop', 'srv-macbook', 'srv-macbook-screen', 'srv-motherboard', 'srv-screen', 'srv-battery'],
     areas: ["السالمية", "الرميثية", "سلوى", "البدع"],
     highlights: [
       { title: "استلام من كل مناطق السالمية", description: "أرسل لنا منطقتك وموقعك على واتساب ونرتب وقت الاستلام." },
@@ -705,7 +705,7 @@ const CONFIG: Record<string, {
   },
   'macbook-screen-replacement-kuwait': {
     h1: 'تبديل وتصليح شاشة ماك بوك (MacBook) في الكويت',
-    intro: 'في مختبر KCROC بحولي نفحص شاشة MacBook Air وMacBook Pro ونحدد هل المشكلة من الشاشة نفسها أو الكابل أو الموصل أو دائرة الإضاءة. إذا كان إصلاح الكابل أو مسار الإضاءة مناسبًا، نعرضه بدلاً من تبديل الشاشة كاملة؛ وإذا احتاج الجهاز إلى شاشة جديدة، نطابق التجميعة مع الموديل ونرسل لك السعر النهائي شاملاً القطعة والتركيب قبل البدء. الفحص الأولي مجاني، والاستلام والتوصيل مجانيان من مناطق الكويت.',
+    intro: 'شاشة الماك بوك مكسورة، فيها خطوط أو صارت سودا؟ دز لنا صورة الشاشة ورقم الموديل المكتوب تحت الجهاز إذا واضح. ما تحتاج تشغّله. نفحص الكابل والإضاءة قبل ما نقترح تبديل الشاشة.',
     bullets: [
       'فحص الشاشة والكابل والموصل ومسار الإضاءة لتحديد سبب السواد أو الوميض',
       'إصلاح الكابل أو دائرة الإضاءة عندما يثبت الفحص أن ذلك مناسب',
@@ -2349,7 +2349,7 @@ export default function ArabicCommercialPage() {
   const pairedEnglishService = slug && ARABIC_SERVICE_LAYOUT_SLUGS.has(slug) ? KCROC_GRAPH.services.find(service => localizedSitePath('/' + service.slug, 'ar') === '/ar/' + slug) : undefined;
   const graphHeroImage = pairedEnglishService?.contentImages?.find(image => image.placement === 'hero') ?? pairedEnglishService?.contentImages?.[0];
   const areaHeroImage = locationEntity ? { image: locationEntity.contentImage ?? IMAGES.brand.technicians, alt: 'فحص الأجهزة المستلمة من ' + areaName + ' في مختبر KCROC بحولي', caption: 'صورة من أعمال ومرافق KCROC في حولي؛ ' + areaName + ' منطقة استلام وتوصيل وليست فرعاً للمختبر.' } : undefined;
-  const heroPageImage = servicePageImages[0] ?? areaHeroImage ?? (graphHeroImage && cfg ? { image: graphHeroImage, alt: 'صورة من مختبر KCROC بحولي لخدمة ' + cfg.h1, caption: 'صورة من أعمال المختبر؛ يتم تحديد طريقة الإصلاح حسب الموديل ونتيجة الفحص.' } : undefined);
+  const heroPageImage = slug === 'macbook-screen-replacement-kuwait' && graphHeroImage ? { image: graphHeroImage, alt: 'شاشة ماك بوك إير ولوحة مفاتيح عربية وإنجليزية', caption: 'نفحص السطوع وثبات الصورة قبل تسليم الجهاز.' } : servicePageImages[0] ?? areaHeroImage ?? (graphHeroImage && cfg ? { image: graphHeroImage, alt: 'صورة من مختبر KCROC بحولي لخدمة ' + cfg.h1, caption: 'صورة من أعمال المختبر؛ يتم تحديد طريقة الإصلاح حسب الموديل ونتيجة الفحص.' } : undefined);
   const supportingPageImages = servicePageImages.slice(1);
 
   if (!cfg || !page || !business) return <Navigate to="/404" replace />;
@@ -2384,7 +2384,7 @@ export default function ArabicCommercialPage() {
     'computer-repair-kuwait': 'السلام عليكم KCROC، أحتاج فحص كمبيوتر في الكويت. نوع الجهاز: لابتوب / مكتبي / ماك بوك / Gaming PC: ____. الماركة والموديل: ____. الأعراض: ____. المنطقة: ____. أرجو تأكيد الاستلام المجاني والتشخيص والسعر قبل أي شغل مدفوع.',
   };
   const whatsappMessage = slug === 'macbook-screen-replacement-kuwait'
-    ? 'السلام عليكم KCROC، عندي مشكلة في شاشة MacBook Air أو Pro. سأرسل صورة للشاشة والجهاز، وإذا لم أعرف رقم الموديل أرجو مساعدتي في تحديده. أريد معرفة هل يمكن إصلاح الكابل أو الإضاءة أم تحتاج الشاشة إلى تبديل، مع السعر النهائي شامل الشاشة والتركيب والمدة المتوقعة قبل البدء. منطقتي: ____.'
+    ? macbookScreenRequest.ar
     : slug === 'laptop-battery-replacement-kuwait'
       ? 'السلام عليكم KCROC، أحتاج فحص أو تبديل بطارية لابتوب Windows في الكويت. الماركة: ____. الموديل الكامل أو Service Tag: ____. الأعراض: تفريغ سريع / ينطفئ قبل انتهاء الشحن / لا يشحن أو 0% / تحذير بطارية / انتفاخ أو ارتفاع الهيكل / أخرى: ____. هل توجد علامة انتفاخ أو تشوه؟ ____. المنطقة: ____. سأرسل صورة خارجية للموديل أو رسالة التحذير إذا كان ذلك آمنًا، من دون فتح الجهاز أو الضغط على البطارية. فضلاً أكدوا نتيجة الفحص وتوافق البطارية وتوفرها وخيار القطعة والسعر النهائي شامل التركيب المجاني والمدة قبل أي عمل مدفوع.'
       : slug === 'laptop-screen-repair-kuwait'
@@ -2856,7 +2856,7 @@ export default function ArabicCommercialPage() {
       serviceType: 'تبديل شاشة MacBook Air وMacBook Pro وفحص أعطال الكابل والإضاءة',
       description: cfg.intro,
       url: page.seo.canonicalUrl,
-      image: `${business.websiteUrl}${IMAGES.macbook.diagnostics.src}`,
+      image: `${business.websiteUrl}${graphHeroImage?.src ?? IMAGES.macbook.diagnostics.src}`,
       areaServed: { '@type': 'Country', name: 'Kuwait' },
       provider: { '@id': `${business.websiteUrl}/#business` },
       offers: {
@@ -3321,7 +3321,7 @@ export default function ArabicCommercialPage() {
                   <a data-location-action="call" href={'tel:+' + business.telephone.replace(/^\+/, '')} onClick={() => trackLocationCta('phone_call_click', 'hero')} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-slate-300 hover:text-cyan-300"><Phone className="h-4 w-4" aria-hidden="true" /> اتصل بنا <bdi dir="ltr">+{business.telephone.replace(/^\+/, '')}</bdi></a>
                 </>
               )}
-              {slug && ARABIC_SERVICE_LAYOUT_SLUGS.has(slug) && (<ServiceConversionActions locale="ar" entityId={pairedEnglishService?.id ?? page.id} whatsappHref={wa} whatsappLabel={slug === 'laptop-repair-kuwait' ? 'أرسل موديل اللابتوب والعطل على واتساب' : slug === 'laptop-screen-repair-kuwait' ? 'أرسل موديل اللابتوب واحصل على عرض سعر' : slug === 'gaming-laptop-repair-kuwait' ? 'أرسل الموديل والعطل على واتساب' : slug === 'laptop-keyboard-replacement-kuwait' ? 'أرسل موديل الجهاز وصورة الكيبورد على واتساب' : slug === 'laptop-charging-port-repair-kuwait' ? 'أرسل موديل الجهاز وصورة المنفذ على واتساب' : slug === 'computer-repair-farwaniya' ? 'رتب استلام مجاني من الفروانية' : 'واتساب KCROC'} showPricing className="mt-7 flex flex-wrap gap-3" />)}
+              {slug && slug !== 'macbook-screen-replacement-kuwait' && ARABIC_SERVICE_LAYOUT_SLUGS.has(slug) && (<ServiceConversionActions locale="ar" entityId={pairedEnglishService?.id ?? page.id} whatsappHref={wa} whatsappLabel={slug === 'laptop-repair-kuwait' ? 'أرسل موديل اللابتوب والعطل على واتساب' : slug === 'laptop-screen-repair-kuwait' ? 'أرسل موديل اللابتوب واحصل على عرض سعر' : slug === 'gaming-laptop-repair-kuwait' ? 'أرسل الموديل والعطل على واتساب' : slug === 'laptop-keyboard-replacement-kuwait' ? 'أرسل موديل الجهاز وصورة الكيبورد على واتساب' : slug === 'laptop-charging-port-repair-kuwait' ? 'أرسل موديل الجهاز وصورة المنفذ على واتساب' : slug === 'computer-repair-farwaniya' ? 'رتب استلام مجاني من الفروانية' : 'واتساب KCROC'} showPricing className="mt-7 flex flex-wrap gap-3" />)}
               {(slug === 'laptop-battery-replacement-kuwait' || slug === 'macbook-battery-replacement-kuwait') && (
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <a href={wa} onClick={slug === 'macbook-battery-replacement-kuwait' ? () => trackMacbookBatteryCta('macbook_battery_ar_hero_whatsapp') : undefined} target="_blank" rel="noreferrer" aria-label={slug === 'macbook-battery-replacement-kuwait' ? 'أرسل موديل MacBook وأعراض البطارية إلى KCROC عبر واتساب' : 'أرسل موديل اللابتوب وأعراض البطارية إلى KCROC عبر واتساب'} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cyan-400 px-6 py-3 font-black text-slate-950 transition hover:bg-cyan-300">
@@ -3408,17 +3408,15 @@ export default function ArabicCommercialPage() {
                 </div>
               )}
               {slug === 'macbook-screen-replacement-kuwait' && (
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                  <a href={wa} onClick={locationEntity ? () => trackLocationCta('whatsapp_click', 'hero') : undefined} target="_blank" rel="noreferrer" aria-label="أرسل صورة شاشة MacBook عبر واتساب" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cyan-400 px-6 py-3 font-black text-slate-950 transition hover:bg-cyan-300">
-                    <MessageCircle className="h-5 w-5" aria-hidden="true" /> أرسل صورة الشاشة والجهاز عبر واتساب
-                  </a>
-                  <Link to="/ar/book" onClick={locationEntity ? () => trackLocationCta('book_pickup_click', 'hero') : undefined} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-950/60 px-6 py-3 font-black text-white transition hover:border-cyan-500/40 hover:text-cyan-300">
-                    <Truck className="h-5 w-5" aria-hidden="true" /> اطلب استلامًا مجانيًا
-                  </Link>
-                  <Link to="/ar/macbook-repair-kuwait" className="inline-flex min-h-12 items-center justify-center px-3 py-3 text-sm font-bold text-cyan-300 hover:text-cyan-200">
-                    جميع خدمات تصليح MacBook
-                  </Link>
-                </div>
+                <>
+                  <p className="my-4 font-semibold leading-7 text-white">أجرة التركيب من 30 د.ك وسعر الشاشة منفصل حسب الموديل. الفحص والاستلام والتوصيل مجاناً بكل الكويت.</p>
+                  <ServiceConversionActions locale="ar" entityId="srv-macbook-screen" whatsappHref={wa} whatsappLabel="أرسل صورة الشاشة والجهاز عبر واتساب" />
+                  <p className="text-sm leading-7 text-slate-300">ضمان 30 يوم على التصليح. ممكن نخلّص بنفس اليوم إذا الشاشة المناسبة متوفرة.</p>
+                  <div className="flex flex-wrap gap-x-5">
+                    <Link to="/ar/pricing" className="inline-flex min-h-11 items-center text-sm text-cyan-300 underline">أسعار التصليح</Link>
+                    <Link to="/ar/macbook-repair-kuwait" className="inline-flex min-h-11 items-center text-sm text-cyan-300 underline">جميع خدمات تصليح ماك بوك</Link>
+                  </div>
+                </>
               )}
 
               {slug === 'laptop-hinge-repair-kuwait' && (
@@ -3763,7 +3761,11 @@ export default function ArabicCommercialPage() {
 
             <section className="rounded-3xl border border-slate-800 bg-slate-900/45 p-6 sm:p-8" aria-labelledby="macbook-screen-price">
               <p className="text-sm font-bold tracking-wide text-cyan-300">سعر واضح قبل الإصلاح</p>
-              <h2 id="macbook-screen-price" className="mt-2 text-2xl font-black text-white sm:text-3xl">كم تكلف شاشة MacBook في الكويت؟</h2>
+              <h2 id="macbook-screen-price" className="mt-2 text-2xl font-black text-white sm:text-3xl">جم سعر تبديل شاشة ماك بوك في الكويت؟</h2>
+              <div className="mt-4 grid gap-5 text-sm leading-7 text-slate-300 md:grid-cols-2">
+                <p><strong className="block text-white">ماك بوك إير وبرو 13 إنش</strong>حتى لو المقاس نفسه، الشاشة تختلف حسب الجيل. دز رقم الموديل مثل <bdi>A2337</bdi> وسنة الجهاز إذا تعرفها. غطّ الرقم التسلسلي بالصورة. إذا الرقم مو واضح، نساعدك نحدد الموديل.</p>
+                <p><strong className="block text-white">ماك بوك برو 14 و16 إنش</strong>نطابق شاشة <bdi>Liquid Retina XDR</bdi> مع المقاس والجيل ونتأكد من توفرها. إذا الصورة تتغير مع زاوية الغطا، بلغنا عشان نفحص الكابل أول.</p>
+              </div>
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 {[
                   { value: 'من 30 د.ك', label: 'أجرة العمل المبدئية' },

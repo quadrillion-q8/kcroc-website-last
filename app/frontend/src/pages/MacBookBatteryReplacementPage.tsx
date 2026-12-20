@@ -411,6 +411,7 @@ export default function MacBookBatteryReplacementPage() {
           </section>
 
           <section className="mt-14 rounded-2xl border border-slate-800 bg-slate-900/45 p-6 sm:p-8" aria-labelledby="identify-heading">
+            <p className="mb-4 text-sm leading-7 text-slate-300">If the MacBook runs but its display stays dark, check <Link to="/macbook-screen-replacement-kuwait" className="font-semibold text-cyan-300 underline">MacBook screen and backlight repair</Link> before ordering a battery.</p>
             <h2 id="identify-heading" className="text-2xl font-black text-white">How to identify your MacBook without taking a screenshot</h2>
             <div className="mt-5 grid gap-5 md:grid-cols-3">
               <div>

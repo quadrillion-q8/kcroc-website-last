@@ -26,6 +26,11 @@ const repairRequests: Partial<Record<string, string>> = {
   "/ar/desktop-pc-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص وتصليح كمبيوتر مكتبي كامل (Tower) في الكويت. الماركة والموديل أو مواصفات التجميعة: ____. المشكلة: لا يعمل / يعمل من دون صورة / إغلاق أو إعادة تشغيل / حرارة / شاشة زرقاء / مشكلة تخزين أو RAM / أخرى: ____. هل كرت الشاشة مركب داخل الكمبيوتر الكامل؟ نعم / لا. منطقتي: ____. فضلاً نسقوا استلام الكمبيوتر الكامل، وأكدوا التشخيص والسعر والمدة قبل أي إصلاح مدفوع."
 };
 
+export const macbookScreenRequest = {
+  en: 'Hi KCROC, can you quote my MacBook screen repair including parts and labour? I can send a photo.',
+  ar: 'السلام عليكم، جم سعر تصليح شاشة الماك بوك مع التركيب؟ إذا لم أعرف رقم الموديل أرجو مساعدتي في تحديده.',
+};
+
 export const repairRequestFor = (path: string) => repairRequests[path];
 
 type IntentContext = "blog" | "faq" | "location" | "service" | "general";
@@ -159,7 +164,7 @@ export const getPageWhatsAppLink = (pathname: string): string => {
       return buildWhatsAppLink('السلام عليكم KCROC، أحتاج فحص وتصليح MacBook في الكويت. النوع: MacBook Air / Pro. الشريحة إن عُرفت: M1 / M2 / M3 / M4 / M5 / Intel: ____. رقم الموديل A-number: ____. الأعراض: ____. هل حصل سقوط أو انسكاب سائل؟ ____. هل توجد بيانات مهمة أحتاج الحفاظ على إمكانية الوصول إليها؟ ____. منطقتي بالكويت: ____. فضلاً وضحوا خيار التشخيص والسعر والمدة قبل أي عمل مدفوع.');
     }
     if (slug === 'macbook-screen-replacement-kuwait') {
-      return buildWhatsAppLink('السلام عليكم KCROC، أحتاج تبديل شاشة MacBook في الكويت. موديل الجهاز والجيل: ____. أعراض الشاشة: ____. منطقتي بالكويت: ____. فضلاً أكدوا توفر الشاشة المناسبة والسعر النهائي شامل أجرة العمل والشاشة والمدة المتوقعة قبل الإصلاح.');
+      return buildWhatsAppLink(macbookScreenRequest.ar);
     }
     if (slug === 'laptop-screen-repair-kuwait') {
       return buildWhatsAppLink('السلام عليكم KCROC، أحتاج تصليح أو تبديل شاشة اللابتوب. الماركة والموديل: ____. المشكلة: ____. منطقتي بالكويت: ____. فضلاً أكدوا توفر الشاشة والسعر النهائي شامل أجرة العمل والقطعة والمدة المتوقعة قبل الإصلاح.');
@@ -173,7 +178,7 @@ export const getPageWhatsAppLink = (pathname: string): string => {
   }
 
   if (path === '/macbook-screen-replacement-kuwait') {
-    return buildWhatsAppLink('Hi KCROC, I need MacBook screen replacement in Kuwait. Exact MacBook model and generation: ____. Screen symptoms: ____. Area in Kuwait: ____. Please confirm compatible display availability, the total price including labour and display assembly, and the expected turnaround before repair.');
+    return buildWhatsAppLink(macbookScreenRequest.en);
   }
 
   const service = KCROC_GRAPH.services.find((item) => `/${item.slug}` === path);

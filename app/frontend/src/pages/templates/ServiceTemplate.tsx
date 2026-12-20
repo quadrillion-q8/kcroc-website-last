@@ -6,7 +6,7 @@ import { ShieldCheck, MessageCircle, ChevronDown, AlertTriangle, ArrowRight } fr
 import { KCROC_GRAPH } from '../../data/graph';
 import { SEOEngine } from '../../core/components/SEOEngine';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
-import { buildWhatsAppLink, repairRequestFor } from '../../utils/whatsappIntent';
+import { buildWhatsAppLink, macbookScreenRequest, repairRequestFor } from '../../utils/whatsappIntent';
 import CoreRepairPillars from '../../components/content/CoreRepairPillars';
 import ServiceConversionActions from '../../components/content/ServiceConversionActions';
 import LaptopRepairAdditions from '../../components/content/LaptopRepairAdditions';
@@ -169,7 +169,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
     : isScreenService
       ? 'Hi KCROC, I need a laptop screen repair quote in Kuwait. Laptop brand/model: ____. Screen symptom: ____. Area in Kuwait: ____. I can send a photo if needed. Please confirm compatible panel availability and the total price including panel and labour.'
       : isMacbookScreenService
-      ? 'Hi KCROC, I need MacBook screen replacement in Kuwait. Exact MacBook model and generation: ____. Screen symptoms: ____. Area in Kuwait: ____. Please confirm compatible display availability, the total price including labour and display assembly, and the expected turnaround before repair.'
+      ? macbookScreenRequest.en
       : entity.id === 'srv-gaming-laptop'
         ? 'Hi KCROC, I need gaming-laptop repair in Kuwait. Brand and exact model: ____. Main symptom: ____. Kuwait area: ____. I can share photos or a short video if useful. Please advise on diagnosis, the expected turnaround and the quote before repair.'
         : entity.id === 'srv-macbook'
@@ -198,7 +198,10 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                 {isDesktop ? DESKTOP_INTRO.en : entity.description}
               </p>
 
-              <ServiceConversionActions locale="en" entityId={entity.id} whatsappHref={whatsappLink} whatsappLabel={isScreenService ? 'Get a Screen Repair Quote on WhatsApp' : isMacbookScreenService ? 'Get a MacBook Screen Quote on WhatsApp' : 'Get a Free Quote on WhatsApp'} />
+              {isMacbookScreenService && (
+                <p className="mb-4 text-base font-semibold text-white">Labour from 30 KWD plus the display. Free diagnosis, pickup and delivery across Kuwait.</p>
+              )}
+              <ServiceConversionActions locale="en" entityId={entity.id} whatsappHref={whatsappLink} whatsappLabel={isScreenService ? 'Get a Screen Repair Quote on WhatsApp' : isMacbookScreenService ? 'Send a photo on WhatsApp' : 'Get a Free Quote on WhatsApp'} />
               {entity.id === 'srv-gaming-laptop-cleaning' && (
                 <p data-thermal-inbound="gaming-routing" className="mt-4 max-w-3xl rounded-xl border border-cyan-400/30 bg-slate-950/70 p-4 text-sm leading-7 text-slate-200">
                   This specialist page is for gaming cooling assemblies. For office, student and everyday Windows models, see our{' '}
@@ -227,10 +230,10 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                     <dd className="font-semibold text-white">{entity.warranty.duration}</dd>
                   </div>
                 )}
-                <div className="sm:col-span-2">
+                {!isMacbookScreenService && <div className="sm:col-span-2">
                   <dt className="text-slate-300">Pricing</dt>
                   <dd className="font-semibold text-white">{entity.id === 'srv-gaming-laptop' ? 'Thermal 15–20 KWD • board repair 25–60 KWD' : entity.id === 'srv-macbook' ? 'Selected MacBook work from 25 KWD • board-level repair 45–100+ KWD' : entity.pricing?.displayLabel || 'Quote after diagnosis'}</dd>
-                </div>
+                </div>}
               </dl>
               <Link to="/pricing" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-cyan-300 underline underline-offset-4 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
                 View repair pricing
@@ -262,6 +265,23 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           </div>
         </header>
         {entity.id === 'srv-battery' && <BatteryDiagnosticExcellence />}
+
+        {isMacbookScreenService && (
+          <section aria-labelledby="macbook-display-price" className="mx-auto max-w-7xl px-6 pb-10">
+            <h2 id="macbook-display-price" className="text-2xl font-bold text-white">What determines the MacBook screen replacement cost in Kuwait?</h2>
+            <dl className="mt-5 grid gap-5 text-sm leading-7 text-slate-300 md:grid-cols-2">
+              <div>
+                <dt className="font-bold text-white">MacBook Air and 13-inch Pro</dt>
+                <dd>Two 13-inch Macs can use different displays. Send the A-number, such as A2337, and the year if known. Cover the serial number in photos. We can help if the marking is worn.</dd>
+              </div>
+              <div>
+                <dt className="font-bold text-white">14-inch and 16-inch MacBook Pro</dt>
+                <dd>We match the Liquid Retina XDR assembly to the size and generation, then check stock. If the picture changes with the lid angle, tell us so we can check the cable first.</dd>
+              </div>
+            </dl>
+            <p className="mt-4 text-sm leading-7 text-slate-300">Our Hawalli workshop confirms the part price, labour and expected completion time before you approve the work.</p>
+          </section>
+        )}
 
         {isScreenService && (
           <section
@@ -371,6 +391,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
         {entity.id === 'srv-macbook' && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="macbook-repair-options">
             <div className="max-w-4xl mb-8">
+              <p className="mb-5 text-base text-slate-300">Cracked glass, lines or a dark display? See <Link className="font-semibold text-cyan-300 underline underline-offset-4" to="/macbook-screen-replacement-kuwait">MacBook screen repair and replacement costs in Kuwait</Link> for Air and Pro models.</p>
               <h2 id="macbook-repair-options" className="text-2xl sm:text-3xl font-black text-white">MacBook motherboard repair and replacement</h2>
               <p className="mt-3 text-sm leading-7 text-slate-400">
                 The right route depends on the exact MacBook model and the fault confirmed during diagnosis. These are KCROC's published starting references, not a substitute for a model-specific quote.
