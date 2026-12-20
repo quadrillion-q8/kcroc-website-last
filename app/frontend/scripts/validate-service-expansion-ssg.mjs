@@ -263,6 +263,10 @@ for (const [slug, parents] of Object.entries({"laptop-charger-replacement-kuwait
     assert.equal($('main [data-expansion-inbound] a[href="'+destination+'"]').length,1,source+' contextual inbound '+destination);
   }
 }
+for (const [source, prefix] of [['/', ''], ['/ar', '/ar'], ['/location/hawalli', ''], ['/location/salmiya', ''], ['/ar/computer-repair-hawalli', '/ar'], ['/ar/computer-repair-salmiya', '/ar']]) {
+  const destination = prefix + '/macbook-liquid-damage-repair-kuwait';
+  assert.equal(read(source)('main [data-expansion-inbound] a[href="' + destination + '"]').length, 1, source + ' direct spill service link');
+}
 for (const parent of ['/macbook-repair-kuwait', '/laptop-liquid-damage-repair-kuwait', '/motherboard-repair-kuwait']) {
   for (const prefix of ['', '/ar']) {
     const source = localized(parent, prefix);
