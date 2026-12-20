@@ -449,7 +449,7 @@ export const NAV_GRAPH = {
       "id": "srv-macbook-screen",
       "slug": "macbook-screen-replacement-kuwait",
       "title": "MacBook Screen Replacement Kuwait",
-      "description": "KCROC diagnoses MacBook Air and MacBook Pro display faults in Kuwait. For cracked glass, lines, flicker or a black screen, technicians inspect the panel, cable, connector and backlight path first; a complete display assembly is recommended only when the findings support it. When replacement is needed, we match a compatible assembly to the exact generation and provide an itemised final quote before work begins. Labour starts from 30 KWD; the display assembly is additional and varies by model. Initial diagnostics and pickup/delivery across Kuwait are free; repairs are completed at our Hawalli workshop with a 30-day warranty on covered work.",
+      "description": "Cracked MacBook Air or Pro screen, lines or no picture? Send a photo and the A-number on the underside if you can read it. You can leave the MacBook off. We check the cable and backlight before quoting a replacement.",
       "iconKey": "monitor",
       "popular": true,
       "noFixNoFee": true,
