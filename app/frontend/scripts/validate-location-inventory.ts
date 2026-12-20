@@ -87,7 +87,14 @@ for (const entry of arInventory) {
 for (const slug of ['ahmadi', 'fahaheel', 'mangaf']) {
   assert.equal(arabicLocationPath(slug), '/ar/computer-repair-' + slug);
 }
-for (const retired of ['jabriya', 'fintas']) assert.ok(!arInventory.some((entry) => entry.slug === retired));
+for (const slug of ['jabriya', 'bayan']) {
+  const en = '/location/' + slug;
+  const ar = '/ar/computer-repair-' + slug;
+  assert.equal(arabicLocationPath(slug), ar);
+  assert.ok(pickupLocations.some(location => location.slug === slug && location.contentImage));
+  assert.ok(!redirects.some(rule => rule.source === en || rule.source === ar));
+}
+for (const retired of ['fintas', 'shaab', 'salwa']) assert.ok(!arInventory.some((entry) => entry.slug === retired));
 const activeIds = new Set(activeLocations.map((entry) => entry.id));
 for (const location of activeLocations) {
   for (const id of location.relatedLocationIds ?? []) {

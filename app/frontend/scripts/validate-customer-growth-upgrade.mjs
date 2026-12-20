@@ -524,21 +524,23 @@ add('Surra uses the shared location template for dedicated FAQ schema and a clea
   locations.includes('location.localPickupHeading ||') &&
   locations.includes('replace(/^Mobile Dispatch Area\\s*\\(') &&
   locations.includes('location.localFaqs ?? []'));
-add('Surra internal links point to the Hawalli lab and active nearby locations, not redirected Jabriya URLs',
+add('Surra internal links point to the Hawalli lab and active nearby locations including Jabriya',
   surraRelationship.includes("'loc-hawalli'") &&
   surraRelationship.includes("'loc-qortuba'") &&
-  !surraRelationship.includes("'loc-jabriya'") &&
+  surraRelationship.includes("'loc-jabriya'") &&
   locations.includes('related.id !== location.id'));
 
 add('Consolidated location pages are inactive, hidden from the hub and routed to surviving pickup areas',
-  ['loc-saad-al-abdullah', 'loc-fintas', 'loc-jabriya', 'loc-salwa', 'loc-ardiya', 'loc-rawda'].every((id) => new RegExp("'" + id + "': \\{[^}]*isActive: false").test(graph)) &&
+  ['loc-saad-al-abdullah', 'loc-fintas', 'loc-salwa', 'loc-ardiya', 'loc-rawda'].every((id) => new RegExp("'" + id + "': \\{[^}]*isActive: false").test(graph)) &&
   !locations.includes('/location/fintas') &&
-  !locations.includes('/location/jabriya') &&
   !locations.includes('/location/salwa') &&
   !locations.includes('/location/ardiya') &&
   !locations.includes('/location/rawda') &&
   JSON.parse(vercelConfig).redirects.some((r) => r.source === '/location/fintas' && r.destination === '/location/fahaheel' && r.permanent === true) &&
-  JSON.parse(vercelConfig).redirects.some((r) => r.source === '/location/jabriya' && r.destination === '/location/surra' && r.permanent === true) &&
+  ['jabriya','bayan'].every(slug => graph.includes("slug: '" + slug + "', entityType: 'Location', isActive: true, isPhysicalLocation: false") &&
+    !JSON.parse(vercelConfig).redirects.some(r => r.source === '/location/' + slug)) &&
+  ['computer-repair-in-', 'laptop-repair-in-', 'computer-repair-', 'laptop-repair-'].every(prefix =>
+    JSON.parse(vercelConfig).redirects.some(r => r.source === '/' + prefix + 'jabriya' && r.destination === '/location/jabriya' && r.permanent === true)) &&
   JSON.parse(vercelConfig).redirects.some((r) => r.source === '/location/salwa' && r.destination === '/location/salmiya' && r.permanent === true) &&
   JSON.parse(vercelConfig).redirects.some((r) => r.source === '/location/ardiya' && r.destination === '/location/farwaniya' && r.permanent === true) &&
   JSON.parse(vercelConfig).redirects.some((r) => r.source === '/location/rawda' && r.destination === '/location/adailiya' && r.permanent === true));

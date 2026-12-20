@@ -613,22 +613,22 @@
     },
     {
       "source": "/computer-repair-in-jabriya",
-      "destination": "/location/surra",
+      "destination": "/location/jabriya",
       "permanent": true
     },
     {
       "source": "/laptop-repair-in-jabriya",
-      "destination": "/location/surra",
+      "destination": "/location/jabriya",
       "permanent": true
     },
     {
       "source": "/computer-repair-jabriya",
-      "destination": "/location/surra",
+      "destination": "/location/jabriya",
       "permanent": true
     },
     {
       "source": "/laptop-repair-jabriya",
-      "destination": "/location/surra",
+      "destination": "/location/jabriya",
       "permanent": true
     },
     {
@@ -904,11 +904,6 @@
     {
       "source": "/location/fintas",
       "destination": "/location/fahaheel",
-      "permanent": true
-    },
-    {
-      "source": "/location/jabriya",
-      "destination": "/location/surra",
       "permanent": true
     },
     {

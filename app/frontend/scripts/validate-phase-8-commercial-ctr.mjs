@@ -120,6 +120,8 @@ console.log(`Phase 8.3: ${Object.keys(targets).length} CTR target snippets, cano
 for (const [route, phrase] of Object.entries({
   '/location/surra': 'Jabriya', '/ar/computer-repair-surra': 'الجابرية',
   '/location/salmiya': 'Bidaa', '/ar/computer-repair-salmiya': 'البدع',
+  '/location/jabriya': 'Jabriya', '/ar/computer-repair-jabriya': 'الجابرية',
+  '/location/bayan': 'Bayan', '/ar/computer-repair-bayan': 'بيان',
   '/location/rumaithiya': 'Rumaithiya', '/ar/computer-repair-rumaithiya': 'الرميثية',
   '/laptop-repair-kuwait': 'Charging light', '/ar/laptop-repair-kuwait': 'متى بدأ العطل',
   '/motherboard-repair-kuwait': 'original board', '/ar/motherboard-repair-kuwait': 'لمبة الشحن',

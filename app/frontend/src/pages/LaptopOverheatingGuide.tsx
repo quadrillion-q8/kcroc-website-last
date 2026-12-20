@@ -472,7 +472,9 @@ export default function LaptopOverheatingGuide() {
           </div>
         </section>
 
-        <aside data-thermal-inbound="guide" className="mt-6 rounded-xl border border-cyan-500/30 bg-slate-900/60 p-5 text-sm leading-7 text-slate-300">If testing suggests dust-blocked airflow or poor heatsink contact in an everyday Windows laptop, our <Link to="/laptop-cleaning-thermal-paste-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">laptop cleaning and thermal paste service in Kuwait</Link> explains diagnosis-led cleaning and when fresh thermal material is justified. High-power gaming laptops have a separate <Link to="/gaming-laptop-cleaning-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">gaming laptop cleaning</Link> route.</aside>
+        <aside data-thermal-inbound="guide" className="mt-6 rounded-xl border border-cyan-500/30 bg-slate-900/60 p-5 text-sm leading-7 text-slate-300">If testing suggests dust-blocked airflow or poor heatsink contact in an everyday Windows laptop, our <Link to="/laptop-cleaning-thermal-paste-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">laptop cleaning and thermal paste service in Kuwait</Link> explains diagnosis-led cleaning and when fresh thermal material is justified. High-power gaming laptops have a separate <Link to="/gaming-laptop-cleaning-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">gaming laptop cleaning</Link> route.
+          <p className="mt-3">For free pickup in Kuwait, <Link to="/laptop-overheating-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">request an overheating check</Link>. Include the model, whether it gets hot at idle or during a specific task, and any shutdowns you have already observed.</p>
+        </aside>
 
         <section className="mt-16" id="temperature">
           <h2 className="text-3xl font-bold">What temperature is too hot for a laptop?</h2>

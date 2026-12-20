@@ -1701,6 +1701,90 @@ export const SEO_GRAPH = {
       "keywords": []
     },
     {
+      "id": "page-ar-location-jabriya",
+      "entityType": "WebPage",
+      "isActive": true,
+      "title": "تصليح كمبيوتر ولابتوب في الجابرية",
+      "slug": "ar/computer-repair-jabriya",
+      "seo": {
+        "title": "تصليح كمبيوتر ولابتوب في الجابرية | استلام مجاني | KCROC",
+        "description": "لابتوبك ما يشحن؟ نستلمه من الجابرية ونرجعه مجاناً. نفحص الشاحن والمدخل والبطارية بمختبر حولي ونعطيك السعر قبل التصليح.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-jabriya",
+        "locale": "ar_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/location/jabriya",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/computer-repair-jabriya",
+          "x-default": "https://www.computerrepairkuwait.com/location/jabriya"
+        },
+        "ogType": "website",
+        "schemaTypes": [
+          "WebPage",
+          "BreadcrumbList"
+        ],
+        "lastModified": "2026-12-20T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "الرئيسية",
+            "url": "/ar"
+          },
+          {
+            "name": "مناطق الخدمة",
+            "url": "/ar/locations"
+          },
+          {
+            "name": "الجابرية",
+            "url": "/ar/computer-repair-jabriya"
+          }
+        ]
+      },
+      "description": "لابتوبك ما يشحن؟ نستلمه من الجابرية ونرجعه مجاناً. نفحص الشاحن والمدخل والبطارية بمختبر حولي ونعطيك السعر قبل التصليح.",
+      "featuredFAQIds": [],
+      "about": [],
+      "keywords": []
+    },
+    {
+      "id": "page-ar-location-bayan",
+      "entityType": "WebPage",
+      "isActive": true,
+      "title": "تصليح كمبيوتر ولابتوب في بيان",
+      "slug": "ar/computer-repair-bayan",
+      "seo": {
+        "title": "تصليح كمبيوتر ولابتوب في بيان | استلام مجاني | KCROC",
+        "description": "مفصلة اللابتوب مفكوكة أو الشاشة ترمش؟ نستلمه من بيان ونرجعه مجاناً. نفحص القواعد وكيبل الشاشة بمختبر حولي ونعطيك السعر قبل التصليح.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-bayan",
+        "locale": "ar_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/location/bayan",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/computer-repair-bayan",
+          "x-default": "https://www.computerrepairkuwait.com/location/bayan"
+        },
+        "ogType": "website",
+        "schemaTypes": [
+          "WebPage",
+          "BreadcrumbList"
+        ],
+        "lastModified": "2026-12-20T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "الرئيسية",
+            "url": "/ar"
+          },
+          {
+            "name": "مناطق الخدمة",
+            "url": "/ar/locations"
+          },
+          {
+            "name": "بيان",
+            "url": "/ar/computer-repair-bayan"
+          }
+        ]
+      },
+      "description": "مفصلة اللابتوب مفكوكة أو الشاشة ترمش؟ نستلمه من بيان ونرجعه مجاناً. نفحص القواعد وكيبل الشاشة بمختبر حولي ونعطيك السعر قبل التصليح.",
+      "featuredFAQIds": [],
+      "about": [],
+      "keywords": []
+    },
+    {
       "id": "page-ar-location-rumaithiya",
       "entityType": "WebPage",
       "isActive": true,
@@ -8047,6 +8131,68 @@ export const SEO_GRAPH = {
       ]
     },
     {
+      "id": "loc-jabriya",
+      "entityType": "Location",
+      "isActive": true,
+      "title": "Jabriya",
+      "slug": "jabriya",
+      "seo": {
+        "title": "Computer Repair Jabriya | Free Pickup | KCROC",
+        "description": "Laptop not charging in Jabriya? Arrange free pickup and return. Our Hawalli lab checks the adapter, charging port and battery before quoting for repair.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/location/jabriya",
+        "locale": "en_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/location/jabriya",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/computer-repair-jabriya",
+          "x-default": "https://www.computerrepairkuwait.com/location/jabriya"
+        },
+        "ogType": "website",
+        "schemaTypes": [
+          "LocalBusiness"
+        ],
+        "lastModified": "2026-12-20T00:00:00+03:00"
+      },
+      "description": "Laptop not charging in Jabriya? Arrange free pickup and return. Our Hawalli lab checks the adapter, charging port and battery before quoting for repair.",
+      "isPhysicalLocation": false,
+      "landmark": "Pickup area served by the Hawalli workshop",
+      "serviceAreas": [
+        "Jabriya"
+      ],
+      "additionalAreaPostalCodes": [],
+      "serviceTypes": []
+    },
+    {
+      "id": "loc-bayan",
+      "entityType": "Location",
+      "isActive": true,
+      "title": "Bayan",
+      "slug": "bayan",
+      "seo": {
+        "title": "Computer Repair Bayan | Free Pickup | KCROC",
+        "description": "Laptop hinge pulling away or screen flickering? Arrange free pickup in Bayan. KCROC checks the mounts and screen cable at its Hawalli lab before repair.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/location/bayan",
+        "locale": "en_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/location/bayan",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/computer-repair-bayan",
+          "x-default": "https://www.computerrepairkuwait.com/location/bayan"
+        },
+        "ogType": "website",
+        "schemaTypes": [
+          "LocalBusiness"
+        ],
+        "lastModified": "2026-12-20T00:00:00+03:00"
+      },
+      "description": "Laptop hinge pulling away or screen flickering? Arrange free pickup in Bayan. KCROC checks the mounts and screen cable at its Hawalli lab before repair.",
+      "isPhysicalLocation": false,
+      "landmark": "Pickup area served by the Hawalli workshop",
+      "serviceAreas": [
+        "Bayan"
+      ],
+      "additionalAreaPostalCodes": [],
+      "serviceTypes": []
+    },
+    {
       "id": "loc-rumaithiya",
       "entityType": "Location",
       "isActive": true,
@@ -12824,6 +12970,22 @@ export const SEO_GRAPH = {
           "Mubarak Al-Kabeer",
           "Adan",
           "Qurain"
+        ]
+      },
+      {
+        "id": "loc-jabriya",
+        "title": "Jabriya",
+        "landmark": "Pickup area served by the Hawalli workshop",
+        "serviceAreas": [
+          "Jabriya"
+        ]
+      },
+      {
+        "id": "loc-bayan",
+        "title": "Bayan",
+        "landmark": "Pickup area served by the Hawalli workshop",
+        "serviceAreas": [
+          "Bayan"
         ]
       },
       {
