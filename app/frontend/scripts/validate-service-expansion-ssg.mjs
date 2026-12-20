@@ -41,14 +41,14 @@ for (const spec of specs) {
     assert.equal(main.attr('dir'),lang === 'ar'?'rtl':'ltr');
     assert.equal(main.find('[data-service-conversion="' + lang + '"]').length,1,url + ' conversion');
     assert.equal(main.find('[data-service-action="booking"]').attr('href'),lang==='ar'?'/ar/book':'/book');
-    assert.equal(main.find('[data-service-action="pricing"]').attr('href'),lang==='ar'?'/ar/pricing':'/pricing');
+    assert.equal(main.find('[data-service-action="pricing"]').attr('href'),spec.id==='srv-macbook-liquid'?'#mac-spill-pricing':lang==='ar'?'/ar/pricing':'/pricing');
     assert.equal(main.find('img[src="' + spec.photo + '"]').length,1,url + ' unique relevant image');
     assert.equal(main.find('[data-kcroc-service-photo="hero"]').length,1,url + ' contextual hero photo');
     assert.equal(main.find('[data-kcroc-service-photo="detail"]').length,1,url + ' diagnostic detail photo');
     assert.notEqual(main.find('[data-kcroc-service-photo="hero"]').attr('src'), main.find('[data-kcroc-service-photo="detail"]').attr('src'),url + ' no repeated photograph');
     assert.ok(main.find('.kcroc-repair-hero-figure figcaption').text().trim().length>15,url + ' meaningful hero photo caption');
     assert.ok(main.find('.kcroc-repair-detail-figure figcaption').text().trim().length>15,url + ' meaningful diagnostic photo caption');
-    assert.equal(main.find('.kcroc-repair-confidence > .kcroc-repair-confidence-inner > div').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait','pc-power-supply-replacement-kuwait'].includes(spec.slug)?4:3,url + ' readable trust panel');
+    assert.equal(main.find('.kcroc-repair-confidence > .kcroc-repair-confidence-inner > div').length,['macbook-liquid-damage-repair-kuwait','windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait','pc-power-supply-replacement-kuwait'].includes(spec.slug)?4:3,url + ' readable trust panel');
     assert.equal(main.find('.kcroc-repair-next-actions a').length,['windows-installation-kuwait','macbook-keyboard-trackpad-replacement-kuwait','gaming-pc-cleaning-kuwait','laptop-charger-replacement-kuwait','pc-power-supply-replacement-kuwait'].includes(spec.slug)?3:2,url + ' final bilingual conversion actions');
     assert.ok(main.find('.kcroc-repair-related-links a').length>=1,url + ' related services are available');
     if(lang==='ar') {
@@ -75,7 +75,10 @@ for (const spec of specs) {
         $(el).find('.kcroc-repair-faq-question').text().trim(),
         $(el).find('.kcroc-repair-faq-answer').text().trim()
       ]);
-      assert.equal(visible.length, 8, url + ' eight visible FAQs');
+      assert.equal(visible.length, 11, url + ' spill FAQs');
+      assert.equal(main.find('.spill-guide table').length, 2, url + ' scope and models');
+      assert.equal(main.find('.spill-guide table').first().find('tbody tr').length, 4, url + ' inspection and three tiers');
+      for (const term of ['45–65', 'A2681', 'A2442', 'M5']) assert.ok(main.find('.spill-guide').text().includes(term), url + ' ' + term);
       const faq = $('script[type="application/ld+json"]').toArray().flatMap(el => {
         const node = JSON.parse($(el).text());
         return node['@graph'] ?? [node];

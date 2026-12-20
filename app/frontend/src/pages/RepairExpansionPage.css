@@ -240,8 +240,30 @@
 }
 
 .kcroc-repair[data-repair-expansion="macbook-liquid-damage-repair-kuwait"] .kcroc-repair-hero {
+  background:#192a34;
   padding-block: clamp(1.5rem, 3vw, 3rem) clamp(2rem, 4vw, 4rem);
 }
 .kcroc-repair[data-repair-expansion="macbook-liquid-damage-repair-kuwait"] #mac-spill-first {
   font-size: clamp(1.125rem, 2vw, 1.5rem);
+}
+
+.spill-guide { background:#faf8f4; color:#252729; }
+.spill-guide h2 { scroll-margin-top:8rem; margin-block-end:1rem; }
+.spill-guide h2:not(:first-child) { margin-block-start:clamp(2rem,4vw,3.5rem); }
+.spill-guide p { line-height:1.75; max-width:80ch; margin-block-start:.5rem; }
+.spill-scroll { overflow-x:auto; margin-block:1.25rem; border:1px solid #d9cfc4; border-radius:.75rem; }
+.spill-scroll:focus-visible { outline:3px solid #874322; outline-offset:3px; }
+.spill-scroll table { border-collapse:collapse; background:white; width:100%; min-width:42rem; line-height:1.6; }
+.spill-scroll :is(th,td) { text-align:start; padding:1rem; vertical-align:top; }
+.spill-scroll thead th { background:#eee6dc; color:#282522; }
+.spill-scroll tbody tr { border-top:1px solid #ded6cd; }
+.spill-scroll th, .spill-price, .spill-checks h3 { font-weight:600; }
+.spill-price { white-space:nowrap; color:#813e1e; }
+.spill-checks { display:grid; gap:1.5rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); }
+.spill-checks > div { border-block-start:2px solid #a4613d; padding-block-start:1rem; }
+.spill-checks h3 { font-size:1.125rem; }
+.kcroc-repair-actions[data-service-entity$="srv-macbook-liquid"] [data-service-action="booking"] { background:#944624 !important; color:white !important; border-color:#bf7954 !important; }
+.kcroc-repair-actions[data-service-entity$="srv-macbook-liquid"] :is([data-service-action="call"],[data-service-action="pricing"]) {
+  background:transparent !important; color:white !important; border:0 !important; box-shadow:none !important;
+  min-height:44px; padding:.25rem; text-decoration:underline; text-underline-offset:.25em;
 }

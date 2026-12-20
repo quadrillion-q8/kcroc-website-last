@@ -480,8 +480,8 @@ export const REPAIR_EXPANSION = [
         "Avoid all three. They do not remove contamination inside the device, and heat or forced air can make handling the spill harder."
       ],
       [
-        "Does a working MacBook still need an inspection?",
-        "Yes. Moisture and residue may remain inside even when the case looks dry. Problems can appear later."
+        "My MacBook Air still works after a spill. Does it need cleaning?",
+        "Have it inspected first. Residue under chips or around the battery connector can cause delayed corrosion even on a working M1, M2, M3, M4 or M5 Air. We check where the liquid reached before recommending cleaning."
       ],
       [
         "How much does spill repair cost?",
@@ -493,7 +493,7 @@ export const REPAIR_EXPANSION = [
       ],
       [
         "What happens to my files?",
-        "Board repair does not normally involve erasing the storage. Access to existing files depends on the damage. KCROC provides hardware repair and does not offer standalone data recovery."
+        "Our work covers hardware only. Repairing the original board usually leaves storage in place, but severe damage can make files inaccessible. We cannot guarantee file preservation or retrieve files separately."
       ],
       [
         "Do you repair spill damage at my home or office?",
@@ -502,11 +502,23 @@ export const REPAIR_EXPANSION = [
       [
         "Is the repair covered by warranty?",
         "Covered completed repairs carry a 30-day warranty. We explain repair feasibility, the warranty and the No Fix, No Fee terms before paid work."
+      ],
+      [
+        "Why are coffee, karak and juice harder to clean than water?",
+        "Sugar and milk can leave a sticky film under the keys. Acids and dissolved salts can damage connector pins even after the surface dries. Plain water can also reach live circuits."
+      ],
+      [
+        "Apple quoted a board or whole MacBook replacement. Can you repair mine?",
+        "Our independent Hawalli lab checks whether damage is confined to a connector, trace or power circuit. If repair is feasible, compare our itemised quote and warranty with the replacement offer before deciding."
+      ],
+      [
+        "What if the original board is beyond repair?",
+        "If corrosion has damaged several layers or critical chips, a reliable repair may be impractical. We explain the findings and apply our No Fix, No Fee policy. No replacement goes ahead without approval."
       ]
     ],
     "scope": "KCROC is an independent Hawalli lab for MacBook Air and Pro. We assess the original motherboard and affected parts, explain what can be repaired, and quote before work.",
     "ar": {
-      "intro": "إذا انكب ماي أو قهوة أو كرك على ماك بوك Air أو Pro، خله مطفي ولا تشحنه للتجربة. نفحص أثر السائل في مختبر حولي ونرتب استلام وتوصيل مجاني بكل الكويت.",
+      "intro": "انكب ماي أو قهوة أو شاي أو كرك على ماك بوك إير أو برو؟ خلّه مطفي وافصل الشاحن إذا تقدر بأمان. نفحص موديلات Intel وApple Silicon من M1 إلى M5 بمختبر حولي.",
       "symptoms": [
         "ماي عادي: ممكن يوصل للموصلات والمذربورد حتى لو نشف الجهاز من برّه.",
         "قهوة أو شاي أو كرك أو عصير: ممكن تظل رواسب لزجة تحت الأزرار وحول الموصلات عقب ما ينشف السائل.",
@@ -530,8 +542,8 @@ export const REPAIR_EXPANSION = [
           "تجنبهم. هالطرق ما تشيل رواسب السائل من داخل الجهاز، والحرارة أو الهوا القوي ممكن يزيدون صعوبة التعامل مع الانسكاب."
         ],
         [
-          "الماك بوك للحين يشتغل، يحتاج فحص؟",
-          "إي. ممكن تبقى رطوبة أو رواسب داخل الجهاز وهو ناشف من برّه، ويبين العطل عقب فترة."
+          "الماك بوك إير للحين يشتغل عقب ما انكب عليه ماي، يحتاج تنظيف؟",
+          "الأفضل نفحصه أول. حتى بموديلات M1 إلى M5 ممكن تظل رواسب تحت الشرائح أو عند موصل البطارية وتسبب تآكل مع الوقت. نحدد إذا يحتاج تنظيف حسب وين وصل السائل."
         ],
         [
           "كم يكلف تصليح الماك بوك عقب انسكاب سائل؟",
@@ -543,7 +555,7 @@ export const REPAIR_EXPANSION = [
         ],
         [
           "شنو يصير على ملفاتي؟",
-          "تصليح المذربورد عادة ما يتطلب مسح التخزين. الوصول لملفاتك يعتمد على الضرر. خدمتنا تصليح هاردوير، وما نقدم استرجاع بيانات مستقل."
+          "شغلنا على الهاردوير بس. عادةً يظل التخزين مكانه إذا صلّحنا المذربورد الأصلية، بس الضرر الشديد ممكن يمنع الوصول للملفات. ما نضمن بقاء الملفات ولا نقدم خدمة منفصلة لاستخراجها."
         ],
         [
           "تصلحون الجهاز بالبيت أو المكتب؟",
@@ -552,6 +564,18 @@ export const REPAIR_EXPANSION = [
         [
           "في ضمان على التصليح؟",
           "الإصلاح المكتمل المشمول عليه ضمان 30 يوم. نوضح إمكانية التصليح والضمان وسياسة «إذا ما تصلّح، ما تدفع» قبل الشغل المدفوع."
+        ],
+        [
+          "ليش تنظيف القهوة والكرك والعصير أصعب من الماي؟",
+          "السكر والحليب يخلّون طبقة لزجة تحت الأزرار. الأحماض والأملاح ممكن تضر أطراف الموصلات حتى عقب ما ينشف السطح. والماي بعد ممكن يوصل لدوائر فيها كهربا."
+        ],
+        [
+          "آبل عطتني سعر تبديل المذربورد أو الجهاز كله، تقدرون تصلحون لوحتي؟",
+          "بمختبرنا المستقل بحولي نفحص إذا الضرر محصور بموصل أو مسار أو دائرة تغذية. إذا نقدر نصلّحها، قارن عرضنا المفصّل والضمان مع عرض التبديل قبل تقرر."
+        ],
+        [
+          "وإذا المذربورد الأصلية ما تنصلح؟",
+          "إذا التآكل وصل لأكثر من طبقة أو لشرائح أساسية، ممكن ما نقدر نضمن تصليح يعتمد عليه. نشرح لك السبب وتنطبق سياسة «إذا ما صلحنا ما تدفع». ما نبدّل شي إلا بموافقتك."
         ]
       ],
       "scope": "KCROC مختبر مستقل بحولي يفحص ماك بوك Air وPro. نقيّم المذربورد الأصلية والقطع المتأثرة ونوضح شنو ينصلح والسعر قبل الشغل."
@@ -1078,10 +1102,10 @@ const stamp = '2026-11-23T00:00:00+03:00';
 export const PHASE_TWO_SERVICE_IDS = new Set<string>(["srv-valorant", "srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning", "srv-laptop-charger", "srv-desktop-psu"]);
 const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
   "macbook-liquid-damage-repair-kuwait": [
-    "Spilled Water or Coffee on a MacBook? Repair in Kuwait | KCROC",
-    "Spilled water, coffee or tea on a MacBook Air or Pro? See what to do first. Free initial inspection at our Hawalli lab and free pickup across Kuwait.",
-    "انكب ماي أو قهوة على الماك بوك؟ تصليح بالكويت | KCROC",
-    "انكب ماي أو قهوة أو كرك على ماك بوك Air أو Pro؟ شوف شنو تسوي أول. فحص أولي مجاني بمختبر حولي واستلام وتوصيل مجاني بكل الكويت."
+    "MacBook Water & Liquid Damage Repair Kuwait | 35–90+ KWD | KCROC",
+    "Spilled water, coffee or karak on a MacBook Air or Pro? Keep it off. Free Kuwait pickup and inspection at our Hawalli lab. Board cleaning and micro-soldering.",
+    "تصليح أضرار السوائل للماك بوك بالكويت | 35–90+ د.ك | KCROC",
+    "انكب ماي أو قهوة أو كرك على ماك بوك إير أو برو؟ خلّه مطفي. نستلم جهازك مجاناً بكل الكويت ونفحصه بمختبر حولي قبل تنظيف المذربورد أو تصليح مكوناتها."
   ],
   "pc-power-supply-replacement-kuwait": ["PC Power Supply (PSU) Replacement Kuwait | Desktop & Gaming | KCROC","Desktop or gaming PC not powering on? Free initial PSU diagnosis in Hawalli, compatible replacement quote, free Kuwait pickup and covered 30-day warranty.","فحص وتبديل باور سبلاي كمبيوتر وبي سي قيمنق بالكويت | KCROC","الكمبيوتر أو بي سي القيمنق ما يشتغل أو يطفي فجأة؟ فحص أولي مجاني للباور سبلاي بمختبر حولي، بديل متوافق، استلام وتوصيل مجاني وضمان 30 يوم للإصلاح المشمول."],
   "laptop-charger-replacement-kuwait": ["Laptop & MacBook Charger Testing & Replacement Kuwait | KCROC","Laptop or MacBook not charging in Kuwait? Free initial charger, USB-C PD and MagSafe testing in Hawalli. Matched replacement quote and free eligible pickup.","فحص وتبديل شاحن لابتوب وماك بوك بالكويت | KCROC","اللابتوب أو الماك بوك ما يشحن؟ فحص أولي مجاني لشواحن DC وUSB-C PD وMagSafe بمختبر حولي. بديل متوافق حسب الموديل واستلام مجاني."],
