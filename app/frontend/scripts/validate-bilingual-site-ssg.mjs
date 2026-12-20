@@ -68,7 +68,9 @@ for (const name of ['BookingPage','ArabicBookingPage','Contact','ArabicContactPa
 }
 console.log('Phase 6.4 conversion parity checks passed.');
 
-for (const [route, count] of [['/ar/locations',26],['/ar/problems',12]]) {
+const expectedAreas = pairs.filter(([en]) => en.startsWith('/location/')).map(([,ar]) => ar);
+assert.equal(expectedAreas.length, 28, 'Expected 27 pickup areas and Hawalli');
+for (const [route, count] of [['/ar/locations',expectedAreas.length],['/ar/problems',12]]) {
  const $ = read(route);
  const cards = $('main [data-directory-item]');
  assert.equal(cards.length,count,route+' directory inventory');
@@ -109,13 +111,13 @@ for(const el of problemDirectory('main [data-directory-item]').toArray()){
 console.log('Phase 6.5B Arabic problem inventory checked.');
 
 const locationDirectory=read('/ar/locations');
-assert.equal(locationDirectory('main [data-directory-item][data-translated="true"]').length,26,'Every active location directory entry has an Arabic destination');
+assert.equal(locationDirectory('main [data-directory-item][data-translated="true"]').length,expectedAreas.length,'Every active location directory entry has an Arabic destination');
 for(const el of locationDirectory('main [data-directory-item]').toArray()){
  const route=locationDirectory(el).attr('href');
  assert.ok(route?.startsWith('/ar/computer-repair-'),route);
  read(route);
 }
-console.log('Phase 6.5C: all 26 Arabic location destinations verified.');
+console.log('Phase 6.5C: all Arabic location destinations verified.');
  
 // Geographic Service Atlas: both language directories must expose the entire
 // active location inventory in the initial HTML, independently of hydration.
@@ -224,7 +226,7 @@ assert.ok(read('/ar/laptop-keyboard-not-working')('[data-problem-editorial-panel
 console.log('Phase 7A: eleven Arabic problem pages, static diagnostic cases, interactive control inventory and visible FAQ schema verified.');
 
 const locationRoutes=locationDirectory('main [data-directory-item]').toArray().map(el=>locationDirectory(el).attr('href'));
-assert.equal(locationRoutes.length,26);
+assert.deepEqual([...locationRoutes].sort(), [...expectedAreas].sort(), "Arabic directory must list each mapped location exactly once");
 for(const route of locationRoutes){
  const $=read(route);
  if(route==='/ar/computer-repair-hawalli') continue;

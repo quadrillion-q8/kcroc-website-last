@@ -5948,6 +5948,12 @@ export const rawGraphData: RawGraphData = {
         {"title": "Charging through a dock", "description": "Tell us if charging works when the adapter connects directly. Include the dock model if the fault only happens at your desk."},
         {"title": "Black screen", "description": "Tell us if the keyboard lights up or an external screen shows a picture. This helps us choose the first display or power check."}
       ],
+      localServiceCards: [
+        {"title": "Intermittent charging", "problem": "The charge light cuts out at the desk.", "expertise": "We test the cable, adapter and power input separately.", "solution": "We identify whether the fault follows the charger or stays with the laptop.", "serviceIds": ["srv-charging-port"]},
+        {"title": "Battery runtime", "problem": "The laptop goes off when unplugged.", "expertise": "We check battery condition and whether the charging circuit supplies power.", "solution": "We confirm the battery part number before quoting a replacement.", "serviceIds": ["srv-battery"]},
+        {"title": "Blank laptop display", "problem": "The keyboard lights up but the panel stays black.", "expertise": "We check the panel, cable and display output.", "solution": "We explain which part of the display path needs attention.", "serviceIds": ["srv-screen"]},
+        {"title": "No power", "problem": "There is no response to the power button.", "expertise": "We trace the input voltage and standby circuits.", "solution": "We quote component repair when feasible.", "serviceIds": ["srv-motherboard"]},
+      ],
       localFaqs: [
         {"id": "faq-jabriya-local-5", "question": "Should I send a video if charging keeps cutting out?", "answer": "If you already have a clip showing the battery icon changing, share it with the model number. There is no need to flex the plug to recreate the fault."},
         {"id": "faq-jabriya-local-1", "question": "Should I include my charger?", "answer": "For charging faults, include the adapter and detachable cable you normally use. Tell us if you use a different one at work."},
@@ -5969,6 +5975,12 @@ export const rawGraphData: RawGraphData = {
         {"title": "Villa or building entrance", "description": "Send the Bayan block, street and the gate facing the pickup point. Tell us in advance if the device must travel open."},
         {"title": "Hinge or housing", "description": "A stiff hinge and a broken screw mount need different work. We inspect both sides before ordering parts."},
         {"title": "Desktop with no picture", "description": "For a family PC, tell us if the startup logo appears and which cable you use. We can agree on what to collect before you disconnect anything."}
+      ],
+      localServiceCards: [
+        {"title": "Lid pulling away", "problem": "The corner opens as the lid moves.", "expertise": "We inspect hinge resistance, mounts and plastic around the screws.", "solution": "We explain which mounts can be repaired and which parts need replacing.", "serviceIds": ["srv-hinge"]},
+        {"title": "Flicker near the hinge", "problem": "The picture cuts out when the lid moves.", "expertise": "We inspect the cable route and test the panel.", "solution": "We quote for a cable or panel according to the test result.", "serviceIds": ["srv-screen"]},
+        {"title": "Desktop startup", "problem": "The tower starts but no picture appears.", "expertise": "We check startup indicators, memory and power delivery.", "solution": "We identify where startup stops before proposing a repair.", "serviceIds": ["srv-desktop-pc"]},
+        {"title": "Laptop casing damage", "problem": "The base has separated after a drop.", "expertise": "We inspect the internal supports and connectors for damage.", "solution": "We list the damaged parts before you approve any work.", "serviceIds": ["srv-laptop"]},
       ],
       localFaqs: [
         {"id": "faq-bayan-local-5", "question": "What if the screen still works with a cracked hinge mount?", "answer": "Mention that the picture is stable. We can assess the mounting points and cover separately from the cost of a display panel."},
