@@ -2114,11 +2114,11 @@ export const rawGraphData: RawGraphData = {
       id: 'srv-macbook-screen', slug: 'macbook-screen-replacement-kuwait', entityType: 'Service', isActive: true,
       title: 'MacBook Screen Replacement Kuwait', primaryKeyword: "MacBook screen replacement Kuwait", secondaryKeywords: ["MacBook display repair Kuwait","MacBook cracked screen repair","MacBook LCD replacement"], iconKey: 'monitor',
       shortDescription: 'MacBook Air and Pro screen replacement in Kuwait for cracked, black, flickering or lined displays, with exact-model checks and a clear quote before fitting. Supported Intel and Apple Silicon generations include M1–M5 where a compatible display assembly is available.',
-      description: 'KCROC diagnoses MacBook Air and MacBook Pro display faults in Kuwait. For cracked glass, lines, flicker or a black screen, technicians inspect the panel, cable, connector and backlight path first; a complete display assembly is recommended only when the findings support it. When replacement is needed, we match a compatible assembly to the exact generation and provide an itemised final quote before work begins. Labour starts from 30 KWD; the display assembly is additional and varies by model. Initial diagnostics and pickup/delivery across Kuwait are free; repairs are completed at our Hawalli workshop with a 30-day warranty on covered work.',
+      description: 'Cracked MacBook Air or Pro screen, lines or no picture? Send a photo and the A-number on the underside if you can read it. You can leave the MacBook off. We check the cable and backlight before quoting a replacement.',
       idealCustomer: 'MacBook Air and MacBook Pro owners in Kuwait with cracked glass, dead pixels, black display, flickering, lines, backlight problems or display damage after a drop.',
       deviceTypes: ['MacBook Air', 'MacBook Pro 13-inch', 'MacBook Pro 14-inch', 'MacBook Pro 16-inch', 'Intel and Apple Silicon MacBooks'],
       repairLevel: 'basic', estimatedTurnaround: 'Same day when a compatible display is in stock; otherwise timing depends on model and part availability',
-      pricing: { startingFrom: 30, currency: 'KWD', quoteRequired: true, displayLabel: 'Labor from 30 KWD + display assembly' },
+      pricing: { startingFrom: 30, currency: 'KWD', quoteRequired: true, displayLabel: 'Labour from 30 KWD + the model-specific display price' },
       coreFeatures: [
         'MacBook Air Display Replacement', 'MacBook Pro Retina Display Replacement', 'Model and Connector Matching',
         'Display Cable & Backlight Diagnosis', 'Dead Pixel and Uniformity Testing', 'True Tone / Display Function Checks Where Applicable',
@@ -2232,11 +2232,11 @@ export const rawGraphData: RawGraphData = {
         { label: 'How to Protect Your Laptop Screen', path: '/blog/how-to-protect-laptop-screen' }
       ],
       contentImages: [
-        { src: IMAGES.macbook.diagnostics.src, alt: 'MacBook diagnostics before display repair in Kuwait', width: IMAGES.macbook.diagnostics.width, height: IMAGES.macbook.diagnostics.height, placement: 'hero', caption: 'MacBook inspection before display repair and model matching.' },
+        { src: '/images/gallery/macbook-air-arabic-keyboard-display-test-kuwait.webp', alt: 'MacBook Air with its display on and Arabic and English keys', width: 1200, height: 1200, placement: 'hero', caption: 'MacBook Air display check. We test brightness and image stability before return.' },
         { src: IMAGES.laptopHardware.laptopScreenAssemblyDisassemblyRepair.src, alt: 'Laptop display assembly service and screen repair', width: IMAGES.laptopHardware.laptopScreenAssemblyDisassemblyRepair.width, height: IMAGES.laptopHardware.laptopScreenAssemblyDisassemblyRepair.height, placement: 'process', caption: 'Display assembly inspection and reassembly during screen service.' }
       ],
       warranty: { duration: '30 Days', coverage: 'Replacement display assembly and labour for the completed repair', noFixNoFee: true },
-      seo: { title: 'MacBook Screen Replacement Kuwait | From 30 KWD + Part | KCROC', description: 'MacBook Air/Pro screen replacement Kuwait: M1–M5 & Intel, cracked Retina, black screen, lines and True Tone checks. From 30 KWD + panel. Free pickup: 55301913.', canonicalUrl: 'https://www.computerrepairkuwait.com/macbook-screen-replacement-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/macbook-screen-replacement-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/macbook-screen-replacement-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/macbook-screen-replacement-kuwait' }, ogType: 'article', schemaTypes: ['Service', 'FAQPage'], lastModified: '2026-10-30T00:00:00+03:00' },
+      seo: { title: 'MacBook Screen Replacement Kuwait | Air & Pro Repair | KCROC', description: 'Cracked or black MacBook Air or Pro screen? Labour from 30 KWD plus the display. Send a photo for a quote. Free diagnosis and pickup across Kuwait.', canonicalUrl: 'https://www.computerrepairkuwait.com/macbook-screen-replacement-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/macbook-screen-replacement-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/macbook-screen-replacement-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/macbook-screen-replacement-kuwait' }, ogType: 'article', schemaTypes: ['Service', 'FAQPage'], lastModified: '2026-12-20T00:00:00+03:00' },
       navigationPriority: 68, isFeatured: true,
       popular: true
     } as ServiceEntity,
@@ -4835,7 +4835,7 @@ export const rawGraphData: RawGraphData = {
           problem: 'A MacBook will not turn on, has USB-C or MagSafe charging problems, shows a black display, or has suffered a liquid spill.',
           expertise: 'We assess the Intel or Apple Silicon model, charging path, display symptoms and motherboard condition, then consider component-level repair where technically suitable rather than automatically recommending a complete board swap.',
           solution: 'MacBook board-level repair is listed at 45–100+ KWD. The final quote depends on the model and fault; data access or preservation is not guaranteed, especially after liquid damage.',
-          serviceIds: ['srv-macbook']
+          serviceIds: ['srv-macbook', 'srv-macbook-screen']
         },
         {
           title: 'Component-Level Motherboard Repair',

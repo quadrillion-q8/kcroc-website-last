@@ -1,7 +1,8 @@
 import React from 'react';
+import { KCROC_GRAPH } from '../../data/graph';
 import MotherboardEnquiry from './MotherboardEnquiry';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle, Tag, Truck } from 'lucide-react';
+import { ArrowRight, Phone, MessageCircle, Tag, Truck } from 'lucide-react';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 import { localizedSitePath, type SiteLocale } from '../../utils/locale';
 
@@ -34,6 +35,13 @@ function Actions({ locale, entityId, whatsappHref, whatsappLabel, bookingLabel, 
       <a data-service-action="whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion('whatsapp_click', { cta_name: eventName('whatsapp'), button_position: 'service_hero' })} className={common + ' bg-[#25D366] text-slate-950 shadow-lg shadow-emerald-950/20 hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300'}>
         <MessageCircle className="h-5 w-5" aria-hidden="true" /> {whatsappLabel ?? t('Get a Free Quote on WhatsApp', 'راسل فني على واتساب واطلب عرض سعر')}
       </a>
+      {entityId === 'srv-macbook-screen' && KCROC_GRAPH.business?.telephone && (
+        <a data-service-action="call" href={'tel:+' + KCROC_GRAPH.business.telephone.replace(/\D/g, '')}
+          onClick={() => trackConversion('phone_call_click', { cta_name: eventName('call'), button_position: 'service_hero' })}
+          className={common + ' min-h-11 border border-current text-white underline-offset-4 hover:underline'}>
+          <Phone className="h-5 w-5" aria-hidden="true" /> {t('Call', 'اتصل')} <bdi dir="ltr">{KCROC_GRAPH.business.telephone.slice(-8)}</bdi>
+        </a>
+      )}
       <Link data-service-action="booking" to={localizedSitePath('/book', locale)} onClick={() => trackConversion('cta_click', { cta_name: eventName('book_pickup'), button_position: 'service_hero' })} className={common + ' border border-cyan-500/40 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400'}>
         {ar ? <Truck className="h-5 w-5" aria-hidden="true" /> : <ArrowRight className="h-5 w-5" aria-hidden="true" />} {bookingLabel ?? t('Book Free Pickup', 'احجز استلام مجاني')}
       </Link>
