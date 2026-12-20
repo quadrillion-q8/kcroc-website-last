@@ -51,6 +51,7 @@ try {
    }, {timeout:10000}, selector);
  }
 
+ const locationCount = 28; // 27 pickup areas and the Hawalli lab
  // Atlas smoke: exercise the hydrated filters as well as the initial layout.
  for(const width of [360,768,1440]){
   await page.setViewport({width,height:900,deviceScaleFactor:1});
@@ -63,7 +64,7 @@ try {
    const reset = async () => {
      await centreControl(page,'.atlas-reset');
      await page.locator('.atlas-reset').setTimeout(10000).click();
-     await expectCount(26);
+     await expectCount(locationCount);
      assert.ok(await page.evaluate(() => document.querySelector('#atlas-query').value === '' && document.querySelector('#atlas-governorate').value === 'all'), 'Both filters should clear');
    };
    try {
@@ -78,8 +79,13 @@ try {
        shortLinks:links.filter(e=>e.getBoundingClientRect().height<44).length,
        photo:!!photo,photoFit:photo?getComputedStyle(photo).objectFit:null};
     });
-    if(layout.count!==26||layout.physical!==1||layout.dir!==(locale==='ar'?'rtl':'ltr')||layout.overflow>2||layout.shortLinks||!layout.photo||layout.photoFit!=='contain')failures.push({route,width,error:'Atlas layout regression',layout});
+    if(layout.count!==locationCount||layout.physical!==1||layout.dir!==(locale==='ar'?'rtl':'ltr')||layout.overflow>2||layout.shortLinks||!layout.photo||layout.photoFit!=='contain')failures.push({route,width,error:'Atlas layout regression',layout});
     await page.screenshot({path:'premium-visual-evidence/atlas-'+locale+'-'+width+'.png',fullPage:true});
+    for (const slug of ['jabriya','bayan','rumaithiya']) {
+      const expectedPath = (locale === 'ar' ? '/ar/computer-repair-' : '/location/') + slug;
+      const href = await page.$eval('[data-directory-item="' + slug + '"]', link => link.getAttribute('href'));
+      assert.equal(href, expectedPath, route + ' localized pickup link');
+    }
     stage='search alias';
     await centreControl(page,'#atlas-query');
     await page.type('#atlas-query',locale==='ar'?'شرق':'Sharq');
