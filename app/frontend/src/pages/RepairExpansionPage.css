@@ -294,3 +294,34 @@
 
 /* Specialist editorial artwork is 16:9, so preserve the full frame rather than cropping technical details. */
 .kcroc-repair[data-specialist] .kcroc-repair-hero-image { aspect-ratio:16/9; height:auto; object-fit:contain; }
+
+/* Existing desktop upgrades */
+.kcroc-repair[data-specialist="srv-gaming-upgrade"] :is(.kcroc-repair-hero,.kcroc-repair-next-primary) { background-image:none; }
+.kcroc-repair[data-specialist="srv-gaming-upgrade"] .kcroc-repair-hero { background-color:#101b25; }
+.kcroc-repair[data-specialist="srv-gaming-upgrade"] .kcroc-repair-next-primary { background-color:#fff; }
+.kcroc-repair[data-specialist="srv-gaming-upgrade"] .kcroc-repair-hero-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.kcroc-repair[data-specialist="srv-gaming-upgrade"] .kcroc-repair-hero-facts span { border:0; border-radius:0; padding:0; color:#f6e1ce; }
+.upgrade-guide { background:#fff; padding-block:clamp(2rem,4vw,4rem); }
+.upgrade-copy { min-width:0; color:#213039; }
+.upgrade-copy p { margin-block:1rem; max-width:84ch; }
+.upgrade-copy a { color:#783c1d; text-decoration:underline; text-underline-offset:4px; }
+#service-quote .upgrade-copy { margin-block-end:2.25rem; }
+.upgrade-scroll { overflow-x:auto; max-width:100%; margin-block:1.5rem; border:1px solid #d6d6d1; background:#fff; }
+.upgrade-scroll:focus-visible { outline:3px solid #814321; outline-offset:3px; }
+.upgrade-scroll table { width:100%; min-width:43rem; border-collapse:collapse; font-size:1rem; line-height:1.65; }
+.upgrade-scroll :is(th,td) { text-align:start; padding:1rem; vertical-align:top; border-block-end:1px solid #dddcd6; }
+.upgrade-scroll thead th { background:#18272d; color:#fff; }
+.upgrade-scroll th:first-child { width:20%; }
+.upgrade-scroll th:nth-child(2) { width:45%; }
+#service-quote .upgrade-scroll th:nth-child(2) { width:20%; }
+.upgrade-scroll tbody th, #service-quote .upgrade-scroll td:nth-child(2) { font-weight:600; color:#743a1c; }
+.upgrade-scroll tbody tr:nth-child(even) { background:#faf8f4; }
+.upgrade-notes { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,3fr); gap:2rem; margin-block-start:2rem; }
+.upgrade-notes h3 { font-size:1.35rem; line-height:1.4; }
+.upgrade-notes aside { border-inline-start:2px solid #b16b42; padding-inline-start:1.5rem; }
+.kcroc-repair[data-specialist="srv-gaming-upgrade"] .kcroc-repair-chevron { color:#814321; }
+@media (max-width:800px) {
+  .upgrade-notes { grid-template-columns:1fr; gap:.75rem; }
+  .upgrade-scroll :is(th,td) { padding:.75rem; }
+  .kcroc-repair[data-specialist="srv-gaming-upgrade"] .kcroc-repair-hero-facts span { font-size:.86rem; line-height:1.45; }
+}

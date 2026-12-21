@@ -498,13 +498,19 @@ export function ExpansionContextLinks({ pathname, ar }: { pathname: string; ar: 
       '/', '/ar', '/motherboard-repair-kuwait', '/location/hawalli', '/laptop-wont-turn-on',
       '/laptop-plugged-in-not-charging', '/macbook-charging-port-repair-kuwait', '/spilled-water-on-laptop',
     ].includes(clean);
-    if (boardReferral || item.parent === clean || (clean === '/motherboard-repair-kuwait' && item.related.includes('srv-motherboard'))) {
+    const upgradeReferral = item.id === 'srv-gaming-upgrade' && [
+      '/ssd-ram-upgrade-kuwait', '/pc-power-supply-replacement-kuwait', '/location/hawalli',
+      '/valorant-tpm-secure-boot-fix-kuwait', '/gaming-pc-cleaning-kuwait', '/pricing',
+      '/guides/windows-gaming-performance-stutter-fix', '/guides/windows-gaming-frame-time-stutter',
+      '/guides/gaming-pc-optimization-2026', '/blog/gaming-pc-cooling'
+    ].includes(clean);
+    if (upgradeReferral || boardReferral || item.parent === clean || (clean === '/motherboard-repair-kuwait' && item.related.includes('srv-motherboard'))) {
       links.push(item.slug);
     }
   }
   if (!links.length) return null;
   return <section className="kcroc-expansion-inbound" data-expansion-inbound="true" aria-labelledby="expansion-inbound-title" dir={ar ? 'rtl' : 'ltr'}>
     <h2 id="expansion-inbound-title">{ar ? 'خدمات متخصصة مرتبطة بجهازك' : 'Related specialist repair services'}</h2>
-    <div>{links.map((slug) => <Link key={slug} to={localizedSitePath('/'+slug, ar ? 'ar' : 'en')}>{LABELS[slug][ar ? 1 : 0]}</Link>)}</div>
+    <div>{links.map((slug) => <Link key={slug} to={localizedSitePath('/'+slug, ar ? 'ar' : 'en')}>{slug === 'gaming-pc-upgrade-kuwait' ? (ar ? 'جهازك شغّال؟ تأكد من توافق القطع وطوّر أداء بي سي القيمنق' : 'PC working? Check gaming desktop upgrades, cooling and tuning') : LABELS[slug][ar ? 1 : 0]}</Link>)}</div>
   </section>;
 }

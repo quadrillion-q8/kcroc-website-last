@@ -306,7 +306,7 @@ export const NAV_GRAPH = {
       "id": "srv-gaming-upgrade",
       "slug": "gaming-pc-upgrade-kuwait",
       "title": "Gaming PC Upgrade & Optimization Kuwait",
-      "description": "CPU, motherboard, memory, SSD and cooling upgrades for existing gaming PCs. We agree on a test you can repeat at the same settings. Record current specifications and reproduce the slowdown where possible.. Check CPU support, BIOS version, RAM generation, cooler clearance and power requirements.. Quote compatible options, identify reusable parts and install only what you approve.. Test startup, temperatures and stability, then compare the same workload when available.",
+      "description": "Tell us which game, resolution and settings you use. We agree on a repeatable test and explain what changed. FPS gains vary by game and system. Record current specifications and reproduce the slowdown where possible.. Check CPU support, BIOS version, RAM generation, cooler clearance and power requirements.. Quote compatible options, identify reusable parts and install only what you approve.. Test startup, temperatures and stability, then compare the same workload when available.",
       "iconKey": "cpu",
       "popular": false,
       "noFixNoFee": false,

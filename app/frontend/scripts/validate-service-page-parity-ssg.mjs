@@ -166,3 +166,36 @@ for (const prefix of ['', '/ar']) {
   assert.equal(spec.minPrice, 45);
   assert.equal(spec.maxPrice, undefined);
 }
+
+// The gaming upgrade price guide and compatibility checks must be available without hydration.
+for (const prefix of ['', '/ar']) {
+  const route = prefix + '/gaming-pc-upgrade-kuwait';
+  const $ = read(route);
+  const main = $('main');
+  const price = main.find('#service-quote table');
+  assert.equal(price.find('tbody tr').length, 6);
+  for (const range of ['5–10', '20–30', '20–40', '10–15']) {
+    assert.ok(price.text().includes(range) && read(prefix + '/pricing')('main').text().includes(range), route + ' prices ' + range);
+  }
+  const matrix = main.find('.upgrade-guide table');
+  assert.equal(matrix.find('tbody tr').length, 5);
+  for (const term of ['AM5', 'LGA1851', 'DDR5', 'EXPO', 'Gen5', 'ATX 3.0']) assert.ok(matrix.text().includes(term), route + ' ' + term);
+  assert.equal(main.find('img[src="/images/gaming-pc-deepcool-aio-liquid-cooler-installation.webp"]').length, 1);
+  assert.equal(main.find('.kcroc-quote-option').length, 4);
+  const visible = main.find('details[data-kcroc-faq-item]').toArray().map(el => [
+    $(el).find('.kcroc-repair-faq-question').text().trim(), $(el).find('.kcroc-repair-faq-answer').text().trim()
+  ]);
+  assert.equal(visible.length, 9);
+  const nodes = $('script[type="application/ld+json"]').toArray().flatMap(el => {
+    const node = JSON.parse($(el).text());
+    return node['@graph'] ?? [node];
+  });
+  assert.deepEqual(nodes.find(n => n['@type'] === 'FAQPage').mainEntity.map(q => [q.name, q.acceptedAnswer.text]), visible);
+  const offers = nodes.find(n => n['@type'] === 'Service').offers;
+  assert.equal(offers[0].price, 0);
+  assert.deepEqual(offers.slice(1).map(o => [o.priceSpecification.minPrice, o.priceSpecification.maxPrice]), [[5,10],[20,30],[20,40],[10,15]]);
+  for (const source of ['/services','/gaming-pc-repair-kuwait','/ssd-ram-upgrade-kuwait','/pc-power-supply-replacement-kuwait','/location/hawalli']) {
+    const path = prefix ? mappings.get(source) : source;
+    assert.ok(read(path)('main a[href="' + route + '"]').length, path + ' links to ' + route);
+  }
+}
