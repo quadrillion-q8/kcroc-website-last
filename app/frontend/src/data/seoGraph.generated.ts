@@ -12,7 +12,7 @@ export const SEO_GRAPH = {
       "slug": "macbook-motherboard-repair-kuwait",
       "seo": {
         "title": "MacBook Motherboard Repair Kuwait | KCROC",
-        "description": "MacBook Air or Pro completely unresponsive? We check the charger, battery and power circuits in Hawalli before quoting a motherboard repair.",
+        "description": "MacBook Air or Pro dead or charging intermittently? Free initial motherboard diagnosis in Hawalli, pickup across Kuwait and a quote before repair.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/macbook-motherboard-repair-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -50,16 +50,21 @@ export const SEO_GRAPH = {
       "faqs": [
         {
           "id": "srv-macbook-motherboard-faq-0",
+          "title": "Can you check a MacBook already quoted for a full board replacement?",
+          "answer": "Yes. Share the model and previous diagnosis with personal details hidden. We inspect the original board and explain whether a component repair is practical before you decide."
+        },
+        {
+          "id": "srv-macbook-motherboard-faq-1",
           "title": "Does a black screen mean the motherboard has failed?",
           "answer": "A startup sound or external picture can point toward the display path. Tell us what still works so we can test that first."
         },
         {
-          "id": "srv-macbook-motherboard-faq-1",
+          "id": "srv-macbook-motherboard-faq-2",
           "title": "What if coffee spilled on it?",
           "answer": "Keep it off and unplugged. Tell us when the spill happened so we can start with a liquid damage inspection."
         },
         {
-          "id": "srv-macbook-motherboard-faq-2",
+          "id": "srv-macbook-motherboard-faq-3",
           "title": "How is the price decided?",
           "answer": "A single damaged connector and corrosion across several circuits involve different work. We explain the findings, parts and total before you decide."
         }
@@ -73,7 +78,7 @@ export const SEO_GRAPH = {
       "slug": "ar/macbook-motherboard-repair-kuwait",
       "seo": {
         "title": "تصليح مذربورد ماك بوك بالكويت | KCROC",
-        "description": "الماك بوك إير أو برو ما يشتغل؟ بمختبر حولي نفحص الشاحن والبطارية ودوائر الباور قبل ما نعطيك سعر تصليح المذربورد.",
+        "description": "ماك بوك إير أو برو ما يشتغل أو شحنه يفصل؟ فحص أولي مجاني للمذربورد بحولي، واستلام وتوصيل بكل الكويت وعرض سعر قبل التصليح.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/macbook-motherboard-repair-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -120,7 +125,7 @@ export const SEO_GRAPH = {
       "slug": "gaming-pc-upgrade-kuwait",
       "seo": {
         "title": "Gaming PC Upgrade & Optimization Kuwait | KCROC",
-        "description": "Tell us your game, resolution and budget before buying parts. We check what limits your current PC and which upgrades fit your motherboard, case and power supply.",
+        "description": "Upgrade your gaming PC in Kuwait. Check CPU, RAM, SSD and cooler compatibility before buying. Send your build and KD budget to our Hawalli lab.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/gaming-pc-upgrade-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -158,16 +163,21 @@ export const SEO_GRAPH = {
       "faqs": [
         {
           "id": "srv-gaming-upgrade-faq-0",
+          "title": "Can you work within a fixed budget in KD?",
+          "answer": "Send your spending limit including labour and the game you care about most. We can price the most useful change first and explain which parts you can keep. Performance varies by game and settings."
+        },
+        {
+          "id": "srv-gaming-upgrade-faq-1",
           "title": "Will more RAM increase FPS?",
           "answer": "Extra capacity helps when memory pressure is causing stalls. If the game already has enough memory, we check CPU load and temperatures before suggesting a purchase."
         },
         {
-          "id": "srv-gaming-upgrade-faq-1",
+          "id": "srv-gaming-upgrade-faq-2",
           "title": "Can I bring my own parts?",
           "answer": "Send exact part numbers first. We check compatibility and quote installation and testing separately from supplied parts."
         },
         {
-          "id": "srv-gaming-upgrade-faq-2",
+          "id": "srv-gaming-upgrade-faq-3",
           "title": "Do I need a full platform change?",
           "answer": "A supported CPU may fit the existing board. Changing socket or memory generation may require a matching board, cooler mount or RAM kit."
         }
@@ -181,7 +191,7 @@ export const SEO_GRAPH = {
       "slug": "ar/gaming-pc-upgrade-kuwait",
       "seo": {
         "title": "تطوير وتحسين أداء بي سي قيمنق بالكويت | KCROC",
-        "description": "قبل لا تشتري قطع، دز لنا اسم اللعبة ودقة الشاشة وميزانيتك. نشوف شنو يحد الأداء وشنو يركب على المذربورد والكيس والباور سبلاي.",
+        "description": "تبي تطور بي سي قيمنق بالكويت؟ دز مواصفاتك وميزانيتك بالدينار لمختبر حولي. نراجع توافق المعالج والرام والتخزين والمبرد قبل الشراء.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/gaming-pc-upgrade-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -228,7 +238,7 @@ export const SEO_GRAPH = {
       "slug": "laptop-usb-hdmi-port-replacement-kuwait",
       "seo": {
         "title": "Laptop USB & HDMI Port Replacement Kuwait | KCROC",
-        "description": "A USB plug only works at an angle, or HDMI loses the picture when the cable moves? We isolate the cable, accessory and laptop socket before replacing a port.",
+        "description": "Loose laptop USB port or HDMI no signal? Send a port photo for a replacement quote. Free initial check in Hawalli and free pickup across Kuwait.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/laptop-usb-hdmi-port-replacement-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -266,16 +276,21 @@ export const SEO_GRAPH = {
       "faqs": [
         {
           "id": "srv-laptop-ports-faq-0",
+          "title": "Do I need a whole motherboard for one broken USB or HDMI socket?",
+          "answer": "An intact board may only need the socket or a small side board replaced. If the impact lifted copper tracks, we assess whether those connections can be rebuilt and quote that extra work first."
+        },
+        {
+          "id": "srv-laptop-ports-faq-1",
           "title": "Will a new USB-C port add video output?",
           "answer": "Only models designed for video output through that port support it. Send the exact laptop model and adapter type."
         },
         {
-          "id": "srv-laptop-ports-faq-1",
+          "id": "srv-laptop-ports-faq-2",
           "title": "What if my laptop only has a charging issue?",
           "answer": "Choose charging port repair. We check the adapter and power path before deciding whether the socket needs work."
         },
         {
-          "id": "srv-laptop-ports-faq-2",
+          "id": "srv-laptop-ports-faq-3",
           "title": "Can you quote from a picture?",
           "answer": "A close photo helps identify the connector. Hidden damage under the socket can change the cost, so we confirm the total after inspection."
         }
@@ -289,7 +304,7 @@ export const SEO_GRAPH = {
       "slug": "ar/laptop-usb-hdmi-port-replacement-kuwait",
       "seo": {
         "title": "تبديل منافذ USB وHDMI للابتوب بالكويت | KCROC",
-        "description": "الفلاش ما يشتغل إلا بزاوية أو صورة HDMI تفصل إذا تحرك الكيبل؟ نفحص الكيبل والملحق والمنفذ قبل التبديل.",
+        "description": "منفذ USB باللابتوب يتحرك أو HDMI ما يطلع صورة؟ دز صورة المدخل للتسعير. الفحص الأولي بحولي والاستلام والتوصيل بكل الكويت مجاناً.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/laptop-usb-hdmi-port-replacement-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -336,7 +351,7 @@ export const SEO_GRAPH = {
       "slug": "all-in-one-computer-repair-kuwait",
       "seo": {
         "title": "All-in-One Computer Repair Kuwait | KCROC",
-        "description": "Is the computer built into the screen? We check power, internal display, cooling and startup faults on supported HP, Dell and Lenovo all-in-one PCs.",
+        "description": "HP, Dell or Lenovo all-in-one PC with no power or a black screen? Send the model for a Hawalli lab check and free pickup across Kuwait.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/all-in-one-computer-repair-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -374,16 +389,21 @@ export const SEO_GRAPH = {
       "faqs": [
         {
           "id": "srv-all-in-one-faq-0",
+          "title": "What should I include for all-in-one pickup in Kuwait?",
+          "answer": "Keep the stand attached unless we arrange otherwise. Tell us the screen size and whether the glass is damaged. For a power fault, let us know if the original adapter is available so we can test it with the unit."
+        },
+        {
+          "id": "srv-all-in-one-faq-1",
           "title": "Do you repair standalone monitors?",
           "answer": "No. This service covers the complete PC built into the display enclosure."
         },
         {
-          "id": "srv-all-in-one-faq-1",
+          "id": "srv-all-in-one-faq-2",
           "title": "Can I upgrade the SSD while it is open?",
           "answer": "We check the available slot, drive format and access first, then quote the upgrade separately."
         },
         {
-          "id": "srv-all-in-one-faq-2",
+          "id": "srv-all-in-one-faq-3",
           "title": "Does a dark screen need replacement?",
           "answer": "A PC that fails to start can leave a working screen blank. We check for startup activity before sourcing a panel."
         }
@@ -397,7 +417,7 @@ export const SEO_GRAPH = {
       "slug": "ar/all-in-one-computer-repair-kuwait",
       "seo": {
         "title": "تصليح كمبيوتر الكل في واحد بالكويت | KCROC",
-        "description": "الكمبيوتر مدمج بالشاشة؟ نفحص الباور والشاشة الداخلية والتبريد والإقلاع لأجهزة الكل في واحد المدعومة من HP وديل ولينوفو.",
+        "description": "كمبيوتر الكل في واحد من HP أو ديل أو لينوفو ما يشتغل أو شاشته سودة؟ دز الموديل لفحصه بحولي مع استلام وتوصيل مجاني بكل الكويت.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/all-in-one-computer-repair-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -444,7 +464,7 @@ export const SEO_GRAPH = {
       "slug": "gaming-pc-case-replacement-kuwait",
       "seo": {
         "title": "Gaming PC Case Replacement & Transfer Kuwait | KCROC",
-        "description": "Moving your gaming PC into a new case? Send both case models before ordering. We check clearance, transfer the components, route cables and test the assembled PC.",
+        "description": "Gaming PC case swap in Kuwait. Check cooler and board fit before ordering, then get a quote for parts transfer, cable management and testing in Hawalli.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/gaming-pc-case-replacement-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -482,16 +502,21 @@ export const SEO_GRAPH = {
       "faqs": [
         {
           "id": "srv-gaming-case-faq-0",
+          "title": "What should I bring for a case swap in Hawalli?",
+          "answer": "Bring the complete PC, the new case and its bag of screws, brackets, drive trays and fan accessories. Keep modular power cables with their original power supply and tell us which drives you want moved."
+        },
+        {
+          "id": "srv-gaming-case-faq-1",
           "title": "Will the front USB-C socket work?",
           "answer": "The motherboard needs the matching internal header or a compatible adapter. We check this before the move."
         },
         {
-          "id": "srv-gaming-case-faq-1",
+          "id": "srv-gaming-case-faq-2",
           "title": "Can I move a branded prebuilt PC?",
           "answer": "Some models use proprietary board mounting or front connectors. Send the full model before buying a standard case."
         },
         {
-          "id": "srv-gaming-case-faq-2",
+          "id": "srv-gaming-case-faq-3",
           "title": "Will Windows need reinstalling?",
           "answer": "A chassis-only change normally keeps the same motherboard and drives. Formatting is outside the transfer service."
         }
@@ -505,7 +530,7 @@ export const SEO_GRAPH = {
       "slug": "ar/gaming-pc-case-replacement-kuwait",
       "seo": {
         "title": "تبديل كيس البي سي القيمنق ونقل القطع بالكويت | KCROC",
-        "description": "تبي تنقل قطع البي سي لكيس جديد؟ دز موديل الكيسين قبل الطلب. نتأكد من المساحة وننقل القطع ونرتب الأسلاك ونجرب الجهاز.",
+        "description": "تبديل كيس بي سي قيمنق بالكويت. نتأكد من مقاس المبرد والمذربورد قبل الطلب ونعطيك تكلفة نقل القطع وترتيب الأسلاك والاختبار بحولي.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/gaming-pc-case-replacement-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -552,7 +577,7 @@ export const SEO_GRAPH = {
       "slug": "laptop-touchpad-replacement-kuwait",
       "seo": {
         "title": "Laptop Touchpad Replacement Kuwait | KCROC",
-        "description": "Cursor jumps, clicks stick or gestures stop working on a Windows laptop? We check settings, the ribbon cable and the palm rest before ordering a touchpad.",
+        "description": "Laptop touchpad not clicking or cursor jumping? We check the cable, settings and palm rest in Hawalli before fitting a part. Free pickup across Kuwait.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/laptop-touchpad-replacement-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -590,16 +615,21 @@ export const SEO_GRAPH = {
       "faqs": [
         {
           "id": "srv-touchpad-faq-0",
+          "title": "Can you match a touchpad without opening the laptop first?",
+          "answer": "The model code and a photo of the keyboard area help narrow down the part. If the same model uses two connectors or different palm rests, we confirm the internal part number before ordering."
+        },
+        {
+          "id": "srv-touchpad-faq-1",
           "title": "Can a loose cable cause intermittent input?",
           "answer": "Yes. If the cable or latch is at fault, we quote that repair before considering a complete pad."
         },
         {
-          "id": "srv-touchpad-faq-1",
+          "id": "srv-touchpad-faq-2",
           "title": "Why do prices vary for the same laptop series?",
           "answer": "Some revisions use a separate pad. Others require the upper housing. The exact product code helps identify the assembly."
         },
         {
-          "id": "srv-touchpad-faq-2",
+          "id": "srv-touchpad-faq-3",
           "title": "Is this the right page for a MacBook?",
           "answer": "Use MacBook Keyboard & Trackpad Replacement for Air and Pro models. The parts and fitting procedure differ."
         }
@@ -613,7 +643,7 @@ export const SEO_GRAPH = {
       "slug": "ar/laptop-touchpad-replacement-kuwait",
       "seo": {
         "title": "تبديل تاتش باد اللابتوب بالكويت | KCROC",
-        "description": "المؤشر ينط أو الضغط يعلق أو السحب بإصبعين ما يشتغل؟ نفحص إعدادات ويندوز والفلاتة ومسند اليد قبل طلب التاتش باد.",
+        "description": "تاتش باد اللابتوب ما يضغط أو المؤشر ينط؟ نفحص الفلاتة والإعدادات ومسند اليد بحولي قبل التبديل. استلام وتوصيل مجاني بكل الكويت.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/laptop-touchpad-replacement-kuwait",
         "locale": "ar_KW",
         "alternates": {

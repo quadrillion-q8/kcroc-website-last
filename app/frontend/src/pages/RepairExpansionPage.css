@@ -267,3 +267,27 @@
   background:transparent !important; color:white !important; border:0 !important; box-shadow:none !important;
   min-height:44px; padding:.25rem; text-decoration:underline; text-underline-offset:.25em;
 }
+
+/* Quote journeys for the six specialist services only. */
+.kcroc-repair[data-specialist] .kcroc-repair-hero { padding-block:clamp(2rem,4vw,3.75rem); }
+.kcroc-repair[data-specialist] .kcroc-repair-breadcrumbs { margin-block-end:1.5rem; }
+.kcroc-repair[data-specialist] .kcroc-repair-hero-intro { margin-block-start:1rem; }
+.kcroc-repair[data-specialist] .kcroc-repair-hero-facts { margin-block-start:1rem; }
+.kcroc-repair[data-specialist] .kcroc-repair-actions { margin-block-start:1.25rem; }
+.kcroc-repair[data-specialist] .kcroc-repair-microcopy { color:#e0e9ed; font-size:.94rem; }
+.kcroc-repair[data-specialist] .kcroc-repair-microcopy a { display:inline-flex; align-items:center; min-height:44px; color:white; text-decoration:underline; text-underline-offset:4px; }
+.kcroc-repair #service-quote { scroll-margin-block-start:6rem; }
+.kcroc-quote-grid { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr); gap:clamp(2rem,5vw,5rem); }
+.kcroc-quote-grid h3 { font-size:clamp(1.25rem,2vw,1.6rem); color:var(--repair-ink); line-height:1.45; }
+.kcroc-quote-grid p:not(.kcroc-repair-eyebrow) { color:var(--repair-muted); margin-block:.75rem 1rem; line-height:1.75; }
+.kcroc-quote-option { border-block-start:1px solid #bdc9cd; }
+.kcroc-quote-option summary { display:flex; justify-content:space-between; align-items:center; min-height:56px; gap:1rem; padding-block:.8rem; font-weight:600; line-height:1.6; cursor:pointer; color:var(--repair-ink); list-style:none; }
+.kcroc-quote-option summary::-webkit-details-marker { display:none; }
+.kcroc-quote-option svg { flex-shrink:0; }
+.kcroc-quote-option[open] summary svg { transform:rotate(180deg); }
+.kcroc-quote-option a { display:inline-flex; gap:.6rem; align-items:center; color:#07523b; text-decoration:underline; text-underline-offset:4px; min-height:48px; margin-block-end:1rem; font-weight:600; }
+.kcroc-quote-option :is(a, summary):focus-visible { outline:3px solid #814321; outline-offset:3px; }
+@media (max-width:800px) {
+  .kcroc-quote-grid { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .kcroc-repair[data-specialist] .kcroc-repair-hero { padding-block-start:1.5rem; }
+}

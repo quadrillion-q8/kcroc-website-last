@@ -1105,7 +1105,7 @@ const stamp = '2026-11-23T00:00:00+03:00';
 export const PHASE_TWO_SERVICE_IDS = new Set<string>([...specialistRepairs.map(service => service.id), "srv-valorant", "srv-windows-installation", "srv-macbook-keyboard-trackpad", "srv-gaming-pc-cleaning", "srv-laptop-charger", "srv-desktop-psu"]);
 const PREMIUM_SNIPPETS: Record<string, [string,string,string,string]> = {
   ...Object.fromEntries(specialistRepairs.map(service => [service.slug, [
-    service.title + ' | KCROC', service.intro, service.arabicTitle + ' | KCROC', service.ar.intro
+    service.title + ' | KCROC', service.snippet[0], service.arabicTitle + ' | KCROC', service.snippet[1]
   ]])),
   "macbook-liquid-damage-repair-kuwait": [
     "MacBook Water & Liquid Damage Repair Kuwait | 35–90+ KWD | KCROC",
