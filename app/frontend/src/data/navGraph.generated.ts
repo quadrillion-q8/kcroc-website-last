@@ -1409,8 +1409,8 @@ export const NAV_GRAPH = {
     {
       "id": "news-windows-11-26h2-iso-released",
       "slug": "news/windows-11-26h2-iso-released",
-      "title": "Windows 11 26H2 ISO Download: November Rollout, Updates & Installation Guide",
-      "description": "Download Windows 11 26H2 ISO from Microsoft, check x64 and Arm64 options, November 2026 rollout and build status, and troubleshoot installation errors.",
+      "title": "Windows 11 26H2 ISO Download, December 2026 Builds and Installation Fixes",
+      "description": "Download the Windows 11 26H2 ISO from Microsoft, compare December builds through 26300.10253 and troubleshoot 0x800f081f at 99% or Phone Link call failures.",
       "iconKey": "shield",
       "date": "2026-09-30",
       "primaryKeyword": "Windows 11 26H2"
