@@ -217,7 +217,7 @@ export default function RepairExpansionPage() {
                 <p className="kcroc-repair-microcopy">
                   {quote ? <>
                     {quote.send[ar ? 1 : 0]}<br />
-                    <a href={'tel:+' + phone}>{t('Call the Hawalli lab', 'اتصل بمختبر حولي')} <bdi dir="ltr">{phoneDisplay}</bdi></a>
+                    <a href={'tel:+' + phone}>{t('Call the Hawalli lab', 'اتصل بمختبر حولي')}&nbsp;<bdi dir="ltr">{phoneDisplay}</bdi></a>
                   </> : isMacSpill ? t(
                     'Send the A-number on the base if known, what spilled, when it happened and whether the MacBook was on afterward. Leave it off.',
                     'دز لنا رقم الموديل المكتوب تحت الجهاز إذا تعرفه، شنو انكب، متى صار، وهل اشتغل الماك بوك عقبها. خلّه مطفي.'
