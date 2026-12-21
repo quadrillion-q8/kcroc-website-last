@@ -4687,19 +4687,19 @@ export const SEO_GRAPH = {
       "id": "news-windows-11-26h2-iso-released",
       "entityType": "WebPage",
       "isActive": true,
-      "title": "Windows 11 26H2 Rollout Status, ISO Guide & Post-Update Fixes (November 2026)",
+      "title": "Windows 11 26H2 ISO Download, December 2026 Builds and Installation Fixes",
       "slug": "news/windows-11-26h2-iso-released",
       "seo": {
-        "title": "Windows 11 26H2: November Rollout, ISO & Fixes | KCROC",
-        "description": "Windows 11 26H2 November 2026 update: KB5132061 status, ISO install steps, 10-day rollback limits, and hardware checks for NVMe, RAM and cooling.",
+        "title": "Windows 11 26H2 ISO Download & December 2026 Updates",
+        "description": "Download the Windows 11 26H2 ISO from Microsoft, compare December builds through 26300.10253 and troubleshoot 0x800f081f at 99% or Phone Link call failures.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/news/windows-11-26h2-iso-released",
-        "ogImage": "https://www.computerrepairkuwait.com/images/discover/windows-os-software-repair-and-installation-kuwait-1200x675.webp",
+        "ogImage": "https://www.computerrepairkuwait.com/images/discover/dell-laptop-windows-update-repair-stack-1200x675.webp",
         "ogType": "article",
         "schemaTypes": [
           "WebPage",
           "Person"
         ],
-        "lastModified": "2026-11-14T00:00:00+03:00",
+        "lastModified": "2026-12-21T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "Home",
@@ -4710,12 +4710,12 @@ export const SEO_GRAPH = {
             "url": "/news"
           },
           {
-            "name": "Windows 11 26H2 November rollout and fixes",
+            "name": "Windows 11 26H2 ISO and December updates",
             "url": "/news/windows-11-26h2-iso-released"
           }
         ]
       },
-      "description": "Six weeks into the Windows 11 26H2 rollout: November 10 KB5132061 servicing status, official ISO options, rollback limits, and hardware troubleshooting.",
+      "description": "Download the Windows 11 26H2 ISO from Microsoft, compare December builds through 26300.10253 and troubleshoot 0x800f081f at 99% or Phone Link call failures.",
       "featuredFAQIds": [],
       "about": [],
       "keywords": []
