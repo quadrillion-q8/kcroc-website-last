@@ -279,7 +279,7 @@ export default function RepairExpansionPage() {
             <div className="kcroc-repair-section-intro">
               <p className="kcroc-repair-eyebrow">{t('RECOGNIZE THE SIGNS', 'اعرف علامات العطل')}</p>
               <h2 id="kcroc-repair-symptoms-title">{isCharger ? t('Common laptop and MacBook charging problems', 'مشاكل شحن اللابتوب والماك بوك الشائعة') : isGamingThermal ? t('Signs your gaming desktop needs thermal maintenance', 'علامات إن بي سي القيمنق يحتاج صيانة تبريد') : isMacInput ? t('Common MacBook keyboard and trackpad faults', 'أعطال كيبورد وتراك باد ماك بوك الشائعة') : isWindows ? t('Common Windows startup, update and formatting problems', 'مشاكل إقلاع وتحديث وفورمات ويندوز') : isMacSpill ? t('What spilled, and what changed?', 'شنو انكب وشنو تغيّر بالجهاز؟') : t('When this service may help', 'متى تحتاج هالخدمة؟')}</h2>
-              <p>{specialist ? t('For a quote, send these details on WhatsApp. ', 'عشان نعطيك عرض سعر، دز هالتفاصيل على واتساب. ') + t(specialist.intake, specialist.ar.intake).replaceAll(': __', '') : t(
+              <p>{specialist ? t('For a quote, send these details on WhatsApp. ', 'عشان نعطيك عرض سعر، دز هالتفاصيل على واتساب. ') + t(specialist.intake, specialist.ar.intake).replace(/: __/g, '') : t(
                 'These are useful clues, not a final diagnosis. The same symptom can have several different hardware or software causes.',
                 'هذي علامات تساعدنا نحدد مكان الفحص، لكنها مو تشخيص نهائي. نفس العَرَض ممكن يكون له أكثر من سبب.'
               )}</p>
