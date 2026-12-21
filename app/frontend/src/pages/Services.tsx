@@ -22,6 +22,8 @@ const CORE_SERVICE_ORDER = [
   'srv-gaming-laptop',
   'srv-motherboard',
   'srv-screen',
+  'srv-keyboard',
+  'srv-touchpad',
   'srv-battery',
   'page-macbook-battery-replacement',
   'srv-charging-port',
@@ -32,6 +34,10 @@ const CORE_SERVICE_ORDER = [
 const SERVICE_FAQ_IDS = ['faq-cost', 'faq-pick-and-drop', 'faq-warranty', 'faq-no-fix'] as const;
 
 const DIRECTORY_SUMMARIES: Partial<Record<string, { en: string; ar: string }>> = {
+  'srv-touchpad': {
+    en: 'Windows laptop touchpad repair for jumping cursors, stuck clicks and lost gestures. Free initial check in Hawalli.',
+    ar: 'تصليح تاتش باد لابتوب ويندوز للمؤشر اللي ينط والضغط المعلّق ومشاكل التمرير. فحص أولي مجاني بحولي.'
+  },
   'srv-gaming-upgrade': {
     en: 'Upgrade your existing tower. Check CPU, GPU, RAM, SSD and cooling compatibility in Hawalli. Tuning guide 20–40 KWD.',
     ar: 'طوّر جهازك الحالي. نفحص توافق المعالج والكرت والرام والتخزين والتبريد بحولي. ضبط الأداء 20–40 د.ك.'

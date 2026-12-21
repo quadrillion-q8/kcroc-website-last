@@ -1,3 +1,4 @@
+import { touchpadQuestions } from './touchpad';
 import { gamingQuestions } from './gamingUpgrade';
 type Pair = [string, string];
 type Specialist = {
@@ -166,10 +167,10 @@ const catalogue: Specialist[] = [
     related: ['srv-keyboard', 'srv-battery', 'srv-macbook-keyboard-trackpad'],
     hero: ['hp-stream-blue-laptop-keyboard-touchpad-closeup', 'Touchpad and keyboard on a blue HP Stream laptop', 'التاتش باد والكيبورد في لابتوب HP ستريم أزرق'],
     detail: ['dell-vostro-palmrest-touchpad-synaptics-underside', 'Underside of a Dell Vostro palm rest with a Synaptics touchpad', 'ظهر مسند اليد في ديل فوسترو مع تاتش باد سينابتكس'],
-    snippet: ["Laptop touchpad not clicking or cursor jumping? We check the cable, settings and palm rest in Hawalli before fitting a part. Free pickup across Kuwait.", "تاتش باد اللابتوب ما يضغط أو المؤشر ينط؟ نفحص الفلاتة والإعدادات ومسند اليد بحولي قبل التبديل. استلام وتوصيل مجاني بكل الكويت."],
-    intro: ['Cursor jumps, clicks stick or gestures stop working on a Windows laptop? We check settings, the ribbon cable and the palm rest before ordering a touchpad.', 'المؤشر ينط أو الضغط يعلق أو السحب بإصبعين ما يشتغل؟ نفحص إعدادات ويندوز والفلاتة ومسند اليد قبل طلب التاتش باد.'],
-    scope: ['Windows laptops with separate touchpads or integrated palm rests. If the touchpad is lifting, stop using and charging the laptop and avoid pressing it down. A swollen battery may be underneath.', 'للابتوبات ويندوز سواء التاتش باد منفصل أو مدمج بمسند اليد. إذا التاتش باد مرتفع وقف الاستخدام والشحن ولا تضغط عليه، ممكن البطارية تحته منتفخة.'],
-    intake: ['Laptop model: __. Cursor, clicks or gestures: __. Any lifting: __.', 'موديل اللابتوب: __. المشكلة بالمؤشر أو الضغط أو السحب: __. في ارتفاع بالسطح؟ __.'],
+    snippet: ['Laptop touchpad stuck, jumping or raised in Kuwait? Our Hawalli lab checks drivers, battery pressure and ribbon cables. Free initial diagnosis and pickup.', 'تاتش باد اللابتوب ما يشتغل أو المؤشر يتحرك بروحه؟ نفحص التعريفات والبطارية والفلاتة بمختبر حولي قبل التبديل. فحص أولي واستلام مجاني بالكويت.'],
+    intro: ['Is your Windows laptop touchpad or trackpad dead, jumping or hard to click? Our Hawalli lab checks for battery pressure, Windows driver issues and a loose ribbon cable before quoting a new part. No Fix, No Fee.', 'تاتش باد لابتوب ويندوز ما يشتغل، المؤشر ينط أو الضغطة ثقيلة؟ بمختبرنا في حولي نفحص ضغط البطارية وتعريفات ويندوز والفلاتة قبل تسعير قطعة جديدة. إذا ما صلحناه ما تدفع.'],
+    scope: ['We repair Windows laptop touchpads, ribbon connections and palm rests. If the keyboard also fails, tell us which keys stopped responding so we can check both inputs together.', 'نصلح تاتش باد لابتوبات ويندوز والفلاتة ومسند اليد. إذا الكيبورد فيه مشكلة بعد، حدّد لنا الأزرار اللي وقفت عشان نفحص الاثنين مع بعض.'],
+    intake: ['Brand and exact model or Service Tag: __. Symptom (no response, jumping, stiff or raised pad, spill): __.', 'الماركة والموديل الكامل أو Service Tag: __. المشكلة (ما يستجيب، المؤشر ينط، الضغط ثقيل، ارتفاع أو انسكاب): __.'],
     symptoms: [
       ['Cursor freezes while an external mouse works', 'المؤشر يعلق والماوس الخارجي يشتغل'],
       ['One side no longer clicks', 'جهة وحدة ما تضغط'],
@@ -178,21 +179,16 @@ const catalogue: Specialist[] = [
     ],
     checks: [
       ['Inspect the palm rest and battery area for distortion before powering on.', 'نشيّك على مسند اليد ومنطقة البطارية قبل التشغيل.'],
-      ['When safe, check the touchpad shortcut, Windows settings and driver detection.', 'إذا الوضع آمن نفحص زر التعطيل وإعدادات ويندوز والتعريف.'],
+      ['When safe, verify I2C HID detection, the touchpad shortcut and Windows Precision settings.', 'إذا الجهاز آمن نفحص I2C HID وزر التعطيل وإعدادات Windows Precision.'],
       ['Inspect the ribbon latch and match the touchpad or complete palm rest by part number.', 'نفحص قفل الفلاتة ونطابق رقم التاتش باد أو مسند اليد كامل.'],
-      ['Verify pointer control, clicks, dragging and supported gestures after fitting.', 'نجرب حركة المؤشر والضغط والسحب والإيماءات المدعومة عقب التركيب.']
+      ['Test tap-to-click, dragging, palm rejection and charger stability. Check two-finger scrolling, pinch zoom and three-finger switching where supported.', 'نجرب النقر والسحب وتجاهل راحة اليد والثبات مع الشاحن، والتمرير بإصبعين والتكبير والتبديل بثلاث أصابع حسب الدعم.']
     ],
-    questions: [
-      [["Can you match a touchpad without opening the laptop first?", "تقدرون تحددون التاتش باد من غير فك اللابتوب؟"], ["The model code and a photo of the keyboard area help narrow down the part. If the same model uses two connectors or different palm rests, we confirm the internal part number before ordering.", "كود الموديل وصورة منطقة الكيبورد يساعدون نحدد النوع. إذا نفس الموديل له أكثر من فيشة أو مسند يد نتأكد من رقم القطعة الداخلية قبل الطلب."]],
-      [['Can a loose cable cause intermittent input?', 'الفلاتة تسبب تقطيع؟'], ['Yes. If the cable or latch is at fault, we quote that repair before considering a complete pad.', 'إي، إذا الخلل بالفلاتة أو القفل نعطيك تكلفة تصليحه قبل تبديل القطعة كاملة.']],
-      [['Why do prices vary for the same laptop series?', 'ليش السعر يختلف بنفس السلسلة؟'], ['Some revisions use a separate pad. Others require the upper housing. The exact product code helps identify the assembly.', 'بعض الإصدارات فيها قطعة منفصلة وغيرها يحتاج الهيكل العلوي. كود الجهاز الكامل يحدد النوع.']],
-      [['Is this the right page for a MacBook?', 'هالخدمة حق ماك بوك؟'], ['Use MacBook Keyboard & Trackpad Replacement for Air and Pro models. The parts and fitting procedure differ.', 'للإير والبرو اختار خدمة تبديل كيبورد وتراك باد ماك بوك لأن القطع وطريقة التركيب تختلف.']]
-    ]
+    questions: touchpadQuestions
   }
 ];
 
 // Original AI-generated editorial hero imagery. These are not photographs of KCROC customer jobs.
-// Retain the original gallery hero only for the pre-existing social preview metadata.
+// The Windows touchpad service uses its gallery photo for both the hero and social preview.
 const specialistHeroIllustrations: Record<string, [string, string, string]> = {
   'srv-macbook-motherboard': ["macbook-motherboard-diagnostics-kuwait", "Illustration: MacBook-style logic board beside an opened laptop and diagnostic probes", "صورة توضيحية: مذربورد ماك بوك بجانب لابتوب مفتوح ومجسات الفحص"],
   'srv-gaming-upgrade': ["gaming-pc-memory-ssd-upgrade-kuwait", "Illustration: Open gaming PC with memory modules and an M.2 SSD ready for an upgrade", "صورة توضيحية: بي سي قيمنق مفتوح بجانبه رامات وقرص M.2 SSD للترقية"],
@@ -203,7 +199,8 @@ const specialistHeroIllustrations: Record<string, [string, string, string]> = {
 };
 
 export const specialistRepairs = catalogue.map(entry => {
-  const hero = specialistHeroIllustrations[entry.id];
+  const workshopHero = entry.id === 'srv-touchpad';
+  const hero = workshopHero ? entry.hero : specialistHeroIllustrations[entry.id];
   const localized = (index: 0 | 1) => ({
     intro: entry.intro[index], scope: entry.scope[index], intake: entry.intake[index],
     symptoms: entry.symptoms.map(pair => pair[index]),
@@ -213,7 +210,7 @@ export const specialistRepairs = catalogue.map(entry => {
   return {
     ...entry, ...localized(0), ar: localized(1),
     hero,
-    photo: '/images/editorial/' + hero[0] + '.webp',
+    photo: (workshopHero ? '/images/gallery/' : '/images/editorial/') + hero[0] + '.webp',
     ogPhoto: '/images/gallery/' + entry.hero[0] + '.webp',
     pricingPhoto: (entry.id === 'srv-gaming-upgrade' ? '/images/' : '/images/gallery/') + entry.detail[0] + '.webp'
   };

@@ -199,3 +199,30 @@ for (const prefix of ['', '/ar']) {
     assert.ok(read(path)('main a[href="' + route + '"]').length, path + ' links to ' + route);
   }
 }
+
+for (const prefix of ['', '/ar']) {
+  const route = prefix + '/laptop-touchpad-replacement-kuwait';
+  const battery = prefix ? '/ar/laptop-battery-replacement-kuwait' : '/battery-replacement-kuwait';
+  const hawalli = prefix ? '/ar/computer-repair-hawalli' : '/location/hawalli';
+  const $ = read(route);
+  const main = $('main');
+  assert.deepEqual(main.find('.upgrade-scroll').toArray().map(el=>$(el).find('tbody tr').length),[7,6,6]);
+  assert.equal(main.find('.touchpad-warning a').attr('href'),battery);
+  for (const photo of ['hp-stream-blue-laptop-keyboard-touchpad-closeup','dell-vostro-palmrest-touchpad-synaptics-underside']) {
+    assert.equal(main.find('img[src="/images/gallery/'+photo+'.webp"]').length,1,route+' '+photo);
+  }
+  const visible = main.find('details[data-kcroc-faq-item]').toArray().map(el => [
+    $(el).find('.kcroc-repair-faq-question').text().trim(), $(el).find('.kcroc-repair-faq-answer').text().trim()
+  ]);
+  assert.equal(visible.length,9);
+  const nodes = $('script[type="application/ld+json"]').toArray().flatMap(el => {
+    const node = JSON.parse($(el).text());
+    return node['@graph'] ?? [node];
+  });
+  assert.deepEqual(nodes.find(n=>n['@type']==='FAQPage').mainEntity.map(q=>[q.name,q.acceptedAnswer.text]),visible);
+  const offers = nodes.find(n=>n['@type']==='Service').offers;
+  assert.deepEqual(offers.map(o=>o.price ?? o.priceSpecification.minPrice),[0,15,25,15,25,35]);
+  for (const ref of [battery,hawalli,prefix+'/laptop-keyboard-replacement-kuwait',prefix+'/windows-installation-kuwait',prefix+'/spilled-water-on-laptop',prefix+'/services']) {
+    assert.ok(read(ref)('main a[href="'+route+'"]').length,ref+' links to '+route);
+  }
+}
