@@ -291,3 +291,6 @@
   .kcroc-quote-grid { grid-template-columns:minmax(0,1fr); gap:1rem; }
   .kcroc-repair[data-specialist] .kcroc-repair-hero { padding-block-start:1.5rem; }
 }
+
+/* Specialist editorial artwork is 16:9, so preserve the full frame rather than cropping technical details. */
+.kcroc-repair[data-specialist] .kcroc-repair-hero-image { aspect-ratio:16/9; height:auto; object-fit:contain; }

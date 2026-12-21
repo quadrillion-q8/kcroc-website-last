@@ -232,8 +232,8 @@ export default function RepairExpansionPage() {
                 <div className="kcroc-repair-image-wrap">
                   <img
                     src={item.photo}
-                    width={specialist || isMacSpill || isValorant ? 1400 : undefined}
-                    height={specialist || isMacSpill || isValorant ? 1400 : undefined}
+                    width={specialist ? 1440 : isMacSpill || isValorant ? 1400 : undefined}
+                    height={specialist ? 810 : isMacSpill || isValorant ? 1400 : undefined}
                     alt={ar ? visual.hero.ar : visual.hero.en}
                     data-kcroc-service-photo="hero"
                     loading="eager"
@@ -243,7 +243,7 @@ export default function RepairExpansionPage() {
                   />
                 </div>
                 <figcaption>
-                  <span className="kcroc-repair-image-tag">{isValorant ? t('UEFI', 'بيوس') : isWindows ? t('WINDOWS SETUP', 'تثبيت ويندوز') : t('COMPONENT DETAIL', 'تفاصيل المكوّن')}</span>
+                  <span className="kcroc-repair-image-tag">{specialist ? t('AI-GENERATED ILLUSTRATION', 'صورة توضيحية مولّدة بالذكاء الاصطناعي') : isValorant ? t('UEFI', 'بيوس') : isWindows ? t('WINDOWS SETUP', 'تثبيت ويندوز') : t('COMPONENT DETAIL', 'تفاصيل المكوّن')}</span>
                   <span>{ar ? visual.hero.ar : visual.hero.en}</span>
                 </figcaption>
               </figure>

@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import { KCROC_GRAPH } from '../../data/graph';
 import { ServiceEntity } from '../../types/knowledgeGraph';
 import { homepageServiceImage } from './homeImagePlan';
+import { SERVICE_DIRECTORY_IMAGE_ALTS_AR } from '../../data/serviceDirectoryImages';
 import { SectionHeader } from '@/components/ui/section-header';
 
 // Card summaries are specific to homepage discovery. Service pages use the full graph copy.
@@ -89,7 +90,7 @@ const ServiceCard = React.memo(({ service }: { service: ServiceEntity }) => {
           <img
             src={cardImage.src}
             srcSet={cardImage.src === service.contentImages?.[0]?.src && cardImage.src.endsWith('.webp') ? `${cardImage.src.replace(/\.webp$/, cardImage.src.startsWith('/images/gallery/') ? '.w640.webp' : '.w480.webp')} ${cardImage.src.startsWith('/images/gallery/') ? 640 : 480}w, ${cardImage.src} ${cardImage.width || 1000}w` : undefined}
-            alt={ar ? `فحص وتصليح ${localized?.title ?? service.title} في مختبر KCROC` : cardImage.alt}
+            alt={ar ? (cardImage.src.startsWith('/images/editorial/') ? SERVICE_DIRECTORY_IMAGE_ALTS_AR[cardImage.src] ?? cardImage.alt : `فحص وتصليح ${localized?.title ?? service.title} في مختبر KCROC`) : cardImage.alt}
             width={cardImage.width}
             height={cardImage.height}
             loading="lazy"

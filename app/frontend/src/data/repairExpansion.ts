@@ -1156,7 +1156,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
       relatedBrandIds: [], relatedResourcePaths: [{ label: 'Related repair service', path: item.parent }],
       relatedLocationIds: ['loc-hawalli'], relatedCaseStudyIds: [],
       contentImages: [
-        { src: item.photo, alt: 'hero' in item ? item.hero[1] : item.title + ' - repair process illustration from KCROC image library', placement: 'hero' },
+        { src: item.photo, alt: 'hero' in item ? item.hero[1] : item.title + ' - repair process illustration from KCROC image library', placement: 'hero', ...('ogPhoto' in item ? { width: 1440, height: 810 } : {}) },
         { src: item.pricingPhoto, alt: 'detail' in item ? item.detail[1] : item.title + ' - complementary internal component view', placement: 'coreFeatures' },
       ],
       coreFeatures: [...item.checks], faqs: enFaqs,
@@ -1164,7 +1164,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
         ? 'Loud fan or hot everyday laptop in Kuwait? Free initial diagnosis, internal dust cleaning and condition-based thermal paste at our Hawalli lab. Guide 15–20 KWD. Free pickup.'
         : item.scope + ' Diagnosis at our Hawalli lab. Kuwait-wide pickup, quote before work and 30-day warranty on covered completed repairs.'),
         canonicalUrl: enUrl, locale: 'en_KW', alternates, ogType: 'website',
-        ogImage: item.photo, ogImageAlt: item.title + ' - KCROC technical service image',
+        ogImage: 'ogPhoto' in item ? item.ogPhoto : item.photo, ogImageAlt: item.title + ' - KCROC technical service image',
         schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', ...(item.id === 'srv-macbook-liquid' ? ['FAQPage'] : [])],
         lastModified: 'intake' in item ? '2026-12-21T00:00:00+03:00' : item.id === 'srv-valorant' ? '2026-12-10T18:00:00+03:00' : item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-20T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }, { name: item.title, url: '/' + item.slug }] }
@@ -1176,7 +1176,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
       relatedServiceIds: [item.id],
       seo: { title: PREMIUM_SNIPPETS[item.slug]?.[2] ?? (item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? item.arabicTitle + ' | السعر 15–20 د.ك | KCROC' : item.arabicTitle + ' | KCROC'), description: PREMIUM_SNIPPETS[item.slug]?.[3] ?? (item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? 'اللابتوب يسخن أو المروحة صوتها عالي؟ فحص أولي مجاني وتنظيف داخلي ومعجون حراري حسب الحالة بمختبر حولي. السعر الإرشادي 15–20 د.ك واستلام وتوصيل مجاني بالكويت.' : item.ar.intro + ' فحص في مختبر حولي واستلام وتوصيل بالكويت، وعرض سعر قبل التصليح.'),
         canonicalUrl: arUrl, locale: 'ar_KW', alternates, ogType: 'website',
-        ogImage: item.photo, ogImageAlt: item.arabicTitle,
+        ogImage: 'ogPhoto' in item ? item.ogPhoto : item.photo, ogImageAlt: item.arabicTitle,
         schemaTypes: (item.slug === 'laptop-cleaning-thermal-paste-kuwait' || PHASE_TWO_SERVICE_IDS.has(item.id)) ? ['Service', 'WebPage', 'BreadcrumbList', 'LocalBusiness', 'FAQPage'] : ['WebPage', 'BreadcrumbList', 'LocalBusiness', ...(item.id === 'srv-macbook-liquid' ? ['FAQPage'] : [])],
         lastModified: 'intake' in item ? '2026-12-21T00:00:00+03:00' : item.id === 'srv-valorant' ? '2026-12-10T18:00:00+03:00' : item.slug === 'laptop-cleaning-thermal-paste-kuwait' ? '2026-11-24T00:00:00+03:00' : item.id === 'srv-macbook-liquid' ? '2026-12-20T00:00:00+03:00' : item.id === 'srv-desktop-psu' ? '2026-11-30T00:00:00+03:00' : PHASE_TWO_SERVICE_IDS.has(item.id) ? '2026-11-29T00:00:00+03:00' : stamp,
         breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'الخدمات', url: '/ar/services' }, { name: item.arabicTitle, url: '/ar/' + item.slug }] }
