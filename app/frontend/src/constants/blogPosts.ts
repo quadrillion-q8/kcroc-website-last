@@ -2307,17 +2307,17 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     "id": "news-windows-11-26h2-iso-released",
     "slug": "windows-11-26h2-iso-released",
-    "title": "Windows 11 26H2 ISO Download: November Rollout, Updates & Installation Guide",
-    "excerpt": "Windows 11 26H2 is available for eligible PCs, with automatic delivery expanding since November 18. Download the official x64 or Arm64 ISO, understand the November security and optional preview builds, and choose a safe installation path.",
-    "description": "Download Windows 11 26H2 ISO from Microsoft, check x64 and Arm64 options, November 2026 rollout and build status, and troubleshoot installation errors.",
+    "title": "Windows 11 26H2 ISO Download, December 2026 Builds and Installation Fixes",
+    "excerpt": "Choose the official x64 or Arm64 ISO, check your Windows 11 26H2 build and fix December update error 0x800f081f without wiping your PC.",
+    "description": "Download the Windows 11 26H2 ISO from Microsoft, compare December builds through 26300.10253 and troubleshoot 0x800f081f at 99% or Phone Link call failures.",
     "content": [
-      "Windows 11 26H2 is available for eligible PCs, with automatic delivery expanding since November 18. Download the official x64 or Arm64 ISO, understand the November security and optional preview builds, and choose a safe installation path.",
+      "Choose the official x64 or Arm64 ISO, check your Windows 11 26H2 build and fix December update error 0x800f081f without wiping your PC.",
       "For a working eligible PC, Windows Update is usually the least disruptive option. Use official installation media for a clean install, recovery or a virtual machine when appropriate."
     ],
     "richContent": [
       {
         "type": "paragraph",
-        "text": "Microsoft widened automatic delivery of Windows 11 version 26H2 on November 18, 2026. Eligible unmanaged PCs on 24H2 and 25H2 are first in this next phase. For users downloading installation media, the essential distinction is between the annual feature upgrade, the monthly security release and an optional preview."
+        "text": "Press Windows + R, type winver and press Enter. If the dialog shows version 26H2 and a build starting with 26300, you already have the feature update. Open Settings > Windows Update for monthly fixes. A new ISO is unnecessary for routine updates."
       },
       {
         "type": "editorialReference",
@@ -2327,15 +2327,15 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "type": "callout",
         "variant": "info",
-        "title": "At a glance — November 30, 2026",
-        "text": "Feature update: 26H2 (released September 29). Security baseline: KB5132061, build 26300.9974, November 10. Latest listed general-availability cumulative preview: KB5132057, build 26300.10075, November 19. The preview is optional; it is not a separate feature version or proof that the ISO contains that build."
+        "title": "Which 26H2 build should I see on December 21, 2026?",
+        "text": "The December 8 security update is build 26300.10248. Microsoft also lists 26300.10251 for an IIS security fix and 26300.10253 for an optional Bluetooth calling fix. Check Update history for the KB number. The ISO download page identifies the Windows version, and the installed build can change during setup."
       },
       {
         "type": "list",
         "items": [
           "For a healthy eligible PC, check Settings > Windows Update first. Automatic delivery is expanding, but timing depends on settings and compatibility.",
           "For a fresh installation, download the appropriate official ISO for x64 or Arm64 below. Back up the target drive first.",
-          "For a production PC, prioritize security updates; install an optional preview only when its documented changes justify the additional servicing step."
+          "If KB5135566 repeatedly fails at 99% with 0x800f081f, let Windows Update attempt its automatic repair first. See the recovery steps below if the error returns."
         ]
       },
       {
@@ -2354,6 +2354,25 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "type": "paragraph",
         "text": "For Arm-based PCs, Microsoft provides a separate Windows 11 Arm64 download page: https://www.microsoft.com/en-us/software-download/windows11arm64"
+      },
+      {
+        "type": "h2",
+        "id": "december-update-error-0x800f081f",
+        "text": "How to fix 0x800f081f when the December update fails at 99%"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use these steps if Windows still opens and Update history reports a failed December cumulative update. A progress bar sitting at 99% without an error is insufficient evidence. Keep the PC plugged in and avoid forcing a shutdown."
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Open Settings > Windows Update > Update history. Record the failed KB and error. Microsoft observed this failure on some PCs that previously installed the October 28 preview KB5127936.",
+          "Allow Windows Update to run its automatic repair. Restart when prompted, then check Update history for a successful installation and confirm the build with winver. If it succeeded, stop here.",
+          "If the same error returns, back up important files and open Settings > System > Recovery. Under Fix problems using Windows Update, choose Reinstall now. This reinstalls your current Windows version while retaining files, apps and settings.",
+          "If that option is missing on a managed PC, contact IT with the KB and error code. Avoid Reset this PC or booting from a USB installer for this repair."
+        ]
       },
       {
         "type": "h3",
@@ -2420,11 +2439,11 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "For managed PCs, validate critical applications and drivers with a targeted rollout before wider deployment. The November servicing releases also continue the transition to updated Secure Boot certificates."
+        "text": "For managed PCs, test critical apps and drivers on a small group first. Ask IT which cumulative update applies before installing a standalone package."
       },
       {
         "type": "h2",
-        "text": "Should You Install Windows 11 26H2 or Wait in November 2026?",
+        "text": "Should You Install Windows 11 26H2 or Wait?",
         "id": "should-install-or-wait"
       },
       {
@@ -2433,19 +2452,51 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "h3",
-        "text": "What Changed Between Launch and November 30?",
+        "text": "December 2026 build numbers and what changed",
         "id": "november-install-decision"
       },
       {
         "type": "paragraph",
-        "text": "Since the September launch, servicing has added the November 10 security release and November 19 optional preview. A preview is not required to be on 26H2. The preview includes a redesigned Search experience delivered in stages and improvements to the Run dialog. Feature availability can vary. Microsoft release notes: https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132057-windows-11-25h2-26h2-update"
+        "text": "Windows 11 26H2 launched on September 29. If winver shows 26300.9974 (KB5132061, November 10) or 26300.10075 (KB5132057, November 19 preview), check for December security updates. The December 8 release includes the November preview improvements. Microsoft has no regular late-December preview scheduled."
+      },
+      {
+        "type": "comparisonTable",
+        "title": "Windows 11 26H2 update history for December 2026",
+        "featureLabel": "Date and build",
+        "columns": [
+          "Update",
+          "When it matters"
+        ],
+        "rows": [
+          {
+            "feature": "Dec 8 · 26300.10248",
+            "values": [
+              "KB5135566",
+              "Monthly security release. Includes a startup fix for devices using PxHlpa64.sys version 3.1.16 or earlier with virtualization-based security."
+            ]
+          },
+          {
+            "feature": "Dec 10 · 26300.10251",
+            "values": [
+              "KB5143579",
+              "Out-of-band security update for Internet Information Services (IIS). Administrators should check exposure on machines hosting web applications."
+            ]
+          },
+          {
+            "feature": "Dec 11 · 26300.10253",
+            "values": [
+              "KB5143899",
+              "Optional cumulative update for Bluetooth hands-free calls. If calls work, you can leave this optional fix alone and keep security updates current."
+            ]
+          }
+        ]
       },
       {
         "type": "list",
         "items": [
           "If your PC is on 25H2 and running reliably, take 26H2 when Windows Update offers it for that device. Back up important files, confirm BitLocker recovery access and leave practical free space on C: before starting.",
           "If your PC is on 24H2 Home or Pro, note that this edition reached end of updates on October 13, 2026. Move to a supported Windows 11 release through an eligible, supported path; do not describe this as an actively serviced 24H2 consumer branch.",
-          "If your PC is on 24H2 Enterprise or Education, Microsoft's November KB5132061 page still lists those editions. Follow your organization's servicing policy and validate business applications before broad deployment.",
+          "If your PC is on 24H2 Enterprise or Education, Microsoft's December KB5135566 page still lists those editions. Follow your organization's servicing policy and validate business applications before broad deployment.",
           "If a safeguard hold blocks 26H2, do not force the ISO or Installation Assistant to bypass a known compatibility block on a work-critical PC. Check the exact driver, firmware or application issue in Windows release health first."
         ]
       },
@@ -2502,21 +2553,56 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "type": "h2",
         "id": "november-known-issues",
-        "text": "November Known Issues: Confirmed vs Resolved"
+        "text": "Windows 11 26H2 known issues and fixes in December 2026"
       },
       {
         "type": "paragraph",
-        "text": "Microsoft's release-health record distinguishes confirmed problems from resolved ones. Do not treat every slow PC or failed install as a documented 26H2 defect."
+        "text": "Match the symptom, build and affected software before changing drivers. A successful Bluetooth pairing and a failed phone call can occur together. A fixed CPU speed reading alone tells you little about actual performance."
       },
       {
         "type": "comparisonTable",
-        "title": "Microsoft release-health snapshot — November 30",
+        "title": "Microsoft release health and update notes, December 21, 2026",
         "featureLabel": "Issue",
         "columns": [
           "Status",
           "Practical action"
         ],
         "rows": [
+          {
+            "feature": "December update fails at 99% with 0x800f081f",
+            "values": [
+              "Mitigated December 18",
+              "Let Windows Update repair the installation. If it fails again, use the recovery steps above."
+            ]
+          },
+          {
+            "feature": "Phone Link pairs but calls fail",
+            "values": [
+              "Fixed in KB5143899",
+              "Check Windows Update > Advanced options > Optional updates. Test a call after restarting. Ordinary headphone playback is a separate issue."
+            ]
+          },
+          {
+            "feature": "Automatic Repair with old PxHlpa64.sys and VBS enabled",
+            "values": [
+              "Fix included in KB5135566",
+              "If Windows starts, install current security updates. If it cannot start, use the boot-loop guide above before considering a reinstall."
+            ]
+          },
+          {
+            "feature": "Task Manager shows a fixed CPU speed",
+            "values": [
+              "Confirmed display issue",
+              "Check a second monitoring tool under load before diagnosing throttling."
+            ]
+          },
+          {
+            "feature": "Revit reports corruption after Desktop Connector sync",
+            "values": [
+              "Listed by Microsoft",
+              "Preserve the cloud copy. Ask IT to verify the file version and request the Microsoft mitigation before overwriting a project."
+            ]
+          },
           {
             "feature": "USB Audio Class 1.0 Code 10 or no sound",
             "values": [
@@ -3070,7 +3156,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Check Microsoft's live Windows 11 release-health hub and the version-specific update history before diagnosing a problem as a 26H2 regression. The November 10 KB5132061 servicing page lists the improvements and known issues for that cumulative update, including a repair rollout for some failed November update installations. A general Windows 11 issue can affect several versions, while a version-specific issue may be tracked separately."
+        "text": "Check the Windows release-health page for version-wide problems and the support article for your exact KB. For example, a failed hands-free call after the December 8 update has a documented fix, while an unrelated headset playback problem needs separate troubleshooting."
       },
       {
         "type": "paragraph",
@@ -3231,7 +3317,7 @@ export const BLOG_POSTS: BlogPost[] = [
           },
           {
             "question": "What is the difference between the Windows 11 26H2 enablement package and the full ISO?",
-            "answer": "On an eligible, supported Windows 11 24H2 or 25H2 device, the enablement package activates features already staged by monthly servicing. For 26H2, Microsoft says an update released on or after September 22, 2026 (such as KB5124010) must be installed before the November 10 security update KB5132061. KB5132061 is the current November security cumulative update; KB5124010 is the prerequisite checkpoint, not a replacement for it. The full Windows 11 26H2 ISO is multi-gigabyte installation media for clean installs, offline workflows, virtual machines or rebuilding a Windows installation."
+            "answer": "On eligible 24H2 and 25H2 PCs, the enablement package switches on features already delivered through servicing. Windows Update checks prerequisites. A full ISO contains installation media for a new or rebuilt PC, a virtual machine or an in-place installation. For a routine upgrade, start in Windows Update."
           },
           {
             "question": "Will installing the Windows 11 26H2 ISO delete my files?",
@@ -3262,8 +3348,8 @@ export const BLOG_POSTS: BlogPost[] = [
             "answer": "Repeated freezes or blue screens after checking the official ISO checksum and testing a known-good USB drive can point to unstable RAM, an unhealthy NVMe SSD, overheating, firmware or motherboard power faults. Stop repeating the same install attempt; record the error code and test the machine systematically before trying again."
           },
           {
-            "question": "Which Windows 11 editions receive the November 10, 2026 KB5132061 update?",
-            "answer": "Microsoft lists KB5132061 for all editions of Windows 11 26H2 and 25H2, and for Windows 11 24H2 Enterprise and Education only. Windows 11 24H2 Home and Pro reached end of updates on October 13, 2026. Check the edition shown in Settings > System > About and follow the applicable support path."
+            "question": "Which Windows 11 editions receive the December 8, 2026 KB5135566 update?",
+            "answer": "Microsoft lists KB5135566 for all editions of Windows 11 26H2 and 25H2, and for Windows 11 24H2 Enterprise and Education only. Windows 11 24H2 Home and Pro reached end of updates on October 13, 2026. Check the edition shown in Settings > System > About and follow the applicable support path."
           },
           {
             "question": "Why is Go back unavailable after upgrading to Windows 11 26H2?",
@@ -3290,6 +3376,22 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
+        "text": "December 8 security update KB5135566: https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update"
+      },
+      {
+        "type": "paragraph",
+        "text": "December 10 IIS security update KB5143579: https://support.microsoft.com/help/5143579"
+      },
+      {
+        "type": "paragraph",
+        "text": "December 11 Bluetooth calling fix KB5143899: https://support.microsoft.com/help/5143899"
+      },
+      {
+        "type": "paragraph",
+        "text": "Build and release dates: https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
+      },
+      {
+        "type": "paragraph",
         "text": "November 10, 2026 security update KB5132061: https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132061-windows-11-24h2-25h2-26h2-security-update"
       },
       {
@@ -3312,13 +3414,13 @@ export const BLOG_POSTS: BlogPost[] = [
         "type": "callout",
         "variant": "info",
         "title": "Article update history",
-        "text": "September 30, 2026: original publication. November 14: November security servicing, rollback and setup guidance. November 30: updated rollout status, preview build, known issues, official ISO instructions and editorial organization. This is source-based analysis, not an independently benchmarked Windows release."
+        "text": "September 30, 2026: original publication. November 14: November security servicing, rollback and setup guidance. November 30: updated rollout status, preview build, known issues, official ISO instructions and editorial organization. December 21: checked December builds, optional Bluetooth fix and December 18 repair guidance. This is source-based analysis, not an independently benchmarked Windows release."
       }
     ],
     "image": "/images/dell-laptop-windows-update-repair-stack.webp",
     "discoverImage": "/images/discover/dell-laptop-windows-update-repair-stack-1200x675.webp",
     "date": "2026-09-30",
-    "technicalReviewDate": "2026-11-30",
+    "technicalReviewDate": "2026-12-21",
     "author": "Imran Natiq",
     "category": "Windows & Microsoft",
     "readTime": "16–20 min read",
@@ -3344,8 +3446,8 @@ export const BLOG_POSTS: BlogPost[] = [
       "SFC",
       "mbr2gpt"
     ],
-    "seoTitle": "Windows 11 26H2 ISO Download & November 2026 Update",
-    "seoDescription": "Official Windows 11 26H2 ISO download for x64 and Arm64, November rollout, KB5132061 and KB5132057 builds, installation steps and setup fixes.",
+    "seoTitle": "Windows 11 26H2 ISO Download & December 2026 Updates",
+    "seoDescription": "Download the Windows 11 26H2 ISO from Microsoft, compare December builds through 26300.10253 and troubleshoot 0x800f081f at 99% or Phone Link call failures.",
     "isGlobalGuide": true,
     "contentType": "news"
   },
