@@ -149,8 +149,8 @@ export const SEO_GRAPH = {
       "title": "Gaming PC Upgrade & Optimization Kuwait",
       "slug": "gaming-pc-upgrade-kuwait",
       "seo": {
-        "title": "Gaming PC Upgrade & Optimization Kuwait | KCROC",
-        "description": "Upgrade your gaming PC in Kuwait. Check CPU, RAM, SSD and cooler compatibility before buying. Send your build and KD budget to our Hawalli lab.",
+        "title": "Gaming PC Upgrade & Optimization Kuwait | Lab Tuning | KCROC",
+        "description": "Upgrade your existing gaming PC in Kuwait. DDR5, NVMe, GPU and AIO fitting, BIOS and fan tuning at our Hawalli lab. Free initial check and pickup.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/gaming-pc-upgrade-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -168,7 +168,7 @@ export const SEO_GRAPH = {
           "LocalBusiness",
           "FAQPage"
         ],
-        "lastModified": "2026-12-21T00:00:00+03:00",
+        "lastModified": "2026-12-22T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "Home",
@@ -184,27 +184,52 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "CPU, motherboard, memory, SSD and cooling upgrades for existing gaming PCs. We agree on a test you can repeat at the same settings. Record current specifications and reproduce the slowdown where possible.. Check CPU support, BIOS version, RAM generation, cooler clearance and power requirements.. Quote compatible options, identify reusable parts and install only what you approve.. Test startup, temperatures and stability, then compare the same workload when available.",
+      "description": "Tell us which game, resolution and settings you use. We agree on a repeatable test and explain what changed. FPS gains vary by game and system. Record current specifications and reproduce the slowdown where possible.. Check CPU support, BIOS version, RAM generation, cooler clearance and power requirements.. Quote compatible options, identify reusable parts and install only what you approve.. Test startup, temperatures and stability, then compare the same workload when available.",
       "faqs": [
         {
           "id": "srv-gaming-upgrade-faq-0",
-          "title": "Can you work within a fixed budget in KD?",
-          "answer": "Send your spending limit including labour and the game you care about most. We can price the most useful change first and explain which parts you can keep. Performance varies by game and settings."
+          "title": "How much does a gaming PC upgrade cost in Kuwait?",
+          "answer": "The initial check is free. RAM or SSD installation labour is 5–10 KWD, thermal service 20–30 KWD, tuning 20–40 KWD and standard Windows setup labour 10–15 KWD. We quote parts and other installations separately. You approve the total first."
         },
         {
           "id": "srv-gaming-upgrade-faq-1",
-          "title": "Will more RAM increase FPS?",
-          "answer": "Extra capacity helps when memory pressure is causing stalls. If the game already has enough memory, we check CPU load and temperatures before suggesting a purchase."
+          "title": "Can I bring parts I already bought?",
+          "answer": "Yes. Send the model numbers of your RAM, SSD, graphics card, CPU, cooler or PSU with your current specifications. We check fit, BIOS support and power needs before arranging pickup of the complete tower."
         },
         {
           "id": "srv-gaming-upgrade-faq-2",
-          "title": "Can I bring my own parts?",
-          "answer": "Send exact part numbers first. We check compatibility and quote installation and testing separately from supplied parts."
+          "title": "Can I bring only a box of new components?",
+          "answer": "No. We upgrade and tune an existing desktop. Bring the complete PC so we can check it before fitting parts and test it again under load. We do not assemble a new computer from loose parts or sell components individually."
         },
         {
           "id": "srv-gaming-upgrade-faq-3",
-          "title": "Do I need a full platform change?",
-          "answer": "A supported CPU may fit the existing board. Changing socket or memory generation may require a matching board, cooler mount or RAM kit."
+          "title": "Why does my PC stutter even with a fast GPU?",
+          "answer": "A busy CPU thread, memory pressure, driver changes or clocks dropping as the system heats up can interrupt frame delivery. We compare frame times, temperatures and clock speeds in the same scene before recommending a purchase."
+        },
+        {
+          "id": "srv-gaming-upgrade-faq-4",
+          "title": "Will a graphics card upgrade require a new PSU?",
+          "answer": "It depends on the exact card, processor and power supply. We check the manufacturer’s requirements, sustained capacity, short power spikes and compatible cables. If replacement is needed, we quote a sealed unit for your tower."
+        },
+        {
+          "id": "srv-gaming-upgrade-faq-5",
+          "title": "Will I lose my games or files?",
+          "answer": "Adding RAM or a second SSD normally leaves the existing drive intact. A clean Windows installation can erase the target drive. Back up important files first and tell us which drive contains Windows before approving any storage work."
+        },
+        {
+          "id": "srv-gaming-upgrade-faq-6",
+          "title": "Can you upgrade Alienware, HP OMEN or Lenovo Legion desktops?",
+          "answer": "Many models accept memory or storage changes. A nonstandard motherboard, power connector or tight case can limit processor and graphics options. A photo of the model code helps us check your exact version."
+        },
+        {
+          "id": "srv-gaming-upgrade-faq-7",
+          "title": "What if the screen stays black after I fitted new parts?",
+          "answer": "Tell us what changed and which diagnostic light stays on. We check memory training, seating, BIOS support and power connections. A tower that no longer starts needs a fault check before further upgrades."
+        },
+        {
+          "id": "srv-gaming-upgrade-faq-8",
+          "title": "Where do you do the work and how does pickup work?",
+          "answer": "We collect and return complete towers free across all six governorates. Send your area and block to agree on a time. Installation and testing take place in our Hawalli lab at Shop 19, basement, Al Mullah Complex, Ibn Khaldoun Street, daily 10 AM–10 PM."
         }
       ]
     },
@@ -215,8 +240,8 @@ export const SEO_GRAPH = {
       "title": "تطوير وتحسين أداء بي سي قيمنق بالكويت",
       "slug": "ar/gaming-pc-upgrade-kuwait",
       "seo": {
-        "title": "تطوير وتحسين أداء بي سي قيمنق بالكويت | KCROC",
-        "description": "تبي تطور بي سي قيمنق بالكويت؟ دز مواصفاتك وميزانيتك بالدينار لمختبر حولي. نراجع توافق المعالج والرام والتخزين والمبرد قبل الشراء.",
+        "title": "تطوير بي سي قيمنق بالكويت وضبط الأداء في حولي | KCROC",
+        "description": "تطوير بي سي قيمنق بالكويت وتركيب رام DDR5 وNVMe وكرت شاشة ومبرد مائي وضبط البيوس والمراوح بمختبر حولي. فحص أولي واستلام مجاني.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/gaming-pc-upgrade-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -234,7 +259,7 @@ export const SEO_GRAPH = {
           "LocalBusiness",
           "FAQPage"
         ],
-        "lastModified": "2026-12-21T00:00:00+03:00",
+        "lastModified": "2026-12-22T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "الرئيسية",
@@ -250,7 +275,7 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "قبل لا تشتري قطع، دز لنا اسم اللعبة ودقة الشاشة وميزانيتك. نشوف شنو يحد الأداء وشنو يركب على المذربورد والكيس والباور سبلاي. نطور المعالج والمذربورد والرام والتخزين والتبريد لجهازك الحالي. نتفق على اختبار تقدر تعيده بنفس الإعدادات.",
+      "description": "طوّر كمبيوتر الألعاب اللي عندك بمختبرنا المجهز للحماية من الكهرباء الساكنة في حولي. جيب قطعك أو تأكد من التوافق قبل الشراء. نركب المعالج وكرت الشاشة ورام DDR4 أو DDR5 وقرص NVMe والمبرد والباور ونجرب الجهاز تحت الضغط. قول لنا شنو اللعبة ودقة الشاشة والإعدادات. نتفق على اختبار نقدر نكرره ونوضح شنو تغيّر. فرق الفريمات يختلف حسب اللعبة والجهاز.",
       "featuredFAQIds": [],
       "about": [],
       "keywords": []
@@ -13153,7 +13178,7 @@ export const SEO_GRAPH = {
       {
         "id": "srv-gaming-upgrade",
         "title": "Gaming PC Upgrade & Optimization Kuwait",
-        "description": "CPU, motherboard, memory, SSD and cooling upgrades for existing gaming PCs. We agree on a test you can repeat at the same settings. Record current specifications and reproduce the slowdown where possible.. Check CPU support, BIOS version, RAM generation, cooler clearance and power requirements.. Quote compatible options, identify reusable parts and install only what you approve.. Test startup, temperatures and stability, then compare the same workload when available."
+        "description": "Tell us which game, resolution and settings you use. We agree on a repeatable test and explain what changed. FPS gains vary by game and system. Record current specifications and reproduce the slowdown where possible.. Check CPU support, BIOS version, RAM generation, cooler clearance and power requirements.. Quote compatible options, identify reusable parts and install only what you approve.. Test startup, temperatures and stability, then compare the same workload when available."
       },
       {
         "id": "srv-laptop-ports",

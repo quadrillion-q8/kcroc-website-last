@@ -1,3 +1,4 @@
+import { UpgradePrices } from './GamingUpgradeGuide';
 import { MacBoardPricing } from './MacBoardGuide';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
@@ -11,17 +12,19 @@ export function SpecialistQuote({ service, ar }: Props) {
   const { trackConversion } = useAnalytics();
   const index = ar ? 1 : 0;
   const quote = specialistQuotes[service.id];
+  const upgrade = service.id === 'srv-gaming-upgrade';
   const board = service.id === 'srv-macbook-motherboard';
   const local = ar ? service.ar : service;
   return (
     <section className="kcroc-repair-symptoms" id="service-quote" aria-labelledby="quote-heading">
+      {upgrade && <UpgradePrices ar={ar} />}
       {board && <MacBoardPricing ar={ar} />}
       <div className="kcroc-repair-container kcroc-quote-grid">
         <div>
           <p className="kcroc-repair-eyebrow">{ar ? 'الفحص الأولي مجاني' : 'Free initial assessment'}</p>
-          {board ? <h3>{ar ? 'شنو تحتاج تدز لنا؟' : 'Before you request a quote'}</h3> : <h2 id="quote-heading">{ar ? 'شلون نحسب التكلفة؟' : 'What affects your quote?'}</h2>}
-          <p>{quote.price[index]}</p>
-          <p>{ar ? 'نأكد لك المبلغ بالدينار وموعد الإنجاز حسب توفر القطع قبل ما توافق.' : 'We confirm the total in KWD and the expected turnaround based on parts availability before you approve any work.'}</p>
+          {board || upgrade ? <h3>{ar ? 'شنو تحتاج تدز لنا؟' : 'Before you request a quote'}</h3> : <h2 id="quote-heading">{ar ? 'شلون نحسب التكلفة؟' : 'What affects your quote?'}</h2>}
+          <p>{upgrade ? quote.send[index] : quote.price[index]}</p>
+          {!upgrade && <p>{ar ? 'نأكد لك المبلغ بالدينار وموعد الإنجاز حسب توفر القطع قبل ما توافق.' : 'We confirm the total in KWD and the expected turnaround based on parts availability before you approve any work.'}</p>}
         </div>
         <div>
           <h3>{quote.prompt[index]}</h3>

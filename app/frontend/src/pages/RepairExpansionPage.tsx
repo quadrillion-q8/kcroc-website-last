@@ -1,3 +1,4 @@
+import { GamingUpgradeGuide } from './GamingUpgradeGuide';
 import { MacBoardGuide } from './MacBoardGuide';
 import MacSpillGuide from './MacSpillGuide';
 import { ValorantDiagnostics, ValorantPricing, ValorantSymptomChoices } from './ValorantDiagnostics';
@@ -103,6 +104,7 @@ export default function RepairExpansionPage() {
   const locale = ar ? 'ar' : 'en';
   const t = (english: string, arabic: string) => ar ? arabic : english;
   const copy = ar ? item.ar : item;
+  const isUpgrade = item.id === 'srv-gaming-upgrade';
   const isMacBoard = item.id === 'srv-macbook-motherboard';
   const specialist = 'intake' in item ? item : undefined;
   const visual = specialist ? {
@@ -202,7 +204,7 @@ export default function RepairExpansionPage() {
                     [ShieldCheck, t("Official Windows", "ويندوز رسمي"), t("Legitimate licence · OEM drivers", "ترخيص قانوني · تعريفات الشركة")],
                     [Truck, t("Free pickup", "استلام مجاني"), t("Eligible bookings across Kuwait", "للحجوزات المؤهلة بكل الكويت")],
                   ] as const).map(([Icon, value, label]) => <div key={value}><span className="kcroc-windows-fact-value"><Icon aria-hidden="true" /><strong>{value}</strong></span><small>{label}</small></div>)}
-                </div> : isMacBoard ? null : <div className="kcroc-repair-hero-facts">
+                </div> : isMacBoard || isUpgrade ? null : <div className="kcroc-repair-hero-facts">
                   <span><MapPin aria-hidden="true" />{specialist ? t('Free pickup across Kuwait', 'استلام مجاني بكل الكويت') : t('Repair work at our Hawalli lab', 'التصليح داخل مختبر حولي')}</span>
                   <span><ShieldCheck aria-hidden="true" />{specialist ? t('Free initial check in Hawalli', 'فحص أولي مجاني بحولي') : t('Quote before paid work', 'السعر واضح قبل أي عمل')}</span>
                   {publishedGuide && <span>{publishedGuide}</span>}
@@ -216,6 +218,12 @@ export default function RepairExpansionPage() {
                 </div>}
                 <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} localQuote={Boolean(specialist)} whatsappLabel={quote ? quote.action[ar ? 1 : 0] : isValorant ? t("Send the VAN error photo on WhatsApp", "دز صورة الخطأ على واتساب") : isMacSpill ? t('Free WhatsApp triage', 'استشارة مجانية على واتساب') : undefined} showPricing className="kcroc-repair-actions" />
                 {hasEnhancedConversion && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
+                {isUpgrade && <div className="kcroc-repair-hero-facts">
+                  <span>{t('Free compatibility check', 'فحص التوافق مجاني')}</span>
+                  <span>{t('RAM or SSD labour 5–10 KWD', 'تركيب رام أو قرص 5–10 د.ك')}</span>
+                  <span>{t('PC tuning 20–40 KWD', 'ضبط الأداء 20–40 د.ك')}</span>
+                  <span>{t('Free pickup across Kuwait', 'استلام مجاني بكل الكويت')}</span>
+                </div>}
                 {isMacBoard && <div className="kcroc-repair-hero-facts">
                   <span>{t('Free initial diagnosis', 'فحص أولي مجاني')}</span>
                   <span>{t('Board repair guide', 'تصليح البورد حسب الفحص')} <bdi dir="ltr">45–100+</bdi> {t('KWD', 'د.ك')}</span>
@@ -351,11 +359,12 @@ export default function RepairExpansionPage() {
         </div>}
         {isWindows && <section className="kcroc-repair-premium" aria-labelledby="windows-lab-standard"><div className="kcroc-repair-container"><p className="kcroc-repair-eyebrow">{t("THE KCROC DIFFERENCE", "الفرق مع KCROC")}</p><h2 id="windows-lab-standard">{t("Why choose a hardware lab instead of a quick format?", "ليش تختار مختبر هاردوير بدل فورمات سريع؟")}</h2><div className="kcroc-repair-handover-grid">{[[t("Check the drive first", "نفحص التخزين أول"),t("A new installation cannot fix failing storage. We check drive health and other hardware as indicated before recommending a wipe.", "تنزيل ويندوز ما يصلح تخزين خربان. نفحص صحة التخزين والهاردوير حسب الحاجة قبل اقتراح الفورمات.")],[t("Official media and correct licence", "وسائط رسمية وترخيص صحيح"),t("We match the Windows edition to a legitimate licence and use official Microsoft installation media, not activation bypasses.", "نطابق النسخة مع الترخيص القانوني ونستخدم وسائط مايكروسوفت الرسمية بدون تجاوز التفعيل.")],[t("Model-specific drivers", "تعريفات حسب الموديل"),t("We check chipset, storage controller, Wi-Fi, sound and graphics support rather than relying only on generic drivers.", "نفحص تعريفات الشيبست والتخزين والواي فاي والصوت والشاشة بدل الاعتماد على تعريفات عامة فقط.")],[t("Privacy and accountable handover", "خصوصية وتسليم بعد الفحص"),t(`Approve any partition changes first. We verify supported functions and explain the covered ${getWarrantyLabel()} before return.`, `ما نغير الأقسام قبل موافقتك. نختبر الوظائف المدعومة ونوضح ضمان ${KCROC_POLICY.warranty.durationDays} يوم للشغل المشمول قبل التسليم.`)]].map(([heading,description]) => <article key={heading}><h3>{heading}</h3><p>{description}</p></article>)}</div></div></section>}
 
-        <section className="kcroc-repair-diagnosis" aria-labelledby="kcroc-repair-diagnosis-title">
+        {isUpgrade && <GamingUpgradeGuide ar={ar} />}
+        <section className="kcroc-repair-diagnosis"  aria-labelledby="kcroc-repair-diagnosis-title">
           <div className="kcroc-repair-container">
             <div className="kcroc-repair-section-intro kcroc-repair-diagnosis-head">
               <p className="kcroc-repair-eyebrow">{t('INSPECT · IDENTIFY · REPAIR · RETEST', 'نفحص · نحدد العطل · نصلح · نختبر')}</p>
-              <h2 id="kcroc-repair-diagnosis-title">{t('What happens in the repair lab', 'شنو نفحص داخل المختبر؟')}</h2>
+              <h2 id="kcroc-repair-diagnosis-title">{isUpgrade ? t("What happens in the Hawalli lab", "شنو نسوي بمختبر حولي؟") : t('What happens in the repair lab', 'شنو نفحص داخل المختبر؟')}</h2>
               <p>{specialist ? t('We confirm the parts, labour and expected timing with you after the free initial inspection. Work starts with your approval.', 'عقب الفحص الأولي المجاني نوضح لك تكلفة القطع والشغل والمدة المتوقعة. نبدأ عقب موافقتك.') : t(
                 'Our checks follow the device and its reported fault. We confirm the cause before discussing parts, pricing or repair steps.',
                 'الفحص يعتمد على الجهاز والأعراض اللي ذكرتها. نحدد السبب قبل ما نتكلم عن القطع والسعر وخطوات التصليح.'
@@ -375,8 +384,8 @@ export default function RepairExpansionPage() {
               <figure className="kcroc-repair-detail-figure">
                 <img
                   src={'detailPhoto' in item ? item.detailPhoto : item.pricingPhoto}
-                  width={specialist || isMacSpill || isValorant ? 1400 : undefined}
-                  height={specialist || isMacSpill || isValorant ? 1400 : undefined}
+                  width={isUpgrade ? 1000 : specialist || isMacSpill || isValorant ? 1400 : undefined}
+                  height={isUpgrade ? 1000 : specialist || isMacSpill || isValorant ? 1400 : undefined}
                   alt={ar ? visual.detail.ar : visual.detail.en}
                   data-kcroc-service-photo="detail"
                   loading="lazy"
@@ -457,6 +466,7 @@ export default function RepairExpansionPage() {
               <p className="kcroc-repair-eyebrow">{t('READY FOR THE NEXT STEP?', 'تبي تعرف الخطوة التالية؟')}</p>
               <h2 id="kcroc-repair-next-title">{specialist ? t('Free pickup or drop off in Hawalli', 'استلام مجاني أو تسليم بمختبر حولي') : isCharger ? t('Send your charger label for a compatibility check', 'أرسل صورة بيانات الشاحن عشان نفحص التوافق') : isGamingThermal ? t('Get your gaming rig checked — three details for a quote', 'خلنا نفحص بي سي القيمنق — ثلاث معلومات للعرض') : isMacInput ? t('Send your MacBook A-number for an installed quote', 'أرسل رقم موديل الماك بوك عشان السعر الشامل') : isWindows ? t('Get your Windows repair quote', 'اطلب سعر تصليح وتنزيل ويندوز') : t('Tell us your device model and the problem', 'أرسل موديل الجهاز واشرح العطل')}</h2>
               {specialist ? <>
+                 {isUpgrade && <p>{t('From Salmiya, Kuwait City or elsewhere in Kuwait, send your area and block. Keep the tower assembled and tell us about any loose components before collection.', 'سواء بالسالمية أو مدينة الكويت أو أي منطقة ثانية، دز المنطقة والقطعة. خل الكيس كامل وبلّغنا عن أي قطعة مو ثابتة قبل الاستلام.')}</p>}
                 {isMacBoard && <p>{t('Pickup areas include Salmiya, Kuwait City, Jabriya, Mishref, Bayan, Sabah Al Salem, Farwaniya, Jahra, Ahmadi, Fahaheel, Mangaf and Mahboula.', 'نستلم من السالمية ومدينة الكويت والجابرية ومشرف وبيان وصباح السالم والفروانية والجهراء والأحمدي والفحيحيل والمنقف والمهبولة.')}</p>}
                 <p>{t('Send your area and block to arrange free pickup and return anywhere in Kuwait. All work takes place at our Hawalli lab.', 'دز منطقتك والقطعة عشان نرتب الاستلام والتوصيل المجاني بكل الكويت. الشغل كله بمختبر حولي.')}</p>
                 <p>{t('Visit daily from 10 AM to 10 PM at ', 'تقدر تزورنا يومياً من 10 الصبح إلى 10 بالليل في ')}

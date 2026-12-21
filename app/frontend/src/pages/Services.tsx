@@ -18,6 +18,7 @@ const CORE_SERVICE_ORDER = [
   'srv-desktop-pc',
   'srv-macbook',
   'srv-gaming',
+  'srv-gaming-upgrade',
   'srv-gaming-laptop',
   'srv-motherboard',
   'srv-screen',
@@ -31,6 +32,10 @@ const CORE_SERVICE_ORDER = [
 const SERVICE_FAQ_IDS = ['faq-cost', 'faq-pick-and-drop', 'faq-warranty', 'faq-no-fix'] as const;
 
 const DIRECTORY_SUMMARIES: Partial<Record<string, { en: string; ar: string }>> = {
+  'srv-gaming-upgrade': {
+    en: 'Upgrade your existing tower. Check CPU, GPU, RAM, SSD and cooling compatibility in Hawalli. Tuning guide 20–40 KWD.',
+    ar: 'طوّر جهازك الحالي. نفحص توافق المعالج والكرت والرام والتخزين والتبريد بحولي. ضبط الأداء 20–40 د.ك.'
+  },
   'page-macbook-battery-replacement': {
     en: 'We check battery health and charging, then match the replacement to your MacBook Air or Pro. Labour starts at 8 KWD, plus the battery. We confirm the total before work.',
     ar: 'نفحص البطارية والشحن ونطابق البطارية مع موديل ماك بوك Air أو Pro. أجرة التركيب من 8 د.ك، وسعر البطارية ينحسب بروحه. نأكد السعر الكامل قبل الشغل.',

@@ -1,3 +1,4 @@
+import { gamingQuestions } from './gamingUpgrade';
 type Pair = [string, string];
 type Specialist = {
   slug: string; id: string; parent: string; related: string[];
@@ -49,11 +50,11 @@ const catalogue: Specialist[] = [
     primary: 'gaming PC upgrade Kuwait', parent: '/gaming-pc-repair-kuwait',
     related: ['srv-gaming-case', 'srv-ssd-ram', 'srv-desktop-psu'],
     hero: ['acer-predator-orion-9000-gaming-pc-repair-kuwait', 'Acer Predator Orion 9000 gaming desktop', 'بي سي قيمنق أيسر بريداتور أوريون 9000'],
-    detail: ['hp-desktop-pc-cpu-cooler-fan-and-ram-slots-inside-view-kuwait', 'CPU cooler and memory slots inside an HP desktop', 'مبرد المعالج وفتحات الرام داخل جهاز HP مكتبي'],
-    snippet: ["Upgrade your gaming PC in Kuwait. Check CPU, RAM, SSD and cooler compatibility before buying. Send your build and KD budget to our Hawalli lab.", "تبي تطور بي سي قيمنق بالكويت؟ دز مواصفاتك وميزانيتك بالدينار لمختبر حولي. نراجع توافق المعالج والرام والتخزين والمبرد قبل الشراء."],
-    intro: ['Tell us your game, resolution and budget before buying parts. We check what limits your current PC and which upgrades fit your motherboard, case and power supply.', 'قبل لا تشتري قطع، دز لنا اسم اللعبة ودقة الشاشة وميزانيتك. نشوف شنو يحد الأداء وشنو يركب على المذربورد والكيس والباور سبلاي.'],
-    scope: ['CPU, motherboard, memory, SSD and cooling upgrades for existing gaming PCs. We agree on a test you can repeat at the same settings.', 'نطور المعالج والمذربورد والرام والتخزين والتبريد لجهازك الحالي. نتفق على اختبار تقدر تعيده بنفس الإعدادات.'],
-    intake: ['CPU and board: __. Game and resolution: __. Target and budget: __.', 'المعالج والمذربورد: __. اللعبة والدقة: __. الأداء المطلوب والميزانية: __.'],
+    detail: ['gaming-pc-deepcool-aio-liquid-cooler-installation', 'DeepCool AIO pump and tubing beside the memory slots in an open gaming tower', 'مضخة مبرد DeepCool المائي والأنابيب بجانب فتحات الرام داخل بي سي قيمنق مفتوح'],
+    snippet: ['Upgrade your existing gaming PC in Kuwait. DDR5, NVMe, GPU and AIO fitting, BIOS and fan tuning at our Hawalli lab. Free initial check and pickup.', 'تطوير بي سي قيمنق بالكويت وتركيب رام DDR5 وNVMe وكرت شاشة ومبرد مائي وضبط البيوس والمراوح بمختبر حولي. فحص أولي واستلام مجاني.'],
+    intro: ['Upgrade your existing gaming desktop at our ESD-safe Hawalli lab. Bring your parts or check compatibility before buying. We fit CPUs, graphics cards, DDR4 or DDR5 memory, NVMe drives, coolers and power supplies, then test the PC under load.', 'طوّر كمبيوتر الألعاب اللي عندك بمختبرنا المجهز للحماية من الكهرباء الساكنة في حولي. جيب قطعك أو تأكد من التوافق قبل الشراء. نركب المعالج وكرت الشاشة ورام DDR4 أو DDR5 وقرص NVMe والمبرد والباور ونجرب الجهاز تحت الضغط.'],
+    scope: ['Tell us which game, resolution and settings you use. We agree on a repeatable test and explain what changed. FPS gains vary by game and system.', 'قول لنا شنو اللعبة ودقة الشاشة والإعدادات. نتفق على اختبار نقدر نكرره ونوضح شنو تغيّر. فرق الفريمات يختلف حسب اللعبة والجهاز.'],
+    intake: ['Existing tower CPU/GPU: __. Board and PSU: __. Upgrade or issue (RAM, SSD, GPU, cooler, power, FPS or heat): __. Parts bought yet? __. Game, resolution and budget in KD: __.', 'معالج وكرت جهازي الحالي: __. المذربورد والباور: __. الترقية أو المشكلة (رام، تخزين، كرت، تبريد، باور، فريمات أو حرارة): __. شريت القطع؟ __. اللعبة والدقة والميزانية بالدينار: __.'],
     symptoms: [
       ['Frame times jump during busy scenes', 'تقطيع بالمشاهد المزدحمة'],
       ['Memory fills up when gaming and streaming', 'الرام تمتلي وقت اللعب والبث'],
@@ -66,12 +67,7 @@ const catalogue: Specialist[] = [
       ['Quote compatible options, identify reusable parts and install only what you approve.', 'نوضح تكلفة الخيارات والقطع اللي تقدر تحتفظ فيها ونركب اللي توافق عليه.'],
       ['Test startup, temperatures and stability, then compare the same workload when available.', 'نختبر الإقلاع والحرارة والثبات ونقارن الأداء بنفس الاختبار إذا متاح.']
     ],
-    questions: [
-      [["Can you work within a fixed budget in KD?", "تقدرون تطوّرون الجهاز على ميزانية محددة بالدينار؟"], ["Send your spending limit including labour and the game you care about most. We can price the most useful change first and explain which parts you can keep. Performance varies by game and settings.", "دز الحد الأعلى مع أجرة التركيب واسم أهم لعبة عندك. نسعّر التغيير اللي يفيدك أكثر أول ونقول لك شنو تقدر تحتفظ فيه. الأداء يختلف حسب اللعبة والإعدادات."]],
-      [['Will more RAM increase FPS?', 'زيادة الرام ترفع الفريمات؟'], ['Extra capacity helps when memory pressure is causing stalls. If the game already has enough memory, we check CPU load and temperatures before suggesting a purchase.', 'تفيد إذا نقص الذاكرة يسبب التقطيع. إذا الرام كافية نفحص ضغط المعالج والحرارة قبل ما نقترح شراء قطعة.']],
-      [['Can I bring my own parts?', 'أقدر أجيب قطعي؟'], ['Send exact part numbers first. We check compatibility and quote installation and testing separately from supplied parts.', 'دز أرقام القطع أول. نتأكد من التوافق ونعطيك أجرة التركيب والاختبار منفصلة عن سعر القطع.']],
-      [['Do I need a full platform change?', 'لازم أغيّر المنصة كاملة؟'], ['A supported CPU may fit the existing board. Changing socket or memory generation may require a matching board, cooler mount or RAM kit.', 'ممكن يركب معالج مدعوم على بوردك. تغيير السوكت أو جيل الذاكرة ممكن يحتاج بورد مناسب أو قاعدة مبرد أو طقم رام.']]
-    ]
+    questions: gamingQuestions
   },
   {
     id: 'srv-laptop-ports', slug: 'laptop-usb-hdmi-port-replacement-kuwait',
@@ -219,6 +215,6 @@ export const specialistRepairs = catalogue.map(entry => {
     hero,
     photo: '/images/editorial/' + hero[0] + '.webp',
     ogPhoto: '/images/gallery/' + entry.hero[0] + '.webp',
-    pricingPhoto: '/images/gallery/' + entry.detail[0] + '.webp'
+    pricingPhoto: (entry.id === 'srv-gaming-upgrade' ? '/images/' : '/images/gallery/') + entry.detail[0] + '.webp'
   };
 });
