@@ -11,8 +11,8 @@ export const SEO_GRAPH = {
       "title": "MacBook Motherboard Repair Kuwait",
       "slug": "macbook-motherboard-repair-kuwait",
       "seo": {
-        "title": "MacBook Motherboard Repair Kuwait | KCROC",
-        "description": "MacBook Air or Pro dead or charging intermittently? Free initial motherboard diagnosis in Hawalli, pickup across Kuwait and a quote before repair.",
+        "title": "MacBook Motherboard & Logic Board Repair Kuwait | KCROC Lab",
+        "description": "Component-level MacBook Air & Pro motherboard repair in Hawalli, Kuwait. No power, 5V charging or liquid damage. Free diagnosis and pickup. Guide 45–100+ KWD.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/macbook-motherboard-repair-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -30,7 +30,7 @@ export const SEO_GRAPH = {
           "LocalBusiness",
           "FAQPage"
         ],
-        "lastModified": "2026-12-21T00:00:00+03:00",
+        "lastModified": "2026-12-22T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "Home",
@@ -46,27 +46,52 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "Component-level repairs for confirmed MacBook power faults. The board revision and the extent of damage determine whether we can repair the original board. Identify the Air or Pro model and inspect the board for corrosion or prior work.. Check the adapter, charging input and battery path separately.. Trace missing supply voltages or shorts and quote the affected circuit before soldering.. After repair, repeat cold starts and check charging, sleep and wake where supported.",
+      "description": "Component-level repairs for confirmed MacBook power faults. The board revision and the extent of damage determine whether we can repair the original board. Match the 820 board number to the schematic and boardview, then inspect connectors, previous soldering and corrosion under a stereo microscope. Isolate the adapter, cable, input board and battery path before measuring the affected power rails. Explain the measurements and quote the failed circuit. Start micro-soldering only with your approval. Repeat cold starts, verify USB-C negotiation (20V where supported) and charging current, then check the display, sleep, wake and thermal stability under load",
       "faqs": [
         {
           "id": "srv-macbook-motherboard-faq-0",
-          "title": "Can you check a MacBook already quoted for a full board replacement?",
-          "answer": "Yes. Share the model and previous diagnosis with personal details hidden. We inspect the original board and explain whether a component repair is practical before you decide."
+          "title": "How much does MacBook motherboard repair cost in Kuwait?",
+          "answer": "Initial diagnosis is free. The guide for component repair is 45–100+ KWD. Damage across several circuits can cost more than 100 KWD. We confirm parts and labour for your model before you approve the work."
         },
         {
           "id": "srv-macbook-motherboard-faq-1",
-          "title": "Does a black screen mean the motherboard has failed?",
-          "answer": "A startup sound or external picture can point toward the display path. Tell us what still works so we can test that first."
+          "title": "Can you fix my original board after another shop recommended replacement?",
+          "answer": "Yes, if testing isolates a repairable component or copper trace. Send the previous diagnosis with personal details hidden. We can assess the original board under the microscope before you commit to a replacement."
         },
         {
           "id": "srv-macbook-motherboard-faq-2",
-          "title": "What if coffee spilled on it?",
-          "answer": "Keep it off and unplugged. Tell us when the spill happened so we can start with a liquid damage inspection."
+          "title": "Do you check Intel and Apple silicon MacBook Air and Pro models?",
+          "answer": "Yes. We diagnose Intel models including T2 systems and Apple silicon models including M1, M2, M3 and M4. We check the board revision before confirming which work and parts are available."
         },
         {
           "id": "srv-macbook-motherboard-faq-3",
-          "title": "How is the price decided?",
-          "answer": "A single damaged connector and corrosion across several circuits involve different work. We explain the findings, parts and total before you decide."
+          "title": "Why does USB-C stay at 5V or show no power?",
+          "answer": "A compatible charger and cable must negotiate higher voltage with the Mac. One silent port and several ports stuck at 5V suggest different tests. A damaged connector, a controller fault or a short on a shared supply can all interrupt charging."
+        },
+        {
+          "id": "srv-macbook-motherboard-faq-4",
+          "title": "Will I still have access to my files?",
+          "answer": "We cannot guarantee access to files or offer standalone data recovery. If the Mac is dry and runs safely, back it up before handover. After a spill, leave it off even if you need a backup."
+        },
+        {
+          "id": "srv-macbook-motherboard-faq-5",
+          "title": "Is KCROC an Apple Authorized Service Provider?",
+          "answer": "No. KCROC is an independent computer repair lab in Hawalli. Our technicians diagnose individual circuits and carry out micro-soldering on repairable boards."
+        },
+        {
+          "id": "srv-macbook-motherboard-faq-6",
+          "title": "What if the motherboard cannot be repaired?",
+          "answer": "No Fix, No Fee applies. If damage to the board layers, processor or storage rules out a practical repair, we explain the findings and return the Mac without a diagnostic or unsuccessful repair charge."
+        },
+        {
+          "id": "srv-macbook-motherboard-faq-7",
+          "title": "Where do I find my MacBook A-number?",
+          "answer": "Look for an A followed by four digits in the small print on the underside near the hinge. Send that code, for example A2337 or A2442, your symptom and area to +965 55301913 on WhatsApp. Hide the serial number in photos."
+        },
+        {
+          "id": "srv-macbook-motherboard-faq-8",
+          "title": "Where is the lab and how does free pickup work?",
+          "answer": "Send your area and block for free collection and return across all six governorates. All board work happens in Hawalli. Enter Al Mullah Complex on Ibn Khaldoun Street and go down to Basement Shop 19, open daily from 10 AM to 10 PM."
         }
       ]
     },
@@ -77,8 +102,8 @@ export const SEO_GRAPH = {
       "title": "تصليح مذربورد ماك بوك بالكويت",
       "slug": "ar/macbook-motherboard-repair-kuwait",
       "seo": {
-        "title": "تصليح مذربورد ماك بوك بالكويت | KCROC",
-        "description": "ماك بوك إير أو برو ما يشتغل أو شحنه يفصل؟ فحص أولي مجاني للمذربورد بحولي، واستلام وتوصيل بكل الكويت وعرض سعر قبل التصليح.",
+        "title": "تصليح مذربورد ماك بوك بالكويت | لوجيك بورد إير وبرو | KCROC",
+        "description": "تصليح مذربورد ماك بوك إير وبرو بحولي. الجهاز طافي أو الشحن واقف على 5 فولت؟ الفحص الأولي والاستلام مجاني بالكويت. السعر الإرشادي 45–100+ د.ك.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/macbook-motherboard-repair-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -96,7 +121,7 @@ export const SEO_GRAPH = {
           "LocalBusiness",
           "FAQPage"
         ],
-        "lastModified": "2026-12-21T00:00:00+03:00",
+        "lastModified": "2026-12-22T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "الرئيسية",
@@ -112,7 +137,7 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "الماك بوك إير أو برو ما يشتغل؟ بمختبر حولي نفحص الشاحن والبطارية ودوائر الباور قبل ما نعطيك سعر تصليح المذربورد. نصلّح أعطال الباور على مستوى القطع بعد التأكد من العطل. إصدار المذربورد وحجم الضرر يحددون إذا نقدر نصلّح البورد الأصلي.",
+      "description": "ماك بوك إير أو برو طافي وما يشتغل؟ نفحص الشاحن ودوائر USB-C وخطوط الباور قبل ما نقترح تبديل اللوحة. بمختبرنا في حولي نحمي الجهاز من الكهرباء الساكنة ونصلّح المذربورد الأصلي (لوجيك بورد) باللحام الدقيق إذا أمكن. نصلّح أعطال الباور على مستوى القطع بعد التأكد من العطل. إصدار المذربورد وحجم الضرر يحددون إذا نقدر نصلّح البورد الأصلي.",
       "featuredFAQIds": [],
       "about": [],
       "keywords": []
@@ -3419,7 +3444,7 @@ export const SEO_GRAPH = {
       "title": "تصليح اللوحة الأم في الكويت",
       "slug": "ar/motherboard-repair-kuwait",
       "seo": {
-        "title": "تصليح المذربورد في الكويت | لابتوب وكمبيوتر وماك بوك | KCROC",
+        "title": "تصليح المذربورد في الكويت | لابتوب ويندوز وكمبيوتر مكتبي | KCROC",
         "description": "نفحص دوائر الشحن والطاقة وآثار السوائل على اللوحة الأم. بعض إصلاحات المذربورد تبدأ من 25 د.ك حسب العطل. فحص أولي واستلام مجاني وسعر قبل التصليح.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/motherboard-repair-kuwait",
         "locale": "ar_KW",
@@ -7414,8 +7439,8 @@ export const SEO_GRAPH = {
         },
         {
           "id": "faq-macbook-repair-cost-vs-apple",
-          "title": "How much does MacBook motherboard repair cost compared to Apple?",
-          "answer": "Initial diagnostics are free. The service page lists a starting price of 25 KWD, but the final quote depends on the exact fault, model, parts and repair method. We provide the quote before paid work begins; comparisons with another provider depend on its specific quote."
+          "title": "How do I compare MacBook repair quotes?",
+          "answer": "Initial diagnosis is free. Selected MacBook work starts at 25 KWD. Original board repair is a separate 45–100+ KWD guide. Compare the same repair scope, parts and warranty before approving a quote."
         },
         {
           "id": "faq-genuine-parts-macbook",
@@ -7849,8 +7874,8 @@ export const SEO_GRAPH = {
       "title": "Motherboard Repair Kuwait",
       "slug": "motherboard-repair-kuwait",
       "seo": {
-        "title": "Laptop & MacBook Motherboard Repair Kuwait | KCROC",
-        "description": "Motherboard repair for laptops, desktop PCs and MacBooks in Kuwait. Selected component repairs start from 25 KWD, with free diagnosis, pickup and delivery, and a 30-day warranty.",
+        "title": "Laptop & PC Motherboard Repair Kuwait | KCROC",
+        "description": "Motherboard repair for Windows laptops, gaming laptops and desktop PCs in Kuwait. Selected component repairs start from 25 KWD, with free diagnosis, pickup and delivery, and a 30-day warranty.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/motherboard-repair-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -7904,8 +7929,8 @@ export const SEO_GRAPH = {
         },
         {
           "id": "faq-macbook-and-windows-boards",
-          "title": "Do you repair both MacBook motherboards and Windows motherboards?",
-          "answer": "Yes — MacBook motherboards (Intel and Apple Silicon) and Windows laptop or desktop motherboards across all major brands."
+          "title": "Which PC motherboards can you check?",
+          "answer": "We check Windows laptops, gaming laptops and desktop PC boards. For an Apple laptop, choose the dedicated MacBook motherboard service below."
         },
         {
           "id": "faq-motherboard-not-repairable",
@@ -13123,7 +13148,7 @@ export const SEO_GRAPH = {
       {
         "id": "srv-macbook-motherboard",
         "title": "MacBook Motherboard Repair Kuwait",
-        "description": "Component-level repairs for confirmed MacBook power faults. The board revision and the extent of damage determine whether we can repair the original board. Identify the Air or Pro model and inspect the board for corrosion or prior work.. Check the adapter, charging input and battery path separately.. Trace missing supply voltages or shorts and quote the affected circuit before soldering.. After repair, repeat cold starts and check charging, sleep and wake where supported."
+        "description": "Component-level repairs for confirmed MacBook power faults. The board revision and the extent of damage determine whether we can repair the original board. Match the 820 board number to the schematic and boardview, then inspect connectors, previous soldering and corrosion under a stereo microscope. Isolate the adapter, cable, input board and battery path before measuring the affected power rails. Explain the measurements and quote the failed circuit. Start micro-soldering only with your approval. Repeat cold starts, verify USB-C negotiation (20V where supported) and charging current, then check the display, sleep, wake and thermal stability under load"
       },
       {
         "id": "srv-gaming-upgrade",

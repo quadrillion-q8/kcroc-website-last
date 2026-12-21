@@ -307,7 +307,10 @@ export default function HawalliLocationPage() {
               <p className="text-sm text-slate-400 leading-relaxed">
                 Need chip-level diagnostics for a laptop or MacBook?{' '}
                 <Link to="/motherboard-repair-kuwait" className="font-semibold text-cyan-300 underline decoration-cyan-500/40 underline-offset-4 hover:text-cyan-200">
-                  Laptop and MacBook motherboard repair
+                  Laptop and PC motherboard repair
+                </Link>{' or '}
+                <Link to="/macbook-motherboard-repair-kuwait" className="font-semibold text-cyan-300 underline underline-offset-4">
+                  MacBook motherboard repair
                 </Link>
                 .
               </p>

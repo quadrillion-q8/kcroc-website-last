@@ -139,3 +139,30 @@ for (const prefix of ['', '/ar']) {
     assert.equal(read(prefix + '/' + route)('main a[href="' + target + '"]').length, 1, route + ' link to ' + target);
   }
 }
+
+for (const prefix of ['', '/ar']) {
+  const route = prefix + '/macbook-motherboard-repair-kuwait';
+  const $ = read(route);
+  const main = $('main');
+  assert.equal($('link[rel="canonical"]').attr('href'), 'https://www.computerrepairkuwait.com' + route);
+  assert.equal(main.find('#service-quote table').length, 2, route + ' price and replacement tables');
+  for (const term of ['45–100+', '35–90+', 'PPBUS_AON', 'CD3217', 'A2337', 'A2992']) {
+    assert.ok(main.find('table, dl').text().includes(term), route + ' visible ' + term);
+  }
+  const visible = main.find('details[data-kcroc-faq-item]').toArray().map(el => [
+    $(el).find('.kcroc-repair-faq-question').text().trim(),
+    $(el).find('.kcroc-repair-faq-answer').text().trim()
+  ]);
+  assert.equal(visible.length, 9);
+  const nodes = $('script[type="application/ld+json"]').toArray().flatMap(el => {
+    const node = JSON.parse($(el).text());
+    return node['@graph'] ?? [node];
+  });
+  const faq = nodes.filter(node => node['@type'] === 'FAQPage');
+  assert.equal(faq.length, 1);
+  assert.deepEqual(faq[0].mainEntity.map(q => [q.name, q.acceptedAnswer.text]), visible);
+  const spec = nodes.find(node => node['@type'] === 'Service')?.offers?.priceSpecification;
+  assert.equal(spec?.priceCurrency, 'KWD');
+  assert.equal(spec.minPrice, 45);
+  assert.equal(spec.maxPrice, undefined);
+}
