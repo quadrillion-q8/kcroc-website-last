@@ -51,7 +51,17 @@ for (const [en,ar] of pairs) {
   assert.equal(main.attr('dir'),'rtl',ar+' RTL');
   assert.equal(main.find('[data-service-conversion="ar"]').length,1,ar+' shared conversion');
   assert.equal(main.find('[data-service-action="booking"][href="/ar/book"]').length,1,ar+' local booking');
-  const pricingTarget = en === "/macbook-liquid-damage-repair-kuwait" ? "#mac-spill-pricing" : "/ar/pricing";
+  const specialist = ['/macbook-motherboard-repair-kuwait','/gaming-pc-upgrade-kuwait','/laptop-usb-hdmi-port-replacement-kuwait','/all-in-one-computer-repair-kuwait','/gaming-pc-case-replacement-kuwait','/laptop-touchpad-replacement-kuwait'].includes(en);
+  if (specialist) for (const page of [e,a]) {
+    assert.equal(page('main #service-quote .kcroc-quote-option').length,4,en+' quote options');
+    assert.equal(page('main [data-service-action="pricing"][href="#service-quote"]').length,1,en+' local price target');
+    for (const row of page('main .kcroc-quote-option').toArray()) {
+      const link = new URL(page(row).find('a').attr('href'));
+      assert.equal(link.origin + link.pathname,'https://wa.me/96555301913');
+      assert.ok(link.searchParams.get('text').includes(page(row).find('summary').text().trim()),en+' selected request');
+    }
+  }
+  const pricingTarget = specialist ? '#service-quote' : en === "/macbook-liquid-damage-repair-kuwait" ? "#mac-spill-pricing" : "/ar/pricing";
   assert.equal(main.find(`[data-service-action="pricing"][href="${pricingTarget}"]`).length,1,ar+" local pricing");
   const wa=main.find('[data-service-action="whatsapp"]').attr('href') || '';
   assert.ok(/^https:\/\/wa\.me\//.test(wa),ar+' WhatsApp URL');

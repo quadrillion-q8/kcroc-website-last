@@ -1,3 +1,4 @@
+import { specialistRepairs } from '../data/specialistRepairs';
 // File: src/utils/whatsappIntent.ts
 import { KCROC_GRAPH } from '../data/graph';
 import { isArabicPath } from './locale';
@@ -37,6 +38,18 @@ export const macbookScreenRequest = {
   en: 'Hi KCROC, can you quote my MacBook screen repair including parts and labour? I can send a photo.',
   ar: 'السلام عليكم، جم سعر تصليح شاشة الماك بوك مع التركيب؟ إذا لم أعرف رقم الموديل أرجو مساعدتي في تحديده.',
 };
+
+export function specialistRequest(service: typeof specialistRepairs[number], ar: boolean, symptom?: string) {
+  const situation = symptom ? symptom + '. ' : '';
+  return ar
+    ? 'السلام عليكم، أبي عرض سعر لخدمة ' + service.arabicTitle + '. ' + situation + service.ar.intake + ' المنطقة: __. جم التكلفة والمدة المتوقعة؟'
+    : 'Hello KCROC, please quote for ' + service.title + '. ' + situation + service.intake + ' Pickup area: __. What is the estimated cost and turnaround?';
+}
+
+for (const service of specialistRepairs) {
+  repairRequests['/' + service.slug] = specialistRequest(service, false);
+  repairRequests['/ar/' + service.slug] = specialistRequest(service, true);
+}
 
 export const repairRequestFor = (path: string) => repairRequests[path];
 

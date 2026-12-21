@@ -13,6 +13,7 @@ type Props = {
   whatsappLabel?: string;
   bookingLabel?: string;
   showPricing?: boolean;
+  localQuote?: boolean;
   className?: string;
 };
 export default function ServiceConversionActions(props: Props) {
@@ -24,10 +25,10 @@ export default function ServiceConversionActions(props: Props) {
   );
 }
 
-function Actions({ locale, entityId, whatsappHref, whatsappLabel, bookingLabel, showPricing: pricingRequested = false, className }: Props) {
+function Actions({ localQuote, locale, entityId, whatsappHref, whatsappLabel, bookingLabel, showPricing: pricingRequested = false, className }: Props) {
   const { trackConversion } = useAnalytics();
   const spill = entityId.endsWith('srv-macbook-liquid');
-  const showPricing = pricingRequested && !spill;
+  const showPricing = pricingRequested && !spill && !localQuote;
   const ar = locale === 'ar';
   const t = (en: string, arabic: string) => ar ? arabic : en;
   const eventName = (kind: string) => 'service_hero_' + kind + '_' + entityId + (ar ? '_ar' : '');
@@ -54,6 +55,10 @@ function Actions({ locale, entityId, whatsappHref, whatsappLabel, bookingLabel, 
       {pricingRequested && spill && <a data-service-action="pricing" href="#mac-spill-pricing"
         onClick={() => trackConversion('cta_click', { cta_name: eventName('pricing'), button_position: 'service_hero' })}
         className={common}>{t('See spill prices', 'شوف أسعار التصليح')}</a>}
+      {pricingRequested && localQuote && <a data-service-action="pricing" href="#service-quote" className={common}
+        onClick={() => trackConversion('cta_click', { cta_name: eventName('pricing'), button_position: 'service_hero' })}>
+        <Tag className="h-4 w-4" aria-hidden="true" /> {t('What affects the price?', 'شلون نحسب السعر؟')}
+      </a>}
       {showPricing && <Link data-service-action="pricing" to={localizedSitePath('/pricing', locale)} onClick={() => trackConversion('cta_click', { cta_name: eventName('pricing'), button_position: 'service_hero' })} className={common + ' border border-slate-700 text-slate-200 hover:border-cyan-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400'}>
         <Tag className="h-4 w-4" aria-hidden="true" /> {t('View repair pricing', 'راجع أسعار التصليح')}
       </Link>}
