@@ -626,8 +626,8 @@ export const SEO_GRAPH = {
       "title": "Laptop Touchpad Replacement Kuwait",
       "slug": "laptop-touchpad-replacement-kuwait",
       "seo": {
-        "title": "Laptop Touchpad Replacement Kuwait | KCROC",
-        "description": "Laptop touchpad not clicking or cursor jumping? We check the cable, settings and palm rest in Hawalli before fitting a part. Free pickup across Kuwait.",
+        "title": "Laptop Touchpad Replacement & Repair Kuwait | Hawalli Lab",
+        "description": "Laptop touchpad stuck, jumping or raised in Kuwait? Our Hawalli lab checks drivers, battery pressure and ribbon cables. Free initial diagnosis and pickup.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/laptop-touchpad-replacement-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -645,7 +645,7 @@ export const SEO_GRAPH = {
           "LocalBusiness",
           "FAQPage"
         ],
-        "lastModified": "2026-12-21T00:00:00+03:00",
+        "lastModified": "2026-12-22T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "Home",
@@ -661,27 +661,52 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "Windows laptops with separate touchpads or integrated palm rests. If the touchpad is lifting, stop using and charging the laptop and avoid pressing it down. A swollen battery may be underneath. Inspect the palm rest and battery area for distortion before powering on.. When safe, check the touchpad shortcut, Windows settings and driver detection.. Inspect the ribbon latch and match the touchpad or complete palm rest by part number.. Verify pointer control, clicks, dragging and supported gestures after fitting.",
+      "description": "We repair Windows laptop touchpads, ribbon connections and palm rests. If the keyboard also fails, tell us which keys stopped responding so we can check both inputs together. Inspect the palm rest and battery area for distortion before powering on.. When safe, verify I2C HID detection, the touchpad shortcut and Windows Precision settings.. Inspect the ribbon latch and match the touchpad or complete palm rest by part number.. Test tap-to-click, dragging, palm rejection and charger stability. Check two-finger scrolling, pinch zoom and three-finger switching where supported.",
       "faqs": [
         {
           "id": "srv-touchpad-faq-0",
-          "title": "Can you match a touchpad without opening the laptop first?",
-          "answer": "The model code and a photo of the keyboard area help narrow down the part. If the same model uses two connectors or different palm rests, we confirm the internal part number before ordering."
+          "title": "How much does laptop touchpad repair cost in Kuwait?",
+          "answer": "The first check is free. Selected general laptop repairs start at 15 KWD. A replacement trackpad has no flat rate. We confirm the exact part and labour in writing, and work starts only with your approval."
         },
         {
           "id": "srv-touchpad-faq-1",
-          "title": "Can a loose cable cause intermittent input?",
-          "answer": "Yes. If the cable or latch is at fault, we quote that repair before considering a complete pad."
+          "title": "My touchpad is raised or stiff. Could the battery be swollen?",
+          "answer": "Yes. Stop using and charging the laptop. Do not force a click or push the case closed. Call before arranging transport. If only the internal battery needs replacing, prices start at 25 KWD including installation."
         },
         {
           "id": "srv-touchpad-faq-2",
-          "title": "Why do prices vary for the same laptop series?",
-          "answer": "Some revisions use a separate pad. Others require the upper housing. The exact product code helps identify the assembly."
+          "title": "Can I keep my keyboard and palm rest?",
+          "answer": "A separately mounted pad can often be changed on its own. With a bonded assembly or damaged support frame, we check whether a complete upper cover is needed. Ask us to confirm the keyboard layout if it comes with the cover."
         },
         {
           "id": "srv-touchpad-faq-3",
-          "title": "Is this the right page for a MacBook?",
-          "answer": "Use MacBook Keyboard & Trackpad Replacement for Air and Pro models. The parts and fitting procedure differ."
+          "title": "Why did the touchpad stop working after a Windows 11 update or format?",
+          "answer": "A disabled setting or missing controller driver can interrupt detection. We check the model’s shortcut, firmware options where available, I2C HID status and the matching manufacturer drivers before opening a safe, undamaged laptop."
+        },
+        {
+          "id": "srv-touchpad-faq-4",
+          "title": "Why does my cursor jump only when the charger is connected?",
+          "answer": "Electrical interference can affect touch input. Bring the adapter you normally use. We compare it with a compatible test charger and check the power connection before quoting a new module."
+        },
+        {
+          "id": "srv-touchpad-faq-5",
+          "title": "Do you repair Dell, HP, Lenovo, ASUS, Acer and MSI touchpads?",
+          "answer": "Yes, including business and gaming laptops. Two machines with the same series name can use different cables or brackets. We check the exact revision and local part availability before confirming a date."
+        },
+        {
+          "id": "srv-touchpad-faq-6",
+          "title": "Is this the service for a MacBook Force Touch trackpad?",
+          "answer": "For MacBook Air or Pro, choose MacBook Keyboard & Trackpad Replacement below. Send the A-number if available. The MacBook inspection and quote are separate from the Windows prices here."
+        },
+        {
+          "id": "srv-touchpad-faq-7",
+          "title": "What model details should I send on WhatsApp?",
+          "answer": "Check the original box or underside label if safe. Send the model, symptom and Kuwait area to +965 55301913. A Dell Service Tag, HP Product Number or Lenovo MTM can help. Share identifiers privately and hide serial numbers in public photos."
+        },
+        {
+          "id": "srv-touchpad-faq-8",
+          "title": "Where is the repair done and how does free pickup work?",
+          "answer": "We collect and return eligible laptops across all six Kuwait governorates. Send your area and block to arrange pickup. All repairs take place at Shop 19, basement, Al Mullah Complex, Ibn Khaldoun Street, Hawalli, daily from 10 AM to 10 PM."
         }
       ]
     },
@@ -692,8 +717,8 @@ export const SEO_GRAPH = {
       "title": "تبديل تاتش باد اللابتوب بالكويت",
       "slug": "ar/laptop-touchpad-replacement-kuwait",
       "seo": {
-        "title": "تبديل تاتش باد اللابتوب بالكويت | KCROC",
-        "description": "تاتش باد اللابتوب ما يضغط أو المؤشر ينط؟ نفحص الفلاتة والإعدادات ومسند اليد بحولي قبل التبديل. استلام وتوصيل مجاني بكل الكويت.",
+        "title": "تبديل وتصليح تاتش باد اللابتوب بالكويت | مختبر حولي",
+        "description": "تاتش باد اللابتوب ما يشتغل أو المؤشر يتحرك بروحه؟ نفحص التعريفات والبطارية والفلاتة بمختبر حولي قبل التبديل. فحص أولي واستلام مجاني بالكويت.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/laptop-touchpad-replacement-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -711,7 +736,7 @@ export const SEO_GRAPH = {
           "LocalBusiness",
           "FAQPage"
         ],
-        "lastModified": "2026-12-21T00:00:00+03:00",
+        "lastModified": "2026-12-22T00:00:00+03:00",
         "breadcrumbs": [
           {
             "name": "الرئيسية",
@@ -727,7 +752,7 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "المؤشر ينط أو الضغط يعلق أو السحب بإصبعين ما يشتغل؟ نفحص إعدادات ويندوز والفلاتة ومسند اليد قبل طلب التاتش باد. للابتوبات ويندوز سواء التاتش باد منفصل أو مدمج بمسند اليد. إذا التاتش باد مرتفع وقف الاستخدام والشحن ولا تضغط عليه، ممكن البطارية تحته منتفخة.",
+      "description": "تاتش باد لابتوب ويندوز ما يشتغل، المؤشر ينط أو الضغطة ثقيلة؟ بمختبرنا في حولي نفحص ضغط البطارية وتعريفات ويندوز والفلاتة قبل تسعير قطعة جديدة. إذا ما صلحناه ما تدفع. نصلح تاتش باد لابتوبات ويندوز والفلاتة ومسند اليد. إذا الكيبورد فيه مشكلة بعد، حدّد لنا الأزرار اللي وقفت عشان نفحص الاثنين مع بعض.",
       "featuredFAQIds": [],
       "about": [],
       "keywords": []
@@ -13198,7 +13223,7 @@ export const SEO_GRAPH = {
       {
         "id": "srv-touchpad",
         "title": "Laptop Touchpad Replacement Kuwait",
-        "description": "Windows laptops with separate touchpads or integrated palm rests. If the touchpad is lifting, stop using and charging the laptop and avoid pressing it down. A swollen battery may be underneath. Inspect the palm rest and battery area for distortion before powering on.. When safe, check the touchpad shortcut, Windows settings and driver detection.. Inspect the ribbon latch and match the touchpad or complete palm rest by part number.. Verify pointer control, clicks, dragging and supported gestures after fitting."
+        "description": "We repair Windows laptop touchpads, ribbon connections and palm rests. If the keyboard also fails, tell us which keys stopped responding so we can check both inputs together. Inspect the palm rest and battery area for distortion before powering on.. When safe, verify I2C HID detection, the touchpad shortcut and Windows Precision settings.. Inspect the ribbon latch and match the touchpad or complete palm rest by part number.. Test tap-to-click, dragging, palm rejection and charger stability. Check two-finger scrolling, pinch zoom and three-finger switching where supported."
       },
       {
         "id": "srv-laptop-thermal-service",

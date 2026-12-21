@@ -350,7 +350,7 @@ export const NAV_GRAPH = {
       "id": "srv-touchpad",
       "slug": "laptop-touchpad-replacement-kuwait",
       "title": "Laptop Touchpad Replacement Kuwait",
-      "description": "Windows laptops with separate touchpads or integrated palm rests. If the touchpad is lifting, stop using and charging the laptop and avoid pressing it down. A swollen battery may be underneath. Inspect the palm rest and battery area for distortion before powering on.. When safe, check the touchpad shortcut, Windows settings and driver detection.. Inspect the ribbon latch and match the touchpad or complete palm rest by part number.. Verify pointer control, clicks, dragging and supported gestures after fitting.",
+      "description": "We repair Windows laptop touchpads, ribbon connections and palm rests. If the keyboard also fails, tell us which keys stopped responding so we can check both inputs together. Inspect the palm rest and battery area for distortion before powering on.. When safe, verify I2C HID detection, the touchpad shortcut and Windows Precision settings.. Inspect the ribbon latch and match the touchpad or complete palm rest by part number.. Test tap-to-click, dragging, palm rejection and charger stability. Check two-finger scrolling, pinch zoom and three-finger switching where supported.",
       "iconKey": "cpu",
       "popular": false,
       "noFixNoFee": false,

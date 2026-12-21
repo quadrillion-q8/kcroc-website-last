@@ -53,6 +53,7 @@ interface SEOEngineProps {
   collection?: { title: string; description: string; name: string; items: { name: string; path: string }[] };
 }
 
+import { touchpadOffers } from '../../data/touchpad';
 import { gamingOffers } from '../../data/gamingUpgrade';
 
 const macBoardOffer = (ar: boolean) => ({
@@ -536,7 +537,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
                 ]
               }
             } : {}),
-            "offers": service.id === 'srv-gaming-upgrade' ? gamingOffers(false) : service.id === 'srv-macbook-motherboard' ? macBoardOffer(false) : service.slug === 'laptop-liquid-damage-repair-kuwait' ? {
+            "offers": service.id === 'srv-touchpad' ? touchpadOffers(false) : service.id === 'srv-gaming-upgrade' ? gamingOffers(false) : service.id === 'srv-macbook-motherboard' ? macBoardOffer(false) : service.slug === 'laptop-liquid-damage-repair-kuwait' ? {
               "@type": "AggregateOffer",
               "priceCurrency": "KWD",
               "lowPrice": 35,
@@ -603,6 +604,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
             "serviceType": item.arabicTitle, "inLanguage": "ar-KW",
             "provider": { "@id": `${business.websiteUrl}/#business` },
             "areaServed": { "@type": "Country", "name": "الكويت" },
+            ...(item.id === 'srv-touchpad' ? { offers: touchpadOffers(true) } : {}),
             ...(item.id === 'srv-gaming-upgrade' ? { offers: gamingOffers(true) } : {}),
             ...(item.id === 'srv-macbook-motherboard' ? { offers: macBoardOffer(true) } : {}),
             ...(item.id === 'srv-laptop-charger' ? { "offers": {

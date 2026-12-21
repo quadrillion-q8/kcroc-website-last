@@ -325,3 +325,5 @@
   .upgrade-scroll :is(th,td) { padding:.75rem; }
   .kcroc-repair[data-specialist="srv-gaming-upgrade"] .kcroc-repair-hero-facts span { font-size:.86rem; line-height:1.45; }
 }
+.touchpad-warning { border-inline-start:4px solid #94471c; background:#fff6e9; padding:clamp(1rem,3vw,2rem); margin-block-end:2.5rem; }
+.touchpad-warning h2 { font-size:clamp(1.35rem,2vw,1.75rem); }

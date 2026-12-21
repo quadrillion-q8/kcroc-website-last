@@ -1,3 +1,4 @@
+import { TouchpadGuide } from './TouchpadGuide';
 import { GamingUpgradeGuide } from './GamingUpgradeGuide';
 import { MacBoardGuide } from './MacBoardGuide';
 import MacSpillGuide from './MacSpillGuide';
@@ -104,6 +105,7 @@ export default function RepairExpansionPage() {
   const locale = ar ? 'ar' : 'en';
   const t = (english: string, arabic: string) => ar ? arabic : english;
   const copy = ar ? item.ar : item;
+  const isTouchpad = item.id === 'srv-touchpad';
   const isUpgrade = item.id === 'srv-gaming-upgrade';
   const isMacBoard = item.id === 'srv-macbook-motherboard';
   const specialist = 'intake' in item ? item : undefined;
@@ -204,7 +206,7 @@ export default function RepairExpansionPage() {
                     [ShieldCheck, t("Official Windows", "ويندوز رسمي"), t("Legitimate licence · OEM drivers", "ترخيص قانوني · تعريفات الشركة")],
                     [Truck, t("Free pickup", "استلام مجاني"), t("Eligible bookings across Kuwait", "للحجوزات المؤهلة بكل الكويت")],
                   ] as const).map(([Icon, value, label]) => <div key={value}><span className="kcroc-windows-fact-value"><Icon aria-hidden="true" /><strong>{value}</strong></span><small>{label}</small></div>)}
-                </div> : isMacBoard || isUpgrade ? null : <div className="kcroc-repair-hero-facts">
+                </div> : isMacBoard || isUpgrade || isTouchpad ? null : <div className="kcroc-repair-hero-facts">
                   <span><MapPin aria-hidden="true" />{specialist ? t('Free pickup across Kuwait', 'استلام مجاني بكل الكويت') : t('Repair work at our Hawalli lab', 'التصليح داخل مختبر حولي')}</span>
                   <span><ShieldCheck aria-hidden="true" />{specialist ? t('Free initial check in Hawalli', 'فحص أولي مجاني بحولي') : t('Quote before paid work', 'السعر واضح قبل أي عمل')}</span>
                   {publishedGuide && <span>{publishedGuide}</span>}
@@ -218,6 +220,12 @@ export default function RepairExpansionPage() {
                 </div>}
                 <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} localQuote={Boolean(specialist)} whatsappLabel={quote ? quote.action[ar ? 1 : 0] : isValorant ? t("Send the VAN error photo on WhatsApp", "دز صورة الخطأ على واتساب") : isMacSpill ? t('Free WhatsApp triage', 'استشارة مجانية على واتساب') : undefined} showPricing className="kcroc-repair-actions" />
                 {hasEnhancedConversion && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
+                {isTouchpad && <div className="kcroc-repair-hero-facts">
+                  <span>{t('Free initial diagnosis','الفحص الأولي مجاني')}</span>
+                  <span>{t('Selected laptop repairs from 15 KWD','بعض تصليحات اللابتوب من 15 د.ك')}</span>
+                  <span>{t('30-day repair warranty','ضمان التصليح 30 يوم')}</span>
+                  <span>{t('Free pickup across Kuwait','استلام مجاني بكل الكويت')}</span>
+                </div>}
                 {isUpgrade && <div className="kcroc-repair-hero-facts">
                   <span>{t('Free compatibility check', 'فحص التوافق مجاني')}</span>
                   <span>{t('RAM or SSD labour 5–10 KWD', 'تركيب رام أو قرص 5–10 د.ك')}</span>
@@ -248,8 +256,8 @@ export default function RepairExpansionPage() {
                 <div className="kcroc-repair-image-wrap">
                   <img
                     src={item.photo}
-                    width={specialist ? 1440 : isMacSpill || isValorant ? 1400 : undefined}
-                    height={specialist ? 810 : isMacSpill || isValorant ? 1400 : undefined}
+                    width={isTouchpad ? 1400 : specialist ? 1440 : isMacSpill || isValorant ? 1400 : undefined}
+                    height={isTouchpad ? 1400 : specialist ? 810 : isMacSpill || isValorant ? 1400 : undefined}
                     alt={ar ? visual.hero.ar : visual.hero.en}
                     data-kcroc-service-photo="hero"
                     loading="eager"
@@ -259,7 +267,7 @@ export default function RepairExpansionPage() {
                   />
                 </div>
                 <figcaption>
-                  <span className="kcroc-repair-image-tag">{specialist ? t('AI-GENERATED ILLUSTRATION', 'صورة توضيحية مولّدة بالذكاء الاصطناعي') : isValorant ? t('UEFI', 'بيوس') : isWindows ? t('WINDOWS SETUP', 'تثبيت ويندوز') : t('COMPONENT DETAIL', 'تفاصيل المكوّن')}</span>
+                  <span className="kcroc-repair-image-tag">{specialist && !isTouchpad ? t('AI-GENERATED ILLUSTRATION', 'صورة توضيحية مولّدة بالذكاء الاصطناعي') : isValorant ? t('UEFI', 'بيوس') : isWindows ? t('WINDOWS SETUP', 'تثبيت ويندوز') : t('COMPONENT DETAIL', 'تفاصيل المكوّن')}</span>
                   <span>{ar ? visual.hero.ar : visual.hero.en}</span>
                 </figcaption>
               </figure>
@@ -359,6 +367,7 @@ export default function RepairExpansionPage() {
         </div>}
         {isWindows && <section className="kcroc-repair-premium" aria-labelledby="windows-lab-standard"><div className="kcroc-repair-container"><p className="kcroc-repair-eyebrow">{t("THE KCROC DIFFERENCE", "الفرق مع KCROC")}</p><h2 id="windows-lab-standard">{t("Why choose a hardware lab instead of a quick format?", "ليش تختار مختبر هاردوير بدل فورمات سريع؟")}</h2><div className="kcroc-repair-handover-grid">{[[t("Check the drive first", "نفحص التخزين أول"),t("A new installation cannot fix failing storage. We check drive health and other hardware as indicated before recommending a wipe.", "تنزيل ويندوز ما يصلح تخزين خربان. نفحص صحة التخزين والهاردوير حسب الحاجة قبل اقتراح الفورمات.")],[t("Official media and correct licence", "وسائط رسمية وترخيص صحيح"),t("We match the Windows edition to a legitimate licence and use official Microsoft installation media, not activation bypasses.", "نطابق النسخة مع الترخيص القانوني ونستخدم وسائط مايكروسوفت الرسمية بدون تجاوز التفعيل.")],[t("Model-specific drivers", "تعريفات حسب الموديل"),t("We check chipset, storage controller, Wi-Fi, sound and graphics support rather than relying only on generic drivers.", "نفحص تعريفات الشيبست والتخزين والواي فاي والصوت والشاشة بدل الاعتماد على تعريفات عامة فقط.")],[t("Privacy and accountable handover", "خصوصية وتسليم بعد الفحص"),t(`Approve any partition changes first. We verify supported functions and explain the covered ${getWarrantyLabel()} before return.`, `ما نغير الأقسام قبل موافقتك. نختبر الوظائف المدعومة ونوضح ضمان ${KCROC_POLICY.warranty.durationDays} يوم للشغل المشمول قبل التسليم.`)]].map(([heading,description]) => <article key={heading}><h3>{heading}</h3><p>{description}</p></article>)}</div></div></section>}
 
+        {isTouchpad && <TouchpadGuide ar={ar} />}
         {isUpgrade && <GamingUpgradeGuide ar={ar} />}
         <section className="kcroc-repair-diagnosis"  aria-labelledby="kcroc-repair-diagnosis-title">
           <div className="kcroc-repair-container">
