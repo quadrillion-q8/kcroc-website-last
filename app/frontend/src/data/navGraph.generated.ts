@@ -292,6 +292,72 @@ export const NAV_GRAPH = {
   ],
   "services": [
     {
+      "id": "srv-macbook-motherboard",
+      "slug": "macbook-motherboard-repair-kuwait",
+      "title": "MacBook Motherboard Repair Kuwait",
+      "description": "Component-level repairs for confirmed MacBook power faults. The board revision and the extent of damage determine whether we can repair the original board. Identify the Air or Pro model and inspect the board for corrosion or prior work.. Check the adapter, charging input and battery path separately.. Trace missing supply voltages or shorts and quote the affected circuit before soldering.. After repair, repeat cold starts and check charging, sleep and wake where supported.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-gaming-upgrade",
+      "slug": "gaming-pc-upgrade-kuwait",
+      "title": "Gaming PC Upgrade & Optimization Kuwait",
+      "description": "CPU, motherboard, memory, SSD and cooling upgrades for existing gaming PCs. We agree on a test you can repeat at the same settings. Record current specifications and reproduce the slowdown where possible.. Check CPU support, BIOS version, RAM generation, cooler clearance and power requirements.. Quote compatible options, identify reusable parts and install only what you approve.. Test startup, temperatures and stability, then compare the same workload when available.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-laptop-ports",
+      "slug": "laptop-usb-hdmi-port-replacement-kuwait",
+      "title": "Laptop USB & HDMI Port Replacement Kuwait",
+      "description": "USB data ports and laptop HDMI output. A separate I/O board may be replaceable as a unit. A soldered socket needs intact contacts or additional board work. Inspect the socket and mounting tabs. Leave visibly bent pins unused.. Test with a known working device or HDMI cable and display where safe.. Match the footprint and inspect pads before quoting the connector or daughterboard.. Verify data transfer or a stable external picture after assembly.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-all-in-one",
+      "slug": "all-in-one-computer-repair-kuwait",
+      "title": "All-in-One Computer Repair Kuwait",
+      "description": "For computers with an integrated display. Send the model code from the back, with the serial number covered. Panel availability and opening method affect the quote. Identify the model and whether power comes from an adapter or internal supply.. Separate a startup failure from a panel, backlight or cable fault.. Check storage detection, memory or cooling according to the symptom.. Retest the display, startup and affected functions after closing the unit.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-gaming-case",
+      "slug": "gaming-pc-case-replacement-kuwait",
+      "title": "Gaming PC Case Replacement & Transfer Kuwait",
+      "description": "Case transfers for existing PCs. The quote depends on cooler mounting, fan wiring, storage bays and any adapters required for the front ports. Compare motherboard size, power supply length, card clearance and radiator positions.. Check startup and document existing connections before disassembly.. Fit the correct standoffs and route the original compatible power cables away from fans.. Test front USB, audio, buttons, fan direction and temperatures after the move.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
+      "id": "srv-touchpad",
+      "slug": "laptop-touchpad-replacement-kuwait",
+      "title": "Laptop Touchpad Replacement Kuwait",
+      "description": "Windows laptops with separate touchpads or integrated palm rests. If the touchpad is lifting, stop using and charging the laptop and avoid pressing it down. A swollen battery may be underneath. Inspect the palm rest and battery area for distortion before powering on.. When safe, check the touchpad shortcut, Windows settings and driver detection.. Inspect the ribbon latch and match the touchpad or complete palm rest by part number.. Verify pointer control, clicks, dragging and supported gestures after fitting.",
+      "iconKey": "cpu",
+      "popular": false,
+      "noFixNoFee": false,
+      "hasManyFeatures": true,
+      "hasPricing": false
+    },
+    {
       "id": "srv-laptop-thermal-service",
       "slug": "laptop-cleaning-thermal-paste-kuwait",
       "title": "Laptop Cleaning & Thermal Paste Service Kuwait",

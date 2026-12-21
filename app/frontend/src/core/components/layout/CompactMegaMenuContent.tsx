@@ -1,10 +1,4 @@
-// File: app/frontend/src/core/components/layout/CompactMegaMenuContent.tsx
-//
-// Compact "every page, no scrollbar" dropdown used by the Services, Blog and
-// Guides menus. It lists EVERY page of the section as a single balanced
-// 3-column grid (filled column by column, so the first column holds the most
-// important items) instead of cards + sections, so the whole list fits inside
-// the panel without an inner or outer scrollbar.
+import { ServiceGroups } from './ServiceGroups';
 import React, { useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { isArabicPath, localizedSitePath } from '../../../utils/locale';
@@ -73,6 +67,7 @@ const COLUMNS = 3;
 
 export default function CompactMegaMenuContent({ config, meta, rootSlug, density, ctaName, isOpen, onClose }: Props) {
   const { pathname } = useLocation();
+  const ar = isArabicPath(pathname) && rootSlug === "services";
   const route = (path: string) => localizedSitePath(path, isArabicPath(pathname) ? 'ar' : 'en');
   const { trackConversion } = useAnalytics();
   const phoneDigits = NAV_GRAPH.business!.telephone.replace(/\D/g, '');
@@ -109,7 +104,7 @@ export default function CompactMegaMenuContent({ config, meta, rootSlug, density
         <div className="min-w-0">
           <p className="m-0 text-[11px] font-bold uppercase tracking-wider text-[#814321]">{meta.eyebrow}</p>
           <h2 className="m-0 mt-0.5 text-lg font-extrabold tracking-tight text-slate-900">
-            {config.title}
+            {ar ? 'خدمات التصليح' : config.title}
             <span className="ml-2 text-xs font-semibold text-slate-500">({items.length})</span>
           </h2>
         </div>
@@ -128,7 +123,12 @@ export default function CompactMegaMenuContent({ config, meta, rootSlug, density
         </Link>
       </div>
 
-      {/* Column-major, evenly balanced grid: every page is visible, nothing scrolls. */}
+      {rootSlug === 'services' ? (
+        <ServiceGroups items={items} ar={ar} active={isOpen} onSelect={() => {
+          trackConversion('cta_click', { cta_name: ctaName, button_position: 'header' });
+          onClose();
+        }} />
+      ) : (
       <ul
         className={`m-0 grid list-none gap-x-3 ${isCompact ? 'gap-y-0.5 p-3' : 'gap-y-1 p-4'}`}
         style={{
@@ -167,18 +167,18 @@ export default function CompactMegaMenuContent({ config, meta, rootSlug, density
             </li>
           );
         })}
-      </ul>
+      </ul>)}
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-slate-100 bg-slate-50 px-4 py-2.5 lg:px-5">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />Free Pickup &amp; Return
+            <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />{ar ? 'استلام وتوصيل مجاني' : 'Free Pickup & Return'}
           </span>
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-            <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />30-Day Complete Warranty
+            <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />{ar ? 'ضمان 30 يوم' : '30-Day Complete Warranty'}
           </span>
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />No Fix, No Fee Policy
+            <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />{ar ? 'إذا ما صلحناه ما تدفع' : 'No Fix, No Fee Policy'}
           </span>
         </div>
         <div className="ml-auto flex items-center gap-2">
@@ -198,7 +198,7 @@ export default function CompactMegaMenuContent({ config, meta, rootSlug, density
             }}
             className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#c9804d] px-4 py-2 text-xs font-semibold text-[#17110c] shadow-sm transition hover:bg-[#dfa86f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#814321]"
           >
-            Book Free Pickup <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            {ar ? 'احجز استلام مجاني' : 'Book Free Pickup'} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
       </div>

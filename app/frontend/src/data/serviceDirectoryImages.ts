@@ -1,5 +1,17 @@
 // Describe the selected directory image rather than the service it links to.
 export const SERVICE_DIRECTORY_IMAGE_ALTS_AR: Partial<Record<string, string>> = {
+  '/images/gallery/macbook-pro-logic-board-power-section-usb-c-controller-chips.webp': 'دائرة الباور ومتحكمات USB-C على مذربورد ماك بوك برو',
+  '/images/gallery/macbook-pro-m1-chip-logic-board-top-view.webp': 'مذربورد ماك بوك برو وتظهر عليها شريحة M1',
+  '/images/gallery/acer-predator-orion-9000-gaming-pc-repair-kuwait.webp': 'بي سي قيمنق أيسر بريداتور أوريون 9000',
+  '/images/gallery/hp-desktop-pc-cpu-cooler-fan-and-ram-slots-inside-view-kuwait.webp': 'مبرد المعالج وفتحات الرام داخل جهاز HP مكتبي',
+  '/images/gallery/dell-vostro-laptop-motherboard-removed-fan-heatsink-chip-level-repair.webp': 'مذربورد ديل فوسترو مفصول للفحص على طاولة العمل',
+  '/images/gallery/dell-vostro-laptop-open-chassis-motherboard-removed.webp': 'هيكل ديل فوسترو بعد فك المذربورد',
+  '/images/gallery/hp-all-in-one-pc-lcd-screen-panel-removal-repair.webp': 'كمبيوتر HP الكل في واحد بعد رفع الشاشة',
+  '/images/gallery/hp-all-in-one-24-motherboard-fan-heatsink-ram-inside-view.webp': 'المذربورد والرام والتبريد داخل كمبيوتر HP مقاس 24',
+  '/images/gallery/pc-argb-fan-hub-cable-management-white-gaming-pc-build-kuwait.webp': 'متحكم المراوح وترتيب الأسلاك داخل كيس قيمنق أبيض',
+  '/images/gallery/argb-pwm-fan-controller-hub-9-port-pc-build-wiring-kuwait.webp': 'توصيلات متحكم المراوح والإضاءة',
+  '/images/gallery/hp-stream-blue-laptop-keyboard-touchpad-closeup.webp': 'التاتش باد والكيبورد في لابتوب HP ستريم أزرق',
+  '/images/gallery/dell-vostro-palmrest-touchpad-synaptics-underside.webp': 'ظهر مسند اليد في ديل فوسترو مع تاتش باد سينابتكس',
   '/images/laptop-repair-kuwait.webp': 'لابتوب مفتوح تظهر فيه البطارية واللوحة الأم',
   '/images/desktop-pc-tower-repair-kuwait.webp': 'كمبيوتر لينوفو مكتبي على طاولة الصيانة',
   '/images/macbook-pro-open-macos-screen.webp': 'شاشة ماك بوك برو يظهر فيها شريط التطبيقات فوق لوحة المفاتيح',
