@@ -7,11 +7,14 @@ function Comparison({ title, columns, rows }: { title: string; columns: string[]
   return <div className="min-w-0 my-6">
     <h3 className="text-xl font-semibold mb-3">{title}</h3>
     <div className="max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-amber-800" role="region" aria-label={title} tabIndex={0}>
-      <table className="w-full min-w-[36rem] text-start text-base leading-7">
+      <table className="w-full min-w-[42rem] text-start text-base leading-7">
+        <colgroup>
+          {columns.map((label, index) => <col key={label} style={{ width: index === 0 ? '9.25rem' : index === 1 && columns.length === 4 ? '8rem' : undefined }} />)}
+        </colgroup>
         <thead><tr>{columns.map(label => <th className="p-3 text-start bg-stone-100 text-stone-900" key={label} scope="col">{label}</th>)}</tr></thead>
         <tbody>{rows.map(([name, ...cells]) => <tr key={name} className="border-b border-stone-300">
-          <th className="p-3 text-start align-top font-semibold" scope="row">{name}</th>
-          {cells.map(cell => <td key={cell} className="p-3 align-top"><bdi>{cell}</bdi></td>)}
+          <th className="p-3 text-start align-top font-semibold" style={{ minWidth: '9.25rem', overflowWrap: 'normal' }} scope="row">{name}</th>
+          {cells.map((cell, index) => <td key={cell} className="p-3 align-top" style={{ minWidth: index === cells.length - 1 ? '14rem' : '9rem', overflowWrap: 'normal' }}><bdi>{cell}</bdi></td>)}
         </tr>)}</tbody>
       </table>
     </div>

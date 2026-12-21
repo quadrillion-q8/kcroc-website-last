@@ -99,6 +99,12 @@ try {
       await page.setViewport({ width, height: zoom ? 450 : 900, deviceScaleFactor: zoom ? 2 : 1 });
       await page.goto(new URL(route, base).href, { waitUntil: 'load' });
       await page.waitForSelector('#service-quote table');
+      await page.evaluate(async () => {
+        await Promise.all([...document.querySelectorAll('main img')].map(image => {
+          image.loading = 'eager';
+          return image.decode().catch(() => {});
+        }));
+      });
       const report = await page.evaluate(async () => {
         await document.fonts.ready;
         const root = document.documentElement;
