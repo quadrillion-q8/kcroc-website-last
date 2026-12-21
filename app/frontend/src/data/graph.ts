@@ -3031,7 +3031,7 @@ export const rawGraphData: RawGraphData = {
         {
           id: 'faq-macbook-repair-cost-vs-apple',
           title: 'How do I compare MacBook repair quotes?',
-          answer: 'Initial diagnosis is free. Selected MacBook work starts at 25 KWD. Original board repair is a separate 45–100+ KWD guide. Compare the same repair scope, parts and warranty before approving a quote.'
+          answer: 'Initial diagnosis is free. Selected MacBook work starts at 25 KWD. Original board repair is a separate 45–100+ KWD guide. We provide the quote before paid work begins so you can compare parts, labour and warranty.'
         },
         {
           id: 'faq-genuine-parts-macbook',
