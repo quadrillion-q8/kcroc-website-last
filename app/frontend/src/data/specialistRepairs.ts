@@ -190,7 +190,19 @@ const catalogue: Specialist[] = [
   }
 ];
 
+// Original AI-generated editorial hero imagery. These are not photographs of KCROC customer jobs.
+// Retain the original gallery hero only for the pre-existing social preview metadata.
+const specialistHeroIllustrations: Record<string, [string, string, string]> = {
+  'srv-macbook-motherboard': ["macbook-motherboard-diagnostics-kuwait", "Illustration: MacBook-style logic board beside an opened laptop and diagnostic probes", "صورة توضيحية: مذربورد ماك بوك بجانب لابتوب مفتوح ومجسات الفحص"],
+  'srv-gaming-upgrade': ["gaming-pc-memory-ssd-upgrade-kuwait", "Illustration: Open gaming PC with memory modules and an M.2 SSD ready for an upgrade", "صورة توضيحية: بي سي قيمنق مفتوح بجانبه رامات وقرص M.2 SSD للترقية"],
+  'srv-laptop-ports': ["laptop-usb-hdmi-connector-replacement-kuwait", "Illustration: Laptop motherboard edge with USB-A and HDMI sockets and replacement connectors", "صورة توضيحية: طرف مذربورد لابتوب مع منافذ USB-A وHDMI وسوكات بديلة"],
+  'srv-all-in-one': ["all-in-one-pc-internal-diagnostics-kuwait", "Illustration: All-in-one computer with rear cover removed, showing internal cooling, memory and motherboard", "صورة توضيحية: كمبيوتر الكل في واحد بعد فك الغطاء الخلفي، وتظهر المروحة والرام والمذربورد"],
+  'srv-gaming-case': ["gaming-pc-case-component-transfer-kuwait", "Illustration: Open gaming PC beside an empty replacement case and a motherboard", "صورة توضيحية: بي سي قيمنق مفتوح بجانب كيس بديل فاضي ومذربورد"],
+  'srv-touchpad': ["laptop-touchpad-module-replacement-kuwait", "Illustration: Laptop palm rest with touchpad ribbon cable and a separate replacement module", "صورة توضيحية: مسند يد لابتوب مع فلاتة التاتش باد وقطعة بديلة منفصلة"],
+};
+
 export const specialistRepairs = catalogue.map(entry => {
+  const hero = specialistHeroIllustrations[entry.id];
   const localized = (index: 0 | 1) => ({
     intro: entry.intro[index], scope: entry.scope[index], intake: entry.intake[index],
     symptoms: entry.symptoms.map(pair => pair[index]),
@@ -199,7 +211,9 @@ export const specialistRepairs = catalogue.map(entry => {
   });
   return {
     ...entry, ...localized(0), ar: localized(1),
-    photo: '/images/gallery/' + entry.hero[0] + '.webp',
+    hero,
+    photo: '/images/editorial/' + hero[0] + '.webp',
+    ogPhoto: '/images/gallery/' + entry.hero[0] + '.webp',
     pricingPhoto: '/images/gallery/' + entry.detail[0] + '.webp'
   };
 });

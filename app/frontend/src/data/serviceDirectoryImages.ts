@@ -1,5 +1,11 @@
 // Describe the selected directory image rather than the service it links to.
 export const SERVICE_DIRECTORY_IMAGE_ALTS_AR: Partial<Record<string, string>> = {
+  '/images/editorial/macbook-motherboard-diagnostics-kuwait.webp': "صورة توضيحية: مذربورد ماك بوك بجانب لابتوب مفتوح ومجسات الفحص",
+  '/images/editorial/gaming-pc-memory-ssd-upgrade-kuwait.webp': "صورة توضيحية: بي سي قيمنق مفتوح بجانبه رامات وقرص M.2 SSD للترقية",
+  '/images/editorial/laptop-usb-hdmi-connector-replacement-kuwait.webp': "صورة توضيحية: طرف مذربورد لابتوب مع منافذ USB-A وHDMI وسوكات بديلة",
+  '/images/editorial/all-in-one-pc-internal-diagnostics-kuwait.webp': "صورة توضيحية: كمبيوتر الكل في واحد بعد فك الغطاء الخلفي، وتظهر المروحة والرام والمذربورد",
+  '/images/editorial/gaming-pc-case-component-transfer-kuwait.webp': "صورة توضيحية: بي سي قيمنق مفتوح بجانب كيس بديل فاضي ومذربورد",
+  '/images/editorial/laptop-touchpad-module-replacement-kuwait.webp': "صورة توضيحية: مسند يد لابتوب مع فلاتة التاتش باد وقطعة بديلة منفصلة",
   '/images/gallery/macbook-pro-logic-board-power-section-usb-c-controller-chips.webp': 'دائرة الباور ومتحكمات USB-C على مذربورد ماك بوك برو',
   '/images/gallery/macbook-pro-m1-chip-logic-board-top-view.webp': 'مذربورد ماك بوك برو وتظهر عليها شريحة M1',
   '/images/gallery/acer-predator-orion-9000-gaming-pc-repair-kuwait.webp': 'بي سي قيمنق أيسر بريداتور أوريون 9000',

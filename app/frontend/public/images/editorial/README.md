@@ -1,0 +1,3 @@
+# KCROC editorial service illustrations
+
+These six original AI-generated images were commissioned for KCROC's service pages. They are generic editorial illustrations, not photographs of actual KCROC workshop activity, customer devices, or successful repairs. They do not depict exact models or certify component compatibility. No external stock-photo library or existing KCROC gallery image was used. Keep the hero illustration disclosure in both languages. The `.w480.webp` assets are responsive versions of the same illustrations, not separate image placements. Existing detail photographs are retained as distinct workshop imagery.
