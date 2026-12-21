@@ -100,7 +100,12 @@ export default function RepairExpansionPage() {
   const locale = ar ? 'ar' : 'en';
   const t = (english: string, arabic: string) => ar ? arabic : english;
   const copy = ar ? item.ar : item;
-  const visual = VISUALS[item.slug];
+  const specialist = 'intake' in item ? item : undefined;
+  const visual = specialist ? {
+    intro: specialist.intro,
+    hero: { en: specialist.hero[1], ar: specialist.hero[2] },
+    detail: { en: specialist.detail[1], ar: specialist.detail[2] }
+  } : VISUALS[item.slug];
   const title = ar ? item.arabicTitle : item.title;
   const isValorant = item.id === 'srv-valorant';
   const isMacSpill = item.id === 'srv-macbook-liquid';
@@ -115,7 +120,10 @@ export default function RepairExpansionPage() {
   const intro = ar ? item.ar.intro : isEverydayThermal
     ? 'Loud fan, blocked vents or a laptop that gets hot during everyday work? We check temperatures and airflow before deciding whether internal dust cleaning or condition-based thermal paste service is needed.'
     : visual.intro;
-  const waText = isValorant
+  const waText = specialist
+    ? t('Hello KCROC, please quote for ', 'السلام عليكم، أبي سعر ') + title + '. ' +
+      t(specialist.intake, specialist.ar.intake) + t(' Pickup area: __.', ' المنطقة: __.')
+    : isValorant
     ? t('Hello KCROC, VALORANT error: ____. Laptop or motherboard model: ____. Windows version: ____. Does Windows start? ____. Pickup area: ____.',
         'السلام عليكم، خطأ فالورانت: ____. موديل اللابتوب أو المذربورد: ____. إصدار ويندوز: ____. ويندوز يشتغل؟ ____. منطقة الاستلام: ____.')
     : isMacSpill
@@ -271,7 +279,7 @@ export default function RepairExpansionPage() {
             <div className="kcroc-repair-section-intro">
               <p className="kcroc-repair-eyebrow">{t('RECOGNIZE THE SIGNS', 'اعرف علامات العطل')}</p>
               <h2 id="kcroc-repair-symptoms-title">{isCharger ? t('Common laptop and MacBook charging problems', 'مشاكل شحن اللابتوب والماك بوك الشائعة') : isGamingThermal ? t('Signs your gaming desktop needs thermal maintenance', 'علامات إن بي سي القيمنق يحتاج صيانة تبريد') : isMacInput ? t('Common MacBook keyboard and trackpad faults', 'أعطال كيبورد وتراك باد ماك بوك الشائعة') : isWindows ? t('Common Windows startup, update and formatting problems', 'مشاكل إقلاع وتحديث وفورمات ويندوز') : isMacSpill ? t('What spilled, and what changed?', 'شنو انكب وشنو تغيّر بالجهاز؟') : t('When this service may help', 'متى تحتاج هالخدمة؟')}</h2>
-              <p>{t(
+              <p>{specialist ? t('For a quote, send these details on WhatsApp. ', 'عشان نعطيك عرض سعر، دز هالتفاصيل على واتساب. ') + t(specialist.intake, specialist.ar.intake).replaceAll(': __', '') : t(
                 'These are useful clues, not a final diagnosis. The same symptom can have several different hardware or software causes.',
                 'هذي علامات تساعدنا نحدد مكان الفحص، لكنها مو تشخيص نهائي. نفس العَرَض ممكن يكون له أكثر من سبب.'
               )}</p>
@@ -334,7 +342,7 @@ export default function RepairExpansionPage() {
             <div className="kcroc-repair-section-intro kcroc-repair-diagnosis-head">
               <p className="kcroc-repair-eyebrow">{t('INSPECT · IDENTIFY · REPAIR · RETEST', 'نفحص · نحدد العطل · نصلح · نختبر')}</p>
               <h2 id="kcroc-repair-diagnosis-title">{t('What happens in the repair lab', 'شنو نفحص داخل المختبر؟')}</h2>
-              <p>{t(
+              <p>{specialist ? t('We confirm the parts, labour and expected timing with you after the free initial inspection. Work starts with your approval.', 'عقب الفحص الأولي المجاني نوضح لك تكلفة القطع والشغل والمدة المتوقعة. نبدأ عقب موافقتك.') : t(
                 'Our checks follow the device and its reported fault. We confirm the cause before discussing parts, pricing or repair steps.',
                 'الفحص يعتمد على الجهاز والأعراض اللي ذكرتها. نحدد السبب قبل ما نتكلم عن القطع والسعر وخطوات التصليح.'
               )}</p>

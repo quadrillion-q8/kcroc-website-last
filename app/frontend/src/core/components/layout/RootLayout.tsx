@@ -31,6 +31,13 @@ const AnimatedBackground = lazy(() =>
 // Exact commercial-service scope. Avoid matching location, brand, problem,
 // guide, booking or legal pages by generic suffix or by a broad /ar prefix.
 const SIGNATURE_EDITORIAL_SLUGS = new Set([
+  'macbook-motherboard-repair-kuwait',
+  'gaming-pc-upgrade-kuwait',
+  'laptop-usb-hdmi-port-replacement-kuwait',
+  'all-in-one-computer-repair-kuwait',
+  'gaming-pc-case-replacement-kuwait',
+  'laptop-touchpad-replacement-kuwait',
+
   'laptop-cleaning-thermal-paste-kuwait', 'laptop-fan-replacement-kuwait',
   'macbook-charging-port-repair-kuwait', 'bios-repair-kuwait',
   'pc-power-supply-replacement-kuwait', 'macbook-liquid-damage-repair-kuwait',

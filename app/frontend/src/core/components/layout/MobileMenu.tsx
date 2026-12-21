@@ -1,3 +1,4 @@
+import { ServiceGroups } from './ServiceGroups';
 // File: app/frontend/src/core/components/layout/MobileMenu.tsx
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, matchPath } from 'react-router-dom';
@@ -280,7 +281,14 @@ export default function MobileMenu({ isOpen, onClose, mobileRef, navModel, clean
                             </Link>
                           </div>
 
-                          {megaConfig.featured?.length ? (
+                          {link.megaMenuId === 'services_mega' ? (
+                            <ServiceGroups mobile ar={isArabicRoute} active={isOpen && isExpanded}
+                              items={[...(megaConfig.featured ?? []), ...moreItems.filter(item => item.slug !== 'services')]}
+                              onSelect={() => {
+                                trackConversion('cta_click', { cta_name: 'mobile_mega_link', button_position: 'mobile_menu' });
+                                onClose();
+                              }} />
+                          ) : <>{megaConfig.featured?.length ? (
                             <div>
                               <div className="mb-2 flex items-center justify-between px-1">
                                 <p className="text-[10px] font-black uppercase tracking-[0.15em] text-[#aebabe]">{isArabicRoute ? 'مختارات' : 'Featured'}</p>
@@ -334,7 +342,7 @@ export default function MobileMenu({ isOpen, onClose, mobileRef, navModel, clean
                                 })}
                               </div>
                             </div>
-                          ) : null}
+                          ) : null}</>}
                         </div>
                       </div>
                     </div>

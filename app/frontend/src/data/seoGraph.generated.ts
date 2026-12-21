@@ -5,6 +5,654 @@ import type { SEOProjectionGraph } from '../types/seoProjection';
 export const SEO_GRAPH = {
   "routableEntities": [
     {
+      "id": "srv-macbook-motherboard",
+      "entityType": "Service",
+      "isActive": true,
+      "title": "MacBook Motherboard Repair Kuwait",
+      "slug": "macbook-motherboard-repair-kuwait",
+      "seo": {
+        "title": "MacBook Motherboard Repair Kuwait | KCROC",
+        "description": "MacBook Air or Pro completely unresponsive? We check the charger, battery and power circuits in Hawalli before quoting a motherboard repair.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/macbook-motherboard-repair-kuwait",
+        "locale": "en_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/macbook-motherboard-repair-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/macbook-motherboard-repair-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/macbook-motherboard-repair-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/macbook-pro-logic-board-power-section-usb-c-controller-chips.webp",
+        "ogImageAlt": "MacBook Motherboard Repair Kuwait - KCROC technical service image",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "Home",
+            "url": "/"
+          },
+          {
+            "name": "Services",
+            "url": "/services"
+          },
+          {
+            "name": "MacBook Motherboard Repair Kuwait",
+            "url": "/macbook-motherboard-repair-kuwait"
+          }
+        ]
+      },
+      "description": "Component-level repairs for confirmed MacBook power faults. The board revision and the extent of damage determine whether we can repair the original board. Identify the Air or Pro model and inspect the board for corrosion or prior work.. Check the adapter, charging input and battery path separately.. Trace missing supply voltages or shorts and quote the affected circuit before soldering.. After repair, repeat cold starts and check charging, sleep and wake where supported.",
+      "faqs": [
+        {
+          "id": "srv-macbook-motherboard-faq-0",
+          "title": "Does a black screen mean the motherboard has failed?",
+          "answer": "A startup sound or external picture can point toward the display path. Tell us what still works so we can test that first."
+        },
+        {
+          "id": "srv-macbook-motherboard-faq-1",
+          "title": "What if coffee spilled on it?",
+          "answer": "Keep it off and unplugged. Tell us when the spill happened so we can start with a liquid damage inspection."
+        },
+        {
+          "id": "srv-macbook-motherboard-faq-2",
+          "title": "How is the price decided?",
+          "answer": "A single damaged connector and corrosion across several circuits involve different work. We explain the findings, parts and total before you decide."
+        }
+      ]
+    },
+    {
+      "id": "page-ar-srv-macbook-motherboard",
+      "entityType": "WebPage",
+      "isActive": true,
+      "title": "تصليح مذربورد ماك بوك بالكويت",
+      "slug": "ar/macbook-motherboard-repair-kuwait",
+      "seo": {
+        "title": "تصليح مذربورد ماك بوك بالكويت | KCROC",
+        "description": "الماك بوك إير أو برو ما يشتغل؟ بمختبر حولي نفحص الشاحن والبطارية ودوائر الباور قبل ما نعطيك سعر تصليح المذربورد.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/ar/macbook-motherboard-repair-kuwait",
+        "locale": "ar_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/macbook-motherboard-repair-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/macbook-motherboard-repair-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/macbook-motherboard-repair-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/macbook-pro-logic-board-power-section-usb-c-controller-chips.webp",
+        "ogImageAlt": "تصليح مذربورد ماك بوك بالكويت",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "الرئيسية",
+            "url": "/ar"
+          },
+          {
+            "name": "الخدمات",
+            "url": "/ar/services"
+          },
+          {
+            "name": "تصليح مذربورد ماك بوك بالكويت",
+            "url": "/ar/macbook-motherboard-repair-kuwait"
+          }
+        ]
+      },
+      "description": "الماك بوك إير أو برو ما يشتغل؟ بمختبر حولي نفحص الشاحن والبطارية ودوائر الباور قبل ما نعطيك سعر تصليح المذربورد. نصلّح أعطال الباور على مستوى القطع بعد التأكد من العطل. إصدار المذربورد وحجم الضرر يحددون إذا نقدر نصلّح البورد الأصلي.",
+      "featuredFAQIds": [],
+      "about": [],
+      "keywords": []
+    },
+    {
+      "id": "srv-gaming-upgrade",
+      "entityType": "Service",
+      "isActive": true,
+      "title": "Gaming PC Upgrade & Optimization Kuwait",
+      "slug": "gaming-pc-upgrade-kuwait",
+      "seo": {
+        "title": "Gaming PC Upgrade & Optimization Kuwait | KCROC",
+        "description": "Tell us your game, resolution and budget before buying parts. We check what limits your current PC and which upgrades fit your motherboard, case and power supply.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/gaming-pc-upgrade-kuwait",
+        "locale": "en_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/gaming-pc-upgrade-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/gaming-pc-upgrade-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/gaming-pc-upgrade-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/acer-predator-orion-9000-gaming-pc-repair-kuwait.webp",
+        "ogImageAlt": "Gaming PC Upgrade & Optimization Kuwait - KCROC technical service image",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "Home",
+            "url": "/"
+          },
+          {
+            "name": "Services",
+            "url": "/services"
+          },
+          {
+            "name": "Gaming PC Upgrade & Optimization Kuwait",
+            "url": "/gaming-pc-upgrade-kuwait"
+          }
+        ]
+      },
+      "description": "CPU, motherboard, memory, SSD and cooling upgrades for existing gaming PCs. We agree on a test you can repeat at the same settings. Record current specifications and reproduce the slowdown where possible.. Check CPU support, BIOS version, RAM generation, cooler clearance and power requirements.. Quote compatible options, identify reusable parts and install only what you approve.. Test startup, temperatures and stability, then compare the same workload when available.",
+      "faqs": [
+        {
+          "id": "srv-gaming-upgrade-faq-0",
+          "title": "Will more RAM increase FPS?",
+          "answer": "Extra capacity helps when memory pressure is causing stalls. If the game already has enough memory, we check CPU load and temperatures before suggesting a purchase."
+        },
+        {
+          "id": "srv-gaming-upgrade-faq-1",
+          "title": "Can I bring my own parts?",
+          "answer": "Send exact part numbers first. We check compatibility and quote installation and testing separately from supplied parts."
+        },
+        {
+          "id": "srv-gaming-upgrade-faq-2",
+          "title": "Do I need a full platform change?",
+          "answer": "A supported CPU may fit the existing board. Changing socket or memory generation may require a matching board, cooler mount or RAM kit."
+        }
+      ]
+    },
+    {
+      "id": "page-ar-srv-gaming-upgrade",
+      "entityType": "WebPage",
+      "isActive": true,
+      "title": "تطوير وتحسين أداء بي سي قيمنق بالكويت",
+      "slug": "ar/gaming-pc-upgrade-kuwait",
+      "seo": {
+        "title": "تطوير وتحسين أداء بي سي قيمنق بالكويت | KCROC",
+        "description": "قبل لا تشتري قطع، دز لنا اسم اللعبة ودقة الشاشة وميزانيتك. نشوف شنو يحد الأداء وشنو يركب على المذربورد والكيس والباور سبلاي.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/ar/gaming-pc-upgrade-kuwait",
+        "locale": "ar_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/gaming-pc-upgrade-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/gaming-pc-upgrade-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/gaming-pc-upgrade-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/acer-predator-orion-9000-gaming-pc-repair-kuwait.webp",
+        "ogImageAlt": "تطوير وتحسين أداء بي سي قيمنق بالكويت",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "الرئيسية",
+            "url": "/ar"
+          },
+          {
+            "name": "الخدمات",
+            "url": "/ar/services"
+          },
+          {
+            "name": "تطوير وتحسين أداء بي سي قيمنق بالكويت",
+            "url": "/ar/gaming-pc-upgrade-kuwait"
+          }
+        ]
+      },
+      "description": "قبل لا تشتري قطع، دز لنا اسم اللعبة ودقة الشاشة وميزانيتك. نشوف شنو يحد الأداء وشنو يركب على المذربورد والكيس والباور سبلاي. نطور المعالج والمذربورد والرام والتخزين والتبريد لجهازك الحالي. نتفق على اختبار تقدر تعيده بنفس الإعدادات.",
+      "featuredFAQIds": [],
+      "about": [],
+      "keywords": []
+    },
+    {
+      "id": "srv-laptop-ports",
+      "entityType": "Service",
+      "isActive": true,
+      "title": "Laptop USB & HDMI Port Replacement Kuwait",
+      "slug": "laptop-usb-hdmi-port-replacement-kuwait",
+      "seo": {
+        "title": "Laptop USB & HDMI Port Replacement Kuwait | KCROC",
+        "description": "A USB plug only works at an angle, or HDMI loses the picture when the cable moves? We isolate the cable, accessory and laptop socket before replacing a port.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/laptop-usb-hdmi-port-replacement-kuwait",
+        "locale": "en_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/laptop-usb-hdmi-port-replacement-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/laptop-usb-hdmi-port-replacement-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/laptop-usb-hdmi-port-replacement-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/dell-vostro-laptop-motherboard-removed-fan-heatsink-chip-level-repair.webp",
+        "ogImageAlt": "Laptop USB & HDMI Port Replacement Kuwait - KCROC technical service image",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "Home",
+            "url": "/"
+          },
+          {
+            "name": "Services",
+            "url": "/services"
+          },
+          {
+            "name": "Laptop USB & HDMI Port Replacement Kuwait",
+            "url": "/laptop-usb-hdmi-port-replacement-kuwait"
+          }
+        ]
+      },
+      "description": "USB data ports and laptop HDMI output. A separate I/O board may be replaceable as a unit. A soldered socket needs intact contacts or additional board work. Inspect the socket and mounting tabs. Leave visibly bent pins unused.. Test with a known working device or HDMI cable and display where safe.. Match the footprint and inspect pads before quoting the connector or daughterboard.. Verify data transfer or a stable external picture after assembly.",
+      "faqs": [
+        {
+          "id": "srv-laptop-ports-faq-0",
+          "title": "Will a new USB-C port add video output?",
+          "answer": "Only models designed for video output through that port support it. Send the exact laptop model and adapter type."
+        },
+        {
+          "id": "srv-laptop-ports-faq-1",
+          "title": "What if my laptop only has a charging issue?",
+          "answer": "Choose charging port repair. We check the adapter and power path before deciding whether the socket needs work."
+        },
+        {
+          "id": "srv-laptop-ports-faq-2",
+          "title": "Can you quote from a picture?",
+          "answer": "A close photo helps identify the connector. Hidden damage under the socket can change the cost, so we confirm the total after inspection."
+        }
+      ]
+    },
+    {
+      "id": "page-ar-srv-laptop-ports",
+      "entityType": "WebPage",
+      "isActive": true,
+      "title": "تبديل منافذ USB وHDMI للابتوب بالكويت",
+      "slug": "ar/laptop-usb-hdmi-port-replacement-kuwait",
+      "seo": {
+        "title": "تبديل منافذ USB وHDMI للابتوب بالكويت | KCROC",
+        "description": "الفلاش ما يشتغل إلا بزاوية أو صورة HDMI تفصل إذا تحرك الكيبل؟ نفحص الكيبل والملحق والمنفذ قبل التبديل.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/ar/laptop-usb-hdmi-port-replacement-kuwait",
+        "locale": "ar_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/laptop-usb-hdmi-port-replacement-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/laptop-usb-hdmi-port-replacement-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/laptop-usb-hdmi-port-replacement-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/dell-vostro-laptop-motherboard-removed-fan-heatsink-chip-level-repair.webp",
+        "ogImageAlt": "تبديل منافذ USB وHDMI للابتوب بالكويت",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "الرئيسية",
+            "url": "/ar"
+          },
+          {
+            "name": "الخدمات",
+            "url": "/ar/services"
+          },
+          {
+            "name": "تبديل منافذ USB وHDMI للابتوب بالكويت",
+            "url": "/ar/laptop-usb-hdmi-port-replacement-kuwait"
+          }
+        ]
+      },
+      "description": "الفلاش ما يشتغل إلا بزاوية أو صورة HDMI تفصل إذا تحرك الكيبل؟ نفحص الكيبل والملحق والمنفذ قبل التبديل. نبدل منافذ نقل البيانات ومخرج HDMI باللابتوب. بعض الأجهزة فيها بورد منافذ منفصل، والسوكت الملحوم يعتمد على سلامة نقاط اللحام والمسارات.",
+      "featuredFAQIds": [],
+      "about": [],
+      "keywords": []
+    },
+    {
+      "id": "srv-all-in-one",
+      "entityType": "Service",
+      "isActive": true,
+      "title": "All-in-One Computer Repair Kuwait",
+      "slug": "all-in-one-computer-repair-kuwait",
+      "seo": {
+        "title": "All-in-One Computer Repair Kuwait | KCROC",
+        "description": "Is the computer built into the screen? We check power, internal display, cooling and startup faults on supported HP, Dell and Lenovo all-in-one PCs.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/all-in-one-computer-repair-kuwait",
+        "locale": "en_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/all-in-one-computer-repair-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/all-in-one-computer-repair-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/all-in-one-computer-repair-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/hp-all-in-one-pc-lcd-screen-panel-removal-repair.webp",
+        "ogImageAlt": "All-in-One Computer Repair Kuwait - KCROC technical service image",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "Home",
+            "url": "/"
+          },
+          {
+            "name": "Services",
+            "url": "/services"
+          },
+          {
+            "name": "All-in-One Computer Repair Kuwait",
+            "url": "/all-in-one-computer-repair-kuwait"
+          }
+        ]
+      },
+      "description": "For computers with an integrated display. Send the model code from the back, with the serial number covered. Panel availability and opening method affect the quote. Identify the model and whether power comes from an adapter or internal supply.. Separate a startup failure from a panel, backlight or cable fault.. Check storage detection, memory or cooling according to the symptom.. Retest the display, startup and affected functions after closing the unit.",
+      "faqs": [
+        {
+          "id": "srv-all-in-one-faq-0",
+          "title": "Do you repair standalone monitors?",
+          "answer": "No. This service covers the complete PC built into the display enclosure."
+        },
+        {
+          "id": "srv-all-in-one-faq-1",
+          "title": "Can I upgrade the SSD while it is open?",
+          "answer": "We check the available slot, drive format and access first, then quote the upgrade separately."
+        },
+        {
+          "id": "srv-all-in-one-faq-2",
+          "title": "Does a dark screen need replacement?",
+          "answer": "A PC that fails to start can leave a working screen blank. We check for startup activity before sourcing a panel."
+        }
+      ]
+    },
+    {
+      "id": "page-ar-srv-all-in-one",
+      "entityType": "WebPage",
+      "isActive": true,
+      "title": "تصليح كمبيوتر الكل في واحد بالكويت",
+      "slug": "ar/all-in-one-computer-repair-kuwait",
+      "seo": {
+        "title": "تصليح كمبيوتر الكل في واحد بالكويت | KCROC",
+        "description": "الكمبيوتر مدمج بالشاشة؟ نفحص الباور والشاشة الداخلية والتبريد والإقلاع لأجهزة الكل في واحد المدعومة من HP وديل ولينوفو.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/ar/all-in-one-computer-repair-kuwait",
+        "locale": "ar_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/all-in-one-computer-repair-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/all-in-one-computer-repair-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/all-in-one-computer-repair-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/hp-all-in-one-pc-lcd-screen-panel-removal-repair.webp",
+        "ogImageAlt": "تصليح كمبيوتر الكل في واحد بالكويت",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "الرئيسية",
+            "url": "/ar"
+          },
+          {
+            "name": "الخدمات",
+            "url": "/ar/services"
+          },
+          {
+            "name": "تصليح كمبيوتر الكل في واحد بالكويت",
+            "url": "/ar/all-in-one-computer-repair-kuwait"
+          }
+        ]
+      },
+      "description": "الكمبيوتر مدمج بالشاشة؟ نفحص الباور والشاشة الداخلية والتبريد والإقلاع لأجهزة الكل في واحد المدعومة من HP وديل ولينوفو. الخدمة للكمبيوتر المدمج بالشاشة. دز كود الموديل من الخلف وغطّ الرقم التسلسلي. توفر البانل وطريقة الفك يأثرون على السعر.",
+      "featuredFAQIds": [],
+      "about": [],
+      "keywords": []
+    },
+    {
+      "id": "srv-gaming-case",
+      "entityType": "Service",
+      "isActive": true,
+      "title": "Gaming PC Case Replacement & Transfer Kuwait",
+      "slug": "gaming-pc-case-replacement-kuwait",
+      "seo": {
+        "title": "Gaming PC Case Replacement & Transfer Kuwait | KCROC",
+        "description": "Moving your gaming PC into a new case? Send both case models before ordering. We check clearance, transfer the components, route cables and test the assembled PC.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/gaming-pc-case-replacement-kuwait",
+        "locale": "en_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/gaming-pc-case-replacement-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/gaming-pc-case-replacement-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/gaming-pc-case-replacement-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/pc-argb-fan-hub-cable-management-white-gaming-pc-build-kuwait.webp",
+        "ogImageAlt": "Gaming PC Case Replacement & Transfer Kuwait - KCROC technical service image",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "Home",
+            "url": "/"
+          },
+          {
+            "name": "Services",
+            "url": "/services"
+          },
+          {
+            "name": "Gaming PC Case Replacement & Transfer Kuwait",
+            "url": "/gaming-pc-case-replacement-kuwait"
+          }
+        ]
+      },
+      "description": "Case transfers for existing PCs. The quote depends on cooler mounting, fan wiring, storage bays and any adapters required for the front ports. Compare motherboard size, power supply length, card clearance and radiator positions.. Check startup and document existing connections before disassembly.. Fit the correct standoffs and route the original compatible power cables away from fans.. Test front USB, audio, buttons, fan direction and temperatures after the move.",
+      "faqs": [
+        {
+          "id": "srv-gaming-case-faq-0",
+          "title": "Will the front USB-C socket work?",
+          "answer": "The motherboard needs the matching internal header or a compatible adapter. We check this before the move."
+        },
+        {
+          "id": "srv-gaming-case-faq-1",
+          "title": "Can I move a branded prebuilt PC?",
+          "answer": "Some models use proprietary board mounting or front connectors. Send the full model before buying a standard case."
+        },
+        {
+          "id": "srv-gaming-case-faq-2",
+          "title": "Will Windows need reinstalling?",
+          "answer": "A chassis-only change normally keeps the same motherboard and drives. Formatting is outside the transfer service."
+        }
+      ]
+    },
+    {
+      "id": "page-ar-srv-gaming-case",
+      "entityType": "WebPage",
+      "isActive": true,
+      "title": "تبديل كيس البي سي القيمنق ونقل القطع بالكويت",
+      "slug": "ar/gaming-pc-case-replacement-kuwait",
+      "seo": {
+        "title": "تبديل كيس البي سي القيمنق ونقل القطع بالكويت | KCROC",
+        "description": "تبي تنقل قطع البي سي لكيس جديد؟ دز موديل الكيسين قبل الطلب. نتأكد من المساحة وننقل القطع ونرتب الأسلاك ونجرب الجهاز.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/ar/gaming-pc-case-replacement-kuwait",
+        "locale": "ar_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/gaming-pc-case-replacement-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/gaming-pc-case-replacement-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/gaming-pc-case-replacement-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/pc-argb-fan-hub-cable-management-white-gaming-pc-build-kuwait.webp",
+        "ogImageAlt": "تبديل كيس البي سي القيمنق ونقل القطع بالكويت",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "الرئيسية",
+            "url": "/ar"
+          },
+          {
+            "name": "الخدمات",
+            "url": "/ar/services"
+          },
+          {
+            "name": "تبديل كيس البي سي القيمنق ونقل القطع بالكويت",
+            "url": "/ar/gaming-pc-case-replacement-kuwait"
+          }
+        ]
+      },
+      "description": "تبي تنقل قطع البي سي لكيس جديد؟ دز موديل الكيسين قبل الطلب. نتأكد من المساحة وننقل القطع ونرتب الأسلاك ونجرب الجهاز. ننقل قطع جهازك الحالي. السعر يعتمد على تثبيت المبرد وتوصيلات المراوح وأماكن التخزين وأي وصلات تحتاجها المنافذ الأمامية.",
+      "featuredFAQIds": [],
+      "about": [],
+      "keywords": []
+    },
+    {
+      "id": "srv-touchpad",
+      "entityType": "Service",
+      "isActive": true,
+      "title": "Laptop Touchpad Replacement Kuwait",
+      "slug": "laptop-touchpad-replacement-kuwait",
+      "seo": {
+        "title": "Laptop Touchpad Replacement Kuwait | KCROC",
+        "description": "Cursor jumps, clicks stick or gestures stop working on a Windows laptop? We check settings, the ribbon cable and the palm rest before ordering a touchpad.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/laptop-touchpad-replacement-kuwait",
+        "locale": "en_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/laptop-touchpad-replacement-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/laptop-touchpad-replacement-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/laptop-touchpad-replacement-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/hp-stream-blue-laptop-keyboard-touchpad-closeup.webp",
+        "ogImageAlt": "Laptop Touchpad Replacement Kuwait - KCROC technical service image",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "Home",
+            "url": "/"
+          },
+          {
+            "name": "Services",
+            "url": "/services"
+          },
+          {
+            "name": "Laptop Touchpad Replacement Kuwait",
+            "url": "/laptop-touchpad-replacement-kuwait"
+          }
+        ]
+      },
+      "description": "Windows laptops with separate touchpads or integrated palm rests. If the touchpad is lifting, stop using and charging the laptop and avoid pressing it down. A swollen battery may be underneath. Inspect the palm rest and battery area for distortion before powering on.. When safe, check the touchpad shortcut, Windows settings and driver detection.. Inspect the ribbon latch and match the touchpad or complete palm rest by part number.. Verify pointer control, clicks, dragging and supported gestures after fitting.",
+      "faqs": [
+        {
+          "id": "srv-touchpad-faq-0",
+          "title": "Can a loose cable cause intermittent input?",
+          "answer": "Yes. If the cable or latch is at fault, we quote that repair before considering a complete pad."
+        },
+        {
+          "id": "srv-touchpad-faq-1",
+          "title": "Why do prices vary for the same laptop series?",
+          "answer": "Some revisions use a separate pad. Others require the upper housing. The exact product code helps identify the assembly."
+        },
+        {
+          "id": "srv-touchpad-faq-2",
+          "title": "Is this the right page for a MacBook?",
+          "answer": "Use MacBook Keyboard & Trackpad Replacement for Air and Pro models. The parts and fitting procedure differ."
+        }
+      ]
+    },
+    {
+      "id": "page-ar-srv-touchpad",
+      "entityType": "WebPage",
+      "isActive": true,
+      "title": "تبديل تاتش باد اللابتوب بالكويت",
+      "slug": "ar/laptop-touchpad-replacement-kuwait",
+      "seo": {
+        "title": "تبديل تاتش باد اللابتوب بالكويت | KCROC",
+        "description": "المؤشر ينط أو الضغط يعلق أو السحب بإصبعين ما يشتغل؟ نفحص إعدادات ويندوز والفلاتة ومسند اليد قبل طلب التاتش باد.",
+        "canonicalUrl": "https://www.computerrepairkuwait.com/ar/laptop-touchpad-replacement-kuwait",
+        "locale": "ar_KW",
+        "alternates": {
+          "en-KW": "https://www.computerrepairkuwait.com/laptop-touchpad-replacement-kuwait",
+          "ar-KW": "https://www.computerrepairkuwait.com/ar/laptop-touchpad-replacement-kuwait",
+          "x-default": "https://www.computerrepairkuwait.com/laptop-touchpad-replacement-kuwait"
+        },
+        "ogType": "website",
+        "ogImage": "/images/gallery/hp-stream-blue-laptop-keyboard-touchpad-closeup.webp",
+        "ogImageAlt": "تبديل تاتش باد اللابتوب بالكويت",
+        "schemaTypes": [
+          "Service",
+          "WebPage",
+          "BreadcrumbList",
+          "LocalBusiness",
+          "FAQPage"
+        ],
+        "lastModified": "2026-12-21T00:00:00+03:00",
+        "breadcrumbs": [
+          {
+            "name": "الرئيسية",
+            "url": "/ar"
+          },
+          {
+            "name": "الخدمات",
+            "url": "/ar/services"
+          },
+          {
+            "name": "تبديل تاتش باد اللابتوب بالكويت",
+            "url": "/ar/laptop-touchpad-replacement-kuwait"
+          }
+        ]
+      },
+      "description": "المؤشر ينط أو الضغط يعلق أو السحب بإصبعين ما يشتغل؟ نفحص إعدادات ويندوز والفلاتة ومسند اليد قبل طلب التاتش باد. للابتوبات ويندوز سواء التاتش باد منفصل أو مدمج بمسند اليد. إذا التاتش باد مرتفع وقف الاستخدام والشحن ولا تضغط عليه، ممكن البطارية تحته منتفخة.",
+      "featuredFAQIds": [],
+      "about": [],
+      "keywords": []
+    },
+    {
       "id": "srv-laptop-thermal-service",
       "entityType": "Service",
       "isActive": true,
@@ -12442,6 +13090,36 @@ export const SEO_GRAPH = {
   },
   "related": {
     "services": [
+      {
+        "id": "srv-macbook-motherboard",
+        "title": "MacBook Motherboard Repair Kuwait",
+        "description": "Component-level repairs for confirmed MacBook power faults. The board revision and the extent of damage determine whether we can repair the original board. Identify the Air or Pro model and inspect the board for corrosion or prior work.. Check the adapter, charging input and battery path separately.. Trace missing supply voltages or shorts and quote the affected circuit before soldering.. After repair, repeat cold starts and check charging, sleep and wake where supported."
+      },
+      {
+        "id": "srv-gaming-upgrade",
+        "title": "Gaming PC Upgrade & Optimization Kuwait",
+        "description": "CPU, motherboard, memory, SSD and cooling upgrades for existing gaming PCs. We agree on a test you can repeat at the same settings. Record current specifications and reproduce the slowdown where possible.. Check CPU support, BIOS version, RAM generation, cooler clearance and power requirements.. Quote compatible options, identify reusable parts and install only what you approve.. Test startup, temperatures and stability, then compare the same workload when available."
+      },
+      {
+        "id": "srv-laptop-ports",
+        "title": "Laptop USB & HDMI Port Replacement Kuwait",
+        "description": "USB data ports and laptop HDMI output. A separate I/O board may be replaceable as a unit. A soldered socket needs intact contacts or additional board work. Inspect the socket and mounting tabs. Leave visibly bent pins unused.. Test with a known working device or HDMI cable and display where safe.. Match the footprint and inspect pads before quoting the connector or daughterboard.. Verify data transfer or a stable external picture after assembly."
+      },
+      {
+        "id": "srv-all-in-one",
+        "title": "All-in-One Computer Repair Kuwait",
+        "description": "For computers with an integrated display. Send the model code from the back, with the serial number covered. Panel availability and opening method affect the quote. Identify the model and whether power comes from an adapter or internal supply.. Separate a startup failure from a panel, backlight or cable fault.. Check storage detection, memory or cooling according to the symptom.. Retest the display, startup and affected functions after closing the unit."
+      },
+      {
+        "id": "srv-gaming-case",
+        "title": "Gaming PC Case Replacement & Transfer Kuwait",
+        "description": "Case transfers for existing PCs. The quote depends on cooler mounting, fan wiring, storage bays and any adapters required for the front ports. Compare motherboard size, power supply length, card clearance and radiator positions.. Check startup and document existing connections before disassembly.. Fit the correct standoffs and route the original compatible power cables away from fans.. Test front USB, audio, buttons, fan direction and temperatures after the move."
+      },
+      {
+        "id": "srv-touchpad",
+        "title": "Laptop Touchpad Replacement Kuwait",
+        "description": "Windows laptops with separate touchpads or integrated palm rests. If the touchpad is lifting, stop using and charging the laptop and avoid pressing it down. A swollen battery may be underneath. Inspect the palm rest and battery area for distortion before powering on.. When safe, check the touchpad shortcut, Windows settings and driver detection.. Inspect the ribbon latch and match the touchpad or complete palm rest by part number.. Verify pointer control, clicks, dragging and supported gestures after fitting."
+      },
       {
         "id": "srv-laptop-thermal-service",
         "title": "Laptop Cleaning & Thermal Paste Service Kuwait",
