@@ -86,7 +86,7 @@ export const SEO_GRAPH = {
         {
           "id": "srv-macbook-motherboard-faq-7",
           "title": "Where do I find my MacBook A-number?",
-          "answer": "Look for an A followed by four digits in the small print on the underside near the hinge. Send that code, for example A2337 or A2442, your symptom and area to +965 55301913 on WhatsApp. Hide the serial number in photos."
+          "answer": "Look for an A followed by four digits in the small print on the underside near the hinge. Send that code, for example A2337 or A2442, your symptom and area using the WhatsApp button. Hide the serial number in photos."
         },
         {
           "id": "srv-macbook-motherboard-faq-8",
