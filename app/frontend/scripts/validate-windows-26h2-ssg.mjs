@@ -37,7 +37,7 @@ const addedQuestions = [
   'How much free disk space should I have before installing Windows 11 26H2?',
   'What does error 0xC1900101 mean during a Windows 11 26H2 upgrade?',
   'Should I bring my laptop for diagnosis if Windows 11 26H2 setup keeps freezing?',
-  'Which Windows 11 editions receive the November 10, 2026 KB5132061 update?',
+  'Which Windows 11 editions receive the December 8, 2026 KB5135566 update?',
   'Why is Go back unavailable after upgrading to Windows 11 26H2?',
 ];
 
@@ -76,7 +76,7 @@ assert.ok(html.indexOf('id="iso-download"') < html.indexOf('id="should-install-o
 assert.ok(html.includes('26300.9974'), 'November 2026 26H2 build number is missing from prerendered HTML');
 assert.ok(html.includes('October 13, 2026'), '24H2 Home/Pro end-of-updates clarification is missing');
 assert.ok(html.includes('Windows.old') && html.includes('$windows.~bt'), 'Rollback-file requirements are missing');
-assert.ok(html.includes('November 30, 2026'), 'Updated technical review date is missing from prerendered HTML');
+assert.ok(html.includes('December 21, 2026'), 'Updated technical review date is missing from prerendered HTML');
 // This article is explicitly marked as global editorial news. Its canonical URL
 // remains on the existing domain, but the page must not emit local-business identity
 // or Kuwait-specific Open Graph metadata.
@@ -92,6 +92,10 @@ assert.ok(
   !html.includes('property="og:locale"'),
   'Global Windows 11 26H2 news must not emit the Kuwait-specific Open Graph locale',
 );
+
+for (const token of ['KB5135566', '26300.10248', 'KB5143579', '26300.10251', 'KB5143899', '26300.10253', 'id="december-update-error-0x800f081f"', 'Reinstall now']) {
+  assert.ok(html.slice(0, faqStart).includes(token), 'Missing December guidance before FAQ: ' + token);
+}
 
 const decisionStart = html.indexOf('id="decision-tree"');
 assert.ok(decisionStart >= 0, 'Seven-step installation decision tree is missing');
@@ -153,12 +157,12 @@ assert.ok(
 );
 
 assert.ok(
-  html.includes('Windows 11 26H2 ISO Download &amp; November 2026 Update') ||
-    html.includes('Windows 11 26H2 ISO Download & November 2026 Update'),
-  'Updated November 2026 SEO title is missing from the rendered page',
+  html.includes('Windows 11 26H2 ISO Download &amp; December 2026 Updates') ||
+    html.includes('Windows 11 26H2 ISO Download & December 2026 Updates'),
+  'Updated December 2026 SEO title is missing from the rendered page',
 );
 assert.ok(html.includes('max-image-preview:large'), 'Discover preview robots directive is missing');
 
 console.log(
-  'Windows 11 26H2 SSG validation passed: 18 visible FAQ answers and matching FAQPage JSON-LD, seven semantic decision-tree steps, November servicing and rollback guidance, five comparison tables, setup error codes, PowerShell checks, Intel VMD guidance, canonical URL and internal links are present in prerendered HTML.',
+  'Windows 11 26H2 SSG validation passed: 18 visible FAQ answers and matching FAQPage JSON-LD, seven semantic decision-tree steps, December servicing and rollback guidance, five comparison tables, setup error codes, PowerShell checks, Intel VMD guidance, canonical URL and internal links are present in prerendered HTML.',
 );
