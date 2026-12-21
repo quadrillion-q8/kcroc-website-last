@@ -359,7 +359,7 @@ export const rawGraphData: RawGraphData = {
       title: 'تصليح اللوحة الأم في الكويت',
       description: 'تصليح مكونات اللوحة الأم للابتوب والكمبيوتر في الكويت بدل استبدال اللوحة كاملة عندما يكون الإصلاح ممكنًا.',
       seo: {
-        title: 'تصليح المذربورد في الكويت | لابتوب وكمبيوتر وماك بوك | KCROC',
+        title: 'تصليح المذربورد في الكويت | لابتوب ويندوز وكمبيوتر مكتبي | KCROC',
         description: 'نفحص دوائر الشحن والطاقة وآثار السوائل على اللوحة الأم. بعض إصلاحات المذربورد تبدأ من 25 د.ك حسب العطل. فحص أولي واستلام مجاني وسعر قبل التصليح.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/ar/motherboard-repair-kuwait',
         locale: 'ar_KW',
@@ -2843,7 +2843,7 @@ export const rawGraphData: RawGraphData = {
       slug: 'macbook-repair-kuwait', 
       entityType: 'Service', 
       isActive: true, 
-      title: 'MacBook Repair Kuwait', primaryKeyword: "MacBook repair Kuwait", secondaryKeywords: ["MacBook Air repair Kuwait","MacBook Pro repair Kuwait","MacBook motherboard repair Kuwait","MacBook not charging Kuwait","MacBook liquid damage repair Kuwait","MacBook black screen repair Kuwait","MacBook screen repair Kuwait","MacBook USB-C charging repair","MacBook M1 M2 M3 M4 repair Kuwait"], 
+      title: 'MacBook Repair Kuwait', primaryKeyword: "MacBook repair Kuwait", secondaryKeywords: ["MacBook Air repair Kuwait","MacBook Pro repair Kuwait","MacBook not charging Kuwait","MacBook liquid damage repair Kuwait","MacBook black screen repair Kuwait","MacBook screen repair Kuwait","MacBook USB-C charging repair","MacBook M1 M2 M3 M4 repair Kuwait"], 
       iconKey: 'apple', 
       shortDescription: 'MacBook Air and Pro repair in Kuwait for power, USB-C charging, screen, battery, keyboard and liquid-damage faults, with component-level board diagnostics where repair is viable.',
       description: 'Need MacBook repair in Kuwait? KCROC diagnoses MacBook Air and MacBook Pro faults including no power, USB-C charging problems, liquid damage, black or flickering screens, battery swelling, keyboard and trackpad faults, overheating and boot failures. We check the model, symptom and affected circuit before recommending a component-level repair or a compatible part replacement. Where technically viable, board-level micro-soldering can repair the original motherboard rather than automatically replacing the whole board. Diagnostics are free, the quote is approved before paid work, and free pickup and delivery can be arranged across Kuwait. Repairs are completed at our Hawalli lab with a 30-day warranty on covered work; data preservation is a priority but cannot be guaranteed for every damaged device.',
@@ -2860,7 +2860,7 @@ export const rawGraphData: RawGraphData = {
       repairLevel: 'chip-level', 
       estimatedTurnaround: '24-48 Hours', 
       pricing: { startingFrom: 25, currency: 'KWD', quoteRequired: true, displayLabel: 'From 25 KWD — free diagnostic first' }, 
-      relatedServiceIds: ['srv-motherboard', 'srv-charging-port', 'srv-liquid-damage', 'srv-macbook-screen'],
+      relatedServiceIds: ['srv-macbook-motherboard', 'srv-charging-port', 'srv-liquid-damage', 'srv-macbook-screen'],
       relatedProblemIds: ['problem-liquid-spill', 'problem-not-charging', 'problem-no-power', 'problem-black-screen'],
       relatedBrandIds: [],
       relatedResourcePaths: [
@@ -3030,8 +3030,8 @@ export const rawGraphData: RawGraphData = {
         },
         {
           id: 'faq-macbook-repair-cost-vs-apple',
-          title: 'How much does MacBook motherboard repair cost compared to Apple?',
-          answer: 'Initial diagnostics are free. The service page lists a starting price of 25 KWD, but the final quote depends on the exact fault, model, parts and repair method. We provide the quote before paid work begins; comparisons with another provider depend on its specific quote.'
+          title: 'How do I compare MacBook repair quotes?',
+          answer: 'Initial diagnosis is free. Selected MacBook work starts at 25 KWD. Original board repair is a separate 45–100+ KWD guide. We provide the quote before paid work begins so you can compare parts, labour and warranty.'
         },
         {
           id: 'faq-genuine-parts-macbook',
@@ -3911,14 +3911,13 @@ export const rawGraphData: RawGraphData = {
       slug: 'motherboard-repair-kuwait', 
       entityType: 'Service', 
       isActive: true, 
-      title: 'Motherboard Repair Kuwait', primaryKeyword: "motherboard repair Kuwait", secondaryKeywords: ["laptop motherboard repair Kuwait","computer motherboard repair Kuwait","desktop motherboard repair Kuwait","MacBook motherboard repair Kuwait","component-level motherboard repair","motherboard chip-level repair Kuwait"],
+      title: 'Motherboard Repair Kuwait', primaryKeyword: "motherboard repair Kuwait", secondaryKeywords: ["laptop motherboard repair Kuwait","computer motherboard repair Kuwait","desktop motherboard repair Kuwait","component-level motherboard repair","motherboard chip-level repair Kuwait"],
       iconKey: 'cpu', 
-      shortDescription: 'Laptop, desktop, and MacBook motherboard repair for power, charging, and component-level board faults where repair is suitable.',
+      shortDescription: 'Windows laptop, gaming laptop and desktop PC motherboard repair for power, charging, and component-level board faults where repair is suitable.',
       description: 'A laptop that\'s completely dead, one that shuts off randomly during normal use, or one a retail shop already quoted a "full motherboard replacement" for — these are the cases where component-level repair can be useful. We use a multimeter, thermal camera and boardview schematics to trace the fault to a component such as a shorted MOSFET, blown fuse, degraded capacitor or corroded trace, and repair the original board when technically practical. Repairing the original board can avoid an unnecessary board swap, but it does not guarantee that stored data will remain accessible; the result depends on the device design, storage condition and extent of damage.',
       idealCustomer: 'Customers with a device that will not turn on or has liquid damage who want to know whether the motherboard can be repaired.',
       deviceTypes: [
         'Windows Laptop Motherboards (Dell, HP, Lenovo, ASUS, Acer, MSI)',
-        'MacBook Motherboards (Intel & Apple Silicon)',
         'Gaming Laptop Motherboards (high-draw VRM designs)',
         'Desktop Motherboards (ATX / Micro-ATX)'
       ],
@@ -3943,7 +3942,7 @@ export const rawGraphData: RawGraphData = {
         'Free Pick & Drop',
         '30-Day Warranty'
       ], 
-      brands: ['MacBook', 'Dell', 'HP', 'ASUS', 'Lenovo', 'Acer', 'MSI'], 
+      brands: ['Dell', 'HP', 'ASUS', 'Lenovo', 'Acer', 'MSI'], 
 
       whyChooseUs: [
         { title: 'We Trace the Fault Before We Quote Anything', description: 'Multimeter testing and thermal imaging identify the actual failed component before any repair or replacement is discussed — not a guess based on symptoms.' },
@@ -4106,8 +4105,8 @@ export const rawGraphData: RawGraphData = {
         },
         {
           id: 'faq-macbook-and-windows-boards',
-          title: 'Do you repair both MacBook motherboards and Windows motherboards?',
-          answer: 'Yes — MacBook motherboards (Intel and Apple Silicon) and Windows laptop or desktop motherboards across all major brands.'
+          title: 'Which PC motherboards can you check?',
+          answer: 'We check Windows laptops, gaming laptops and desktop PC boards. For an Apple laptop, choose the dedicated MacBook motherboard service below.'
         },
         {
           id: 'faq-motherboard-not-repairable',
@@ -4138,8 +4137,8 @@ export const rawGraphData: RawGraphData = {
         { src: IMAGES.motherboard.gigabyteAorus.src, alt: IMAGES.motherboard.gigabyteAorus.alt, width: IMAGES.motherboard.gigabyteAorus.width, height: IMAGES.motherboard.gigabyteAorus.height, placement: 'process', caption: 'Motherboard components and board condition inspected before recommending repair or replacement.' }
       ],
       seo: { 
-        title: 'Laptop & MacBook Motherboard Repair Kuwait | KCROC',
-        description: 'Motherboard repair for laptops, desktop PCs and MacBooks in Kuwait. Selected component repairs start from 25 KWD, with free diagnosis, pickup and delivery, and a 30-day warranty.',
+        title: 'Laptop & PC Motherboard Repair Kuwait | KCROC',
+        description: 'Motherboard repair for Windows laptops, gaming laptops and desktop PCs in Kuwait. Selected component repairs start from 25 KWD, with free diagnosis, pickup and delivery, and a 30-day warranty.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/motherboard-repair-kuwait', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/motherboard-repair-kuwait', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/motherboard-repair-kuwait', 'x-default': 'https://www.computerrepairkuwait.com/motherboard-repair-kuwait' }, 
         ogType: 'article', 
         schemaTypes: ['Service', 'FAQPage'] 

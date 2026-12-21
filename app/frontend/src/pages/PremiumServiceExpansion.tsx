@@ -494,7 +494,11 @@ export function ExpansionContextLinks({ pathname, ar }: { pathname: string; ar: 
     links.push('valorant-tpm-secure-boot-fix-kuwait');
   }
   for (const item of specialistRepairs) {
-    if (item.parent === clean || (clean === '/motherboard-repair-kuwait' && item.related.includes('srv-motherboard'))) {
+    const boardReferral = item.id === 'srv-macbook-motherboard' && [
+      '/', '/ar', '/motherboard-repair-kuwait', '/location/hawalli', '/laptop-wont-turn-on',
+      '/laptop-plugged-in-not-charging', '/macbook-charging-port-repair-kuwait', '/spilled-water-on-laptop',
+    ].includes(clean);
+    if (boardReferral || item.parent === clean || (clean === '/motherboard-repair-kuwait' && item.related.includes('srv-motherboard'))) {
       links.push(item.slug);
     }
   }

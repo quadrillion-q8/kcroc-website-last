@@ -90,6 +90,43 @@ try {
       console.log(JSON.stringify({ route, width, issues: issues.length, imageCount: result.imageCount }));
     }
   }
+  // Additional bilingual checks for the scrollable price and model comparisons.
+  for (const locale of ['en', 'ar']) {
+    const route = (locale === 'ar' ? '/ar' : '') + '/macbook-motherboard-repair-kuwait';
+    for (const width of [360, 390, 768, 1024, 1440, 720]) {
+      // 1440 × 900 at 200% zoom has a 720 × 450 CSS viewport.
+      const zoom = width === 720;
+      await page.setViewport({ width, height: zoom ? 450 : 900, deviceScaleFactor: zoom ? 2 : 1 });
+      await page.goto(new URL(route, base).href, { waitUntil: 'load' });
+      await page.waitForSelector('#service-quote table');
+      await page.evaluate(async () => {
+        await Promise.all([...document.querySelectorAll('main img')].map(image => {
+          image.loading = 'eager';
+          return image.decode().catch(() => {});
+        }));
+      });
+      const report = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const root = document.documentElement;
+        const tables = [...document.querySelectorAll('main [role="region"] > table')];
+        return {
+          overflow: root.scrollWidth - root.clientWidth,
+          regions: tables.map(table => {
+            const box = table.parentElement;
+            return box.tabIndex === 0 && box.clientWidth > 0 &&
+              (table.scrollWidth <= box.clientWidth || getComputedStyle(box).overflowX === 'auto');
+          }),
+          open: document.querySelectorAll('main details[data-kcroc-faq-item][open]').length,
+        };
+      });
+      const label = 'mac-board-' + locale + '-' + (zoom ? '200pct' : width);
+      await page.screenshot({ path: evidence + '/' + label + '.png', fullPage: true });
+      assert.ok(report.overflow <= 2, label + ' document overflow');
+      assert.deepEqual(report.regions, [true, true, true], label + ' comparison scrolling');
+      assert.equal(report.open, 0, label + ' FAQs initially collapsed');
+      console.log(label, report);
+    }
+  }
 } finally {
   await browser.close();
   const failed = results.filter(result => result.issues.length);

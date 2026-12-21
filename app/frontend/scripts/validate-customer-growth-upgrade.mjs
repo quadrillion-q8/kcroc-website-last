@@ -1083,7 +1083,7 @@ add('Hawalli hero, phone display, and walk-in access copy remain consistent',
   hawalli.includes('Walk-in directions.') &&
   hawalli.includes('basement-level shop access') &&
   hawalli.includes('curbside handover') &&
-  hawalli.includes('Laptop and MacBook motherboard repair') &&
+  hawalli.includes('Laptop and PC motherboard repair') && hawalli.includes('to="/macbook-motherboard-repair-kuwait"') &&
   header.includes('phoneDigits.slice(3)') &&
   footer.includes("business.telephone.replace(/^965/, '')"));
 add('Hawalli problem labels improve readability without changing problem URL targets',
@@ -1314,27 +1314,27 @@ add('Arabic charging troubleshooting page uses a workshop hero and responsive di
   && arabicChargingGuide.includes('loading="lazy"')
   && graph.includes('/images/gallery/laptop-dc-jack-cable-harness-charging-port-replacement-kuwait.webp'));
 
-add('Motherboard service snippet targets laptop, desktop and MacBook motherboard repair',
-  graph.includes("title: 'Laptop & MacBook Motherboard Repair Kuwait | KCROC'") &&
-  graph.includes("Motherboard repair for laptops, desktop PCs and MacBooks in Kuwait. Selected component repairs start from 25 KWD") &&
-  graph.includes('MacBook motherboard repair Kuwait'));
+add('Motherboard service targets PCs and refers Apple customers to the dedicated service',
+  graph.includes("title: 'Laptop & PC Motherboard Repair Kuwait | KCROC'") &&
+  graph.includes("Motherboard repair for Windows laptops, gaming laptops and desktop PCs in Kuwait. Selected component repairs start from 25 KWD") &&
+  graph.includes("relatedServiceIds: ['srv-macbook-motherboard',"));
 
 add('Motherboard page uses a focused visible H1 without changing other service headings',
   serviceTemplate.includes("isMotherboardService ? 'Laptop & Desktop Motherboard Repair in Kuwait' : entity.title") &&
   serviceTemplate.includes("const isMotherboardService = entity.id === 'srv-motherboard';"));
 
-add('Motherboard devices section names laptop, desktop PC and MacBook motherboards',
-  graph.includes("'MacBook Motherboards (Intel & Apple Silicon)'") &&
-  serviceTemplate.includes("Laptop, desktop PC and MacBook motherboards"));
+add('Motherboard devices section covers Windows laptops and desktop PCs',
+  graph.includes("'Desktop Motherboards (ATX / Micro-ATX)'") &&
+  serviceTemplate.includes("Windows laptop, gaming laptop and desktop PC motherboards"));
 
 add('Motherboard service makes the real Hawalli workshop address visible',
   graph.includes('Ibn Khaldoun Street, Al Mullah Complex, Basement Shop 19') &&
   graph.includes('Free pickup and delivery are available across Kuwait.'));
 
-add('Motherboard internal links name laptop and MacBook motherboard repair outside the Windows battery page',
+add('Motherboard internal links distinguish laptops and PCs',
   computerRepair.includes("label: 'Laptop & Computer Motherboard Repair Kuwait'") &&
-  hawalli.includes('Laptop and MacBook motherboard repair') &&
-  serviceTemplate.includes("entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop and MacBook Motherboard Repair'"));
+  hawalli.includes('Laptop and PC motherboard repair') && hawalli.includes('to="/macbook-motherboard-repair-kuwait"') &&
+  serviceTemplate.includes("entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop and PC Motherboard Repair'"));
 
 add('Motherboard FAQs remain in native disclosure elements and continue to render answers',
   serviceTemplate.includes('<details') &&
@@ -1649,7 +1649,7 @@ add('Arabic general laptop-battery page shows laptop-related guides and keeps Ma
   arabicBatteryConfig.includes("{ label: 'تبديل بطارية MacBook', path: '/ar/macbook-battery-replacement-kuwait' }"));
 
 add('English Windows battery page keeps related motherboard and repair-hub copy MacBook-free without changing shared copy on other services',
-  serviceTemplate.includes("entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop and MacBook Motherboard Repair'") &&
+  serviceTemplate.includes("entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop and PC Motherboard Repair'") &&
   serviceTemplate.includes("windowsLaptopContext={entity.id === 'srv-battery'}") &&
   coreRepairPillars.includes("windowsLaptopContext = false") &&
   coreRepairPillars.includes("The main commercial repair hub for desktop PCs, Windows laptops, gaming PCs and motherboard faults.") &&

@@ -392,7 +392,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="macbook-repair-options">
             <div className="max-w-4xl mb-8">
               <p className="mb-5 text-base text-slate-300">Cracked glass, lines or a dark display? See <Link className="font-semibold text-cyan-300 underline underline-offset-4" to="/macbook-screen-replacement-kuwait">MacBook screen repair and replacement costs in Kuwait</Link> for Air and Pro models.</p>
-              <h2 id="macbook-repair-options" className="text-2xl sm:text-3xl font-black text-white">MacBook motherboard repair and replacement</h2>
+              <h2 id="macbook-repair-options" className="text-2xl sm:text-3xl font-black text-white">MacBook repair options and prices in Kuwait</h2>
               <p className="mt-3 text-sm leading-7 text-slate-400">
                 The right route depends on the exact MacBook model and the fault confirmed during diagnosis. These are KCROC's published starting references, not a substitute for a model-specific quote.
               </p>
@@ -414,7 +414,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                     <td className="px-4 py-4">The fault is assessed before a paid repair is approved.</td>
                   </tr>
                   <tr>
-                    <th scope="row" className="px-4 py-4 font-semibold text-white">MacBook board-level component repair</th>
+                    <th scope="row" className="px-4 py-4 font-semibold text-white"><Link className="underline" to="/macbook-motherboard-repair-kuwait">MacBook motherboard and logic board repair</Link></th>
                     <td className="px-4 py-4 whitespace-nowrap">45–100+ KWD</td>
                     <td className="px-4 py-4">Published range for repair of the original motherboard where the measured fault is technically repairable.</td>
                   </tr>
@@ -716,7 +716,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
             {entity.deviceTypes && entity.deviceTypes.length > 0 && (
               <div className="mb-8">
                 <h2 id="devices-we-cover-heading" className="text-2xl font-bold mb-6 text-white flex items-center gap-3">
-                  {isMotherboardService ? 'Laptop, desktop PC and MacBook motherboards' : 'Devices We Cover'}
+                  {isMotherboardService ? 'Windows laptop, gaming laptop and desktop PC motherboards' : 'Devices We Cover'}
                 </h2>
                 {' '}
                 <ul role="list" aria-label="Supported device types" className="flex flex-wrap gap-3">
@@ -1021,7 +1021,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                   <div className="space-y-2">
                     {relatedServiceIds.map((id) => {
                       const item = KCROC_GRAPH.services.find((service) => service.id === id);
-                      return item ? <Link key={id} to={`/${item.slug}`} className="flex items-center justify-between gap-2 text-sm text-slate-300 hover:text-white transition-colors"><span>{item.id === 'srv-motherboard' ? (entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop and MacBook Motherboard Repair') : item.title}</span><ArrowRight className="w-4 h-4 text-slate-600" /></Link> : null;
+                      return item ? <Link key={id} to={`/${item.slug}`} className="flex items-center justify-between gap-2 text-sm text-slate-300 hover:text-white transition-colors"><span>{item.id === 'srv-motherboard' ? (entity.id === 'srv-battery' ? 'Laptop Motherboard Repair' : 'Laptop and PC Motherboard Repair') : item.title}</span><ArrowRight className="w-4 h-4 text-slate-600" /></Link> : null;
                     })}
                   </div>
                 </div>

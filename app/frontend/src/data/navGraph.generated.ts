@@ -295,7 +295,7 @@ export const NAV_GRAPH = {
       "id": "srv-macbook-motherboard",
       "slug": "macbook-motherboard-repair-kuwait",
       "title": "MacBook Motherboard Repair Kuwait",
-      "description": "Component-level repairs for confirmed MacBook power faults. The board revision and the extent of damage determine whether we can repair the original board. Identify the Air or Pro model and inspect the board for corrosion or prior work.. Check the adapter, charging input and battery path separately.. Trace missing supply voltages or shorts and quote the affected circuit before soldering.. After repair, repeat cold starts and check charging, sleep and wake where supported.",
+      "description": "Component-level repairs for confirmed MacBook power faults. The board revision and the extent of damage determine whether we can repair the original board. Match the 820 board number to the schematic and boardview, then inspect connectors, previous soldering and corrosion under a stereo microscope. Isolate the adapter, cable, input board and battery path before measuring the affected power rails. Explain the measurements and quote the failed circuit. Start micro-soldering only with your approval. Repeat cold starts, verify USB-C negotiation (20V where supported) and charging current, then check the display, sleep, wake and thermal stability under load",
       "iconKey": "cpu",
       "popular": false,
       "noFixNoFee": false,

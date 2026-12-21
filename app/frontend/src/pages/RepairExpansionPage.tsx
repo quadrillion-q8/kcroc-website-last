@@ -1,3 +1,4 @@
+import { MacBoardGuide } from './MacBoardGuide';
 import MacSpillGuide from './MacSpillGuide';
 import { ValorantDiagnostics, ValorantPricing, ValorantSymptomChoices } from './ValorantDiagnostics';
 import { ValorantWorkshopCase } from './ValorantWorkshopCase';
@@ -102,6 +103,7 @@ export default function RepairExpansionPage() {
   const locale = ar ? 'ar' : 'en';
   const t = (english: string, arabic: string) => ar ? arabic : english;
   const copy = ar ? item.ar : item;
+  const isMacBoard = item.id === 'srv-macbook-motherboard';
   const specialist = 'intake' in item ? item : undefined;
   const visual = specialist ? {
     intro: specialist.intro,
@@ -200,7 +202,7 @@ export default function RepairExpansionPage() {
                     [ShieldCheck, t("Official Windows", "ويندوز رسمي"), t("Legitimate licence · OEM drivers", "ترخيص قانوني · تعريفات الشركة")],
                     [Truck, t("Free pickup", "استلام مجاني"), t("Eligible bookings across Kuwait", "للحجوزات المؤهلة بكل الكويت")],
                   ] as const).map(([Icon, value, label]) => <div key={value}><span className="kcroc-windows-fact-value"><Icon aria-hidden="true" /><strong>{value}</strong></span><small>{label}</small></div>)}
-                </div> : <div className="kcroc-repair-hero-facts">
+                </div> : isMacBoard ? null : <div className="kcroc-repair-hero-facts">
                   <span><MapPin aria-hidden="true" />{specialist ? t('Free pickup across Kuwait', 'استلام مجاني بكل الكويت') : t('Repair work at our Hawalli lab', 'التصليح داخل مختبر حولي')}</span>
                   <span><ShieldCheck aria-hidden="true" />{specialist ? t('Free initial check in Hawalli', 'فحص أولي مجاني بحولي') : t('Quote before paid work', 'السعر واضح قبل أي عمل')}</span>
                   {publishedGuide && <span>{publishedGuide}</span>}
@@ -214,6 +216,12 @@ export default function RepairExpansionPage() {
                 </div>}
                 <ServiceConversionActions locale={locale} entityId={entityId} whatsappHref={wa} localQuote={Boolean(specialist)} whatsappLabel={quote ? quote.action[ar ? 1 : 0] : isValorant ? t("Send the VAN error photo on WhatsApp", "دز صورة الخطأ على واتساب") : isMacSpill ? t('Free WhatsApp triage', 'استشارة مجانية على واتساب') : undefined} showPricing className="kcroc-repair-actions" />
                 {hasEnhancedConversion && <a className="inline-flex min-h-[48px] items-center rounded-xl border border-slate-400 px-5 py-3 font-bold text-white hover:text-white focus-visible:ring-2 focus-visible:ring-white" href={"tel:+" + business.telephone}>{t("Call", "اتصل")} <bdi dir="ltr">{phoneDisplay}</bdi></a>}
+                {isMacBoard && <div className="kcroc-repair-hero-facts">
+                  <span>{t('Free initial diagnosis', 'فحص أولي مجاني')}</span>
+                  <span>{t('Board repair guide', 'تصليح البورد حسب الفحص')} <bdi dir="ltr">45–100+</bdi> {t('KWD', 'د.ك')}</span>
+                  <span>{t('30-day warranty on covered work', 'ضمان 30 يوم على الشغل المشمول')}</span>
+                  <span>{t('Free Kuwait-wide pickup', 'استلام مجاني بكل الكويت')}</span>
+                </div>}
                 <p className="kcroc-repair-microcopy">
                   {quote ? <>
                     {quote.send[ar ? 1 : 0]}<br />
@@ -390,7 +398,15 @@ export default function RepairExpansionPage() {
 
         {isValorant && <ValorantWorkshopCase ar={ar} />}
 
-        {isMacSpill && <MacSpillGuide ar={ar} />}
+        {isMacBoard && <MacBoardGuide ar={ar} />}
+        {isMacSpill && <>
+          <MacSpillGuide ar={ar} />
+          <p className="kcroc-repair-container py-4">
+            <Link className="underline" to={localizedSitePath('/macbook-motherboard-repair-kuwait', locale)}>
+              {t('Corroded traces or a short after cleaning? See MacBook motherboard repair and micro-soldering.', 'إذا التآكل وصل للمسارات أو بقى شورت عقب التنظيف، شوف تصليح مذربورد ماك بوك باللحام الدقيق.')}
+            </Link>
+          </p>
+        </>}
 
         {isEverydayThermal && <ThermalHandover ar={ar} />}
         {isEverydayThermal && <ThermalServiceDetails ar={ar} />}
@@ -441,6 +457,7 @@ export default function RepairExpansionPage() {
               <p className="kcroc-repair-eyebrow">{t('READY FOR THE NEXT STEP?', 'تبي تعرف الخطوة التالية؟')}</p>
               <h2 id="kcroc-repair-next-title">{specialist ? t('Free pickup or drop off in Hawalli', 'استلام مجاني أو تسليم بمختبر حولي') : isCharger ? t('Send your charger label for a compatibility check', 'أرسل صورة بيانات الشاحن عشان نفحص التوافق') : isGamingThermal ? t('Get your gaming rig checked — three details for a quote', 'خلنا نفحص بي سي القيمنق — ثلاث معلومات للعرض') : isMacInput ? t('Send your MacBook A-number for an installed quote', 'أرسل رقم موديل الماك بوك عشان السعر الشامل') : isWindows ? t('Get your Windows repair quote', 'اطلب سعر تصليح وتنزيل ويندوز') : t('Tell us your device model and the problem', 'أرسل موديل الجهاز واشرح العطل')}</h2>
               {specialist ? <>
+                {isMacBoard && <p>{t('Pickup areas include Salmiya, Kuwait City, Jabriya, Mishref, Bayan, Sabah Al Salem, Farwaniya, Jahra, Ahmadi, Fahaheel, Mangaf and Mahboula.', 'نستلم من السالمية ومدينة الكويت والجابرية ومشرف وبيان وصباح السالم والفروانية والجهراء والأحمدي والفحيحيل والمنقف والمهبولة.')}</p>}
                 <p>{t('Send your area and block to arrange free pickup and return anywhere in Kuwait. All work takes place at our Hawalli lab.', 'دز منطقتك والقطعة عشان نرتب الاستلام والتوصيل المجاني بكل الكويت. الشغل كله بمختبر حولي.')}</p>
                 <p>{t('Visit daily from 10 AM to 10 PM at ', 'تقدر تزورنا يومياً من 10 الصبح إلى 10 بالليل في ')}
                   <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://www.google.com/maps/place/?q=place_id:ChIJzapykEqbzz8RZsrwoaORhjY" target="_blank" rel="noopener noreferrer">

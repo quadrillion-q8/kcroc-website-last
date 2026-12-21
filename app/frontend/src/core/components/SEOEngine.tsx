@@ -53,6 +53,13 @@ interface SEOEngineProps {
   collection?: { title: string; description: string; name: string; items: { name: string; path: string }[] };
 }
 
+const macBoardOffer = (ar: boolean) => ({
+  '@type': 'Offer',
+  name: ar ? 'تصليح مذربورد ماك بوك الأصلي' : 'MacBook original board repair',
+  description: ar ? 'الفحص الأولي مجاني. السعر الإرشادي 45–100+ د.ك حسب العطل.' : 'Free initial diagnosis. Component repair guide 45–100+ KWD depending on the fault.',
+  priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'KWD', minPrice: 45 },
+});
+
 const AUTHOR_ID = 'https://www.computerrepairkuwait.com/author/imran#person';
 const AUTHOR_URL = 'https://www.computerrepairkuwait.com/author/imran';
 
@@ -527,7 +534,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
                 ]
               }
             } : {}),
-            "offers": service.slug === 'laptop-liquid-damage-repair-kuwait' ? {
+            "offers": service.id === 'srv-macbook-motherboard' ? macBoardOffer(false) : service.slug === 'laptop-liquid-damage-repair-kuwait' ? {
               "@type": "AggregateOffer",
               "priceCurrency": "KWD",
               "lowPrice": 35,
@@ -594,6 +601,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
             "serviceType": item.arabicTitle, "inLanguage": "ar-KW",
             "provider": { "@id": `${business.websiteUrl}/#business` },
             "areaServed": { "@type": "Country", "name": "الكويت" },
+            ...(item.id === 'srv-macbook-motherboard' ? { offers: macBoardOffer(true) } : {}),
             ...(item.id === 'srv-laptop-charger' ? { "offers": {
               "@type": "Offer", "name": "فحص أولي مجاني للشاحن ومسار الشحن",
               "priceCurrency": "KWD", "price": 0,
