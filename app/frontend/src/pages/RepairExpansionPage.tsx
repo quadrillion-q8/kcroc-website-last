@@ -223,7 +223,7 @@ export default function RepairExpansionPage() {
                 {isTouchpad && <div className="kcroc-repair-hero-facts">
                   <span>{t('Free initial diagnosis','الفحص الأولي مجاني')}</span>
                   <span>{t('Selected laptop repairs from 15 KWD','بعض تصليحات اللابتوب من 15 د.ك')}</span>
-                  <span>{t('30-day repair warranty','ضمان التصليح 30 يوم')}</span>
+                  <span>{t(getWarrantyLabel(),'ضمان التصليح '+KCROC_POLICY.warranty.durationDays+' يوم')}</span>
                   <span>{t('Free pickup across Kuwait','استلام مجاني بكل الكويت')}</span>
                 </div>}
                 {isUpgrade && <div className="kcroc-repair-hero-facts">

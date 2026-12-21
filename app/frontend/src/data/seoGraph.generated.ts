@@ -701,7 +701,7 @@ export const SEO_GRAPH = {
         {
           "id": "srv-touchpad-faq-7",
           "title": "What model details should I send on WhatsApp?",
-          "answer": "Check the original box or underside label if safe. Send the model, symptom and Kuwait area to +965 55301913. A Dell Service Tag, HP Product Number or Lenovo MTM can help. Share identifiers privately and hide serial numbers in public photos."
+          "answer": "Check the original box or underside label if safe. Send the model, symptom and Kuwait area using the WhatsApp button above. A Dell Service Tag, HP Product Number or Lenovo MTM can help. Share identifiers privately and hide serial numbers in public photos."
         },
         {
           "id": "srv-touchpad-faq-8",
