@@ -40,9 +40,6 @@
 .intel-amd-editorial .processor-evidence > div {
   display: grid;
   gap: .5rem 1.5rem;
-  padding-inline: 0;
-  border: 0;
-  border-radius: 0;
   border-block-start: 1px solid #d6cfc4;
 }
 .intel-amd-editorial .processor-evidence p {
@@ -93,5 +90,5 @@
   .intel-amd-editorial .processor-shortcuts a { width: 100%; justify-content: space-between; }
   .intel-amd-editorial .processor-shortcuts a + a { border-block-start: 1px solid #e5dfd6; }
   .intel-amd-editorial .processor-actions { gap: .5rem; }
-  .intel-amd-editorial .processor-actions > * { padding-inline: .625rem; }
+  .intel-amd-editorial .processor-actions > * { padding-inline: .5rem; gap: .25rem; }
 }
