@@ -222,8 +222,8 @@ export default function IntelVsAmdGuide() {
         <div className="h-full bg-cyan-400 transition-[width] duration-150" style={{ width: progress + '%' }} />
       </div>
 
-      <div data-kcroc-contextual-editorial="true" data-kcroc-signature-version="4" className="mx-auto pt-20 sm:pt-28 pb-20">
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-slate-500">
+      <div data-kcroc-contextual-editorial="true" data-kcroc-signature-version="4" className="mx-auto pt-6 sm:pt-8 pb-20">
+        <nav aria-label="Breadcrumb" className="mb-5 text-sm text-slate-500">
           <ol className="flex flex-wrap items-center gap-2">
             <li><Link to="/" className="hover:text-cyan-400">Home</Link></li><li>/</li>
             <li><Link to="/blog" className="hover:text-cyan-400">Blog</Link></li><li>/</li>
@@ -234,23 +234,23 @@ export default function IntelVsAmdGuide() {
 
         <article ref={articleRef} data-kcroc-editorial-panel="article-body" className="intel-amd-editorial min-w-0">
             <header data-kcroc-editorial-hero="true" className="mb-12">
-              <div className="mb-5 flex flex-wrap items-center gap-2 text-xs font-black uppercase tracking-wider">
-                <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-cyan-300">Hardware Comparison</span>
-                <span className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-slate-400">Technically reviewed</span>
+              <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold">
+                <span>Hardware Comparison</span>
+                <span className="inline-flex items-center gap-1"><Check size={14} aria-hidden="true" />Technically reviewed</span>
               </div>
               <h1 className="max-w-5xl text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight text-white">
                 Intel Core Ultra vs. AMD Ryzen AI: What Actually Differs in a Laptop
               </h1>
-              <p className="mt-6 max-w-4xl text-lg sm:text-xl leading-8 text-slate-300">
+              <p className="mt-4 max-w-4xl text-base sm:text-xl leading-7 sm:leading-8 text-slate-300">
                 Choosing between two laptops? Find the full processor number on each listing, then compare memory, graphics and battery life for the models you can actually buy.
               </p>
-              <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-xs font-semibold text-slate-500">
+              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-slate-500">
                 <span className="flex items-center gap-1.5"><User size={14} /> Imran Natiq</span>
                 <span className="flex items-center gap-1.5"><Calendar size={14} /> Published August 7, 2026</span>
                 <span className="flex items-center gap-1.5"><Calendar size={14} /> Updated December 19, 2026</span>
                 <span className="flex items-center gap-1.5"><Clock size={14} /> 20–24 min read</span>
               </div>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-4 flex flex-wrap gap-3 processor-actions">
                 <button onClick={copyLink} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-700 px-4 py-2 text-xs font-black text-slate-300 hover:border-cyan-500/50 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400" aria-label="Copy article link">
                   {copied ? <Check size={14} /> : <Share2 size={14} />} {copied ? 'Copied' : 'Share / Copy link'}
                 </button>
@@ -258,6 +258,11 @@ export default function IntelVsAmdGuide() {
                   <MessageCircle size={14} /> Ask a technician
                 </a>
               </div>
+              <nav className="processor-shortcuts" aria-label="Laptop buying shortcuts">
+                <a href="#at-a-glance">Compare processors</a>
+                <a href="#suffix-decoder">Decode a model number</a>
+                <a href="#buying-checklist">Buying checklist</a>
+              </nav>
               <figure data-kcroc-editorial-hero-image="true" className="mt-8 overflow-hidden rounded-3xl border border-slate-800 bg-slate-900">
                 <img src="/images/blog/intel-core-ultra-vs-amd-ryzen-ai-comparison.webp" alt="Intel Core Ultra versus AMD Ryzen AI laptop processor comparison" width="1200" height="630" loading="eager" fetchPriority="high" decoding="async" className="block w-full h-auto object-cover" />
                 <figcaption className="px-4 py-3 text-xs text-slate-500">Platform names describe a family. Laptop performance is determined by the exact silicon, configuration and chassis.</figcaption>
@@ -296,10 +301,10 @@ export default function IntelVsAmdGuide() {
 
             <Section id="independent-tests" title="What independent laptop tests actually show">
               <P>Independent evidence supports a more useful shortlist than a universal winner. Review results are tied to the tested machine, firmware, memory, power mode, display and workload.</P>
-              <div className="grid gap-4 md:grid-cols-3">
-                <div className="rounded-2xl border border-slate-800 p-5"><h3 className="font-black">Panther Lake CPU and efficiency</h3><p className="mt-2 text-sm leading-7">Notebookcheck’s X9 388H analysis reported strong efficiency and graphics, but its lower-power X7 358H testing also found an HX 370 advantage in some conditions. Do not extend flagship results to every Series 3 laptop.</p><a className="underline" href="https://www.notebookcheck.net/Intel-Panther-Lake-Core-Ultra-X9-388H-performance-analysis-Outpaces-Arrow-Lake-and-exceeds-Zen-5-in-efficiency.1212583.0.html" rel="noopener noreferrer" target="_blank">Read Notebookcheck’s test</a></div>
-                <div className="rounded-2xl border border-slate-800 p-5"><h3 className="font-black">Integrated graphics and mixed workloads</h3><p className="mt-2 text-sm leading-7">Ars Technica’s February review of the Asus Zenbook Duo with X9 388H found competitive CPU and graphics performance against Ryzen AI alternatives. This is evidence for that configuration, not an entire brand ranking.</p><a className="underline" href="https://arstechnica.com/gadgets/2026/02/intel-panther-lake-core-ultra-review-intels-best-laptop-cpu-in-a-very-long-time/" rel="noopener noreferrer" target="_blank">Read Ars Technica’s review</a></div>
-                <div className="rounded-2xl border border-slate-800 p-5"><h3 className="font-black">Battery comparisons need context</h3><p className="mt-2 text-sm leading-7">PCWorld’s July Ryzen AI 400 battery comparison highlights why a 99Wh Intel review unit and smaller-battery systems cannot be treated as a controlled CPU-only test. Compare the exact battery capacity, screen and test protocol.</p><a className="underline" href="https://www.pcworld.com/article/3172411/amds-ryzen-ai-400-doesnt-look-like-a-long-lasting-laptop-chip.html" rel="noopener noreferrer" target="_blank">Read PCWorld’s comparison</a></div>
+              <div className="grid gap-4 processor-evidence">
+                <div className="py-5"><h3 className="font-bold">Panther Lake CPU and efficiency</h3><p className="mt-2 text-sm leading-7">Notebookcheck’s X9 388H analysis reported strong efficiency and graphics, but its lower-power X7 358H testing also found an HX 370 advantage in some conditions. Do not extend flagship results to every Series 3 laptop.</p><a className="underline" href="https://www.notebookcheck.net/Intel-Panther-Lake-Core-Ultra-X9-388H-performance-analysis-Outpaces-Arrow-Lake-and-exceeds-Zen-5-in-efficiency.1212583.0.html" rel="noopener noreferrer" target="_blank">Read Notebookcheck’s test</a></div>
+                <div className="py-5"><h3 className="font-bold">Integrated graphics and mixed workloads</h3><p className="mt-2 text-sm leading-7">Ars Technica’s February review of the Asus Zenbook Duo with X9 388H found competitive CPU and graphics performance against Ryzen AI alternatives. This is evidence for that configuration, not an entire brand ranking.</p><a className="underline" href="https://arstechnica.com/gadgets/2026/02/intel-panther-lake-core-ultra-review-intels-best-laptop-cpu-in-a-very-long-time/" rel="noopener noreferrer" target="_blank">Read Ars Technica’s review</a></div>
+                <div className="py-5"><h3 className="font-bold">Battery comparisons need context</h3><p className="mt-2 text-sm leading-7">PCWorld’s July Ryzen AI 400 battery comparison highlights why a 99Wh Intel review unit and smaller-battery systems cannot be treated as a controlled CPU-only test. Compare the exact battery capacity, screen and test protocol.</p><a className="underline" href="https://www.pcworld.com/article/3172411/amds-ryzen-ai-400-doesnt-look-like-a-long-lasting-laptop-chip.html" rel="noopener noreferrer" target="_blank">Read PCWorld’s comparison</a></div>
               </div>
               <P>Editorial interpretation: start with Panther Lake and Lunar Lake for portable efficiency candidates, Ryzen AI 300/400 for balanced productivity, and AI Max for unusually large shared-memory or integrated-graphics workloads. Validate every candidate with exact laptop reviews; these are shopping shortlists, not measured rankings.</P>
             </Section>
@@ -313,12 +318,14 @@ export default function IntelVsAmdGuide() {
 
             <Section id="at-a-glance" title="At-a-glance comparison">
               <P>This table is intentionally qualitative. CPU families span multiple generations and power classes, so a platform-wide benchmark number would be misleading.</P>
+              <p className="processor-scroll-note">Scroll sideways to see all columns.</p>
               <div data-kcroc-editorial-table="true" className="min-w-0"><ComparisonTable rows={comparisonRows} /></div>
             </Section>
 
 
             <Section id="generation-matrix" title="Generation and architecture matrix (2024–2026)">
               <P>These labels cover several different silicon designs. The rows below are a generation map, not a promise that every processor in a family has the same core count, GPU, NPU or memory layout. Confirm the complete model number on the manufacturer’s specification page.</P>
+              <p className="processor-scroll-note">Scroll sideways to see all columns.</p>
               <div data-kcroc-editorial-table="true" className="my-8 overflow-x-auto rounded-2xl border border-slate-800" role="region" aria-label="Intel Core Ultra and AMD Ryzen AI generation matrix" tabIndex={0}>
                 <table className="w-full min-w-[980px] border-collapse text-sm">
                   <caption className="sr-only">2024 to 2026 Intel Core Ultra and AMD Ryzen AI generation and architecture matrix</caption>
@@ -344,7 +351,8 @@ export default function IntelVsAmdGuide() {
 
             <Section id="suffix-decoder" title="Model and suffix decoder: read the whole name">
               <P>Suffixes are useful clues, but they are not universal wattage guarantees. Intel’s Series 2 V models identify Lunar Lake, H marks performance-oriented mobile variants and HX identifies higher-power mobile chips in the relevant families. The X7 and X9 labels used on selected Series 3 products are performance-tier branding before the model number; they are not an “X suffix.” For example, Core Ultra X9 388H ends in H.</P>
-              <div data-kcroc-editorial-table="true" className="my-8 overflow-x-auto rounded-2xl border border-slate-800">
+              <p className="processor-scroll-note">Scroll sideways to see all columns.</p>
+              <div data-kcroc-editorial-table="true" className="my-8 overflow-x-auto rounded-2xl border border-slate-800" role="region" aria-label="Processor model and suffix decoder" tabIndex={0}>
                 <table className="w-full min-w-[720px] border-collapse text-sm">
                   <thead><tr className="bg-slate-900 text-left"><th scope="col" className="p-4 text-xs font-black uppercase text-slate-400">Label</th><th scope="col" className="p-4 text-xs font-black uppercase text-slate-400">Typical interpretation</th><th scope="col" className="p-4 text-xs font-black uppercase text-slate-400">Buying check</th></tr></thead>
                   <tbody>
@@ -487,6 +495,7 @@ export default function IntelVsAmdGuide() {
               <div className="mt-5 rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-5 text-sm leading-7 text-slate-300"><strong className="text-cyan-200">No fabricated numbers:</strong> if an NPU TOPS figure, core count or power limit is not verified for the exact model, leave it unspecified rather than turning a platform-level claim into a processor-level fact.</div>
               <h3 className="mt-10 mb-4 text-xl font-black text-white">Verified reference records: example processors</h3>
               <P>The following entries illustrate how much the platform can differ. Values are manufacturer-published processor specifications; they do not guarantee the sustained result or exact memory configuration of a particular laptop.</P>
+              <p className="processor-scroll-note">Scroll sideways to see all columns.</p>
               <div data-kcroc-editorial-table="true" className="my-8 overflow-x-auto rounded-2xl border border-slate-800" role="region" aria-label="Verified Intel and AMD exact processor comparison" tabIndex={0}>
                 <table className="w-full min-w-[1050px] border-collapse text-sm">
                   <caption className="sr-only">Manufacturer specification examples for five Intel and AMD laptop processors</caption>
