@@ -835,7 +835,7 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
       const style = CALLOUT_STYLES[block.variant] ?? CALLOUT_STYLES.info;
       const Icon = style.icon;
       return (
-        <div data-kcroc-callout-variant={block.variant} className={`flex gap-4 p-5 sm:p-6 rounded-2xl border ${style.border} ${style.bg} my-7 shadow-sm`} role="note">
+        <div data-kcroc-callout-variant={block.variant} className={`flex gap-4 p-6 rounded-2xl border ${style.border} ${style.bg} my-8 shadow-sm`} role="note">
           <Icon className={`w-6 h-6 shrink-0 ${style.text}`} aria-hidden="true" />
           <div>
             <p className={`text-xs font-black uppercase tracking-wider mb-1.5 ${style.text}`}>{block.title || style.label}</p>
