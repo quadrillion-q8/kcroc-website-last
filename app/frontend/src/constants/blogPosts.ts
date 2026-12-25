@@ -8398,86 +8398,466 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 
   {
-    id: "guide-windows-11-connected-to-wifi-no-internet",
-    slug: "windows-11-connected-to-wifi-but-no-internet",
-    title: "Connected to Wi-Fi but No Internet in Windows 11: Complete Fix Guide",
-    excerpt: "Windows 11 can show Wi-Fi connected while websites and apps have no internet. Compare devices and networks to distinguish an upstream router or ISP fault from a laptop-side adapter or antenna issue.",
-    description: "Troubleshoot connected-but-no-internet symptoms by separating router, ISP and Windows causes from internal laptop Wi-Fi hardware faults.",
-    content: [
-      "A Wi-Fi connection and an internet connection are not the same thing. Windows can successfully associate with the wireless router while the router, DNS, VPN, proxy or upstream internet connection is failing.",
-      "The fastest way to troubleshoot this symptom is to compare another device on the same network, test the laptop on another network, and then move down the Windows networking stack one layer at a time."
+    "id": "guide-windows-11-connected-to-wifi-no-internet",
+    "slug": "windows-11-connected-to-wifi-but-no-internet",
+    "title": "Connected to Wi-Fi but No Internet in Windows 11: “No Internet, Secured” Fix Guide",
+    "excerpt": "Windows 11 can stay connected to Wi-Fi while showing “No internet, secured.” Use exact commands and error signatures to separate DHCP/APIPA, DNS, routing, VPN/proxy, NCSI and laptop-side wireless hardware faults.",
+    "description": "Diagnose Windows 11 Wi-Fi connected but no internet with 169.254 APIPA, DNS, gateway, VPN, NCSI, driver and M.2 wireless checks.",
+    "content": [
+      "A Wi-Fi connection and usable internet access are different states. Windows 11 can complete the protected wireless connection while DHCP, DNS, routing, a VPN or proxy, a firewall filter, or the upstream internet path is failing.",
+      "This guide starts with the two-device test, then uses the actual output of ipconfig, ping, nslookup and PowerShell to identify the failing layer before you reset drivers or network settings."
     ],
-    richContent: [
-      { type: "paragraph", text: "If Windows 11 says Connected to Wi-Fi but Edge, Chrome, apps or games cannot reach the internet, avoid treating the Wi-Fi icon as proof that the whole connection is healthy. The wireless link can be working while DNS, DHCP, routing, the gateway, a VPN, a proxy, or the ISP path is broken. Microsoft separates Wi-Fi connectivity troubleshooting from broader internet access issues for exactly this reason." },
-      { type: "callout", variant: "expert", title: "KCROC service scope", text: "This guide helps identify which layer is failing; it does not describe a KCROC networking service. KCROC does not repair or configure routers, modems, ISP connections, VPNs or home/office networks. We only consider internal laptop hardware diagnosis when controlled tests show the fault follows the laptop and points to its wireless adapter, antenna, connector or board." },
-      { type: "image", src: "/images/laptop-wifi-network-card.webp", alt: "Laptop Wi-Fi network card used during connectivity troubleshooting", caption: "The wireless adapter is only one layer of the connection. Test the router and internet path before blaming the adapter." },
-      { type: "h2", text: "Start With the Two-Device Test", id: "two-device-test" },
-      { type: "paragraph", text: "Connect another phone or computer to the same Wi-Fi network. If both devices have no internet, the problem is probably above the individual Windows laptop: router, modem, access point or ISP. If other devices work normally and only this Windows PC is affected, focus on the laptop's DNS, DHCP, VPN, proxy, adapter, driver and Windows configuration." },
-      { type: "comparisonTable", title: "What the comparison tells you", columns: ["Test result", "Most likely layer", "Next move"], rows: [
-        { feature: "All devices have no internet", values: ["Router/modem/ISP", "Restart and inspect the network path"] },
-        { feature: "Other devices work; this PC fails", values: ["Windows or adapter configuration", "Test another network and inspect the PC"] },
-        { feature: "Browser fails but one app works", values: ["Browser, proxy, DNS or app-specific path", "Test another browser and inspect proxy/VPN"] },
-        { feature: "Wi-Fi works on hotspot but not home Wi-Fi", values: ["Router/band/configuration", "Compare bands, gateway and router behavior"] }
-      ] },
-      { type: "h2", text: "Step 1: Run Windows 11 Network Diagnostics", id: "network-diagnostics" },
-      { type: "paragraph", text: "Windows 11's Get Help app includes a Network and Internet troubleshooter. Run it before making manual changes. If the system reports a specific issue, follow that path and test again rather than continuing to change unrelated settings." },
-      { type: "h2", text: "Step 2: Restart the Correct Device", id: "restart-correct-device" },
-      { type: "paragraph", text: "Restarting the laptop is useful, but so is restarting the router or modem when the fault affects multiple devices. Power-cycle network equipment only according to the equipment manufacturer's normal procedure. A reboot should restore a clean DHCP session and clear transient router state, but a recurring problem requires deeper diagnosis." },
-      { type: "h2", text: "Step 3: Check the Default Gateway", id: "default-gateway" },
-      { type: "paragraph", text: "A working Wi-Fi link should normally give the Windows PC an IP configuration and a default gateway. In Command Prompt, use ipconfig and look for the Wi-Fi adapter's IPv4 address and Default Gateway. A missing or obviously invalid configuration can point toward DHCP or adapter configuration rather than DNS." },
-      { type: "h2", text: "Step 4: Separate DNS From Internet Access", id: "dns" },
-      { type: "paragraph", text: "A simple way to separate DNS from the broader connection is to test whether the laptop can reach the local gateway and whether name resolution is working. If raw network access works but domains do not resolve, inspect DNS configuration, the active VPN, proxy settings and security software before assuming the Wi-Fi adapter is bad." },
-      { type: "h2", text: "Step 5: Check VPN and Proxy Settings", id: "vpn-proxy" },
-      { type: "paragraph", text: "A stale VPN session or an unexpected proxy can make Windows appear connected while blocking normal web traffic. Temporarily disconnect the VPN and confirm that Windows is not using a proxy you do not recognize. If internet access returns, the network hardware may be fine and the software path is the more useful place to investigate." },
-      { type: "h2", text: "Step 6: Test Another Network", id: "another-network" },
-      { type: "paragraph", text: "A phone hotspot is a useful controlled test. If the laptop has internet access through the hotspot but not through the home or office Wi-Fi, stop resetting Windows and investigate the original router, Wi-Fi band, DNS rules, access controls, captive portal or ISP connection." },
-      { type: "h2", text: "Step 7: Repair the Windows Network Stack", id: "repair-network-stack" },
-      { type: "paragraph", text: "If the problem follows the laptop across different networks, you can work through Microsoft's standard network reset sequence more deliberately: renew the IP configuration, clear the DNS cache, and reset the Windows networking components when appropriate. Restart after a stack reset and re-test before adding more commands." },
-      { type: "list", ordered: true, items: [
-        "Open Command Prompt as administrator.",
-        "Use ipconfig to inspect the current adapter configuration before changing it.",
-        "Renew the IP address and clear the DNS resolver cache.",
-        "If the fault persists, reset Winsock/TCP-IP using Windows' built-in commands.",
-        "Restart the PC and run the same connectivity test again."
-      ] },
-      { type: "h2", text: "Step 8: Use Network Reset Only When the Evidence Supports It", id: "network-reset" },
-      { type: "paragraph", text: "Network reset removes installed network adapters and resets their configuration. Microsoft recommends it as a later troubleshooting step because VPN clients, Hyper-V virtual switches and other network software may need to be configured again afterward. Record your existing setup before using it." },
-      { type: "h2", text: "Common Cases That Look Like 'No Internet' but Are Not", id: "lookalikes" },
-      { type: "list", items: [
-        "A single website is down while the rest of the internet works.",
-        "A browser extension or security filter blocks a page.",
-        "A VPN is connected to a server with a routing problem.",
-        "A captive portal has not been completed on a public network.",
-        "The ISP connection is down while the laptop remains connected to the local router.",
-        "Only IPv6, DNS, or a specific application path is failing."
-      ] },
-      { type: "callout", variant: "tip", title: "Use the smallest successful fix", text: "If changing one DNS or VPN setting restores access, do not continue resetting the entire network. The smaller confirmed change tells you more about the real cause and is easier to maintain." },
-      { type: "h2", text: "When the Problem Points to Hardware", id: "hardware" },
-      { type: "paragraph", text: "Hardware becomes more plausible when the laptop fails on several unrelated networks, the adapter disappears, signal is unstable at close range, Ethernet works consistently while Wi-Fi does not, or Wi-Fi and Bluetooth show correlated failures. At that point, a network reset is unlikely to fix a damaged adapter, antenna connection or board-level fault." },
-      { type: "h2", text: "Frequently Asked Questions", id: "faq" },
-      { type: "faq", items: [
-        { question: "Why does Windows 11 say connected but no internet?", answer: "The laptop may be connected to the local Wi-Fi network while DNS, DHCP, the default gateway, the router, VPN, proxy or ISP path is failing. Compare another device on the same network before changing Windows settings." },
-        { question: "Why does my phone have internet but my laptop does not?", answer: "That usually points toward the laptop's configuration or adapter because another device can reach the internet through the same network. Test the laptop on a different network to confirm." },
-        { question: "Will changing DNS fix no internet?", answer: "It can fix a DNS-specific problem, but not a broken router, missing DHCP lease, disabled adapter, failed ISP connection or bad Wi-Fi link. Test the layer first." },
-        { question: "Should I reset my network settings?", answer: "Network reset is useful for persistent Windows networking problems, but Microsoft recommends it as a later step because it removes network adapters and resets their settings." },
-        { question: "Why does Ethernet work but Wi-Fi does not?", answer: "That narrows the problem toward the wireless adapter, Wi-Fi driver, antenna, radio configuration or Wi-Fi environment rather than the whole Windows internet stack." }
-      ] },
-      { type: "h2", text: "The Bottom Line", id: "bottom-line" },
-      { type: "paragraph", text: "The phrase 'connected to Wi-Fi but no internet' describes several different failures. Compare another device, test another network, inspect the gateway and DNS path, remove VPN/proxy variables, and only then use deeper Windows resets. The goal is not to reset everything; it is to prove which layer stopped working." }
+    "richContent": [
+      {
+        "type": "paragraph",
+        "text": "The Windows 11 status “No internet, secured” means the PC is associated with a secured Wi-Fi network, but Windows has not confirmed normal internet connectivity. The word “secured” describes the wireless connection; it does not prove that the laptop received a usable IP address, reached its gateway, resolved domain names or reached the internet."
+      },
+      {
+        "type": "h2",
+        "text": "Quick Answer: Fix “No internet, secured” in Windows 11",
+        "id": "quick-answer"
+      },
+      {
+        "type": "callout",
+        "variant": "expert",
+        "title": "Start here — do not reset everything first",
+        "text": "Compare a second device on the same Wi-Fi, with mobile data switched off on the phone. If only the Windows PC fails, disconnect VPN software and check the proxy, then run ipconfig /all. A 169.254.x.x address or blank Default Gateway points to DHCP; successful access to a public IP with failed name lookups points to DNS. Record the current adapter and IP details before using ipconfig /release, ipconfig /renew, ipconfig /flushdns, netsh winsock reset or netsh int ip reset. Restart after a network-stack reset."
+      },
+      {
+        "type": "callout",
+        "variant": "warning",
+        "title": "Before running administrator commands",
+        "text": "The release, renew and reset commands can interrupt active connections, VPN sessions and remote access. Run them from an Administrator Command Prompt on a personal PC. On a managed work or school device, record the output and check with IT before changing static IP, DNS, proxy, firewall or VPN settings."
+      },
+      {
+        "type": "h2",
+        "text": "1. Start With the Two-Device and Hotspot Test",
+        "id": "two-device-test"
+      },
+      {
+        "type": "paragraph",
+        "text": "Connect a phone or another computer to the same Wi-Fi network. On a phone, turn mobile data off so it cannot silently fall back to cellular. If several devices fail, the fault is probably beyond this Windows PC. If the other device works, keep the investigation on the affected laptop and compare it with a second network."
+      },
+      {
+        "type": "comparisonTable",
+        "title": "What the first tests tell you",
+        "columns": [
+          "Test result",
+          "Likely fault domain",
+          "Next action"
+        ],
+        "rows": [
+          {
+            "feature": "Every device on this Wi-Fi has no internet",
+            "values": [
+              "Router, access point, modem or ISP path",
+              "Record the result and check the service/network provider; KCROC does not repair routers or ISP networks."
+            ]
+          },
+          {
+            "feature": "Phone works on the same Wi-Fi; Windows PC does not",
+            "values": [
+              "Windows IP, DNS, VPN, proxy, driver or adapter",
+              "Continue with ipconfig and the DNS tests below."
+            ]
+          },
+          {
+            "feature": "Laptop works on a phone hotspot but not one Wi-Fi network",
+            "values": [
+              "Network-specific DHCP, band, security or DNS policy",
+              "Compare the available bands and security mode; do not assume the laptop needs a new card."
+            ]
+          },
+          {
+            "feature": "Laptop fails on multiple unrelated Wi-Fi networks",
+            "values": [
+              "Windows network stack, driver, filter or internal WLAN hardware",
+              "Test Ethernet or a known-good USB Wi-Fi adapter, then follow the driver and hardware sections."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "2. Forget the Wi-Fi Profile, Rejoin and Check the Clock",
+        "id": "forget-rejoin"
+      },
+      {
+        "type": "paragraph",
+        "text": "A damaged or outdated saved wireless profile can prevent a clean reconnect. In Windows 11, open Settings → Network & internet → Wi-Fi → Manage known networks, select the affected network and choose Forget. Reconnect and enter the password again."
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Test another available band (2.4 GHz, 5 GHz or 6 GHz) if the network exposes separate choices.",
+          "If the failure occurs only on a WPA3 network, confirm that the exact laptop adapter and OEM driver support the configured WPA3 mode. A different band or security mode is a diagnostic comparison, not proof that the router is faulty.",
+          "Open Settings → Time & language → Date & time and enable Set time automatically. Check the time zone as well; an incorrect system clock can cause certificate and secure-connection errors."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "3. Run the Windows 11 Network Troubleshooter",
+        "id": "windows-diagnostics"
+      },
+      {
+        "type": "paragraph",
+        "text": "Open Settings → System → Troubleshoot → Other troubleshooters → Network and Internet → Run. Windows 11 launches the network diagnostic in Get Help. Write down the exact result, such as “Wi-Fi doesn't have a valid IP configuration” or “The DNS server isn't responding,” before applying another fix. Re-test after each change."
+      },
+      {
+        "type": "h2",
+        "text": "4. Inspect IP Configuration and Fix 169.254.x.x (APIPA)",
+        "id": "fix-ip-dhcp"
+      },
+      {
+        "type": "paragraph",
+        "text": "Open Command Prompt and run this read-only check first. Find the section named Wireless LAN adapter Wi-Fi; ignore disconnected virtual adapters when identifying the active connection."
+      },
+      {
+        "type": "code",
+        "language": "text",
+        "title": "Command Prompt — inspect the Wi-Fi adapter",
+        "code": "ipconfig /all"
+      },
+      {
+        "type": "paragraph",
+        "text": "A normal home connection usually has a private IPv4 address (often 192.168.x.x, 10.x.x.x or 172.16–172.31.x.x), DHCP Enabled set to Yes, and a non-blank Default Gateway. An address in 169.254.0.0/16 is APIPA: Windows assigned itself a link-local address because it did not obtain a DHCP lease. A blank gateway also means the PC has no normal route off the local link."
+      },
+      {
+        "type": "comparisonTable",
+        "title": "Read the important ipconfig fields",
+        "columns": [
+          "Field or value",
+          "What it usually indicates",
+          "What to check"
+        ],
+        "rows": [
+          {
+            "feature": "IPv4 Address = 169.254.x.x",
+            "values": [
+              "DHCP lease was not obtained",
+              "Renew the lease and verify IP assignment is Automatic (DHCP)."
+            ]
+          },
+          {
+            "feature": "Default Gateway is blank",
+            "values": [
+              "No default route is configured for this adapter",
+              "Check DHCP, static IP settings and the active interface."
+            ]
+          },
+          {
+            "feature": "DHCP Enabled = No",
+            "values": [
+              "The adapter may have a manual/static configuration",
+              "Check whether the device should use Automatic (DHCP); do not overwrite a managed office configuration without IT approval."
+            ]
+          },
+          {
+            "feature": "Private IPv4 and a gateway are present",
+            "values": [
+              "Local addressing succeeded",
+              "Continue to gateway, DNS and upstream tests."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If the address is 169.254.x.x or the lease is stale, open Command Prompt as administrator and renew the address. These commands temporarily disconnect and reconnect the adapter."
+      },
+      {
+        "type": "code",
+        "language": "text",
+        "title": "Command Prompt — release and renew DHCP",
+        "code": "ipconfig /release\nipconfig /renew"
+      },
+      {
+        "type": "paragraph",
+        "text": "If a manual address was left over from an office or lab network, open Settings → Network & internet → Wi-Fi → the connected network’s properties → IP assignment → Edit, then select Automatic (DHCP) only when that is correct for the network. Do not replace an approved static configuration on a managed device."
+      },
+      {
+        "type": "h2",
+        "text": "5. Separate DNS Failure From Internet or Routing Failure",
+        "id": "fix-dns-ipv6"
+      },
+      {
+        "type": "paragraph",
+        "text": "First identify the Default Gateway in ipconfig /all. Replace the sample gateway below with the address shown on your PC. Then compare local gateway reachability, public-IP connectivity and name resolution."
+      },
+      {
+        "type": "code",
+        "language": "text",
+        "title": "Command Prompt — compare gateway, public IP and DNS",
+        "code": "ping 192.168.1.1\nping 1.1.1.1\nping google.com\nnslookup google.com\nnslookup google.com 1.1.1.1"
+      },
+      {
+        "type": "paragraph",
+        "text": "Interpret the results as a sequence. If the gateway ping fails, investigate the local Wi-Fi link, adapter, gateway address or a filtering rule. If a public-IP test works but the normal nslookup fails, the configured DNS resolver is a stronger suspect. If the default nslookup fails but nslookup google.com 1.1.1.1 succeeds, compare the DNS server supplied by DHCP with the direct resolver. A ping failure alone is not proof of an outage because some networks block ICMP."
+      },
+      {
+        "type": "code",
+        "language": "powershell",
+        "title": "PowerShell — test outbound TCP instead of relying only on ping",
+        "code": "Test-NetConnection 1.1.1.1 -Port 443\nTest-NetConnection www.microsoft.com -Port 443"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the IP address test succeeds but domain names fail, set a known DNS resolver temporarily: Settings → Network & internet → Wi-Fi → the connected network’s properties → DNS server assignment → Edit → Manual → IPv4 On. Choose one provider pair, such as Preferred 1.1.1.1 and Alternate 1.0.0.1, or Preferred 8.8.8.8 and Alternate 8.8.4.4. Save, then flush the local cache."
+      },
+      {
+        "type": "code",
+        "language": "text",
+        "title": "Command Prompt — clear the DNS resolver cache",
+        "code": "ipconfig /flushdns"
+      },
+      {
+        "type": "paragraph",
+        "text": "A temporary IPv6 isolation test can help when the evidence points to a broken IPv6 route or DNS path: press Win + R, enter ncpa.cpl, open the Wi-Fi adapter’s Properties and clear Internet Protocol Version 6 (TCP/IPv6) only for the test. Reconnect and compare results, then re-enable IPv6. Do not leave IPv6 disabled as a general-purpose fix; Windows and modern networks are designed to use it."
+      },
+      {
+        "type": "h2",
+        "text": "6. Check VPN Kill Switches, Proxy, Firewall and Safe Mode",
+        "id": "vpn-proxy-firewall"
+      },
+      {
+        "type": "paragraph",
+        "text": "A VPN can leave a kill switch or virtual adapter active after the tunnel disconnects. Exit the VPN application fully and check its kill-switch setting. Then open Settings → Network & internet → Proxy and turn Use a proxy server off only if it is enabled unexpectedly. Do not remove a work VPN or managed proxy without the network administrator’s approval."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Temporarily test with third-party web protection, traffic-shaping or firewall filters disabled only if you control the PC and can restore the protection immediately. Do not leave security software disabled.",
+          "Check for TAP, Wintun or WireGuard virtual adapters and note whether the failure began after VPN software was installed or updated.",
+          "For a controlled software-isolation test, use Settings → System → Recovery → Advanced startup → Restart now → Troubleshoot → Advanced options → Startup Settings → Restart → F5 (Safe Mode with Networking). Wi-Fi may not load in this mode on every driver, so Ethernet is a more reliable comparison where available."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "7. Repair the Windows Network Stack With Exact Commands",
+        "id": "reset-network-stack"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use this sequence only after the IP, gateway, DNS and VPN/proxy checks. Open Command Prompt as administrator. The commands reset Winsock and TCP/IP, renew the address and clear the resolver cache; they do not identify which component originally failed."
+      },
+      {
+        "type": "code",
+        "language": "text",
+        "title": "Administrator Command Prompt — network-stack reset",
+        "code": "netsh winsock reset\nnetsh int ip reset\nipconfig /release\nipconfig /renew\nipconfig /flushdns"
+      },
+      {
+        "type": "paragraph",
+        "text": "Restart Windows immediately after the sequence, then repeat ipconfig /all, the gateway test and the DNS test. If the same symptom returns, do not repeat resets indefinitely; collect a WLAN report and move to the driver or hardware branch."
+      },
+      {
+        "type": "code",
+        "language": "text",
+        "title": "Command Prompt — create the Windows WLAN report",
+        "code": "netsh wlan show wlanreport\nnetsh wlan show interfaces\nnetsh wlan show drivers"
+      },
+      {
+        "type": "paragraph",
+        "text": "Windows saves the WLAN report at C:\\ProgramData\\Microsoft\\Windows\\WlanReport\\wlan-report-latest.html. It helps correlate connection attempts, disconnect timing, adapter/driver information and WLAN AutoConfig events. Record the reproduction time before changing drivers or deleting wireless profiles so the evidence remains useful."
+      },
+      {
+        "type": "h2",
+        "text": "8. Fix Wi-Fi Driver and Update Regressions in Windows 11 24H2, 25H2 and 26H2",
+        "id": "driver-fix"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the failure began immediately after a Windows cumulative update, feature update, driver update, sleep/resume event or BIOS change, record the Windows build (run winver), adapter model, driver provider, version and date first. Do not assume every 24H2, 25H2 or 26H2 PC has the same Wi-Fi bug; compare the installed build with Microsoft's current release-health notices and the laptop manufacturer's support page."
+      },
+      {
+        "type": "paragraph",
+        "text": "Windows 11 26H2 is available for eligible devices. Windows 11 24H2 Home and Pro reached end of updates on October 13, 2026; other editions can have different servicing timelines. For a supported installation, keep Windows and the OEM wireless driver within the manufacturer's supported combination rather than installing a random driver package."
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Rollback a recently changed driver: Device Manager → Network adapters → your Wi-Fi adapter → Properties → Driver → Roll Back Driver (if the button is available).",
+          "For a clean reinstall, download the exact OEM WLAN driver to local storage or a USB drive first. Only then uninstall the adapter and select the driver-removal option if required; otherwise you may remove the only driver that can reconnect the PC.",
+          "Press Win + R, enter services.msc and confirm WLAN AutoConfig (WlanSvc) is running. Its startup type should not be Disabled.",
+          "If the adapter exposes a Power Management tab, test by clearing Allow the computer to turn off this device to save power. Re-test after sleep and resume.",
+          "Check the laptop maker's BIOS/UEFI release notes and wireless-driver package for the exact model and hardware revision. Avoid third-party driver-updater utilities."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If the connection drops specifically after sleep, lid close, roaming or sustained use rather than remaining connected with no internet, use the separate guide for intermittent disconnects instead of repeating this page's DHCP and DNS sequence."
+      },
+      {
+        "type": "editorialReference",
+        "label": "Windows 11 Wi-Fi Keeps Disconnecting — sleep, power management and dropouts",
+        "href": "/guides/windows-11-wifi-keeps-disconnecting"
+      },
+      {
+        "type": "h2",
+        "text": "9. Fix “No Internet” When Websites Still Load (NCSI Status)",
+        "id": "false-no-internet"
+      },
+      {
+        "type": "paragraph",
+        "text": "If websites load but the taskbar still shows a globe or “No internet,” separate actual traffic from Windows' Network Connectivity Status Indicator (NCSI). NCSI checks connectivity using DNS and an HTTP probe. Windows 10 and later use www.msftconnecttest.com/connecttest.txt and a DNS probe for dns.msftncsi.com; a firewall, proxy, content filter or DNS blocker can prevent those checks even when a browser can reach other sites."
+      },
+      {
+        "type": "paragraph",
+        "text": "Open http://www.msftconnecttest.com/connecttest.txt in a browser. The expected plain-text response is Microsoft Connect Test. Also check whether dns.msftncsi.com resolves. If either probe is blocked, inspect the active firewall, DNS filter, proxy or VPN policy and allow the required Microsoft connectivity-check traffic by hostname/service rather than relying on fixed IP addresses. Do not disable NCSI active probes as a workaround; Windows components and applications can use this connectivity state."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the probe path is permitted but the status remains stale, check Date & time, then open services.msc and inspect Network List Service (netprofm) and Network Location Awareness (NlaSvc). Restart a service only when it is stopped or demonstrably stalled; do not change its startup type blindly. Microsoft notes that a failed NCSI probe does not always mean the PC has no usable internet connection."
+      },
+      {
+        "type": "h2",
+        "text": "10. Use Windows Network Reset Only as a Last Software Resort",
+        "id": "network-reset"
+      },
+      {
+        "type": "paragraph",
+        "text": "Open Settings → Network & internet → Advanced network settings → Network reset → Reset now. Save your VPN, virtual-switch and static-IP details first. Network reset removes installed network adapters and resets their settings; after restart you may need to reconnect to Wi-Fi, reinstall or configure VPN software, and recreate Hyper-V or other virtual switches. Use it after the narrower tests, not as the first step."
+      },
+      {
+        "type": "h2",
+        "text": "11. When the Problem Points to Laptop Wi-Fi Hardware",
+        "id": "hardware-faults"
+      },
+      {
+        "type": "paragraph",
+        "text": "Hardware becomes a stronger possibility only after the fault follows the laptop across unrelated networks and the driver/software path has been checked. Compare Ethernet and a known-good USB Wi-Fi adapter. If Ethernet or the USB adapter works while the internal WLAN still fails after a correct OEM driver reinstall, the internal radio, its antenna path or the motherboard interface deserves inspection."
+      },
+      {
+        "type": "image",
+        "src": "/images/laptop-wifi-network-card.webp",
+        "alt": "Laptop M.2 wireless network card and antenna leads on a technician's repair bench",
+        "caption": "A laptop M.2 WLAN card is only one part of the radio path. The antenna coax, M.2 interface and platform support must also be checked."
+      },
+      {
+        "type": "paragraph",
+        "text": "A technician checks the small U.FL/IPEX-style Main and Aux antenna connectors for a detached socket, damaged centre contact or coax cable pinched around a hinge. A loose lead can produce very weak range, unstable signal or poor throughput even when Device Manager says the adapter is working. These connectors are fragile; avoid pulling them off the card during a home inspection."
+      },
+      {
+        "type": "paragraph",
+        "text": "The M.2 2230 Key-E WLAN card can fail electrically or disappear intermittently. Device Manager Code 10 means the device cannot start; Code 43 means Windows stopped the device after it reported a problem; Code 45 means Windows currently sees the hardware as not connected. These codes are clues, not a diagnosis by themselves."
+      },
+      {
+        "type": "paragraph",
+        "text": "Card compatibility matters. Intel AX200 uses a standard PCIe/USB M.2 path, while AX201 and AX211 are CNVio2 variants and are not interchangeable with every M.2 slot. Realtek RTL8852BE and MediaTek MT7921/MT7922 are other common WLAN families. A technician checks the exact laptop platform, BIOS wireless controls, M.2 Key-E slot, power rail and antenna routing before condemning the motherboard."
+      },
+      {
+        "type": "callout",
+        "variant": "expert",
+        "title": "Keep the hardware handoff in scope",
+        "text": "A Kuwait laptop that still fails on several networks, or whose internal card/antenna is isolated by a known-good USB adapter test, may need laptop-side hardware diagnosis. KCROC's scope is the laptop itself—not a faulty home router, modem, ISP connection or home/office network."
+      },
+      {
+        "type": "editorialReference",
+        "label": "Laptop Repair Kuwait — internal wireless adapter and motherboard diagnostics",
+        "href": "/laptop-repair-kuwait"
+      },
+      {
+        "type": "h2",
+        "text": "Frequently Asked Questions",
+        "id": "faq"
+      },
+      {
+        "type": "faq",
+        "display": "accordion",
+        "items": [
+          {
+            "question": "What does “No internet, secured” mean in Windows 11?",
+            "answer": "Windows has joined the secured Wi-Fi network, but it cannot confirm usable internet access. The wireless link may be up while DHCP has not supplied a valid address, the default gateway is unreachable, DNS is failing, or a VPN, proxy, firewall or NCSI probe is interfering. Check the PC's IP details before resetting anything."
+          },
+          {
+            "question": "Why is my Windows 11 laptop connected to Wi-Fi with no internet while my phone works?",
+            "answer": "That comparison makes a laptop-side cause more likely because the phone reaches the internet through the same Wi-Fi. Check for a 169.254.x.x address, stale DNS, a manual proxy, VPN kill switch, security filter or incorrect wireless driver. Turn the phone's mobile data off during the comparison so the test is valid."
+          },
+          {
+            "question": "What does a 169.254.x.x IP address mean on Windows 11?",
+            "answer": "A 169.254.x.x IPv4 address is an APIPA link-local address. Windows assigned it because the adapter did not obtain a normal DHCP lease. Check that IP assignment is Automatic (DHCP), then run ipconfig /release followed by ipconfig /renew. If the address returns, investigate DHCP reachability and the wireless profile."
+          },
+          {
+            "question": "How do I know whether the problem is DNS or a full internet outage?",
+            "answer": "Compare a public-IP connection test with name resolution. Try ping 1.1.1.1, nslookup google.com and nslookup google.com 1.1.1.1; PowerShell Test-NetConnection 1.1.1.1 -Port 443 is a useful TCP check. If IP connectivity works but the normal resolver fails, investigate DNS. Ping can be blocked, so do not use it alone."
+          },
+          {
+            "question": "Why does Windows 11 say “No internet” even though my browser works?",
+            "answer": "Windows may be failing its Network Connectivity Status Indicator probe while ordinary websites remain reachable. A proxy, firewall, DNS filter or VPN can block www.msftconnecttest.com or dns.msftncsi.com. Check the probe path and Network List Service; do not disable NCSI, because Windows and some applications rely on its connectivity status."
+          },
+          {
+            "question": "Does Windows 11 Network Reset delete my personal files?",
+            "answer": "Network Reset is not a personal-file reset and is not intended to erase documents, photos or installed applications. It removes and reinstalls network adapters and resets their settings. You may need to reconnect to Wi-Fi and reinstall or reconfigure VPN clients, Hyper-V virtual switches, static IP settings and other network software."
+          },
+          {
+            "question": "Why did Wi-Fi stop getting internet after a Windows 11 24H2 or 25H2 update?",
+            "answer": "An update can coincide with a changed WLAN driver, filter, power state or network-stack setting, but the version number alone does not prove a Windows bug. Record the build and driver version, check Microsoft's release-health notices and your laptop maker's driver page, then roll back the driver if the failure began immediately after that driver changed."
+          },
+          {
+            "question": "How can I tell if my laptop's internal Wi-Fi card or antenna is failing?",
+            "answer": "Test the laptop on more than one unrelated Wi-Fi network and compare Ethernet or a known-good USB Wi-Fi adapter. If the external adapter works but internal Wi-Fi still fails after the correct OEM driver is installed, inspect Device Manager codes, BIOS wireless controls, the M.2 card and its Main/Aux antenna leads. A technician should check fragile coax connectors."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The Bottom Line",
+        "id": "bottom-line"
+      },
+      {
+        "type": "paragraph",
+        "text": "“Wi-Fi connected but no internet” is a symptom, not a diagnosis. Compare devices, inspect DHCP and the 169.254 range, test the gateway and DNS separately, remove VPN/proxy variables, check NCSI, then investigate the OEM driver and internal hardware. Use Network Reset only when the evidence points to a persistent Windows configuration problem."
+      },
+      {
+        "type": "h2",
+        "text": "Microsoft Technical References",
+        "id": "microsoft-references"
+      },
+      {
+        "type": "editorialReference",
+        "label": "Microsoft Support — Fix Wi-Fi connection issues in Windows",
+        "href": "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows"
+      },
+      {
+        "type": "editorialReference",
+        "label": "Microsoft Learn — Wireless network connectivity issues troubleshooting",
+        "href": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/wireless-network-connectivity-issues-troubleshooting"
+      },
+      {
+        "type": "editorialReference",
+        "label": "Microsoft Learn — NCSI troubleshooting guidance",
+        "href": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-ncsi-guidance"
+      },
+      {
+        "type": "editorialReference",
+        "label": "Microsoft Windows 11 24H2, 25H2 and 26H2 release health notices",
+        "href": "https://learn.microsoft.com/en-us/windows/release-health/"
+      }
     ],
     "image": "/images/blog/windows-11-laptop-multitasking.webp",
-    discoverImage: "/images/discover/laptop-wifi-network-card-1200x675.webp",
-    date: "2026-09-29",
-    technicalReviewDate: "2026-09-29",
-    author: "Imran Natiq",
-    category: "Windows Troubleshooting",
-    readTime: "11-14 min read",
-    tags: ["Windows 11", "No Internet", "Wi-Fi", "DNS", "Network Troubleshooting"],
-    seoTitle: "Connected to Wi-Fi but No Internet Windows 11: Fixes | KCROC",
-    seoDescription: "Connected to Wi-Fi but no internet in Windows 11? Diagnose router, DNS, DHCP, VPN, proxy, adapter and Windows networking problems.",
-    contentType: "guide"
+    "discoverImage": "/images/discover/laptop-wifi-network-card-1200x675.webp",
+    "date": "2026-09-29",
+    "technicalReviewDate": "2026-12-25",
+    "author": "Imran Natiq",
+    "category": "Windows Troubleshooting",
+    "readTime": "16–20 min read",
+    "isGlobalGuide": true,
+    "tags": [
+      "Windows 11",
+      "Wi-Fi Connected but No Internet",
+      "No Internet, Secured",
+      "DHCP",
+      "169.254",
+      "DNS",
+      "NCSI",
+      "Wi-Fi Driver"
+    ],
+    "seoTitle": "Wi-Fi Connected but No Internet in Windows 11 | KCROC",
+    "seoDescription": "Fix “No internet, secured” in Windows 11. Diagnose 169.254 DHCP/APIPA, DNS, routing, VPN/proxy, NCSI and 24H2/25H2/26H2 Wi-Fi driver issues.",
+    "contentType": "guide"
   },
-
   {
     id: "guide-windows-11-100-cpu-usage",
     slug: "windows-11-100-cpu-usage",
