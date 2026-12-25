@@ -119,7 +119,7 @@ for (const url of ['/services','/ar/services','/pricing','/ar/pricing','/book','
    const schemas = $('script[type="application/ld+json"]').toArray().flatMap(el=>{const parsed=JSON.parse($(el).text());return parsed['@graph'] || [parsed];});
    const service = schemas.find(x=>x['@type']==='Service'&&x['@id']?.endsWith(route+'#service'));
    assert.equal(service?.hasOfferCatalog?.itemListElement?.length,6,route+' six aligned supplemental offers');
-   const batteryOffer = service?.hasOfferCatalog?.itemListElement?.find(offer=>/battery/i.test(offer.name));
+   const batteryOffer = service?.hasOfferCatalog?.itemListElement?.find(offer=>route.startsWith('/ar/') ? /بطارية/.test(offer.name) : /battery/i.test(offer.name));
    assert.equal(batteryOffer?.priceSpecification?.minPrice,15,route+' battery offer starts at 15 KWD with installation included');
    assert.equal(batteryOffer?.priceSpecification?.maxPrice,undefined,route+' battery offer does not publish a false upper price cap');
    const visible = main.find('[data-kcroc-faq-item="true"]').toArray().map(el=>$(el).find('summary').text().trim()).filter(Boolean);
