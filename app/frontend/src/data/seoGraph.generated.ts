@@ -8327,7 +8327,7 @@ export const SEO_GRAPH = {
         ],
         "lastModified": "2026-11-05T00:00:00+03:00"
       },
-      "description": "Dead MacBook, liquid spill, or a motherboard another shop called beyond repair? KCROC assesses the original board at component level, with free pickup from Salmiya, Bidaa and Salwa and approved repairs completed at our Hawalli lab. We fix the board where repair is technically viable; we do not promise every device can be saved.",
+      "description": "Dead MacBook, liquid spill or a PC that will not start? Send your block, device model and symptoms to arrange free pickup and return in Salmiya, Bidaa or Salwa. Choose a building entrance or office reception for handover. Our Hawalli lab checks the original board and confirms the price before repair. Salmiya is a pickup area, with no walk-in branch.",
       "isPhysicalLocation": false,
       "landmark": "Salmiya, Al-Bidaa and Salwa pickup and delivery service area; all physical repairs are completed at KCROC’s Hawalli workshop: Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19",
       "coords": {

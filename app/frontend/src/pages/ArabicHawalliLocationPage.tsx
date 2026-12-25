@@ -291,7 +291,7 @@ export default function ArabicHawalliLocationPage() {
                 تصليح كمبيوتر ولابتوب في <span className="text-cyan-400">حولي، الكويت</span>
               </h1>
               <p className="text-base leading-8 text-slate-300 sm:text-lg">
-                تدور على فني كمبيوتر في حولي؟ تلقانا في شارع ابن خلدون، مجمع الملا، السرداب، <strong>محل 19</strong>، يوميًا من 10 الصبح إلى 10 بالليل. تقدر تمرّنا أو نرتّب لك استلام وتوصيل مجاني. نفحص جهازك ونبلغك بالسعر قبل التصليح.
+                تدور على فني كمبيوتر في حولي؟ تلقانا في شارع ابن خلدون، مجمع الملا، السرداب، <strong>محل 19</strong>، يوميًا من 10 الصبح إلى 10 بالليل. تقدر تمرّنا أو نرتّب لك استلام وتوصيل مجاني. إذا اللابتوب ما يشحن، يِب معاك الشاحن والكيبل اللي تستخدمهم. وإذا جهازك مكتبي، اسألنا شنو تحتاج تييب معاك قبل لا تطلع. نبلغك بالسعر قبل التصليح.
               </p>
 
               <LocationHeroActions locale="ar" locationSlug="hawalli" whatsappHref={waLink} onBook={() => track('book_pickup_click', 'hawalli_ar_book', 'hero')} onWhatsApp={() => track('whatsapp_click', 'hawalli_ar_whatsapp', 'hero')} showPricing />
@@ -303,7 +303,7 @@ export default function ArabicHawalliLocationPage() {
                 </a>
                 <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'hawalli_ar_directions', 'hero')} className="inline-flex min-h-11 items-center gap-2 font-bold text-cyan-300 transition-colors hover:text-cyan-200">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
-                  الاتجاهات إلى المختبر
+                  الاتجاهات إلى المختبر — محل 19
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
