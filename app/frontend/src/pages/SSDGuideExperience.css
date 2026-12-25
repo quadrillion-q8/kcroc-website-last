@@ -45,6 +45,18 @@
   box-shadow: none !important;
 }
 
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] [data-kcroc-callout-variant="expert"] :is(p, strong) {
+  color: #25343a !important;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] [data-kcroc-callout-variant="expert"] p:first-child {
+  color: #8f4f2c !important;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] [data-kcroc-callout-variant="expert"] svg {
+  color: #8f4f2c !important;
+}
+
 [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-article-toc] > summary,
 [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] details[data-kcroc-faq-item] > summary {
   min-height: 44px;
