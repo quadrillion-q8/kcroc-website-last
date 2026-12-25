@@ -70,6 +70,17 @@ assert.ok(html.includes('Solid-state drive') && html.includes('Intel Volume Mana
 assert.ok((html.match(/<table[\s>]/gi) ?? []).length >= 6, 'Expected the SSD guide triage and diagnostic comparison tables.');
 assert.ok(html.includes('role="region"') && html.includes('tabindex="0"'), 'Comparison tables should be wrapped in a keyboard-focusable scroll region.');
 
+const mobileCardCount = (html.match(/data-kcroc-mobile-diagnostic-cards="true"/g) ?? []).length;
+assert.equal(mobileCardCount, 7, 'All seven SSD diagnostic matrices should have mobile key-value card layouts.');
+for (const visual of ['firmware-inventory', 'm2-interface-keys', 'disk-management-states']) {
+  assert.ok(html.includes('data-kcroc-ssd-visual="' + visual + '"'), 'Missing original SSD troubleshooting visual: ' + visual);
+}
+const warningCalloutCount = (html.match(/data-kcroc-callout-variant="warning"/g) ?? []).length;
+const expertCalloutCount = (html.match(/data-kcroc-callout-variant="expert"/g) ?? []).length;
+assert.equal(warningCalloutCount, 4, 'Keep four high-priority safety warnings after reducing routine callouts.');
+assert.equal(expertCalloutCount, 1, 'Keep one distinct technician note for Intel VMD / Windows Setup.');
+assert.ok(html.includes('data-kcroc-article-slug="ssd-not-detected-windows-11"'), 'SSD-specific responsive experience scope is missing.');
+
 const articleMatch = html.match(/<article\b[\s\S]*?<\/article>/i);
 assert.ok(articleMatch, 'The prerendered SSD guide article element is missing.');
 const articleHtml = articleMatch[0];
