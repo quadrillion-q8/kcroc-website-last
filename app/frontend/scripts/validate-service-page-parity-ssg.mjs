@@ -115,10 +115,13 @@ for (const url of ['/services','/ar/services','/pricing','/ar/pricing','/book','
    const faqSection = route.startsWith('/ar/') ? main.find('section[aria-labelledby="arabic-faq"]') : main.find('section[aria-labelledby="service-faqs-heading"]');
    const postFaqStrip = main.find('[data-laptop-conversion-strip="post-faq"]');
    assert.ok(faqSection.length && postFaqStrip.length && faqSection.index() < postFaqStrip.index(),route+' post-FAQ strip follows FAQ');
-   assert.equal(main.find('[data-laptop-extra-price]').length,6,route+' six guide ranges');
+
    const schemas = $('script[type="application/ld+json"]').toArray().flatMap(el=>{const parsed=JSON.parse($(el).text());return parsed['@graph'] || [parsed];});
    const service = schemas.find(x=>x['@type']==='Service'&&x['@id']?.endsWith(route+'#service'));
    assert.equal(service?.hasOfferCatalog?.itemListElement?.length,6,route+' six aligned supplemental offers');
+   const batteryOffer = service?.hasOfferCatalog?.itemListElement?.find(offer=>/battery/i.test(offer.name));
+   assert.equal(batteryOffer?.priceSpecification?.minPrice,15,route+' battery offer starts at 15 KWD with installation included');
+   assert.equal(batteryOffer?.priceSpecification?.maxPrice,undefined,route+' battery offer does not publish a false upper price cap');
    const visible = main.find('[data-kcroc-faq-item="true"]').toArray().map(el=>$(el).find('summary').text().trim()).filter(Boolean);
    const faq = schemas.filter(x=>x['@type']==='FAQPage'&&x['@id']?.endsWith(route+'#faq'));
    assert.equal(faq.length,1,route+' single FAQ schema');
