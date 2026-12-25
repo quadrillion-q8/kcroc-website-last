@@ -8832,8 +8832,18 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "editorialReference",
-        "label": "Microsoft Windows 11 24H2, 25H2 and 26H2 release health notices",
-        "href": "https://learn.microsoft.com/en-us/windows/release-health/"
+        "label": "Microsoft — Windows 11 version 24H2 release health and servicing status",
+        "href": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2"
+      },
+      {
+        "type": "editorialReference",
+        "label": "Microsoft — Windows 11 version 25H2 known issues and notifications",
+        "href": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2"
+      },
+      {
+        "type": "editorialReference",
+        "label": "Microsoft — Windows 11 version 26H2 known issues and notifications",
+        "href": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2"
       }
     ],
     "image": "/images/blog/windows-11-laptop-multitasking.webp",
