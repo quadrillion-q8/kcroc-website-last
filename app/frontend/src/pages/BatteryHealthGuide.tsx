@@ -501,7 +501,7 @@ export default function BatteryHealthGuide() {
                 </span>
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-lg">
-                Learn 15+ warning signs of a failing laptop battery, check battery health on Windows 11 or MacBook, and tell the difference between battery wear, software drain, charger faults, and charging-circuit problems.
+                If your laptop shuts off with charge left or barely lasts unplugged, check how much energy the battery can still hold. The Windows 11 battery report or MacBook Battery Health screen can help you decide what to check next.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a href="#quick-answer" className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-cyan-500 px-6 py-3 font-bold text-slate-950 transition-colors hover:bg-cyan-400 sm:w-auto">
@@ -543,7 +543,7 @@ export default function BatteryHealthGuide() {
             <Badge className="mb-3 border-cyan-500/30 bg-cyan-500/10 text-cyan-300">Quick answer</Badge>
             <h2 className="text-2xl font-bold text-white sm:text-4xl">How Do I Know If My Laptop Battery Is Bad?</h2>
             <p className="mt-3 text-sm leading-6 text-slate-300 sm:text-base">
-              Watch for a pattern rather than one isolated symptom. Several warning signs together are a much stronger signal that the battery needs attention.
+              Compare runtime doing the same task at the same screen brightness. Shorter runtime alongside falling full charge capacity suggests wear. If capacity is steady and the drain started suddenly, check which apps are using power. If the case is bulging, stop using and charging the laptop and arrange an inspection.
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -754,7 +754,10 @@ export default function BatteryHealthGuide() {
                 <h4 className="text-sm font-bold text-white">Estimate Remaining Capacity</h4>
                 <p className="mt-2 text-xs leading-6 text-slate-300 sm:text-sm">
                   <strong className="text-cyan-300">Battery capacity ratio = (Full Charge Capacity ÷ Design Capacity) × 100.</strong>
-                  Use values in the same unit (usually mWh). This is a capacity estimate, not a complete electrical-health test.
+                  Use values in the same unit (usually mWh). For example, 36,000 mWh divided by 48,000 mWh gives 75% of the original capacity. The taskbar can still show 100% when that smaller capacity is full.
+                </p>
+                <p className="mt-2 text-xs leading-6 text-slate-300 sm:text-sm">
+                  Check Battery capacity history for a trend. One reading cannot tell you whether the battery can supply a sudden burst of power. If the laptop cuts out with charge remaining, save the report for a technician and avoid repeating the shutdown.
                 </p>
                 <div className="mt-4 overflow-x-auto">
                   <table className="w-full min-w-[560px] text-right text-xs sm:text-sm">

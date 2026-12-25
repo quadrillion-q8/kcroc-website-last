@@ -24,11 +24,11 @@ export const DellLaptopOverheatingPage = () => {
   const PAGE_URL = EN_PAGE_URL;
   const AUTHOR_ID = `${business.websiteUrl}/author/imran#person`;
   const PUBLISHED_DATE = '2026-09-27';
-  const DATE_MODIFIED = '2026-12-19';
-  const LAST_UPDATED = 'December 19, 2026';
+  const DATE_MODIFIED = '2026-12-25';
+  const LAST_UPDATED = 'December 25, 2026';
   const OG_IMAGE_URL = `${business.websiteUrl}${IMAGES.laptopHardware.cloggedFan.src}`;
-  const PAGE_TITLE = 'Dell Laptop Overheating? F12 Fan Test & Thermal Settings | KCROC';
-  const PAGE_DESCRIPTION = 'Loud fan while gaming or sudden shutdowns? Run Dell F12 diagnostics, check fan codes 2000-0511 and 2000-0512, and find the thermal settings for your model.';
+  const PAGE_TITLE = 'Dell Laptop Overheating While Gaming? F12 Fan Test | KCROC';
+  const PAGE_DESCRIPTION = 'Is your Dell running hot or shutting down? Compare fan noise with performance, check F12 diagnostics and interpret fan codes 2000-0511 and 2000-0512.';
   
 
   const FAQS = [
@@ -213,18 +213,18 @@ export const DellLaptopOverheatingPage = () => {
         {/* Quick Answer */}
         <section className="bg-slate-900/60 border border-slate-800 p-6 sm:p-10 rounded-3xl shadow-2xl backdrop-blur-sm">
           <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
-            <AlertTriangle className="text-red-400 w-6 h-6" /> The Quick Answer
+            <AlertTriangle className="text-red-400 w-6 h-6" /> Do Dell gaming laptops overheat under heavy load?
           </h2>
           <p className="text-slate-300 leading-relaxed text-lg m-0">
-            <strong>Does the fan quiet down after you close the game?</strong> If it does and performance stays steady, check the <a className="text-cyan-300 underline" href="#dell-thermal-profiles">thermal settings for your model</a> before changing anything. If it stays loud at idle, check Task Manager for background CPU activity and make sure the vents are clear.
+            They can, but loud fans alone are normal under load. On a G15 or Alienware, check whether the frame rate stays steady in the same scene and the fans settle after you exit. If both happen, check the <a className="text-cyan-300 underline" href="#dell-thermal-profiles">thermal settings for your model</a> before changing anything. If it stays loud at idle, check Task Manager for background CPU activity and make sure the vents are clear.
           </p>
           <p className="text-slate-400 leading-relaxed mt-5 mb-0">
             If the laptop is cool and stable, tap F12 at the Dell logo and select <a className="text-cyan-300 underline" href="#dell-preboot-diagnostics">Diagnostics</a>. Save any error and validation codes. A pass cannot rule out a cooling problem that only appears under sustained load. If shutdowns repeat, stop testing and have the laptop inspected.
           </p>
           <div className="mt-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5">
-            <h3 className="font-bold text-amber-200 mb-2">Normal or not?</h3>
+            <h3 className="font-bold text-amber-200 mb-2">What if the game starts smoothly and slows down later?</h3>
             <p className="text-sm leading-6 text-slate-300 mb-0">
-              A Dell fan becoming louder when a game, render, update or other heavy task starts is often normal thermal control. It is more concerning when the fan grinds or clicks, a fan diagnostic fails, the laptop shuts down, performance drops sharply during light work, or high fan speed continues after the workload has ended. There is no single temperature limit for every Dell model: use the <Link to="/guides/why-is-my-laptop-so-hot" className="text-cyan-300 hover:underline">universal temperature guide</Link> for sensor interpretation, then check your exact Dell model documentation.
+              Compare the same scene with the same charger, graphics settings and power profile. A repeatable drop in frame rate as the laptop warms up, together with a thermal limit flag, points toward cooling. A slowdown that starts the moment you unplug the charger points toward a power limit. Skip further testing after a shutdown or grinding noise. There is no single temperature limit for every Dell model: use the <Link to="/guides/why-is-my-laptop-so-hot" className="text-cyan-300 hover:underline">universal temperature guide</Link> for sensor interpretation, then check your exact Dell model documentation.
             </p>
           </div>
         </section>

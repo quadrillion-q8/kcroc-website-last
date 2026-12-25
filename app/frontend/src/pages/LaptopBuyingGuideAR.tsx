@@ -27,10 +27,10 @@ const PAGE_URL = `${business.websiteUrl}/blog/ar/laptop-buying-guide-kuwait-2026
 const EN_PAGE_URL = `${business.websiteUrl}/blog/laptop-buying-guide-kuwait-2026`;
 const HERO_IMAGE_URL = `${business.websiteUrl}/images/blog/laptop-buying-guide-kuwait-arabic-2026.webp`;
 const PUBLISHED_DATE = '2026-08-07T09:00:00+03:00';
-const LAST_UPDATED_DATE = '2026-10-21T00:00:00+03:00';
+const LAST_UPDATED_DATE = '2026-12-25T00:00:00+03:00';
 
 const WA_LINK = `https://wa.me/${business.telephone}?text=${encodeURIComponent(
-  'مرحباً KCROC، قرأت دليل شراء اللابتوب وأحتاج استشارة قبل الشراء. ممكن مساعدة؟'
+  'السلام عليكم، أبي أختار لابتوب. أقدر أرسل لكم ميزانيتي واستخدامي وأرقام الموديلات اللي محتار بينها عشان تساعدوني أختار؟'
 )}`;
 
 const WA_DIAGNOSIS_LINK = `https://wa.me/${business.telephone}?text=${encodeURIComponent(
@@ -42,8 +42,8 @@ const PILLAR_SCHEMA = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: "دليل شراء اللابتوب في الكويت 2026: شلون تختار حسب استخدامك؟",
-    description: "دليل شراء لابتوب في الكويت 2026: قارن المعالج والرام وSSD وكرت الشاشة والبطارية والتبريد والضمان المحلي حسب استخدامك، مع قائمة فحص قبل الدفع.",
+    headline: "شنو أفضل لابتوب في الكويت؟ دليل الشراء حسب ميزانيتك 2026",
+    description: "تبي لابتوب للجامعة أو الدوام أو الألعاب؟ قارن المواصفات حسب ميزانيتك بالدينار الكويتي، واعرف شنو تسأل المحل عن الضمان والترقية قبل لا تدفع.",
     image: [
       HERO_IMAGE_URL,
       `${business.websiteUrl}/images/blog/intel-core-ultra-vs-amd-ryzen-ai-comparison.webp`,
@@ -121,6 +121,7 @@ const toc = [
   { id: 'quick-answer', label: 'الخلاصة السريعة قبل الشراء' },
   { id: 'quick-pick', label: 'شنو اللابتوب المناسب لك؟' },
   { id: 'understanding-hardware', label: 'مكونات اللابتوب الأساسية' },
+  { id: 'kwd-budget', label: 'شنو يناسب ميزانيتك؟' },
   { id: 'buying-in-kuwait', label: 'شراء لابتوب في الكويت: شنو يفرق؟' },
   { id: 'brands-in-kuwait', label: 'ماركات اللابتوب في الكويت' },
   { id: 'where-to-buy', label: 'وين تشتري لابتوب بالكويت؟' },
@@ -268,10 +269,10 @@ export default function LaptopBuyingGuideAR() {
     <div data-kcroc-signature-editorial="4" className="min-h-screen bg-transparent text-white selection:bg-cyan-500/30" dir="rtl">
 
       <Head htmlAttributes={{ lang: 'ar-KW', dir: 'rtl' }}>
-        <title>شراء لابتوب في الكويت 2026 | دليل المواصفات | KCROC</title>
+        <title>شنو أفضل لابتوب في الكويت؟ دليل الشراء حسب ميزانيتك 2026</title>
         <meta
           name="description"
-          content="دليل شراء لابتوب في الكويت 2026: قارن المعالج والرام وSSD وكرت الشاشة والبطارية والتبريد والضمان المحلي حسب استخدامك، مع قائمة فحص قبل الدفع."
+          content="تبي لابتوب للجامعة أو الدوام أو الألعاب؟ قارن المواصفات حسب ميزانيتك بالدينار الكويتي، واعرف شنو تسأل المحل عن الضمان والترقية قبل لا تدفع."
         />
         <link rel="canonical" href={PAGE_URL} />
         <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -282,7 +283,7 @@ export default function LaptopBuyingGuideAR() {
         {/* Open Graph */}
         <meta property="og:type" content="article" />
         <meta property="og:locale" content="ar_KW" />
-        <meta property="og:title" content="دليل شراء اللابتوب في الكويت 2026: شلون تختار حسب استخدامك؟" />
+        <meta property="og:title" content="شنو أفضل لابتوب في الكويت؟ دليل الشراء حسب ميزانيتك 2026" />
         <meta
           property="og:description"
           content="قارن مواصفات اللابتوب حسب استخدامك في الكويت: RAM وSSD والمعالج وGPU والتبريد والبطارية والضمان، مع قائمة فحص قبل الدفع."
@@ -294,7 +295,7 @@ export default function LaptopBuyingGuideAR() {
         <meta property="og:image:alt" content="دليل شراء اللابتوب في الكويت 2026: مقارنة المواصفات والأداء والضمان" />
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="شراء لابتوب في الكويت 2026 | دليل المواصفات | KCROC" />
+        <meta name="twitter:title" content="شنو أفضل لابتوب في الكويت؟ دليل الشراء حسب ميزانيتك 2026" />
         <meta
           name="twitter:description"
           content="دليل شراء اللابتوب في الكويت: قارن المعالج والرام والـSSD والـGPU والتبريد والبطارية والضمان قبل الدفع."
@@ -341,16 +342,16 @@ export default function LaptopBuyingGuideAR() {
             </div>
 
             <h1 className="text-3xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight">
-              دليل شراء اللابتوب<br />
+              شنو أفضل لابتوب في الكويت؟<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 to-emerald-400">
-                في الكويت 2026
+                دليل الشراء حسب ميزانيتك 2026
               </span>
             </h1>
             <p className="text-sm sm:text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed">
-              شلون تختار اللابتوب الصح؟ لا تشتري على اسم المعالج بس. محتار بين Intel وRyzen وRTX؟ خلنا نوضح لك شنو فعلاً يفرق. مهندس صيانة في الكويت يشرح لك المواصفات اللي تفرق بالأداء والمواصفات اللي مجرد تسويق.
+              حق الجامعة والدوام، إذا شغلك أوفيس وتصفّح ومحاضرات، ابدأ برام <bdi>16 GB</bdi> وتخزين <bdi>512 GB SSD</bdi> وركّز على الوزن والبطارية. حق الألعاب، حدّد اللعبة ودقّة الشاشة قبل لا تختار كرت الشاشة. <a className="underline" href="#kwd-budget">شوف شنو يناسب ميزانيتك</a>.
             </p>
             <p className="text-xs sm:text-sm text-slate-500">
-              قراءة 26 دقيقة · بقلم: عمران ناطق، مهندس صيانة · نُشر في 7 أغسطس 2026 · آخر تحديث: 21 أكتوبر 2026
+              قراءة 26 دقيقة · بقلم: عمران ناطق، مهندس صيانة · نُشر في 7 أغسطس 2026 · آخر تحديث: 25 ديسمبر 2026
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center pt-4 sm:pt-6">
               <Button
@@ -474,6 +475,17 @@ export default function LaptopBuyingGuideAR() {
       {/* Buying in Kuwait */}
       <section className="py-8 sm:py-16 px-4 sm:px-6">
         <div className="container mx-auto max-w-4xl">
+          <SectionHeading id="kwd-budget" kicker="قبل لا تشتري" title="شنو أحسن لابتوب على قد ميزانيتك؟" icon={ListChecks} />
+          <Prose>
+            <p>هذي ميزانيات تقريبية تساعدك تقارن بين العروض. الأسعار تختلف حسب الموديل والضمان.</p>
+            <p><strong>أقل من ٢٠٠ د.ك</strong> — حق التصفّح والدراسة، تأكّد إذا تقدر تزيد الرام. إذا الرام ملحومة، اختَر السعة اللي تكفيك من الحين.</p>
+            <p><strong>من ٢٠٠ إلى ٣٥٠ د.ك</strong> — إذا تشيل اللابتوب كل يوم للجامعة أو الدوام، جرّب الكيبورد وشوف وزن الجهاز مع الشاحن. تأكّد إن برامج تخصصك تشتغل عليه.</p>
+            <p><strong>من ٣٥٠ إلى ٥٥٠ د.ك</strong> — حق الألعاب، قارن أداء نفس اللعبة على نفس الدقّة بالموديلين. حتى لو اسم الكرت واحد، التبريد وطاقة الكرت يفرقون.</p>
+            <p><strong>فوق ٥٥٠ د.ك</strong> — إذا شغلك مونتاج أو تصميم، شوف شكثر يوفّر عليك الجهاز الأغلى من وقت بتصدير مشروع مثل شغلك قبل لا تدفع الفرق.</p>
+            <h3>وين أشتري لابتوب بالكويت؟</h3>
+            <p>قارن عرضين بنفس رقم الموديل الكامل. اسأل كل محل منو يصلّحه بالكويت إذا خرب، وشكثر مدة الضمان، وشنو سياسة الاستبدال. خلّ التفاصيل تنكتب بالفاتورة.</p>
+            <p>إذا جهازك الحالي يفي بالغرض بس بطاريته تخلّص بسرعة، قارن <Link className="underline" to="/ar/pricing">تكلفة التصليح</Link> بسعر جهاز يديد قبل لا تقرّر.</p>
+          </Prose>
           <SectionHeading id="buying-in-kuwait" kicker="السوق المحلي" title="شراء لابتوب في الكويت؟ الحرارة والضمان يفرقون" icon={MapPinned} />
           <Prose>
             <p>
@@ -978,7 +990,7 @@ export default function LaptopBuyingGuideAR() {
                   <MapPin className="w-3.5 h-3.5" /> مقره في حولي، الكويت
                 </p>
                 <p className="text-slate-600 text-[11px] sm:text-xs mt-3">
-                  معلومات المواصفات تختلف حسب رقم الموديل والسوق · آخر تحديث تحريري: ٢١ أكتوبر ٢٠٢٦
+                  معلومات المواصفات تختلف حسب رقم الموديل والسوق · آخر تحديث تحريري: ٢٥ ديسمبر ٢٠٢٦
                 </p>
               </div>
             </CardContent>

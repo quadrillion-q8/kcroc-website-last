@@ -1019,6 +1019,15 @@ export const NAV_GRAPH = {
   ],
   "blogEntries": [
     {
+      "id": "guide-laptop-buying-ar",
+      "slug": "blog/ar/laptop-buying-guide-kuwait-2026",
+      "title": "دليل شراء اللابتوب في الكويت 2026: شلون تختار حسب استخدامك؟",
+      "description": "دليل عملي لشراء لابتوب في الكويت 2026: قارن CPU وRAM وSSD وGPU والبطارية والتبريد والضمان المحلي، مع قائمة فحص للموديلات الجديدة والمستعملة.",
+      "iconKey": "laptop",
+      "date": "2026-12-25T00:00:00+03:00",
+      "primaryKeyword": "دليل شراء اللابتوب في الكويت 2026: شلون تختار حسب استخدامك؟"
+    },
+    {
       "id": "guide-intel-vs-amd",
       "slug": "blog/intel-core-ultra-vs-amd-ryzen-ai",
       "title": "Intel Core Ultra vs AMD Ryzen AI: Which Is Better?",
@@ -1026,15 +1035,6 @@ export const NAV_GRAPH = {
       "iconKey": "cpu",
       "date": "2026-12-19T00:00:00+03:00",
       "primaryKeyword": "intel core ultra vs amd ryzen ai: which is better?"
-    },
-    {
-      "id": "guide-laptop-buying-ar",
-      "slug": "blog/ar/laptop-buying-guide-kuwait-2026",
-      "title": "دليل شراء اللابتوب في الكويت 2026: شلون تختار حسب استخدامك؟",
-      "description": "دليل عملي لشراء لابتوب في الكويت 2026: قارن CPU وRAM وSSD وGPU والبطارية والتبريد والضمان المحلي، مع قائمة فحص للموديلات الجديدة والمستعملة.",
-      "iconKey": "laptop",
-      "date": "2026-10-21T00:00:00+03:00",
-      "primaryKeyword": "دليل شراء اللابتوب في الكويت 2026: شلون تختار حسب استخدامك؟"
     },
     {
       "id": "blog-pc-gaming-graphics-settings-better-visuals-fps",
@@ -1161,7 +1161,7 @@ export const NAV_GRAPH = {
       "title": "لابتوب Dell يسخن أو يطفّي؟ دليل التشخيص والمروحة",
       "description": "دليل عربي متخصص لأعطال حرارة لابتوبات Dell، يشمل فحص F12 وأكواد المروحة 2000-0511 و2000-0512 وإعدادات التبريد وتحديث BIOS حسب الموديل.",
       "iconKey": "cpu",
-      "date": "2026-12-19T00:00:00+03:00",
+      "date": "2026-12-25T00:00:00+03:00",
       "primaryKeyword": "لابتوب dell يسخن أو يطفّي؟ دليل التشخيص والمروحة"
     },
     {
@@ -1170,8 +1170,26 @@ export const NAV_GRAPH = {
       "title": "Dell Laptop Overheating: F12 Diagnostics, Fan Error Codes & Thermal Profiles",
       "description": "Dell-specific troubleshooting for overheating, loud fans and shutdowns, with F12 pre-boot diagnostics, ePSA fan codes, thermal profiles, BIOS guidance and model-family notes.",
       "iconKey": "cpu",
-      "date": "2026-12-19T00:00:00+03:00",
+      "date": "2026-12-25T00:00:00+03:00",
       "primaryKeyword": "dell laptop overheating: f12 diagnostics, fan error codes & thermal profiles"
+    },
+    {
+      "id": "guide-battery",
+      "slug": "guides/laptop-battery-warning-signs",
+      "title": "Laptop Battery Warning Signs: 15+ Signs & Tests",
+      "description": "A practical laptop battery authority guide covering 15+ warning signs, Windows 11 and Mac battery-health checks, swollen-battery safety, diagnosis, and replacement decisions.",
+      "iconKey": "battery",
+      "date": "2026-12-25T00:00:00+03:00",
+      "primaryKeyword": "laptop battery warning signs: 15+ signs & tests"
+    },
+    {
+      "id": "guide-laptop-overheating",
+      "slug": "guides/why-is-my-laptop-so-hot",
+      "title": "Why Is My Laptop So Hot? Universal Overheating Causes, Diagnosis & Fixes",
+      "description": "A universal, platform-independent laptop overheating guide covering workload, airflow, dust, fan faults, thermal throttling, temperature interpretation, safe checks and repair warning signs.",
+      "iconKey": "laptop",
+      "date": "2026-12-25T00:00:00+03:00",
+      "primaryKeyword": "why is my laptop so hot? universal overheating causes, diagnosis & fixes"
     },
     {
       "id": "guide-valorant-ar",
@@ -1208,15 +1226,6 @@ export const NAV_GRAPH = {
       "iconKey": "cpu",
       "date": "2026-11-13",
       "primaryKeyword": "bios & uefi troubleshooting, update failures & firmware recovery"
-    },
-    {
-      "id": "guide-battery",
-      "slug": "guides/laptop-battery-warning-signs",
-      "title": "Laptop Battery Warning Signs: 15+ Signs & Tests",
-      "description": "A practical laptop battery authority guide covering 15+ warning signs, Windows 11 and Mac battery-health checks, swollen-battery safety, diagnosis, and replacement decisions.",
-      "iconKey": "battery",
-      "date": "2026-11-06T00:00:00+03:00",
-      "primaryKeyword": "laptop battery warning signs: 15+ signs & tests"
     },
     {
       "id": "guide-windows-troubleshooting-complete-guide",
@@ -1289,15 +1298,6 @@ export const NAV_GRAPH = {
       "iconKey": "gaming",
       "date": "2026-10-01",
       "primaryKeyword": "Gaming PC Shuts Down"
-    },
-    {
-      "id": "guide-laptop-overheating",
-      "slug": "guides/why-is-my-laptop-so-hot",
-      "title": "Why Is My Laptop So Hot? Universal Overheating Causes, Diagnosis & Fixes",
-      "description": "A universal, platform-independent laptop overheating guide covering workload, airflow, dust, fan faults, thermal throttling, temperature interpretation, safe checks and repair warning signs.",
-      "iconKey": "laptop",
-      "date": "2026-09-30T00:00:00+03:00",
-      "primaryKeyword": "why is my laptop so hot? universal overheating causes, diagnosis & fixes"
     },
     {
       "id": "guide-dpc-latency-gaming-stutter",
