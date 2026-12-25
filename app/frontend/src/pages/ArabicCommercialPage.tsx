@@ -17,6 +17,7 @@ import { buildWhatsAppLink, macbookScreenRequest, repairRequestFor } from '../ut
 import { ArabicHeadTermLinks } from '@/components/content/ArabicHeadTermLinks';
 import ServiceConversionActions from '../components/content/ServiceConversionActions';
 import LaptopRepairAdditions from '../components/content/LaptopRepairAdditions';
+import LaptopRepairConversionStrip from '../components/content/LaptopRepairConversionStrip';
 import { LAPTOP_EXTRA_FAQS_AR, laptopExtraOfferCatalog } from '../data/laptopRepairAdditions';
 import { localizedSitePath } from '../utils/locale';
 import { arabicLocationDestination } from '../utils/arabicLocationRoutes';
@@ -3966,7 +3967,7 @@ export default function ArabicCommercialPage() {
 
         {slug === 'laptop-repair-kuwait' && (
           <>
-            <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-8" aria-labelledby="laptop-repair-photos">
+            <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-8" aria-labelledby="laptop-repair-photos" data-service-editorial-panel data-laptop-photos="true">
               <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">من أعمال الفحص والصيانة</p>
               <h2 id="laptop-repair-photos" className="mt-2 text-2xl font-black text-white sm:text-3xl">صور من فحص وإصلاح اللابتوب</h2>
               <p className="mt-3 max-w-4xl leading-8 text-slate-400">توضح الصور أنواع الأعمال التي قد يحتاجها الجهاز: فحص عام، وتنظيف التبريد، وتشخيص المكونات الداخلية. الصورة وحدها لا تحدد العطل؛ نعتمد على موديل جهازك ونتائج الفحص قبل اقتراح الإصلاح.</p>
@@ -3986,7 +3987,7 @@ export default function ArabicCommercialPage() {
               </div>
             </section>
 
-            <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-8" aria-labelledby="laptop-diagnostic-guide">
+            <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-8" aria-labelledby="laptop-diagnostic-guide" data-service-editorial-panel>
               <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">دليل الأعطال حسب الأعراض</p>
               <h2 id="laptop-diagnostic-guide" className="mt-2 text-2xl font-black text-white sm:text-3xl">شنو ممكن يعني عطل اللابتوب؟</h2>
               <p className="mt-3 leading-7">إذا فتح البرامج يتأخر أو الذاكرة تمتلي بسرعة، راجع <Link to="/ar/ssd-ram-upgrade-kuwait" className="font-bold text-cyan-300 underline underline-offset-4">فحص توافق SSD والرام قبل الترقية</Link>.</p>
@@ -4014,13 +4015,13 @@ export default function ArabicCommercialPage() {
             </section>
 
             <LaptopRepairAdditions locale="ar" module="pricing" />
-            <LaptopRepairAdditions locale="ar" module="comparison" />
+            <LaptopRepairConversionStrip locale="ar" placement="mid-page" whatsappHref={wa} />
             <LaptopRepairAdditions locale="ar" module="models" />
             <LaptopRepairAdditions locale="ar" module="trust" />
             <LaptopRepairAdditions locale="ar" module="intake" />
             <LaptopRepairAdditions locale="ar" module="location" />
 
-            <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-8" aria-labelledby="laptop-repair-process">
+            <section className="mt-10 rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-8" aria-labelledby="laptop-repair-process" data-service-editorial-panel>
               <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">خطوات الخدمة</p>
               <h2 id="laptop-repair-process" className="mt-2 text-2xl font-black text-white sm:text-3xl">من رسالة واتساب إلى إعادة اللابتوب بعد الاختبار</h2>
               <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -4041,6 +4042,7 @@ export default function ArabicCommercialPage() {
                 <Link to="/ar/near-me" className="inline-flex items-center gap-2 rounded-full border border-slate-700 px-5 py-3 text-sm font-bold text-cyan-300 hover:border-cyan-500/40">تفاصيل الاستلام من منطقتك <ArrowLeft className="h-4 w-4" aria-hidden="true" /></Link>
               </div>
             </section>
+            <LaptopRepairAdditions locale="ar" module="comparison" />
           </>
         )}
 
@@ -5482,7 +5484,7 @@ export default function ArabicCommercialPage() {
         )}
 
         {slug === 'macbook-battery-replacement-kuwait' && <BatteryReviewLink ar />}
-        {slug === "desktop-pc-repair-kuwait" ? <DesktopFAQ locale="ar" /> : <section className="mt-12" aria-labelledby="arabic-faq" data-kcroc-editorial-panel={locationEntity ? "location-content" : undefined}>
+        {slug === "desktop-pc-repair-kuwait" ? <DesktopFAQ locale="ar" /> : <section className="mt-12" aria-labelledby="arabic-faq" data-kcroc-editorial-panel={locationEntity ? "location-content" : undefined} data-service-editorial-panel={slug === 'laptop-repair-kuwait' ? true : undefined}>
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-400">الأسئلة الشائعة</p>
           <h2 id="arabic-faq" className="mt-2 text-2xl font-black text-white sm:text-3xl">قبل لا ترسل جهازك</h2>
           <div data-kcroc-faq-list="true" className="mt-6 divide-y divide-slate-800 overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/45">
@@ -5504,6 +5506,7 @@ export default function ArabicCommercialPage() {
             ))}
           </div>
         </section>}
+        {slug === 'laptop-repair-kuwait' && <LaptopRepairConversionStrip locale="ar" placement="post-faq" whatsappHref={wa} />}
 
         {slug !== 'desktop-pc-repair-kuwait' && (
           <section className="mt-12" aria-labelledby="arabic-cluster" data-kcroc-editorial-panel={locationEntity ? "location-content" : undefined}>
