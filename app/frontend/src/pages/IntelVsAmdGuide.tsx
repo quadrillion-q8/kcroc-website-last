@@ -242,7 +242,7 @@ export default function IntelVsAmdGuide() {
                 Intel Core Ultra vs. AMD Ryzen AI: What Actually Differs in a Laptop
               </h1>
               <p className="mt-4 max-w-4xl text-base sm:text-xl leading-7 sm:leading-8 text-slate-300">
-                Choosing between two laptops? Find the full processor number on each listing, then compare memory, graphics and battery life for the models you can actually buy.
+                Intel Core Ultra and AMD Ryzen AI can both suit an AI PC. For local AI, check which chip your app actually uses. For gaming, compare graphics and cooling. For travel, compare tested battery life on the exact laptops.
               </p>
               <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-slate-500">
                 <span className="flex items-center gap-1.5"><User size={14} /> Imran Natiq</span>
@@ -254,7 +254,7 @@ export default function IntelVsAmdGuide() {
                 <button onClick={copyLink} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-700 px-4 py-2 text-xs font-black text-slate-300 hover:border-cyan-500/50 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400" aria-label="Copy article link">
                   {copied ? <Check size={14} /> : <Share2 size={14} />} {copied ? 'Copied' : 'Share / Copy link'}
                 </button>
-                <a href={`https://wa.me/${business.telephone}?text=${encodeURIComponent('Hi KCROC, I read your Intel vs AMD guide and would like help choosing or diagnosing a laptop.')}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-700 px-4 py-2 text-xs font-black text-slate-300 hover:border-cyan-500/50 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                <a href={`https://wa.me/${business.telephone}?text=${encodeURIComponent('Hi KCROC, could you help compare these laptops? Intel model: ____. AMD model: ____. Main apps or games: ____. Budget in KWD: ____.')}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-700 px-4 py-2 text-xs font-black text-slate-300 hover:border-cyan-500/50 hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400">
                   <MessageCircle size={14} /> Ask a technician
                 </a>
               </div>
@@ -310,6 +310,8 @@ export default function IntelVsAmdGuide() {
             </Section>
 
             <Section id="ai-and-battery" title="AI, RAM and battery: three decisions that matter more than the badge">
+              <P><strong>Is the Core Ultra model worth paying more for?</strong> Imagine two laptops with the same screen and storage. The Ryzen AI model has 32GB of fixed RAM and the Core Ultra model has 16GB. If your editing projects already exceed 16GB, choose the extra memory. Reverse the configurations and the recommendation flips. If both have enough RAM, compare export times in your editor with the same project and settings.</P>
+              <P>Before paying extra for an AI processor, look up the feature you use most. A cloud chatbot runs its model remotely. For a local effect such as background blur, check whether the app supports the exact NPU and compare battery drain during the same call. For a laptop you already own, <Link to="/blog/why-8gb-ram-is-no-longer-enough-for-windows-11" className="underline">check memory pressure</Link> before replacing it.</P>
               <P><strong>AI:</strong> Copilot+ PC features require an eligible system, typically including a 40-TOPS-class NPU, at least 16GB RAM and 256GB storage. A CPU with the right TOPS alone does not establish eligibility or feature availability. Check the Windows version, feature rollout, regional eligibility and application runtime. Cloud-based AI does not require a high-end local NPU. Local language models often depend more on GPU support, available memory, quantization and memory bandwidth.</P>
               <P><strong>Memory:</strong> 16GB is a practical starting point for everyday use; 32GB is often a better fit for development, editing and multitasking. Larger local AI, VMs and professional projects may require 64GB or more. With integrated graphics, the CPU and GPU share system RAM, so check the usable memory after graphics allocation. Soldered memory must be sized at purchase.</P>
               <P><strong>Battery:</strong> compare watt-hours and measured runtime under the same workload and screen brightness. For example, an illustrative 60Wh battery drawing 8W on average would last about 7.5 hours in an idealized calculation; a 75Wh battery drawing 12W would last about 6.25 hours. These are arithmetic examples, not tested Intel or AMD results. Real usable capacity and power draw fluctuate.</P>

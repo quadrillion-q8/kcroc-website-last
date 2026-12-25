@@ -206,7 +206,7 @@ export default function Pricing() {
   };
 
   const whatsappUrl = buildWhatsAppLink(
-    "Hi KCROC, I'd like to request a repair quote. Device model: ____. Symptoms: ____. Kuwait area: ____.",
+    "Hi KCROC, I'd like to request a repair quote. Device model: ____. Symptoms: ____. Kuwait area: ____. Please list the part, labour and total separately.",
   );
 
   return (
@@ -309,6 +309,9 @@ export default function Pricing() {
             <h2 id="pricing-heading" className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Laptop, MacBook, Gaming PC &amp; Motherboard Repair Price List (KWD)</h2>
             <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
               These are starting prices or guide ranges. Parts are quoted separately where noted. We confirm the total after diagnosis and start paid work after you approve it.
+            </p>
+            <p className="mt-2 text-sm leading-7 text-slate-300">
+              For a cracked laptop screen, replacement labour starts at 30 KWD. The panel costs extra. Send the full model number and tell us whether the display supports touch. If the laptop powers on but the display stays black, <Link to="/laptop-screen-repair-kuwait" className="underline">check the display symptoms</Link> before requesting a new panel.
             </p>
             <p className="mt-2 text-sm leading-7 text-slate-300">
               Windows laptop batteries start from 15 KD for external removable batteries and 25 KD for internal batteries, with free installation.

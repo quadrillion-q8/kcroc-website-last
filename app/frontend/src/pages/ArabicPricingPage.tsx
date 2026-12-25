@@ -138,7 +138,7 @@ const FAQS = [
 
 const canonicalUrl = 'https://www.computerrepairkuwait.com/ar/pricing';
 const business = KCROC_GRAPH.business!;
-const waQuote = buildWhatsAppLink('السلام عليكم KCROC، أبي سعر التصليح. نوع الجهاز والموديل: ____. العطل: ____. المنطقة: ____. ممكن تأكدون لي التكلفة مع القطع والتركيب قبل التصليح؟');
+const waQuote = buildWhatsAppLink('السلام عليكم KCROC، أبي أعرف جم يكلّف التصليح. الموديل: ____. شنو يصير بالجهاز: ____. منطقتي: ____. ممكن تفصّلون لي سعر القطعة وأجرة الشغل والمجموع؟');
 
 const schema = {
   '@graph': [
@@ -215,6 +215,7 @@ export default function ArabicPricingPage() {
           <div className="mb-8 max-w-3xl">
             <h2 id="arabic-pricing-list" tabIndex={-1} className="scroll-mt-32 text-2xl font-black text-white sm:text-4xl">كم يكلف تصليح جهازك؟</h2>
             <p className="mt-3 leading-7 text-slate-400">هذي أسعار البداية والنطاقات الإرشادية لخدمات KCROC بالدينار الكويتي. السعر النهائي يعتمد على الموديل والعطل والقطعة المطلوبة. «+ القطعة» يعني إن سعرها ينحسب فوق أجرة الشغل.</p>
+            <p className="mt-3 leading-7 text-slate-300">مثلاً، إذا شاشة اللابتوب انكسرت، أجرة التبديل تبدأ من 30 د.ك وسعر الشاشة ينحسب بروحه. دزّ لنا رقم الموديل الكامل على واتساب وقول لنا إذا الشاشة لمس أو عادية، عشان نحدّد القطعة المناسبة. وإذا اللابتوب يشتغل بس الشاشة سودة، <Link className="underline" to="/ar/laptop-screen-repair-kuwait">شيّك على أعراض عطل الشاشة</Link> قبل لا تطلب تبديلها.</p>
           </div>
 
           <nav aria-label="أقسام قائمة الأسعار" className="mb-6 flex flex-wrap gap-2">
