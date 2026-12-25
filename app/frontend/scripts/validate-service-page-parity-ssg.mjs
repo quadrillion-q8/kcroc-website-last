@@ -105,7 +105,16 @@ for (const url of ['/services','/ar/services','/pricing','/ar/pricing','/book','
  for (const route of ['/laptop-repair-kuwait','/ar/laptop-repair-kuwait']) {
    const $ = read(route);
    const main = $('main');
-   for (const module of ['pricing','comparison','models','trust','intake','location']) assert.equal(main.find('[data-laptop-additive="'+module+'"]').length,1,route+' '+module);
+   const expectedModules = route.startsWith('/ar/') ? ['pricing','comparison','models','trust','intake','location'] : ['comparison','models','trust','intake','location'];
+   for (const module of expectedModules) assert.equal(main.find('[data-laptop-additive="'+module+'"]').length,1,route+' '+module);
+   assert.equal(main.find('[data-laptop-additive="pricing"]').length,route.startsWith('/ar/') ? 1 : 0,route+' consolidated pricing module');
+   assert.equal(main.find('[data-laptop-extra-price]').length,6,route+' six guide ranges');
+   assert.equal(main.find('[data-laptop-conversion-strip]').length,2,route+' two conversion strips');
+   assert.equal(main.find('[data-laptop-conversion-strip="mid-page"]').length,1,route+' mid-page conversion strip');
+   assert.equal(main.find('[data-laptop-conversion-strip="post-faq"]').length,1,route+' post-FAQ conversion strip');
+   const faqSection = route.startsWith('/ar/') ? main.find('section[aria-labelledby="arabic-faq"]') : main.find('section[aria-labelledby="service-faqs-heading"]');
+   const postFaqStrip = main.find('[data-laptop-conversion-strip="post-faq"]');
+   assert.ok(faqSection.length && postFaqStrip.length && faqSection.index() < postFaqStrip.index(),route+' post-FAQ strip follows FAQ');
    assert.equal(main.find('[data-laptop-extra-price]').length,6,route+' six guide ranges');
    const schemas = $('script[type="application/ld+json"]').toArray().flatMap(el=>{const parsed=JSON.parse($(el).text());return parsed['@graph'] || [parsed];});
    const service = schemas.find(x=>x['@type']==='Service'&&x['@id']?.endsWith(route+'#service'));
@@ -116,7 +125,7 @@ for (const url of ['/services','/ar/services','/pricing','/ar/pricing','/book','
    assert.equal(visible.length,route.startsWith('/ar/')?12:13,route+' original plus additive nonduplicate FAQs');
    assert.deepEqual(faq[0].mainEntity.map(q=>q.name).sort(),visible.sort(),route+' exact FAQ questions');
  }
- console.log('Laptop bilingual additive pilot: six modules, six price rows and FAQ schema parity passed.');
+ console.log('Laptop bilingual CRO/editorial upgrade: consolidated pricing, two conversion strips, six supplemental rows and FAQ schema parity passed.');
 
 // Keep the VALORANT decision tables and visible answers aligned across locales.
 for (const prefix of ['', '/ar']) {
