@@ -21,8 +21,8 @@ export const LAPTOP_EXTRA_PRICE_ROWS = [
   },
   {
     "id": "battery",
-    "min": 8,
-    "max": 15,
+    "min": 15,
+    "max": null,
     "en": {
       "name": "Laptop battery replacement",
       "price": "External removable from 15 KD; internal from 25 KD (installation included)",
