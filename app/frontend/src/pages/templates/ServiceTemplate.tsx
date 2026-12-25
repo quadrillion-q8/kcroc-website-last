@@ -196,6 +196,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
               <h1 className="mb-4 text-3xl font-black leading-tight text-white sm:text-4xl md:text-5xl">{serviceHeading}</h1>
               <p className="mb-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
                 {isDesktop ? DESKTOP_INTRO.en : entity.description}
+                {isLaptopService && ' Tell us if the power light stays off or comes on while the screen stays black.'}
               </p>
 
               {isMacbookScreenService && (

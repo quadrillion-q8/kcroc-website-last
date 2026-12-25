@@ -411,9 +411,14 @@ export default function LocationDeepTemplate() {
               <p className="text-sm sm:text-lg text-slate-300 leading-relaxed">
                 {location.description}
               </p>
+              {location.slug === 'jabriya' && (
+                <Link lang="ar" dir="rtl" to="/ar/computer-repair-jabriya" className="inline-flex min-h-11 items-center font-semibold text-cyan-300 underline underline-offset-4">
+                  فني كمبيوتر بالجابرية؟ شوف تفاصيل الاستلام بالعربي
+                </Link>
+              )}
               {isKuwaitCityPage && (
                 <p className="text-sm leading-6 text-slate-400">
-                  Book free pickup from your residence, office or agreed building reception.
+                  For free pickup from home or work, send your district and building name. For office towers, confirm the entrance and whether reception can hand over the device.
                   We confirm collection availability, diagnose the fault at our Hawalli workshop,
                   and provide the price before repair. No separate Kuwait City walk-in branch.
                 </p>

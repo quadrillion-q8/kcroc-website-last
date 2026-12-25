@@ -2476,7 +2476,7 @@ export const SEO_GRAPH = {
       "slug": "ar/computer-repair-jabriya",
       "seo": {
         "title": "تصليح كمبيوتر ولابتوب في الجابرية | استلام مجاني | KCROC",
-        "description": "لابتوبك ما يشحن؟ نستلمه من الجابرية ونرجعه مجاناً. نفحص الشاحن والمدخل والبطارية بمختبر حولي ونعطيك السعر قبل التصليح.",
+        "description": "تدور فني كمبيوتر بالجابرية؟ نستلم الكمبيوتر أو اللابتوب ونردّه لك مجاناً. الفحص الأولي بمختبر حولي مجاني ونعطيك السعر قبل التصليح.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-jabriya",
         "locale": "ar_KW",
         "alternates": {
@@ -2505,7 +2505,7 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "لابتوبك ما يشحن؟ نستلمه من الجابرية ونرجعه مجاناً. نفحص الشاحن والمدخل والبطارية بمختبر حولي ونعطيك السعر قبل التصليح.",
+      "description": "تدور فني كمبيوتر بالجابرية؟ نستلم الكمبيوتر أو اللابتوب ونردّه لك مجاناً. الفحص الأولي بمختبر حولي مجاني ونعطيك السعر قبل التصليح.",
       "featuredFAQIds": [],
       "about": [],
       "keywords": []
@@ -8533,7 +8533,7 @@ export const SEO_GRAPH = {
         ],
         "lastModified": "2026-12-19T00:00:00+03:00"
       },
-      "description": "Laptop won’t start, charge or show a picture? Send your model, symptom and Farwaniya block on WhatsApp for free pickup and return. We check your device at our Hawalli workshop. Initial diagnosis is free. Selected laptop repairs start at 15 KWD, with your approval before paid work.",
+      "description": "Laptop won’t start, charge or show a picture? Send your model, symptom and Farwaniya block and building entrance on WhatsApp for free pickup and return. We check your device at our Hawalli workshop. Initial diagnosis is free. Selected laptop repairs start at 15 KWD, with your approval before paid work.",
       "isPhysicalLocation": false,
       "landmark": "Mobile Dispatch Area (Equipment processed at our central Hawalli workshop: Ibn Khaldoun St, Al Mullah Complex, Basement Shop 19)",
       "coords": {
@@ -8905,8 +8905,8 @@ export const SEO_GRAPH = {
       "title": "Jabriya",
       "slug": "jabriya",
       "seo": {
-        "title": "Computer Repair Jabriya | Free Pickup | KCROC",
-        "description": "Laptop not charging in Jabriya? Arrange free pickup and return. Our Hawalli lab checks the adapter, charging port and battery before quoting for repair.",
+        "title": "Computer & Laptop Repair Jabriya | Free Pickup | KCROC",
+        "description": "PC won’t start or laptop won’t charge? Get free pickup and return in Jabriya, a free initial check at our Hawalli lab and a quote before repair.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/location/jabriya",
         "locale": "en_KW",
         "alternates": {
@@ -8920,7 +8920,7 @@ export const SEO_GRAPH = {
         ],
         "lastModified": "2026-12-20T00:00:00+03:00"
       },
-      "description": "Laptop not charging in Jabriya? Arrange free pickup and return. Our Hawalli lab checks the adapter, charging port and battery before quoting for repair.",
+      "description": "PC won’t start or laptop won’t charge? Get free pickup and return in Jabriya, a free initial check at our Hawalli lab and a quote before repair.",
       "isPhysicalLocation": false,
       "landmark": "Pickup area served by the Hawalli workshop",
       "serviceAreas": [

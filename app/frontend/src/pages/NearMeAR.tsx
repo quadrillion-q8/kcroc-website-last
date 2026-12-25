@@ -73,7 +73,7 @@ export default function NearMeAR() {
   if (!business || !page) return null;
 
   const waLink = `https://wa.me/${business.telephone}?text=${encodeURIComponent(
-    'مرحباً KCROC، أبحث عن خدمة تصليح كمبيوتر بالقرب مني في الكويت وأحتاج ترتيب استلام للجهاز.'
+    'هلا، أبي استلام مجاني من منطقتي. المنطقة والقطعة: ____. نوع الجهاز والموديل: ____. العطل: ____. شنو أقرب موعد متوفر؟'
   )}`;
 
   const nearMeServiceSchema = {
@@ -260,6 +260,7 @@ export default function NearMeAR() {
             <h2 className="text-3xl font-black text-white sm:text-4xl">تصليح كمبيوتر قريب منك في جميع مناطق الكويت</h2>
             <p className="mx-auto mt-3 max-w-2xl text-slate-400">اختر منطقتك لتطّلع على تفاصيل الخدمة المحلية، أو تواصل معنا مباشرة لترتيب استلام جهازك.</p>
           </div>
+          <p className="mb-3 text-sm leading-7 text-slate-300">تفاصيل الاستلام من <Link className="inline-flex min-h-11 items-center text-cyan-300 underline underline-offset-4" to="/ar/computer-repair-jabriya">الجابرية</Link> · <Link className="inline-flex min-h-11 items-center text-cyan-300 underline underline-offset-4" to="/ar/computer-repair-farwaniya">الفروانية</Link> · <Link className="inline-flex min-h-11 items-center text-cyan-300 underline underline-offset-4" to="/ar/computer-repair-kuwait-city">مدينة الكويت</Link></p>
           <NearMeAreaFinder locale="ar" areas={AREAS_AR.map(area=>({path:area.path,title:area.title,physical:area.isPhysicalLocation === true,englishOnly:!area.hasArabic,districts:[area.slug]}))}/>
         </div>
       </section>
