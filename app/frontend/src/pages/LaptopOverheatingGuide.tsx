@@ -17,7 +17,7 @@ import { IMAGES } from '../constants/images';
 const GUIDE_PATH = '/guides/why-is-my-laptop-so-hot';
 const PAGE_URL = `https://www.computerrepairkuwait.com${GUIDE_PATH}`;
 const AUTHOR_ID = 'https://www.computerrepairkuwait.com/author/imran#person';
-const DATE_MODIFIED = '2026-09-30';
+const DATE_MODIFIED = '2026-12-25';
 const LAST_REVIEWED = 'September 30, 2026';
 
 const symptoms = [
@@ -270,15 +270,13 @@ export default function LaptopOverheatingGuide() {
               Why Is My Laptop So Hot?
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
-              A practical, platform-independent way to find out whether a hot laptop is behaving normally
-              or showing signs of restricted airflow, excessive workload, dust, fan trouble, thermal
-              throttling, power-management behaviour or another cooling fault.
+              Gaming, video calls and updates can heat up your laptop. The first clue is what happens when the work stops. If it stays hot at idle, check background activity and airflow. If it shuts down or the case starts to bulge, stop using it and <a href="#stop" className="underline">check the warning signs</a>.
             </p>
             <div className="mt-6 flex flex-wrap gap-3 text-sm text-slate-300">
               <span className="rounded-full border border-slate-700 px-3 py-1">Windows • macOS • Linux • ChromeOS</span>
               <span className="rounded-full border border-slate-700 px-3 py-1">Intel • AMD • Apple silicon</span>
               <span className="rounded-full border border-slate-700 px-3 py-1">Gaming • work • everyday use</span>
-              <span className="rounded-full border border-slate-700 px-3 py-1">Updated September 2026</span>
+              <span className="rounded-full border border-slate-700 px-3 py-1">Updated December 2026</span>
             </div>
           </div>
 
@@ -303,7 +301,8 @@ export default function LaptopOverheatingGuide() {
 
         <section id="quick-answer" className="mt-10 rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-6 sm:p-8">
           <h2 className="text-2xl font-semibold">Quick answer: why is my laptop so hot?</h2>
-          <p className="mt-3 max-w-4xl leading-7 text-slate-300">A laptop can become hot because of normal CPU/GPU boost behaviour, sustained workload, restricted airflow, dust, a failing fan, background software, charging or power-management behaviour, high ambient temperature, or a cooling-system fault. Heat alone does not prove overheating. The useful clues are what the laptop is doing, which sensor is hot, whether clocks or performance change, and whether instability or shutdowns occur.</p>
+          <p className="mt-3 max-w-4xl leading-7 text-slate-300">If the laptop is stable, close the demanding app and put it on a hard, flat surface. Check CPU usage in Task Manager on Windows or Activity Monitor on a Mac. If one process stays busy, identify it before changing settings. If CPU use drops but heat persists, check GPU activity, charging and blocked vents.</p>
+          <p className="mt-3 max-w-4xl leading-7 text-slate-300">For a Dell that slows down during games, use the <Link to="/guides/dell-laptop-overheating" className="underline">Dell fan and F12 diagnostic checks</Link>. If the heat comes with a sudden drop in unplugged runtime, check the <Link to="/guides/laptop-battery-warning-signs#check-health" className="underline">battery capacity history</Link>.</p>
           <div className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead><tr className="border-b border-slate-700 text-slate-200"><th className="p-3">What you notice</th><th className="p-3">Check first</th></tr></thead>

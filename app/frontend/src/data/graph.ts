@@ -1071,7 +1071,7 @@ export const rawGraphData: RawGraphData = {
     'page-terms-of-service': { id: 'page-terms-of-service', slug: 'terms-of-service', entityType: 'WebPage', isActive: true, title: 'Terms of Service', description: 'KCROC Terms and Conditions of Service', seo: { title: 'Terms of Service | KCROC Kuwait', description: 'Read the official Terms of Service and conditions for computer repair, pick & drop, and warranties at Kuwait Computer Repair On Call.', canonicalUrl: 'https://www.computerrepairkuwait.com/terms-of-service', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/terms-of-service', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/terms-of-service', 'x-default': 'https://www.computerrepairkuwait.com/terms-of-service' }, ogType: 'website', schemaTypes: ['WebPage'] } } as WebPageEntity,
     'page-ar-author-imran': { id: 'page-ar-author-imran', slug: 'ar/author/imran', entityType: 'WebPage', isActive: true, title: 'عمران ناطق', description: 'مؤسس KCROC والفني الرئيسي في مختبر حولي.', seo: { title: 'عمران ناطق — مهندس تصليح الكمبيوتر ومؤسس KCROC', description: 'تعرف على عمران ناطق، مؤسس KCROC والفني الرئيسي في مختبر حولي، المتخصص في تشخيص المذربورد واللحام الدقيق وتبريد اللابتوب.', canonicalUrl: 'https://www.computerrepairkuwait.com/ar/author/imran', locale: 'ar_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/author/imran', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/author/imran', 'x-default': 'https://www.computerrepairkuwait.com/author/imran' }, ogType: 'profile', schemaTypes: ['ProfilePage', 'Person', 'BreadcrumbList'], breadcrumbs: [{ name: 'الرئيسية', url: '/ar' }, { name: 'عمران ناطق', url: '/ar/author/imran' }] } } as WebPageEntity,
     'page-author-imran': { id: 'page-author-imran', slug: 'author/imran', entityType: 'WebPage', isActive: true, title: 'Imran Natiq', description: 'Author bio page for Imran Natiq, Founder & Lead Technician at KCROC, referenced from the Person schema on blog articles he authored.', seo: { title: 'Imran Natiq — Hardware Repair Engineer at KCROC Kuwait', description: 'Imran Natiq is a hardware repair engineer and founder of KCROC in Hawalli, Kuwait, specializing in motherboard diagnostics and micro-soldering.', canonicalUrl: 'https://www.computerrepairkuwait.com/author/imran', locale: 'en_KW', alternates: { 'en-KW': 'https://www.computerrepairkuwait.com/author/imran', 'ar-KW': 'https://www.computerrepairkuwait.com/ar/author/imran', 'x-default': 'https://www.computerrepairkuwait.com/author/imran' }, ogType: 'profile', schemaTypes: ['ProfilePage', 'Person', 'BreadcrumbList'] } } as WebPageEntity,
-    'guide-battery': { id: 'guide-battery', slug: 'guides/laptop-battery-warning-signs', entityType: 'WebPage', isActive: true, title: 'Laptop Battery Warning Signs: 15+ Signs & Tests', description: 'A practical laptop battery authority guide covering 15+ warning signs, Windows 11 and Mac battery-health checks, swollen-battery safety, diagnosis, and replacement decisions.', seo: { title: 'Laptop Battery Problems: 15 Warning Signs & Tests | KCROC', description: 'Spot laptop battery failure with 15 warning signs, Windows and Mac health tests, swollen-battery safety advice, and replacement guidance.', canonicalUrl: 'https://www.computerrepairkuwait.com/guides/laptop-battery-warning-signs', locale: 'en', ogImage: '/images/laptop-bottom-chassis-battery-ram-open.webp', ogType: 'article', schemaTypes: ['Article', 'FAQPage', 'BreadcrumbList'], lastModified: '2026-11-06T00:00:00+03:00' },
+    'guide-battery': { id: 'guide-battery', slug: 'guides/laptop-battery-warning-signs', entityType: 'WebPage', isActive: true, title: 'Laptop Battery Warning Signs: 15+ Signs & Tests', description: 'A practical laptop battery authority guide covering 15+ warning signs, Windows 11 and Mac battery-health checks, swollen-battery safety, diagnosis, and replacement decisions.', seo: { title: 'How to Tell If Your Laptop Battery Is Bad | 15 Signs & Tests', description: 'Check battery health on Windows 11 or MacBook, interpret full charge capacity and distinguish battery wear from sudden app drain or charging faults.', canonicalUrl: 'https://www.computerrepairkuwait.com/guides/laptop-battery-warning-signs', locale: 'en', ogImage: '/images/laptop-bottom-chassis-battery-ram-open.webp', ogType: 'article', schemaTypes: ['Article', 'FAQPage', 'BreadcrumbList'], lastModified: '2026-12-25T00:00:00+03:00' },
       featuredFAQIds: [
         'faq-battery-how-to-know',
         'faq-battery-check-windows',
@@ -1193,15 +1193,15 @@ export const rawGraphData: RawGraphData = {
       title: 'دليل شراء اللابتوب في الكويت 2026: شلون تختار حسب استخدامك؟',
       description: 'دليل عملي لشراء لابتوب في الكويت 2026: قارن CPU وRAM وSSD وGPU والبطارية والتبريد والضمان المحلي، مع قائمة فحص للموديلات الجديدة والمستعملة.',
       seo: {
-        title: 'شراء لابتوب في الكويت 2026 | دليل المواصفات | KCROC',
-        description: 'دليل شراء لابتوب في الكويت 2026: قارن المعالج والرام وSSD وكرت الشاشة والبطارية والتبريد والضمان المحلي حسب استخدامك، مع قائمة فحص قبل الدفع.',
+        title: 'شنو أفضل لابتوب في الكويت؟ دليل الشراء حسب ميزانيتك 2026',
+        description: 'تبي لابتوب للجامعة أو الدوام أو الألعاب؟ قارن المواصفات حسب ميزانيتك بالدينار الكويتي، واعرف شنو تسأل المحل عن الضمان والترقية قبل لا تدفع.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/blog/ar/laptop-buying-guide-kuwait-2026',
         ogImage: 'https://www.computerrepairkuwait.com/images/blog/laptop-buying-guide-kuwait-arabic-2026.webp',
         ogType: 'article',
         locale: 'ar_KW',
         alternates: { 'en-KW': '/blog/laptop-buying-guide-kuwait-2026', 'ar-KW': '/blog/ar/laptop-buying-guide-kuwait-2026', 'x-default': '/blog/laptop-buying-guide-kuwait-2026' },
         schemaTypes: ['Article', 'FAQPage', 'BreadcrumbList', 'ImageObject'],
-        lastModified: '2026-10-21T00:00:00+03:00'
+        lastModified: '2026-12-25T00:00:00+03:00'
       },
       relatedServiceIds: ['srv-laptop'],
       relatedResourcePaths: [
@@ -1252,8 +1252,8 @@ export const rawGraphData: RawGraphData = {
       title: 'Dell Laptop Overheating: F12 Diagnostics, Fan Error Codes & Thermal Profiles',
       description: 'Dell-specific troubleshooting for overheating, loud fans and shutdowns, with F12 pre-boot diagnostics, ePSA fan codes, thermal profiles, BIOS guidance and model-family notes.',
       seo: {
-        title: 'Dell Laptop Overheating? F12 Fan Test & Thermal Settings | KCROC',
-        description: 'Loud fan while gaming or sudden shutdowns? Run Dell F12 diagnostics, check fan codes 2000-0511 and 2000-0512, and find the thermal settings for your model.',
+        title: 'Dell Laptop Overheating While Gaming? F12 Fan Test | KCROC',
+        description: 'Is your Dell running hot or shutting down? Compare fan noise with performance, check F12 diagnostics and interpret fan codes 2000-0511 and 2000-0512.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/guides/dell-laptop-overheating',
         locale: 'en',
         alternates: {
@@ -1263,7 +1263,7 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'article',
         schemaTypes: ['WebPage', 'BreadcrumbList'],
-        lastModified: '2026-12-19T00:00:00+03:00'
+        lastModified: '2026-12-25T00:00:00+03:00'
       },
       navigationPriority: 92,
       isFeatured: true,
@@ -1288,7 +1288,7 @@ export const rawGraphData: RawGraphData = {
         },
         ogType: 'article',
         schemaTypes: ['WebPage', 'BreadcrumbList'],
-        lastModified: '2026-12-19T00:00:00+03:00'
+        lastModified: '2026-12-25T00:00:00+03:00'
       },
       navigationPriority: 91,
       isFeatured: false,
@@ -1378,11 +1378,11 @@ export const rawGraphData: RawGraphData = {
       title: 'Why Is My Laptop So Hot? Universal Overheating Causes, Diagnosis & Fixes',
       description: 'A universal, platform-independent laptop overheating guide covering workload, airflow, dust, fan faults, thermal throttling, temperature interpretation, safe checks and repair warning signs.',
       seo: {
-        title: 'Why Is My Laptop So Hot? Universal Overheating Guide | KCROC',
-        description: 'Why is your laptop hot? Diagnose workload, airflow, dust, fan faults, thermal throttling and cooling problems across Windows, macOS, Linux and ChromeOS.',
+        title: 'Why Is My Laptop So Hot? Idle vs Gaming Heat & Safe Checks',
+        description: 'Laptop hot even when idle? Check CPU use, blocked vents and fan behaviour, see when gaming heat is normal and know when to stop using your laptop.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/guides/why-is-my-laptop-so-hot', locale: 'en',
         ogImage: 'https://www.computerrepairkuwait.com/images/discover/laptop-fan-copper-heatpipe-closeup-1200x675.webp',
-        lastModified: '2026-09-30T00:00:00+03:00',
+        lastModified: '2026-12-25T00:00:00+03:00',
         ogType: 'article',
         schemaTypes: ['WebPage']
       }
@@ -1417,8 +1417,8 @@ export const rawGraphData: RawGraphData = {
       title: 'Windows 11 Services to Disable (and Keep): 2026 Audit',
       description: 'Evidence-based Windows 11 background services audit: WHESVC folders and disk usage, DiagTrack privacy, SysMain, MapsBroker, Gaming Services and safe rollback.',
       seo: {
-        title: 'Windows 11 Services to Disable? WHESVC & More (2026) | KCROC',
-        description: 'Which Windows 11 services can you disable? Check WHESVC folders and disk usage, DiagTrack, SysMain, MapsBroker and Gaming Services safely.',
+        title: 'What Is WHESVC in Windows 11? Disk Usage & Services Guide | KCROC',
+        description: 'Identify WHESVC in Task Manager, check which files are using the disk and review Windows 11 services before changing startup settings.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/guides/windows-11-background-services-audit', locale: 'en',
         ogType: 'article',
         schemaTypes: ['Article', 'BreadcrumbList']

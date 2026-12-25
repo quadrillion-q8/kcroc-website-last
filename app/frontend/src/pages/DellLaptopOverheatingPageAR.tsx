@@ -15,8 +15,8 @@ const PAGE_URL = `${business.websiteUrl}/guides/ar/dell-laptop-overheating`;
 const EN_PAGE_URL = `${business.websiteUrl}/guides/dell-laptop-overheating`;
 const OG_IMAGE_URL = `${business.websiteUrl}${IMAGES.laptopHardware.cloggedFan.src}`;
 const AUTHOR_ID = `${business.websiteUrl}/author/imran#person`;
-const DATE_MODIFIED = '2026-12-19';
-const LAST_UPDATED = '19 ديسمبر 2026';
+const DATE_MODIFIED = '2026-12-25';
+const LAST_UPDATED = '25 ديسمبر 2026';
 
 const faq = [
   { q: 'شلون أشغّل فحص Dell من بداية التشغيل؟', a: 'طفّ اللابتوب، شغّله واضغط F12 أكثر من مرة أول ما يظهر شعار Dell، وبعدها اختَر Diagnostics. الفحص يشتغل قبل دخول ويندوز. صوّر كود الخطأ ورقم التحقق إذا ظهروا.' },
@@ -143,7 +143,10 @@ export default function DellLaptopOverheatingPageAR() {
           </figure>
           <SignatureGuideTOC toc={[{"id":"dell-ar-f12","label":"1. فحص Dell من قائمة F12"},{"id":"dell-ar-fan","label":"2. أكواد المروحة"},{"id":"dell-ar-profiles","label":"3. إعدادات التبريد"},{"id":"dell-ar-bios","label":"4. تحديث BIOS"},{"id":"dell-ar-models","label":"5. حسب عائلة Dell"},{"id":"dell-ar-symptoms","label":"6. فاحص الأعراض"},{"id":"dell-ar-faq","label":"أسئلة شائعة"},{"id":"dell-ar-references","label":"مصادر Dell الرسمية"}]} arabic />
           <section className="rounded-3xl border border-amber-500/30 bg-amber-500/10 p-6 mb-9">
-            <h2 className="text-xl font-bold text-amber-200 mb-3">متى تكون حرارة Dell طبيعية ومتى نقلق؟</h2>
+            <h2 className="text-xl font-bold text-amber-200 mb-3">هل لابتوبات <bdi>Dell</bdi> تسخن زيادة وقت اللعب؟</h2>
+            <p className="leading-8 text-slate-300 mb-3">
+              ممكن، بس صوت المروحة بروحه ما يكفي للحكم. إذا عندك <bdi>G15</bdi> أو <bdi>Alienware</bdi>، قارن نفس المشهد بنفس الشاحن وإعدادات اللعبة ووضع الطاقة. إذا الفريمات تنزل كل مرة عقب ما يسخن الجهاز ويطلع تنبيه إن الحرارة تحدّ الأداء، شيّك على التبريد. إذا الفريمات تنزل أول ما تفصل الشاحن، شيّك على وضع الطاقة. إذا الجهاز طفى أو سمعت صوت احتكاك، لا تعيد التجربة.
+            </p>
             <p className="leading-8 text-slate-300 mb-0">
               إذا الصوت يهدأ والأداء ثابت، شوف <a href="#dell-ar-profiles" className="text-cyan-300 underline">إعدادات مروحة اللابتوب والتبريد</a> حسب موديلك. إذا الصوت يظل عالي والجهاز فاضي، شيّك على استهلاك المعالج بمدير المهام وتأكد إن فتحات التهوية مو مسدودة.
             </p>
