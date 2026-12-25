@@ -6161,8 +6161,8 @@ export const SEO_GRAPH = {
       "title": "Laptop Battery Warning Signs: 15+ Signs & Tests",
       "slug": "guides/laptop-battery-warning-signs",
       "seo": {
-        "title": "How to Tell If Your Laptop Battery Is Bad | 15 Signs & Tests",
-        "description": "Check battery health on Windows 11 or MacBook, interpret full charge capacity and distinguish battery wear from sudden app drain or charging faults.",
+        "title": "How to Tell If Your Laptop Battery Is Bad | KCROC",
+        "description": "Spot laptop battery failure with 15 warning signs, Windows and Mac health tests, swollen-battery safety advice, and replacement guidance.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/guides/laptop-battery-warning-signs",
         "locale": "en",
         "ogImage": "/images/laptop-bottom-chassis-battery-ram-open.webp",
