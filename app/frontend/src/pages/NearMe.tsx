@@ -48,7 +48,7 @@ export default function NearMe() {
   const faqs = getNearMeFaqs(business.telephone);
 
   const phone = business.telephone;
-  const waLink = `https://wa.me/${phone}?text=${encodeURIComponent('Hi KCROC, I am looking for computer repair near me in Kuwait. I would like to arrange a pickup.')}`;
+  const waLink = `https://wa.me/${phone}?text=${encodeURIComponent('Hi KCROC, when is free pickup available near me? Area and block: ____. Device model: ____. Problem: ____.')}`;
 
   return (
     <div className="w-full min-h-screen bg-transparent text-slate-200" data-kcroc-rollout="near-me" data-near-me-premium="en">
@@ -167,6 +167,7 @@ export default function NearMe() {
             <h2 className="text-3xl font-black text-white sm:text-4xl">Computer Repair Near You</h2>
             <p className="mx-auto mt-3 max-w-2xl text-slate-400">Choose your area to see the local service details, nearby districts, available repairs and pickup information.</p>
           </div>
+          <p className="mb-3 text-sm leading-7 text-slate-300">Pickup instructions for <Link className="inline-flex min-h-11 items-center text-cyan-300 underline underline-offset-4" to="/location/jabriya">Jabriya</Link> · <Link className="inline-flex min-h-11 items-center text-cyan-300 underline underline-offset-4" to="/location/farwaniya">Farwaniya</Link> · <Link className="inline-flex min-h-11 items-center text-cyan-300 underline underline-offset-4" to="/location/kuwait-city">Kuwait City</Link></p>
           <NearMeAreaFinder locale="en" areas={locations.map(location=>({path:`/location/${location.slug}`, title:location.title, physical:location.isPhysicalLocation === true, districts:location.serviceAreas, description:location.slug==='farwaniya'?'Free initial diagnosis and transparent quotes before paid work.':undefined}))}/>
         </div>
       </section>

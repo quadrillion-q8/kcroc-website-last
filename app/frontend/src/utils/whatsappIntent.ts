@@ -14,10 +14,11 @@ export const macSpillRequest = {
 const repairRequests: Partial<Record<string, string>> = {
   '/macbook-liquid-damage-repair-kuwait': macSpillRequest.en,
   '/ar/macbook-liquid-damage-repair-kuwait': macSpillRequest.ar,
-  "/laptop-repair-kuwait": "Hi KCROC, my laptop model is ____. Problem: ____. When it started: ____. Charging light, if noticed: ____. Pickup area: ____. Please confirm the quote before repair.",
+  "/laptop-repair-kuwait": "Hi KCROC, my laptop model is ____. Problem: ____. When it started: ____. Charging light: ____. Power light and fan activity, if noticed: ____. Pickup area: ____. Please confirm the quote before repair.",
   "/motherboard-repair-kuwait": "Hi KCROC, can you check my motherboard? Device and model: ____. Problem and power lights: ____. Any spill or impact: ____. Pickup area: ____. Please quote for repair of the original board if possible.",
   "/desktop-pc-repair-kuwait": "Hi KCROC, I need a desktop tower checked. Model or build: ____. Problem: ____. Fans, lights or screen message at startup: ____. Pickup area: ____. Please confirm the quote before repair.",
   "/gaming-pc-repair-kuwait": "Hi KCROC, I need my complete gaming PC checked. CPU and graphics card if known: ____. Problem: ____. At startup or during which game: ____. Pickup area: ____. Please confirm the quote before repair.",
+  "/location/kuwait-city": "Hi KCROC, can you arrange free pickup in Kuwait City? District and building: ____. Home, office or reception: ____. Model and fault: ____. Preferred time: ____.",
   "/location/surra": "Hi KCROC, can you collect my device from Surra, Jabriya, Qadsiya or Shaab? Area and block: ____. Device model: ____. Problem: ____. Please confirm a free pickup time.",
   "/location/jabriya": "Hi KCROC, please arrange free pickup in Jabriya. Block and entrance: ____. Model: ____. Fault: ____. Preferred time: ____.",
   "/location/bayan": "Hi KCROC, please arrange free pickup in Bayan. Block and gate: ____. Device model: ____. Fault and handling needs: ____. Preferred time: ____.",
@@ -29,7 +30,7 @@ const repairRequests: Partial<Record<string, string>> = {
   "/ar/computer-repair-rumaithiya": "هلا، أبي استلام مجاني من الرميثية. القطعة: ____. موديل الجهاز: ____. العطل ومتى يصير: ____. الوقت المناسب: ____.",
   "/ar/computer-repair-salmiya": "هلا، أبي استلام مجاني من السالمية أو البدع أو سلوى. المنطقة والقطعة: ____. موديل الجهاز: ____. العطل: ____. مكان التسليم المناسب: ____.",
   "/ar/computer-repair-kuwait": "هلا، أبي فني كمبيوتر يفحص جهازي. النوع والموديل: ____. المشكلة: ____. المنطقة: ____. أبي استلام مجاني / أمرّكم بحولي. شنو أجهّز مع الجهاز؟ ياريت تأكدون لي السعر قبل التصليح.",
-  "/ar/laptop-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص لابتوب. الماركة والموديل الكامل: ____. العطل: ما يشتغل / ما يشحن / شاشة / حرارة / مفصلة / غيره: ____. متى بدأ العطل؟ ____. المنطقة: ____. أرجو تأكيد الفحص والسعر قبل التصليح.",
+  "/ar/laptop-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص لابتوب. الماركة والموديل الكامل: ____. العطل: ما يشتغل / ما يشحن / شاشة / حرارة / مفصلة / غيره: ____. متى بدأ العطل؟ ____. لمبة التشغيل وصوت المروحة: ____. المنطقة: ____. أرجو تأكيد الفحص والسعر قبل التصليح.",
   "/ar/motherboard-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص مذربورد. نوع الجهاز والماركة والموديل: ____. العطل: ____. حالة لمبة الشحن والتشغيل: ____. هل تعرض لسائل أو صدمة؟ ____. المنطقة: ____. أرجو تحديد العطل وإمكانية إصلاح اللوحة والسعر بعد الفحص.",
   "/ar/gaming-pc-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص Gaming PC كامل. مواصفات المعالج والمذربورد وكرت الشاشة إن عرفت: ____. الأعراض: ____. هل المشكلة تظهر وقت اللعب أو من بداية التشغيل؟ ____. المنطقة: ____. أرجو تأكيد استلام الجهاز الكامل والفحص والسعر قبل التصليح.",
   "/ar/desktop-pc-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص وتصليح كمبيوتر مكتبي كامل (Tower) في الكويت. الماركة والموديل أو مواصفات التجميعة: ____. المشكلة: لا يعمل / يعمل من دون صورة / إغلاق أو إعادة تشغيل / حرارة / شاشة زرقاء / مشكلة تخزين أو RAM / أخرى: ____. هل كرت الشاشة مركب داخل الكمبيوتر الكامل؟ نعم / لا. منطقتي: ____. فضلاً نسقوا استلام الكمبيوتر الكامل، وأكدوا التشخيص والسعر والمدة قبل أي إصلاح مدفوع."
@@ -141,7 +142,7 @@ export const getPageWhatsAppLink = (pathname: string): string => {
   if (brand) {
     const details: Partial<Record<string, [string, string]>> = {
       'brand-hp': ['Product number and any warning shown', 'رقم المنتج وأي تنبيه ظهر وعدد ومضات Caps Lock إذا موجودة'],
-      'brand-lenovo': ['Machine type or model code if known', 'رقم الموديل الكامل أو نوع الجهاز إذا متوفر'],
+      'brand-lenovo': ['Machine type or model code (no serial number)', 'نوع الجهاز أو رقم الموديل بدون الرقم التسلسلي'],
       'brand-dell': ['Adapter wattage and any diagnostic code shown', 'قدرة الشاحن بالواط وأي رمز فحص ظهر'],
       'brand-asus': ['When the fault appears (startup, idle or gaming)', 'متى يصير العطل (عند التشغيل أو الاستخدام العادي أو اللعب)'],
     };

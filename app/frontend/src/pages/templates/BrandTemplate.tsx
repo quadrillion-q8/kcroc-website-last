@@ -128,7 +128,7 @@ const BrandTemplate: React.FC = () => {
                 KCROC is an independent repair provider, not an official {brand.brandName} service centre. We diagnose out-of-warranty devices in Hawalli and quote before repair. If coverage may still apply, check with the manufacturer first.{' '}
                 <WarrantyCheck id={brand.id} locale="en" />
                 {brand.id === 'brand-hp' && <span className="mt-2 block">Looking for an HP service center in Kuwait? For warranty service, use HP support above. For an independent quote, look for Product No. or P/N on the underside. Keep the serial number private.</span>}
-                {brand.id === 'brand-lenovo' && <span className="mt-2 block">For an independent repair quote, send the Lenovo machine type and model. If charging fails through a dock, mention whether the original charger works directly. Keep the serial number private.</span>}
+                {brand.id === 'brand-lenovo' && <span className="mt-2 block">For a warranty claim, check coverage with Lenovo first. For an independent repair quote, send the Lenovo machine type and model. If charging fails through a dock, mention whether the original charger works directly. Keep the serial number private.</span>}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
