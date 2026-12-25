@@ -1130,7 +1130,7 @@ export const rawGraphData: RawGraphData = {
       description: 'Compare Core Ultra Series 3, Ryzen AI 400 and AI Max laptop processors using exact specifications, independent review evidence, graphics, NPU, power, battery and memory considerations.',
       seo: {
         title: 'Intel Core Ultra vs Ryzen AI: 2026 Laptop Guide | KCROC',
-        description: 'Compare Intel Core Ultra Series 2 and 3 with AMD Ryzen AI 300 and 400. Check fixed RAM, Arc vs Radeon graphics and battery tests before choosing a laptop.',
+        description: 'Intel Core Ultra or AMD Ryzen AI? Compare local AI app support, fixed RAM, Arc vs Radeon graphics and battery tests before paying more for a laptop.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/blog/intel-core-ultra-vs-amd-ryzen-ai',
         ogImage: 'https://www.computerrepairkuwait.com/images/blog/intel-core-ultra-vs-amd-ryzen-ai-comparison.webp',
         ogType: 'article',
@@ -1352,7 +1352,7 @@ export const rawGraphData: RawGraphData = {
       description: 'Test GameBarPresenceWriter.exe with a repeatable frame-time comparison; review Game Bar settings, Game DVR policy scope and registry risks.',
       seo: {
         title: 'GameBarPresenceWriter.exe: Test Gaming Stutter Safely | KCROC',
-        description: 'Test GameBarPresenceWriter.exe with a repeatable frame-time comparison. Review Xbox Game Bar capture settings, Game DVR policy scope, and safe registry rollback.',
+        description: 'What is GameBarPresenceWriter.exe? Learn why it runs with Xbox Game Bar and test whether it affects gaming stutter before changing Windows settings.',
         canonicalUrl: 'https://www.computerrepairkuwait.com/guides/gamebar-presence-writer-fix', locale: 'en',
         ogImage: 'https://www.computerrepairkuwait.com/images/discover/windows-11-laptop-multitasking-1200x675.webp',
         lastModified: '2026-11-22T21:00:00.000Z',

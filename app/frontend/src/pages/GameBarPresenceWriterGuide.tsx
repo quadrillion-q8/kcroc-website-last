@@ -250,11 +250,12 @@ export default function GameBarPresenceWriterGuide() {
             </h1>
             <p className="mt-3 text-sm text-slate-300">Reviewed by <Link className="underline underline-offset-4" to="/author/imran">Imran Natiq</Link> · KCROC</p>
             <p className="mt-1 text-xs text-slate-400">Published {PUBLISHED_DATE} · Reviewed {LAST_REVIEWED}</p>
-            <p className="mt-4 text-base leading-7 text-slate-200">A high FPS counter can hide a slow frame. Pick a spot where the game reliably hitches and play through it once before you run the test.</p>
+            <p className="mt-4 text-base leading-7 text-slate-200">GameBarPresenceWriter.exe is a Windows component that helps Xbox Game Bar track when a game gains focus, loses focus or closes. Seeing it in Task Manager during a game is expected. To check whether it affects frame times, pick a spot where the game reliably hitches and play through it once before testing.</p>
           </header>
           <div className="min-w-0 border-t border-slate-600 pt-4">
             <h2 className="text-xl font-semibold text-white">Test the same scene twice</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-300">Save your game, then run this in Command Prompt. It stops the current process without changing the registry. Windows may start it again.</p>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Save your game and record one pass with the process running. Then run this command in Command Prompt and repeat the same route with the same settings. It stops the current process without changing the registry. Windows may start it again.</p>
+            <p className="mt-2 text-sm leading-6 text-slate-300">If the process returns before the second pass, the comparison is inconclusive. If the hitch disappears, repeat the original conditions to see whether it returns. If CPU use stays high after you exit the game, <Link className="underline" to="/guides/windows-11-100-cpu-usage">identify the busy background process</Link> first.</p>
             <div className="mt-4 flex min-w-0 items-stretch overflow-hidden rounded-md border border-slate-700 bg-slate-950">
               <code style={{ overflowWrap: 'anywhere' }} className="min-w-0 flex-1 whitespace-normal px-3 py-4 text-xs leading-5 text-sky-300 sm:text-sm">{ISOLATION_TEST_COMMAND}</code>
               <button
