@@ -10,10 +10,11 @@ import { buildWhatsAppLink, macbookScreenRequest, repairRequestFor } from '../..
 import CoreRepairPillars from '../../components/content/CoreRepairPillars';
 import ServiceConversionActions from '../../components/content/ServiceConversionActions';
 import LaptopRepairAdditions from '../../components/content/LaptopRepairAdditions';
+import LaptopRepairConversionStrip from '../../components/content/LaptopRepairConversionStrip';
 import BatteryDiagnosticExcellence from '../../components/content/BatteryDiagnosticExcellence';
 import { DesktopBreadcrumb, DesktopCommercialSections, DesktopFAQ } from '../../components/content/DesktopCommercialSections';
 import { DESKTOP_HEADING, DESKTOP_INTRO } from '../../data/desktopServiceContent';
-import { LAPTOP_EXTRA_FAQS_EN } from '../../data/laptopRepairAdditions';
+import { LAPTOP_EXTRA_FAQS_EN, LAPTOP_EXTRA_PRICE_ROWS } from '../../data/laptopRepairAdditions';
 
 
 const KEYBOARD_QUICK_DISPATCH = [
@@ -126,6 +127,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
     <Link
       to="/gallery"
       className="group mx-auto block mb-8 w-full max-w-4xl rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/50 hover:border-cyan-500/40 transition-colors"
+      data-service-content-image={image.placement}
       aria-label={`${image.alt} — view more repair photos in our gallery`}
     >
       <img
@@ -490,7 +492,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
         )}
 
         {!isDesktop && entity.pricingGuide && entity.pricingGuide.rows.length > 0 && (
-          <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="laptop-repair-pricing-heading">
+          <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="laptop-repair-pricing-heading" data-service-editorial-panel={isLaptopService ? true : undefined}>
             <div className="mb-7 max-w-4xl">
               <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-cyan-400">Transparent guide prices</p>
               <h2 id="laptop-repair-pricing-heading" className="text-2xl font-black text-white sm:text-3xl">{entity.pricingGuide.heading}</h2>
@@ -518,17 +520,24 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
                       <td className="px-4 py-4 leading-6 text-slate-300">{row.typicalTurnaround}</td>
                     </tr>
                   ))}
+                  {isLaptopService && LAPTOP_EXTRA_PRICE_ROWS.map((row) => (
+                    <tr key={row.id} data-laptop-extra-price={row.id} className="align-top even:bg-slate-950/30">
+                      <th scope="row" className="px-4 py-4 font-semibold text-white"><Link to={row.en.path} className="font-bold text-cyan-300 underline underline-offset-4">{row.en.name}</Link></th>
+                      <td className="px-4 py-4 leading-6 text-slate-300">{row.en.scope}</td>
+                      <td className="px-4 py-4 font-bold text-cyan-200">{row.en.price}</td>
+                      <td className="px-4 py-4 leading-6 text-slate-300">{row.en.timing}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
             <p className="mt-4 max-w-5xl text-xs leading-6 text-slate-400">{entity.pricingGuide.note}</p>
           </section>
         )}
-
-        {isLaptopService && <LaptopRepairAdditions locale="en" module="pricing" />}
+        {isLaptopService && <LaptopRepairConversionStrip locale="en" placement="mid-page" whatsappHref={whatsappLink} />}
 
         {!isDesktop && entity.symptomLinks && entity.symptomLinks.length > 0 && (
-          <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="symptom-finder">
+          <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="symptom-finder" data-service-editorial-panel={isLaptopService ? true : undefined}>
             <div className="max-w-3xl mb-8">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-cyan-400 mb-2">Start with your symptom</p>
               <h2 id="symptom-finder" className="text-2xl sm:text-3xl font-black text-white">{symptomFinderHeading}</h2>
@@ -557,7 +566,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
         )}
 
         {entity.whyChooseUs && entity.whyChooseUs.length > 0 && (
-          <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="why-choose-us-heading">
+          <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="why-choose-us-heading" data-service-editorial-panel={isLaptopService ? true : undefined}>
             <h2 id="why-choose-us-heading" className="mb-5 text-2xl font-bold">What to expect</h2>
             <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
               {entity.whyChooseUs.map((point) => (
@@ -676,7 +685,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
         )}
 
         {entity.coreFeatures && entity.coreFeatures.length > 0 && (
-          <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="service-capabilities-heading">
+          <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="service-capabilities-heading" data-service-editorial-panel={isLaptopService ? true : undefined} data-service-photo-layout={isLaptopService ? 'core-features' : undefined}>
             <h2 id="service-capabilities-heading" className="text-2xl font-bold mb-8 text-white">
               {entity.id === 'srv-liquid-damage'
                   ? 'Laptop Water & Liquid-Damage Repair Capabilities'
@@ -813,6 +822,8 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
           <section
             className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10"
             aria-labelledby="common-problems-heading"
+            data-service-editorial-panel={isLaptopService ? true : undefined}
+            data-service-photo-layout={isLaptopService ? 'common-issues' : undefined}
           >
             <h2 id="common-problems-heading" className="text-2xl font-bold mb-8 text-white flex items-center gap-3">
               <AlertTriangle className="w-6 h-6 text-cyan-400" aria-hidden="true" />
@@ -913,6 +924,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
             className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10"
             aria-labelledby="repair-process-heading"
             data-service-editorial-panel
+            data-service-photo-layout={isLaptopService && getContentImage('process') ? 'process' : undefined}
           >
             <h2 id="repair-process-heading" className="text-2xl font-bold mb-8 text-white">{entity.id === 'srv-liquid-damage'
                 ? 'Our Laptop Liquid-Damage Repair Process'
@@ -971,7 +983,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
 
         {isDesktop && <><DesktopCommercialSections locale="en" /><DesktopFAQ locale="en" /></>}
         {!isDesktop && entity.faqs && entity.faqs.length > 0 && (
-          <section className="max-w-4xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="service-faqs-heading">
+          <section className="max-w-4xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10" aria-labelledby="service-faqs-heading" data-service-editorial-panel={isLaptopService ? true : undefined}>
             <h2 id="service-faqs-heading" className="text-2xl font-bold mb-8 text-white text-center">Frequently Asked Questions</h2>
             <div className="space-y-3">
               {[...entity.faqs, ...(isLaptopService ? LAPTOP_EXTRA_FAQS_EN : [])].map((faq) => (
@@ -1009,6 +1021,7 @@ export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
             </div>
           </section>
         )}
+        {isLaptopService && <LaptopRepairConversionStrip locale="en" placement="post-faq" whatsappHref={whatsappLink} />}
 
         {!isDesktop && (relatedServiceIds.length > 0 || relatedProblemIds.length > 0 || relatedBrandIds.length > 0 || relatedResourcePaths.length > 0 || arabicEquivalent) && (
           <section className="max-w-7xl mx-auto px-6 py-12 border-t border-slate-800/50 relative z-10">
