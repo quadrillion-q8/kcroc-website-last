@@ -170,6 +170,28 @@
     padding-top: 1.1rem !important;
   }
 
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero] {
+    margin-bottom: 1.35rem;
+  }
+
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero] > a {
+    margin-bottom: .9rem;
+  }
+
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero] > div:first-of-type {
+    margin-bottom: .8rem;
+  }
+
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero] h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.8rem, 7vw, 2.15rem);
+    line-height: 1.16;
+  }
+
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero] figure {
+    margin-bottom: 1rem;
+  }
+
   [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero-image] {
     aspect-ratio: 16 / 9;
     max-height: 18rem;
