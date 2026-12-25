@@ -746,10 +746,10 @@ export default function LaptopBuyingGuideAR() {
             <h3 className="text-white font-semibold text-base sm:text-lg">المنافذ (Ports)</h3>
             <p>مو كل USB-C نفس الشي. بعضها يدعم الشحن وتوصيل شاشات (Thunderbolt/USB4) وبعضها مجرد نقل بيانات بطيء. تأكد من مواصفات المنفذ إذا كنت تستخدم Dock أو شاشة خارجية.</p>
             
-            <h3 className="text-white font-semibold text-base sm:text-lg mt-4">البطارية (Battery)</h3>
+            <h3 id="battery" className="text-white font-semibold text-base sm:text-lg mt-4">البطارية (Battery)</h3>
             <p>لا تعتمد على إعلان ساعات البطارية وحده. قارن سعة البطارية بالـWh مع اختبارات مستقلة لنفس موديل الجهاز وسطوع الشاشة ونوع الاستخدام؛ السعة تقيس الطاقة المخزنة ولا تضمن ساعات تشغيل محددة. معالج موفّر وشاشة أقل استهلاكًا قد يدومان أطول من جهاز بسعة أعلى لكنه مخصص للأداء العالي.</p>
 
-            <h3 className="text-white font-semibold text-base sm:text-lg mt-4">Wi-Fi 7</h3>
+            <h3 id="wireless" className="text-white font-semibold text-base sm:text-lg mt-4">Wi-Fi 7</h3>
             <p>إذا الجهاز يدعم Wi-Fi 7 فهذا ممتاز للمستقبل، لكن لا تدفع مبالغ إضافية كبيرة عشانه إذا الراوتر عندك ما يدعمه للحين — Wi-Fi 6E كافي جداً وممتاز لمعظم الاستخدامات.</p>
           </Prose>
         </div>
