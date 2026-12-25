@@ -1728,6 +1728,16 @@ export const BLOG_POSTS: BlogPost[] = [
         "variant": "info",
         "title": "Editorial note",
         "text": "Written and technically reviewed by Imran Natiq, hardware repair engineer. This article separates the Chicago System Two deployment, IBM's published Nighthawk r2 platform specifications, the separate July 2026 logical-qubit research result, and the SC26 demonstration scheduled for November 17–19. IBM performance figures are attributed to IBM and its documentation. The author has not operated or independently benchmarked the quantum system."
+      },
+      {
+        "type": "editorialReference",
+        "label": "Microsoft — Windows 11 version 25H2 known issues and notifications",
+        "href": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2"
+      },
+      {
+        "type": "editorialReference",
+        "label": "Microsoft — Windows 11 version 26H2 known issues and notifications",
+        "href": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2"
       }
     ],
     "image": "https://www.ibm.com/quantum/_next/image?q=75&url=https%3A%2F%2Fresearch-website-prod-cms-uploads.s3.us.cloud-object-storage.appdomain.cloud%2FChicago_blog_5d3b95a9b0.png&w=3840",
@@ -8832,8 +8842,8 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "editorialReference",
-        "label": "Microsoft Windows 11 24H2, 25H2 and 26H2 release health notices",
-        "href": "https://learn.microsoft.com/en-us/windows/release-health/"
+        "label": "Microsoft — Windows 11 version 24H2 release health and servicing status",
+        "href": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2"
       }
     ],
     "image": "/images/blog/windows-11-laptop-multitasking.webp",
