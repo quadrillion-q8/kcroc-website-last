@@ -28,6 +28,7 @@ const repairRequests: Partial<Record<string, string>> = {
   "/ar/computer-repair-bayan": "هلا، أبي استلام مجاني من بيان. القطعة والباب: ____. الموديل: ____. العطل وملاحظات النقل: ____. الوقت المناسب: ____.",
   "/ar/computer-repair-rumaithiya": "هلا، أبي استلام مجاني من الرميثية. القطعة: ____. موديل الجهاز: ____. العطل ومتى يصير: ____. الوقت المناسب: ____.",
   "/ar/computer-repair-salmiya": "هلا، أبي استلام مجاني من السالمية أو البدع أو سلوى. المنطقة والقطعة: ____. موديل الجهاز: ____. العطل: ____. مكان التسليم المناسب: ____.",
+  "/ar/computer-repair-kuwait": "هلا، أبي فني كمبيوتر يفحص جهازي. النوع والموديل: ____. المشكلة: ____. المنطقة: ____. أبي استلام مجاني / أمرّكم بحولي. شنو أجهّز مع الجهاز؟ ياريت تأكدون لي السعر قبل التصليح.",
   "/ar/laptop-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص لابتوب. الماركة والموديل الكامل: ____. العطل: ما يشتغل / ما يشحن / شاشة / حرارة / مفصلة / غيره: ____. متى بدأ العطل؟ ____. المنطقة: ____. أرجو تأكيد الفحص والسعر قبل التصليح.",
   "/ar/motherboard-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص مذربورد. نوع الجهاز والماركة والموديل: ____. العطل: ____. حالة لمبة الشحن والتشغيل: ____. هل تعرض لسائل أو صدمة؟ ____. المنطقة: ____. أرجو تحديد العطل وإمكانية إصلاح اللوحة والسعر بعد الفحص.",
   "/ar/gaming-pc-repair-kuwait": "السلام عليكم KCROC، أحتاج فحص Gaming PC كامل. مواصفات المعالج والمذربورد وكرت الشاشة إن عرفت: ____. الأعراض: ____. هل المشكلة تظهر وقت اللعب أو من بداية التشغيل؟ ____. المنطقة: ____. أرجو تأكيد استلام الجهاز الكامل والفحص والسعر قبل التصليح.",
@@ -128,18 +129,18 @@ export const getPageWhatsAppLink = (pathname: string): string => {
 
   if (path === '/location/hawalli' || path === '/ar/computer-repair-hawalli') {
     return buildWhatsAppLink(path === '/location/hawalli'
-      ? 'Hi KCROC, I need a repair at your Hawalli lab. Model if known: ____. Problem: ____. Area: ____. Can I visit Shop 19 or arrange free pickup?'
-      : 'هلا KCROC، أبي أفحص جهازي بمختبركم بحولي. الموديل إذا أعرفه: ____. المشكلة: ____. أقدر أمرّكم بمحل 19 أو أبي استلام مجاني من منطقة: ____.');
+      ? 'Hi KCROC, I need a repair at your Hawalli lab. Model if known: ____. Problem: ____. Area: ____. I prefer a visit to Shop 19 / free pickup. What should I bring or include?'
+      : 'هلا KCROC، أبي أفحص جهازي بمختبركم بحولي. الموديل إذا أعرفه: ____. المشكلة: ____. أبي أمرّكم بمحل 19 أو أرتّب استلام مجاني من منطقة: ____. شنو أجهّز مع الجهاز؟');
   }
 
   if (path === '/hp-laptop-repair-kuwait') {
-    return buildWhatsAppLink('Hi KCROC, I need HP laptop diagnosis in Kuwait. Exact HP model / product number: ____. Symptoms or warning shown: ____. Charger type if relevant: ____. Kuwait area: ____. Please advise on the diagnosis and confirm the total quote before paid work.');
+    return buildWhatsAppLink('Hi KCROC, I need HP laptop diagnosis in Kuwait. Exact HP model / product number: ____. Symptoms or warning shown: ____. Long and short Caps Lock flashes if any: ____. Charger type if relevant: ____. Kuwait area: ____. Please advise on the diagnosis and confirm the total quote before paid work.');
   }
 
   const brand = KCROC_GRAPH.brands.find(({ slug }) => path === `/${slug}` || path === `/ar/brands/${slug}`);
   if (brand) {
     const details: Partial<Record<string, [string, string]>> = {
-      'brand-hp': ['Product number and any warning shown', 'رقم المنتج وأي تنبيه ظهر'],
+      'brand-hp': ['Product number and any warning shown', 'رقم المنتج وأي تنبيه ظهر وعدد ومضات Caps Lock إذا موجودة'],
       'brand-lenovo': ['Machine type or model code if known', 'رقم الموديل الكامل أو نوع الجهاز إذا متوفر'],
       'brand-dell': ['Adapter wattage and any diagnostic code shown', 'قدرة الشاحن بالواط وأي رمز فحص ظهر'],
       'brand-asus': ['When the fault appears (startup, idle or gaming)', 'متى يصير العطل (عند التشغيل أو الاستخدام العادي أو اللعب)'],

@@ -163,7 +163,7 @@ export default function ComputerRepairKuwait() {
   if (!business || !page) return null;
 
   const wa = buildWhatsAppLink(
-    'Hi KCROC, I need computer repair in Kuwait. My device model is __, the issue is __, and my area is __. Please advise on diagnosis and pickup.',
+    'Hi KCROC, I need computer repair in Kuwait. My device model is __, the issue is __, and my area is __. I prefer pickup / a workshop visit. What should I include with the device? Please confirm the price before repair.',
     business.telephone,
   );
 
@@ -222,7 +222,7 @@ export default function ComputerRepairKuwait() {
                 Computer Repair in Kuwait
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-                Tell us which device you have and what happens when you press the power button. We collect laptops, desktops, gaming PCs and MacBooks across Kuwait, check them at our Hawalli workshop and quote before repair. Pickup, initial diagnosis and return are free.
+                We collect laptops, desktops, gaming PCs and MacBooks across Kuwait. Prefer to visit? Our <Link to="/location/hawalli" className="font-semibold underline underline-offset-4">Hawalli workshop is in Al Mullah Complex, Basement Shop 19</Link>, on Ibn Khaldoun Street. Visit daily from 10 AM to 10 PM. Pickup, initial diagnosis and return are free. We confirm the price before repair.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

@@ -305,7 +305,7 @@ export default function HawalliLocationPage() {
                 {location.description}
               </p>
               <p className="text-sm text-slate-400 leading-relaxed">
-                Need chip-level diagnostics for a laptop or MacBook?{' '}
+                Visiting for a charging fault? Bring the charger and cable you normally use so we can check them with the laptop. For a desktop, ask which accessories to bring before travelling. For board faults, see{' '}
                 <Link to="/motherboard-repair-kuwait" className="font-semibold text-cyan-300 underline decoration-cyan-500/40 underline-offset-4 hover:text-cyan-200">
                   Laptop and PC motherboard repair
                 </Link>{' or '}
@@ -331,7 +331,7 @@ export default function HawalliLocationPage() {
                   onClick={() => trackConversion('cta_click', { cta_name: 'hawalli_directions', button_position: 'hero' })}
                   className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-cyan-300 hover:text-cyan-200 transition-colors"
                 >
-                  <MapPin className="w-4 h-4" aria-hidden="true" /> Get Directions
+                  <MapPin className="w-4 h-4" aria-hidden="true" /> Get Directions to Shop 19
                 </a>
               </div>
               <p className="text-sm text-slate-200 font-medium leading-7">
