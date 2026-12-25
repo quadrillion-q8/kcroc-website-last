@@ -1728,7 +1728,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "variant": "info",
         "title": "Editorial note",
         "text": "Written and technically reviewed by Imran Natiq, hardware repair engineer. This article separates the Chicago System Two deployment, IBM's published Nighthawk r2 platform specifications, the separate July 2026 logical-qubit research result, and the SC26 demonstration scheduled for November 17–19. IBM performance figures are attributed to IBM and its documentation. The author has not operated or independently benchmarked the quantum system."
-      },
+      }
     ],
     "image": "https://www.ibm.com/quantum/_next/image?q=75&url=https%3A%2F%2Fresearch-website-prod-cms-uploads.s3.us.cloud-object-storage.appdomain.cloud%2FChicago_blog_5d3b95a9b0.png&w=3840",
     "discoverImage": "https://www.ibm.com/quantum/_next/image?q=75&url=https%3A%2F%2Fresearch-website-prod-cms-uploads.s3.us.cloud-object-storage.appdomain.cloud%2FChicago_blog_5d3b95a9b0.png&w=3840",
