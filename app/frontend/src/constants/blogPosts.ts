@@ -8750,8 +8750,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         "type": "callout",
         "variant": "expert",
-        "title": "Keep the hardware handoff in scope",
-        "text": "A Kuwait laptop that still fails on several networks, or whose internal card/antenna is isolated by a known-good USB adapter test, may need laptop-side hardware diagnosis. KCROC's scope is the laptop itself—not a faulty home router, modem, ISP connection or home/office network."
+        "title": "KCROC service scope",
+        "text": "KCROC service scope is limited to internal laptop hardware diagnosis. KCROC does not configure routers, modems, VPNs or external networks and does not repair or configure routers, modems, ISP connections. Use router, modem, hotspot and ISP comparisons only to isolate the cause; faults in those external services belong with the network provider. A Kuwait laptop that still fails on several networks, or whose internal card/antenna is isolated by a known-good USB adapter test, may need laptop-side hardware diagnosis."
       },
       {
         "type": "editorialReference",
