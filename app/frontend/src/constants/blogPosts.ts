@@ -66,6 +66,19 @@ export interface ComparisonTableBlock {
   featureLabel?: string;
   columns: string[];
   rows: ComparisonRow[];
+  /** Render diagnostic matrices as readable key-value cards below 1024px. */
+  mobileLayout?: 'cards' | 'scroll';
+}
+
+export interface SSDGuideVisualBlock {
+  type: 'ssdGuideVisual';
+  variant: 'firmware-inventory' | 'm2-interface-keys' | 'disk-management-states';
+}
+
+export interface KuwaitLocalCTABlock {
+  /** Renders only after hydration for visitors whose browser signals indicate Kuwait. */
+  type: 'kuwaitLocalCTA';
+  placement: string;
 }
 
 export interface TimelineStep {
@@ -130,6 +143,8 @@ export type ContentBlock =
   | FAQBlock
   | CodeBlockData
   | ImageBlock
+  | SSDGuideVisualBlock
+  | KuwaitLocalCTABlock
   | DebugLedSelectorBlock
   | BenchmarkExplorerBlock;
 
@@ -9017,13 +9032,12 @@ export const BLOG_POSTS: BlogPost[] = [
               "Power down and verify the exact M.2/SATA interface, seating, cable, slot configuration and hardware condition."
             ]
           }
-        ]
+        ],
+        "mobileLayout": "cards"
       },
       {
-        "type": "callout",
-        "variant": "info",
-        "title": "The most important distinction",
-        "text": "If the SSD is brand-new and definitely blank, preparing it in Disk Management may be normal. If it previously contained files or suddenly stopped appearing, do not treat it as a blank disk."
+        "type": "paragraph",
+        "text": "The most important distinction: if the SSD is brand-new and definitely blank, preparing it in Disk Management may be normal. If it previously contained files or suddenly stopped appearing, do not treat it as a blank disk."
       },
       {
         "type": "h2",
@@ -9045,10 +9059,8 @@ export const BLOG_POSTS: BlogPost[] = [
         ]
       },
       {
-        "type": "callout",
-        "variant": "tip",
-        "title": "Safe-first diagnostic order",
-        "text": "Start with read-only checks and the computer or motherboard manual. Change one setting at a time, record the original value and stop before any operation that could overwrite partition or file-system metadata."
+        "type": "paragraph",
+        "text": "Safe-first diagnostic order: start with read-only checks and the computer or motherboard manual. Change one setting at a time, record the original value and stop before any operation that could overwrite partition or file-system metadata."
       },
       {
         "type": "h2",
@@ -9089,7 +9101,8 @@ export const BLOG_POSTS: BlogPost[] = [
               "It does not provide a full SSD health assessment."
             ]
           }
-        ]
+        ],
+        "mobileLayout": "cards"
       },
       {
         "type": "h2",
@@ -9114,6 +9127,10 @@ export const BLOG_POSTS: BlogPost[] = [
         "variant": "warning",
         "title": "Do not switch storage mode as a first test",
         "text": "Changing from RAID/VMD to AHCI, or disabling VMD, can stop an existing Windows installation from booting and may trigger a BitLocker recovery prompt. Do not change the controller mode unless you understand the installed operating system's storage configuration and have the required recovery key."
+      },
+      {
+        "type": "ssdGuideVisual",
+        "variant": "firmware-inventory"
       },
       {
         "type": "h2",
@@ -9161,13 +9178,18 @@ export const BLOG_POSTS: BlogPost[] = [
               "With the system powered off, inspect both connectors and test with a known-good compatible cable or port."
             ]
           }
-        ]
+        ],
+        "mobileLayout": "cards"
       },
       {
         "type": "callout",
         "variant": "warning",
         "title": "Power down before touching internal storage",
         "text": "Shut the computer down fully, disconnect AC power and follow the manufacturer's battery-disconnection procedure where applicable. Do not reseat, probe or remove an internal M.2 or SATA drive while the system is powered or in standby."
+      },
+      {
+        "type": "ssdGuideVisual",
+        "variant": "m2-interface-keys"
       },
       {
         "type": "h2",
@@ -9188,10 +9210,8 @@ export const BLOG_POSTS: BlogPost[] = [
         ]
       },
       {
-        "type": "callout",
-        "variant": "tip",
-        "title": "A missing drive letter is not the same as a missing SSD",
-        "text": "If Disk Management shows a healthy, recognised data volume without a drive letter, the issue may be mounting rather than hardware detection. Confirm that it is an ordinary data partition—not an EFI, recovery or other protected system partition—before assigning a letter."
+        "type": "paragraph",
+        "text": "A missing drive letter is not the same as a missing SSD. If Disk Management shows a healthy, recognised data volume without a drive letter, the issue may be mounting rather than hardware detection. Confirm that it is an ordinary data partition—not an EFI, recovery or other protected system partition—before assigning a letter."
       },
       {
         "type": "h2",
@@ -9242,13 +9262,16 @@ export const BLOG_POSTS: BlogPost[] = [
               "Stop repeated initialization and write attempts. Check the drive in a known-good compatible setup only when doing so is safe for the data."
             ]
           }
-        ]
+        ],
+        "mobileLayout": "cards"
       },
       {
-        "type": "callout",
-        "variant": "warning",
-        "title": "Stop when a used drive changes to RAW or Unallocated",
-        "text": "Those labels do not establish that the SSD is empty. A previously used drive can show these states when its partition or file-system information cannot be read. Do not use Initialize, Format, New Simple Volume, diskpart clean or similar write operations to make the warning disappear."
+        "type": "paragraph",
+        "text": "Stop when a used drive changes to RAW or Unallocated. Those labels do not establish that the SSD is empty. A previously used drive can show these states when its partition or file-system information cannot be read. Do not use Initialize, Format, New Simple Volume, diskpart clean or similar write operations to make the warning disappear."
+      },
+      {
+        "type": "ssdGuideVisual",
+        "variant": "disk-management-states"
       },
       {
         "type": "h2",
@@ -9296,7 +9319,8 @@ export const BLOG_POSTS: BlogPost[] = [
               "Open Settings → System → Storage → Advanced storage settings → Storage Spaces and inspect the pool. Do not remove a pool member just to make it appear in File Explorer."
             ]
           }
-        ]
+        ],
+        "mobileLayout": "cards"
       },
       {
         "type": "paragraph",
@@ -9304,8 +9328,8 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "callout",
-        "variant": "warning",
-        "title": "Intel VMD and Windows Setup",
+        "variant": "expert",
+        "title": "Technician note: Intel VMD and Windows Setup",
         "text": "When Windows Setup cannot see an NVMe SSD on a VMD-managed system, use the laptop or motherboard manufacturer's supported Intel RST/VMD driver and the Load driver option. Disabling VMD is not a universal fix and may disrupt an existing Windows installation."
       },
       {
@@ -9328,10 +9352,8 @@ export const BLOG_POSTS: BlogPost[] = [
         ]
       },
       {
-        "type": "callout",
-        "variant": "tip",
-        "title": "Do not update firmware just because it is available",
-        "text": "A BIOS or SSD firmware update is not a routine first step for every missing drive. Confirm that the release applies to the exact model and symptom, protect important data and make sure the system is stable before updating."
+        "type": "paragraph",
+        "text": "Do not update firmware just because it is available. A BIOS or SSD firmware update is not a routine first step for every missing drive. Confirm that the release applies to the exact model and symptom, protect important data and make sure the system is stable before updating."
       },
       {
         "type": "h2",
@@ -9400,7 +9422,8 @@ export const BLOG_POSTS: BlogPost[] = [
               "Check temperature, seating, power and health evidence; do not assume one cause from the timing alone."
             ]
           }
-        ]
+        ],
+        "mobileLayout": "cards"
       },
       {
         "type": "h2",
@@ -9444,7 +9467,12 @@ export const BLOG_POSTS: BlogPost[] = [
               "Do not infer a specific ROM mode from capacity alone. Stop destructive steps and obtain model-specific assessment."
             ]
           }
-        ]
+        ],
+        "mobileLayout": "cards"
+      },
+      {
+        "type": "kuwaitLocalCTA",
+        "placement": "ssd_guide_hardware_isolation"
       },
       {
         "type": "h2",
@@ -9569,7 +9597,6 @@ export const BLOG_POSTS: BlogPost[] = [
     "seoDescription": "SSD not detected in Windows 11? Check UEFI, M.2 compatibility, Disk Management, Intel VMD and storage-controller clues without risking existing files.",
     "contentType": "guide"
   },
-
   {
     id: "guide-windows-11-update-problems",
     slug: "windows-11-update-problems",

@@ -2,6 +2,7 @@
 import { Head } from 'vite-react-ssg';
 import './KCROCEditorialRollout.css';
 import './ContextualEditorialLayout.css';
+import './SSDGuideExperience.css';
 import { editorialFormat, EDITORIAL_FORMAT_LABEL } from '../utils/editorialPolicy';
 import { contextualSections } from '../utils/contextualEditorial';
 import React, { useMemo, useState, useEffect, useRef, useCallback } from 'react';
@@ -25,6 +26,7 @@ import { HeadTermCallout } from '@/components/content/HeadTermCallout';
 import GamingPcDebugLedSelector from '@/components/content/GamingPcDebugLedSelector';
 import NoPowerQuickTriage from '@/components/content/NoPowerQuickTriage';
 import DLSS5BenchmarkExplorer from '@/components/content/DLSS5BenchmarkExplorer';
+import SSDGuideVisuals from '@/components/content/SSDGuideVisuals';
 
 // Single source of truth for business identity — see graph.ts 'biz-kcroc'.
 // (Previously duplicated via constants/data.ts's BUSINESS_INFO.)
@@ -797,7 +799,7 @@ const GlobalLaptopDiagnosticScorecard: React.FC = () => {
    RICH CONTENT BLOCK RENDERER
 ═══════════════════════════════════════════════════════════════════ */
 
-const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement | null) => void; currentEntityId?: string; excludeEntityIds?: string[]; plainText?: boolean }> = ({ block, headingRef, currentEntityId, excludeEntityIds, plainText }) => {
+const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement | null) => void; currentEntityId?: string; excludeEntityIds?: string[]; plainText?: boolean; articleTitle?: string }> = ({ block, headingRef, currentEntityId, excludeEntityIds, plainText, articleTitle }) => {
   switch (block.type) {
     case 'h2':
       return (
@@ -833,7 +835,7 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
       const style = CALLOUT_STYLES[block.variant] ?? CALLOUT_STYLES.info;
       const Icon = style.icon;
       return (
-        <div className={`flex gap-4 p-6 rounded-2xl border ${style.border} ${style.bg} my-8 shadow-sm`} role="note">
+        <div data-kcroc-callout-variant={block.variant} className={`flex gap-4 p-6 rounded-2xl border ${style.border} ${style.bg} my-8 shadow-sm`} role="note">
           <Icon className={`w-6 h-6 shrink-0 ${style.text}`} aria-hidden="true" />
           <div>
             <p className={`text-xs font-black uppercase tracking-wider mb-1.5 ${style.text}`}>{block.title || style.label}</p>
@@ -864,50 +866,76 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
           ))}
         </div>
       );
-    case 'comparisonTable':
+    case 'comparisonTable': {
+      const mobileCards = block.mobileLayout === 'cards';
       return (
-        <div
-          data-kcroc-editorial-table="true"
-          role="region"
-          aria-label={block.title ? `${block.title} table` : "Horizontally scrollable comparison table"}
-          tabIndex={0}
-          className="my-10 overflow-x-auto rounded-2xl border border-slate-700 bg-slate-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
-        >
-          <table className="w-full min-w-[680px] text-sm border-collapse">
-            <caption className="caption-top border-b border-slate-700 px-4 py-3 text-left text-sm font-bold text-white">
-              {block.title || 'Comparison table'}
-            </caption>
-            <thead>
-              <tr className="bg-slate-900/90">
-                {block.rows.length > 0 && block.rows.every((row) => row.values.length === block.columns.length) && (
-                  <th scope="col" className="border-r border-slate-700 p-4 text-left align-top text-xs font-bold uppercase tracking-wide text-slate-300">
-                    {block.featureLabel || 'Feature'}
-                  </th>
-                )}
-                {block.columns.map((col, i) => (
-                  <th key={i} scope="col" className={`border-r border-slate-700 p-4 text-left align-top text-xs font-black uppercase tracking-wide ${i === 1 ? 'bg-cyan-500/10 text-cyan-300' : 'text-slate-300'}`}>
-                    {col}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
+        <>
+          {mobileCards && (
+            <div
+              data-kcroc-mobile-diagnostic-cards="true"
+              role="list"
+              aria-label={block.title ? `${block.title} diagnostic cards` : "Diagnostic comparison"}
+              className="my-8 grid gap-3 lg:hidden"
+            >
               {block.rows.map((row, ri) => (
-                <tr key={ri} className="border-b border-slate-700/80 even:bg-slate-900/30">
-                  <th scope="row" className="border-r border-slate-700 p-4 text-left align-top font-semibold leading-relaxed text-slate-200">
-                    {row.feature}
-                  </th>
-                  {row.values.map((v, ci) => (
-                    <td key={ci} className={`border-r border-slate-700 p-4 text-left align-top whitespace-normal leading-relaxed ${ci === 1 ? 'bg-cyan-500/5 text-cyan-200' : 'text-slate-300'}`}>
-                      {v}
-                    </td>
+                <article key={ri} role="listitem" className="min-w-0 rounded-xl border border-stone-200 bg-white p-4">
+                  <h3 className="text-base font-black leading-snug text-slate-900">{row.feature}</h3>
+                  <dl className="mt-3 grid gap-3">
+                    {block.columns.map((column, ci) => (
+                      <div key={ci} className="min-w-0 border-t border-stone-100 pt-2.5">
+                        <dt className="text-[11px] font-extrabold uppercase tracking-wide text-stone-600">{column}</dt>
+                        <dd className="mt-1 break-words text-sm leading-relaxed text-slate-800">{row.values[ci] ?? 'Not specified in this comparison.'}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              ))}
+            </div>
+          )}
+          <div
+            data-kcroc-editorial-table="true"
+            role="region"
+            aria-label={block.title ? `${block.title} table` : "Horizontally scrollable comparison table"}
+            tabIndex={0}
+            className={`my-10 overflow-x-auto rounded-2xl border border-slate-700 bg-slate-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${mobileCards ? 'hidden lg:block' : 'block'}`}
+          >
+            <table className="w-full min-w-[680px] text-sm border-collapse">
+              <caption className="caption-top border-b border-slate-700 px-4 py-3 text-left text-sm font-bold text-white">
+                {block.title || 'Comparison table'}
+              </caption>
+              <thead>
+                <tr className="bg-slate-900/90">
+                  {block.rows.length > 0 && block.rows.every((row) => row.values.length === block.columns.length) && (
+                    <th scope="col" className="border-r border-slate-700 p-4 text-left align-top text-xs font-bold uppercase tracking-wide text-slate-300">
+                      {block.featureLabel || 'Feature'}
+                    </th>
+                  )}
+                  {block.columns.map((col, i) => (
+                    <th key={i} scope="col" className={`border-r border-slate-700 p-4 text-left align-top text-xs font-black uppercase tracking-wide ${i === 1 ? 'bg-cyan-500/10 text-cyan-300' : 'text-slate-300'}`}>
+                      {col}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {block.rows.map((row, ri) => (
+                  <tr key={ri} className="border-b border-slate-700/80 even:bg-slate-900/30">
+                    <th scope="row" className="border-r border-slate-700 p-4 text-left align-top font-semibold leading-relaxed text-slate-200">
+                      {row.feature}
+                    </th>
+                    {row.values.map((v, ci) => (
+                      <td key={ci} className={`border-r border-slate-700 p-4 text-left align-top whitespace-normal leading-relaxed ${ci === 1 ? 'bg-cyan-500/5 text-cyan-200' : 'text-slate-300'}`}>
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       );
+    }
     case 'timeline':
       return (
         <div className="my-10">
@@ -977,6 +1005,10 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
           {block.caption && <figcaption className="text-xs text-slate-500 text-center mt-2">{block.caption}</figcaption>}
         </figure>
       );
+    case 'ssdGuideVisual':
+      return <SSDGuideVisuals variant={block.variant} />;
+    case 'kuwaitLocalCTA':
+      return <KuwaitLocalCTA topic={articleTitle || 'SSD Not Detected in Windows 11'} placement={block.placement} />;
     default: {
       // Type-safety exhaustiveness check — catches new block types at compile time
       const _exhaustiveCheck: never = block;
@@ -1546,7 +1578,7 @@ export default function BlogPostTemplate() {
   const socialImageDimensions = post.discoverImage ? { width: 1200, height: 675 } : post.imageDimensions;
 
   return (
-    <div className="w-full min-h-screen bg-transparent text-slate-200 pt-8 sm:pt-16 lg:pt-32 pb-8 sm:pb-16 lg:pb-24" data-kcroc-rollout="article" data-kcroc-editorial-format={format} data-kcroc-editorial-audience={isGlobalEditorialArticle ? "international" : "local"}>
+    <div className="w-full min-h-screen bg-transparent text-slate-200 pt-8 sm:pt-16 lg:pt-32 pb-8 sm:pb-16 lg:pb-24" data-kcroc-rollout="article" data-kcroc-article-slug={post.slug} data-kcroc-editorial-format={format} data-kcroc-editorial-audience={isGlobalEditorialArticle ? "international" : "local"}>
 
       <Head htmlAttributes={isGuide || isGlobalEditorialArticle ? { lang: 'en' } : undefined}>
         <title>{post.seoTitle || `${post.title.length > 57 ? `${post.title.slice(0, 57)}…` : post.title}${isGlobalNewsArticle ? "" : " | KCROC"}`}</title>
@@ -1781,7 +1813,7 @@ export default function BlogPostTemplate() {
               {post.richContent && post.richContent.length > 0 ? (
                 <div>
                   {contextualSections(post).map((section, index) => {
-                    const inlineVisual = section.blocks.some(block => block.type === 'comparisonTable' || block.type === 'code' || block.type === 'benchmarkExplorer' || block.type === 'debugLedSelector') || section.blocks.length >= 7 || JSON.stringify(section.blocks).length > 2400;
+                    const inlineVisual = section.blocks.some(block => block.type === 'comparisonTable' || block.type === 'code' || block.type === 'benchmarkExplorer' || block.type === 'debugLedSelector' || block.type === 'ssdGuideVisual' || block.type === 'kuwaitLocalCTA') || section.blocks.length >= 7 || JSON.stringify(section.blocks).length > 2400;
                     const renderBlock = (block: ContentBlock, key: number) => (
                       <RichBlock
                         plainText={isNews}
@@ -1790,6 +1822,7 @@ export default function BlogPostTemplate() {
                         headingRef={block.type === 'h2' ? setHeadingRef(block.id) : undefined}
                         currentEntityId={currentGraphEntityId}
                         excludeEntityIds={isGlobalEditorialArticle ? GLOBAL_EDITORIAL_AUTOLINK_EXCLUSIONS : undefined}
+                        articleTitle={post.title}
                       />
                     );
                     return (
