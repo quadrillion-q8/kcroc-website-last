@@ -116,7 +116,8 @@ export default defineConfig({
   },
   // 🚀 NATIVE SSG CONFIGURATION
   ssgOptions: {
-    script: 'async',
+    // The router hash is emitted at the end of the HTML. Wait for parsing before hydration.
+    script: 'defer',
     formatting: 'minify',
     includedRoutes(paths, routes) {
       return getSitemapRoutes();
