@@ -1,0 +1,176 @@
+/* Mobile-first refinement for the global SSD detection guide only. */
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] {
+  min-width: 0;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] {
+  min-width: 0;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] :is(p, ul, ol, figure, blockquote, [data-kcroc-mobile-diagnostic-cards]) {
+  min-width: 0;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] :is(p, li, dd, td, th) {
+  overflow-wrap: anywhere;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] :is(p, ul, ol, blockquote) {
+  max-width: 74ch;
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] :is(ul, ol) {
+  padding-inline-start: 1.35rem;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] [data-kcroc-callout-variant="warning"] {
+  border: 1px solid #e7d3ad !important;
+  border-inline-start: 5px solid #a86b20 !important;
+  border-radius: 1rem !important;
+  background: #fff8e9 !important;
+  box-shadow: none !important;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] [data-kcroc-callout-variant="warning"] :is(p, strong) {
+  color: #49331b !important;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] [data-kcroc-callout-variant="expert"] {
+  border: 1px solid #dfc8b5 !important;
+  border-inline-start: 5px solid #8f4f2c !important;
+  border-radius: 1rem !important;
+  background: #fffdf9 !important;
+  box-shadow: none !important;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-article-toc] > summary,
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] details[data-kcroc-faq-item] > summary {
+  min-height: 44px;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] details[data-kcroc-faq-item] > summary {
+  padding-block: .85rem;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-mobile-diagnostic-cards] {
+  display: grid;
+  gap: .8rem;
+  margin-block: 1.25rem;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-mobile-diagnostic-cards] article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border: 1px solid #e3dace;
+  border-radius: 1rem;
+  background: #fffdf9;
+  padding: 1rem;
+  box-shadow: 0 3px 12px rgba(33, 27, 22, .035);
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-mobile-diagnostic-cards] h3 {
+  margin: 0 0 .8rem;
+  color: #172022 !important;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-mobile-diagnostic-cards] dl {
+  display: grid;
+  gap: .75rem;
+  margin: 0;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-mobile-diagnostic-cards] dl > div {
+  display: grid;
+  min-width: 0;
+  gap: .2rem;
+  border-top: 1px solid #eee6dc;
+  padding-top: .65rem;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-mobile-diagnostic-cards] dt {
+  color: #566467 !important;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .045em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-mobile-diagnostic-cards] dd {
+  margin: 0;
+  color: #25343a !important;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-ssd-visual] {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  margin-inline: 0;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-ssd-visual] :is(svg, img) {
+  display: block;
+  max-width: 100%;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [aria-label="Computer repair in Kuwait"] {
+  border: 1px solid #dfc8b5 !important;
+  border-inline-start: 4px solid #8f4f2c !important;
+  background: #fffdf9 !important;
+  box-shadow: 0 4px 18px rgba(33,27,22,.045) !important;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [aria-label="Computer repair in Kuwait"] :is(p, span) {
+  color: #25343a;
+}
+
+[data-kcroc-article-slug="ssd-not-detected-windows-11"] [aria-label="Computer repair in Kuwait"] a {
+  min-height: 44px;
+  justify-content: center;
+  text-decoration: none;
+}
+
+@media (max-width: 767px) {
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] {
+    padding-top: 1.1rem !important;
+  }
+
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero-image] {
+    aspect-ratio: 16 / 9;
+    max-height: 18rem;
+  }
+
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero-image] img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+  }
+
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] {
+    padding: .9rem !important;
+  }
+
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] h2 {
+    margin-block-start: 2.35rem;
+    margin-block-end: .9rem;
+    line-height: 1.25;
+  }
+
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-article-toc] > summary {
+    padding: .75rem;
+    gap: .55rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] {
+    padding: 1.25rem !important;
+  }
+}
