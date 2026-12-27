@@ -56,6 +56,24 @@ const decisions = [
   { audience: 'Workstation buyers', priority: 'sustained load', guidance: 'Choose around sustained CPU/GPU performance, cooling, serviceability, RAM capacity and warranty. A thicker chassis can be the better engineering choice for long workloads.' }
 ];
 
+const useCaseFilters = [
+  { id: 'all', label: 'All Use Cases', audiences: [] },
+  { id: 'student', label: 'Student & Travel', audiences: ['Students', 'Travelers / thin-and-light'] },
+  { id: 'office', label: 'Office & Calls', audiences: ['Office users', 'Streamers'] },
+  { id: 'creative', label: 'Photo & Video', audiences: ['Photographers', 'Video editors', '3D creators'] },
+  { id: 'ai', label: 'Local AI & Coding', audiences: ['AI users', 'Programmers', 'Developers'] },
+  { id: 'gaming', label: 'Gaming', audiences: ['Gamers', 'Streamers'] },
+  { id: 'repair', label: 'Long-Term Repairability', audiences: ['Workstation buyers', 'Engineers / CAD', 'Travelers / thin-and-light'] }
+] as const;
+
+const faqFilters = [
+  { id: 'all', label: 'All Questions', indices: [] },
+  { id: 'architecture', label: 'Architecture & Naming', indices: [0, 3, 4, 5] },
+  { id: 'ram', label: 'RAM & Upgradability', indices: [6, 9, 11] },
+  { id: 'thermal', label: 'Thermals & Battery', indices: [1, 7, 8, 11] },
+  { id: 'npu', label: 'NPU & AI', indices: [2, 4, 6, 10] }
+] as const;
+
 const checklist = [
   'Exact CPU model checked',
   'Power configuration / suffix checked',
@@ -105,13 +123,13 @@ const contextualVisuals: Record<string, [string, string, string]> = {
   "hidden-variables": [
     "/images/dell-laptop-ram-fan-battery-chassis-open.webp",
     "Laptop interior showing memory, fan and battery",
-    "Check the exact laptop’s battery, memory layout and cooling serviceability. This is a representative hardware example."
+    "Check the exact laptop’s battery, memory layout and cooling serviceability. This reference photo illustrates one possible laptop layout; check the exact model."
   ]
 };
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   const visual = contextualVisuals[id];
-  return <section id={id} data-kcroc-editorial-section={id} data-kcroc-contextual-pair={visual ? 'true' : undefined} data-kcroc-visual-layout={visual ? 'inline' : undefined} className="intel-amd-section"><div data-kcroc-section-copy="true"><h2 className="mb-5 text-2xl sm:text-3xl font-black tracking-tight text-white">{title}</h2>{children}</div>{visual && <figure data-kcroc-contextual-visual="true"><img src={visual[0]} alt={visual[1]} loading="lazy" decoding="async" /><figcaption>{visual[2]}</figcaption></figure>}</section>;
+  return <section id={id} data-kcroc-editorial-section={id} data-kcroc-contextual-pair={visual ? 'true' : undefined} data-kcroc-visual-layout={visual ? 'inline' : undefined} className="intel-amd-section"><div data-kcroc-section-copy="true"><h2 className="mb-5 text-2xl sm:text-3xl font-black tracking-tight text-white">{title}</h2>{children}</div>{visual && <figure data-kcroc-contextual-visual="true"><img src={visual[0]} alt={visual[1]} loading="lazy" decoding="async" /><figcaption><span className="me-2 inline-block rounded border border-slate-700 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">{visual[0].endsWith('.svg') ? 'Architecture Illustration' : 'Reference Photo'}</span>{visual[2]}</figcaption></figure>}</section>;
 }
 
 function P({ children }: { children: React.ReactNode }) {
@@ -122,6 +140,8 @@ export default function IntelVsAmdGuide() {
   const [activeId, setActiveId] = useState('short-answer');
   const [copied, setCopied] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [useCaseFilter, setUseCaseFilter] = useState('all');
+  const [faqFilter, setFaqFilter] = useState('all');
   const articleRef = useRef<HTMLElement>(null);
   const tocRef = useRef<HTMLDetailsElement>(null);
 
@@ -284,7 +304,7 @@ export default function IntelVsAmdGuide() {
               </div>
             </Section>
 
-            <Section id="november-update" title="What changed in 2026 — November buying brief">
+            <Section id="november-update" title="What changed in 2026 — 2026–2027 Buying & Architecture Brief">
               <P>Intel Core Ultra Series 3 (Panther Lake) and AMD Ryzen AI 400 are the main contemporary mobile families covered here, but neither replaces every older performance tier. The following additions matter when comparing a new laptop or discounted 2025 stock.</P>
               <div className="grid gap-4 sm:grid-cols-2">
                 {[
@@ -486,7 +506,19 @@ export default function IntelVsAmdGuide() {
 
             <Section id="decision-guide" title="Which platform makes sense for your workload?">
               <P>There is no honest one-line winner. Start with the workload, then eliminate laptops that fail the memory, cooling, GPU, battery or serviceability requirements for that workload.</P>
-              <DecisionGuide items={decisions} />
+              <div className="mt-6 -mx-1 overflow-x-auto px-1 pb-2" role="group" aria-label="Filter use cases">
+                <div className="flex w-max min-w-full gap-2">
+                  {useCaseFilters.map(filter => (
+                    <button key={filter.id} type="button" aria-pressed={useCaseFilter === filter.id}
+                      onClick={() => setUseCaseFilter(filter.id)}
+                      className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${useCaseFilter === filter.id ? 'border-cyan-400 bg-cyan-500/15 text-white' : 'border-slate-700 text-slate-300 hover:border-cyan-500/50'}`}>
+                      {filter.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="mt-2 text-xs text-slate-400" aria-live="polite">{useCaseFilter === 'all' ? 'Showing all buyer personas.' : `Showing ${useCaseFilters.find(filter => filter.id === useCaseFilter)?.label} personas. Select All Use Cases to restore the full guide.`}</p>
+              <DecisionGuide items={useCaseFilter === 'all' ? decisions : decisions.filter(item => useCaseFilters.find(filter => filter.id === useCaseFilter)?.audiences.some(audience => audience === item.audience))} />
             </Section>
 
             <Section id="exact-cpu" title="Exact-CPU comparison: what to record">
@@ -524,9 +556,20 @@ export default function IntelVsAmdGuide() {
             </Section>
 
             <Section id="faq" title="Frequently asked questions">
+              <div className="-mx-1 mb-5 overflow-x-auto px-1 pb-2" role="group" aria-label="Filter FAQ topics">
+                <div className="flex w-max min-w-full gap-2">
+                  {faqFilters.map(filter => (
+                    <button key={filter.id} type="button" aria-pressed={faqFilter === filter.id}
+                      onClick={() => setFaqFilter(filter.id)}
+                      className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${faqFilter === filter.id ? 'border-cyan-400 bg-cyan-500/15 text-white' : 'border-slate-700 text-slate-300 hover:border-cyan-500/50'}`}>
+                      {filter.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div className="space-y-3">
-                {faqItems.map((item) => (
-                  <details key={item.question} data-kcroc-faq-item="true" className="group rounded-2xl border border-slate-800 bg-slate-900/40 open:border-cyan-500/30">
+                {faqItems.map((item, index) => (
+                  <details key={item.question} data-kcroc-faq-item="true" hidden={faqFilter !== 'all' && !faqFilters.find(filter => filter.id === faqFilter)?.indices.some(i => i === index)} className="group rounded-2xl border border-slate-800 bg-slate-900/40 open:border-cyan-500/30">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-cyan-400">{item.question}<span className="text-cyan-400 transition-transform group-open:rotate-45">+</span></summary>
                     <p className="px-5 pb-5 text-sm leading-7 text-slate-400">{item.answer}</p>
                   </details>
@@ -573,7 +616,7 @@ export default function IntelVsAmdGuide() {
               </div>
             </section>
 
-            <p className="mt-8 text-xs leading-6 text-slate-600">Editorial note: The November 27, 2026 update added verified 2026 platform announcements, the HX 470 comparison, and published independent review evidence. Manufacturer specifications are distinguished from third-party tests and illustrative calculations; no new KCROC laboratory benchmarks are claimed. Processor maximums are not a promise of sustained laptop performance; verify the OEM configuration, BIOS power policy and service manual before purchase.</p>
+            <p className="mt-8 text-xs leading-6 text-slate-600">Editorial note: The November 27, 2026 architecture expansion added verified platform announcements, the HX 470 comparison, and published independent review evidence. The December 19, 2026 final editorial review updated and checked the buying guidance against the cited manufacturer specifications and independent evidence. Manufacturer specifications are distinguished from third-party tests and illustrative calculations; no new KCROC laboratory benchmarks are claimed. Processor maximums are not a promise of sustained laptop performance; verify the OEM configuration, BIOS power policy and service manual before purchase.</p>
             <aside data-kcroc-editorial-author="true" className="mt-8 rounded-2xl border p-6">
               <p className="text-xs font-black uppercase tracking-wider">Author and technical perspective</p>
               <Link to="/author/imran" className="mt-2 block text-lg font-bold">Imran Natiq</Link>
