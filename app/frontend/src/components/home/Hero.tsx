@@ -34,12 +34,11 @@ export default function Hero() {
 
           {!ar && (
             <Link
-              to="/ar/computer-repair-hawalli"
-              lang="ar-KW" dir="rtl" hrefLang="ar-KW"
+              to="/location/hawalli"
               onClick={() => trackConversion('cta_click', { cta_name: trackName('hero_hawalli_ar_directions'), button_position: 'hero' })}
               className="inline-flex min-h-12 items-center rounded-sm text-sm font-medium text-[#efc19c] underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfa86f]"
             >
-              فني كمبيوتر بحولي — الموقع وأوقات الدوام
+              Hawalli lab location and daily hours
             </Link>
           )}
 

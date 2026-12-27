@@ -63,7 +63,7 @@ export default function BehindBench() {
                   alt={ar ? ['لابتوب مفتوح على طاولة الفحص','تتبع عطل المذربورد','لوحة لابتوب HP مفتوحة للفحص والإصلاح','فحص التبريد واختبار الجهاز'][index] : image.alt}
                   width={image.width}
                   height={image.height}
-                  loading="eager"
+                  loading="lazy"
                   fetchPriority="low"
                   decoding="async"
                   className="w-full h-full object-cover"
@@ -79,6 +79,11 @@ export default function BehindBench() {
               <div className="p-5 sm:p-6">
                 <h3 className="text-white font-bold text-base sm:text-lg">{ar ? ['نفحص الجهاز','نتتبع سبب العطل','نصلح المذربورد','نفحص التبريد ونختبر الجهاز'][index] : title}</h3>
                 <p className="text-slate-400 text-sm leading-relaxed mt-2">{ar ? ['نفحص الجهاز بصريًا وبالمجهر لتحديد علامات العطل.','نعزل الخلل في دوائر الطاقة أو الشحن أو الإشارات.','نصلح المكوّن المتضرر متى ما كان إصلاح اللوحة ممكنًا فنيًا.','نفحص التبريد ونختبر وظائف الجهاز قبل التسليم حسب نوع العطل.'][index] : description}</p>
+                <details className="group mt-3 border-t border-white/10 pt-3">
+                  <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-[#efc19c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#dfa86f]">{t('View diagnostic workflow', 'شوف خطوات الفحص')}</summary>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{ar ? ['نراجع علامات الضرر الظاهرة قبل أي تدخل، ونوثق حالة الجهاز.','نقيس خطوط الطاقة ونفحص المكونات لتحديد سبب العطل قبل اقتراح التبديل.','نختبر إمكانية إصلاح المكوّن بدل تبديل المذربورد كاملة.','نراجع درجات الحرارة ووظائف الجهاز عقب الصيانة.'][index] : ['Inspection helps distinguish visible damage from faults requiring electrical testing.','Measurements narrow the suspected circuit before any component is replaced.','Board-level repair is considered only when diagnosis supports a viable fix.','Post-repair checks assess cooling and relevant functions before return.'][index]}</p>
+                  <Link to={path('/gallery')} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-[#efc19c] underline underline-offset-4">{t('See workshop photos', 'شوف صور المختبر')}</Link>
+                </details>
               </div>
             </article>
           ))}
