@@ -52,11 +52,11 @@ export function DiagramStep({ title, text, emphasis }: { title: string; text: st
   );
 }
 
-export function DecisionGuide({ items }: { items: DecisionItem[] }) {
+export function DecisionGuide({ items, visibleAudiences }: { items: DecisionItem[]; visibleAudiences?: readonly string[] }) {
   return (
     <div className="my-10 grid gap-4 md:grid-cols-2">
       {items.map((item) => (
-        <article key={item.audience} className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+        <article key={item.audience} hidden={visibleAudiences !== undefined && !visibleAudiences.includes(item.audience)} className="scroll-mt-24 rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
           <div className="mb-2 flex items-center justify-between gap-3">
             <h3 className="text-lg font-black text-white">{item.audience}</h3>
             <span className="rounded-full bg-cyan-500/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-cyan-300">{item.priority}</span>
