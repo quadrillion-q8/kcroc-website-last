@@ -31,6 +31,8 @@ import { Badge } from '@/components/ui/badge';
 import { SEOEngine } from '../core/components/SEOEngine';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import HawalliMapPanel from '../components/content/HawalliMapPanel';
+import Reviews from '../components/home/Reviews';
+import { HomeLocaleContext } from '../components/home/homeLocale';
 import { KCROC_GRAPH } from '../data/graph';
 import { getPageWhatsAppLink } from '../utils/whatsappIntent';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
@@ -831,52 +833,12 @@ export default function HawalliLocationPage() {
         </div>
       </section>
 
-      {/* ─── LOCATION-VERIFIED GOOGLE REVIEWS ─── */}
-      {hawalliReviews.length > 0 && reviews && (
-        <section id="hawalli-reviews" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 bg-slate-900/20 border-t border-slate-800/50">
-          <div className="container mx-auto max-w-5xl">
-            <div className="text-center mb-7">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <Star className="w-5 h-5 text-cyan-400 fill-cyan-400" aria-hidden="true" />
-                <span className="text-xl font-black text-white">{reviews.aggregateRating.ratingValue}</span>
-                <span className="text-slate-500 text-sm">Google rating</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-white">Google Reviews from Hawalli Customers</h2>
-              <a
-                href={HAWALLI_MAPS_PLACE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center text-sm font-semibold text-cyan-300 hover:text-cyan-200 underline underline-offset-4"
-              >
-                View all Google reviews
-              </a>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {hawalliReviews.map((review) => (
-                <blockquote data-hawalli-review="true" key={review.name + review.time} className="flex flex-col rounded-2xl bg-slate-900/50 border border-slate-800 p-5">
-                  <p className="flex-1 text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
-                    “{review.text}”
-                  </p>
-                  <footer className="text-sm text-slate-400">
-                    <span className="font-semibold text-white">{review.name}</span>
-                    <span className="block mt-1">{review.location} · {review.device} · {review.time}</span>
-                    {review.sourceUrl && (
-                      <a
-                        href={review.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-10 items-center mt-2 text-cyan-300 hover:text-cyan-200 underline underline-offset-4"
-                      >
-                        Read on Google
-                      </a>
-                    )}
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* ─── GOOGLE REVIEWS — SHARED HOMEPAGE COMPONENT ─── */}
+      <div id="hawalli-reviews" data-hawalli-review-section="true" className="scroll-mt-28">
+        <HomeLocaleContext.Provider value="en">
+          <Reviews />
+        </HomeLocaleContext.Provider>
+      </div>
 
       {/* ─── FAQ ─── */}
       <section id="hawalli-faq" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="py-8 sm:py-14 px-4 sm:px-6 border-t border-slate-800/50">
