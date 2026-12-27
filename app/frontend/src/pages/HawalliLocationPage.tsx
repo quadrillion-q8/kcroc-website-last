@@ -930,6 +930,16 @@ export default function HawalliLocationPage() {
         </p>
       </section>
 
+      <section data-hawalli-related-specialists="true" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="px-4 sm:px-6 pb-8">
+        <div className="container mx-auto max-w-4xl">
+          <h2 className="text-xl font-black text-white">Related specialist repair services</h2>
+          <nav aria-label="Related specialist repair services" className="mt-3 flex flex-wrap gap-3">
+            <Link to="/motherboard-repair-kuwait" className="inline-flex min-h-11 items-center rounded-xl border border-slate-700 px-4 py-2 text-sm font-semibold text-cyan-300">Laptop motherboard repair</Link>
+            <Link to="/laptop-charging-port-repair-kuwait" className="inline-flex min-h-11 items-center rounded-xl border border-slate-700 px-4 py-2 text-sm font-semibold text-cyan-300">Laptop charging port repair</Link>
+          </nav>
+        </div>
+      </section>
+
       {/* ─── FINAL CTA ─── */}
       <section data-kcroc-editorial-panel="hawalli-conversion" data-kcroc-surface="light" className="py-12 sm:py-20 px-4 sm:px-6 border-t border-slate-800/50 text-center">
         <div className="container mx-auto max-w-4xl">
