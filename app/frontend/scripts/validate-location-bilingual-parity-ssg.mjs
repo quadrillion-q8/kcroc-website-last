@@ -111,7 +111,18 @@ for (const [en,ar] of pairs) {
     assert.equal(arMain.find('[data-hawalli-ar-area]').length, pairs.length - 1, 'Hawalli must link every other active Arabic area');
     assert.equal(arMain.find('[data-hawalli-ar-trust]').length, 6, 'Hawalli requires all six repair assurances');
     assert.equal(arMain.find('[data-hawalli-ar-faq]').length, 12, 'Hawalli needs full Arabic FAQ depth');
-    assert.equal(arMain.find('[data-hawalli-ar-review]').length, enMain.find('blockquote').length, 'Hawalli review counts should match English');
+    const reviewAuthors = (main, $, route) => {
+      const section = main.find('section#google-reviews');
+      assert.equal(section.length, 1, route + ' must render one Google reviews section');
+      const cards = section.find('figure.google-review-card');
+      assert.equal(cards.length, 3, route + ' must render three homepage review cards');
+      return cards.toArray().map(card => {
+        const author = $(card).find('.google-review-author').text().trim();
+        assert.ok(author && $(card).find('blockquote').text().trim(), route + ' requires a reviewer and quote');
+        return author;
+      });
+    };
+    assert.deepEqual(reviewAuthors(arMain, arPage, ar), reviewAuthors(enMain, enPage, en), 'Hawalli reviewers and order must match across languages');
     assert.equal(arMain.find('a[href="/ar/gallery"]').length, 1, 'Hawalli Arabic gallery must keep Arabic visitors localized');
     const images = arMain.find('img').toArray().map(el => arPage(el).attr('src')).filter(Boolean);
     assert.equal(new Set(images).size, images.length, 'Hawalli must not display the same photo twice on one page');
