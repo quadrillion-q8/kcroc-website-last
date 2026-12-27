@@ -23,6 +23,8 @@ import { KCROC_GRAPH } from '../data/graph';
 import { SEOEngine } from '../core/components/SEOEngine';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import HawalliMapPanel from '../components/content/HawalliMapPanel';
+import Reviews from '../components/home/Reviews';
+import { HomeLocaleContext } from '../components/home/homeLocale';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import { IMAGES } from '../constants/images';
 import { buildWhatsAppLink, getPageWhatsAppLink } from '../utils/whatsappIntent';
@@ -646,33 +648,11 @@ export default function ArabicHawalliLocationPage() {
       </section>
 
 
-      {hawalliReviews.length > 0 && reviews && (
-        <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" aria-labelledby="hawalli-ar-reviews" className="border-t border-slate-800/70 bg-slate-900/20 px-4 py-10 sm:px-6 sm:py-14">
-          <div className="container mx-auto max-w-5xl">
-            <div className="mb-7 text-center">
-              <div className="inline-flex items-center gap-2">
-                <Star className="h-5 w-5 fill-cyan-400 text-cyan-400" aria-hidden="true" />
-                <span className="text-xl font-black text-white">{reviews.aggregateRating.ratingValue}</span>
-                <span className="text-sm text-slate-400">تقييم Google</span>
-              </div>
-              <h2 id="hawalli-ar-reviews" className="mt-2 text-2xl font-black text-white sm:text-3xl">تجارب عملاء مختبر حولي</h2>
-              <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-cyan-300 hover:text-cyan-200">شوف التقييمات على Google</a>
-            </div>
-            <div className="grid gap-4 md:grid-cols-3">
-              {hawalliReviews.map((review) => (
-                <blockquote key={review.name + review.time} data-hawalli-ar-review="true" className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-                  <p dir="auto" className="flex-1 text-sm leading-7 text-slate-200">“{review.text}”</p>
-                  <footer className="mt-4 text-sm text-slate-400">
-                    <span className="font-bold text-white">{review.name}</span>
-                    <span dir="auto" className="mt-1 block">{review.location} · {review.device} · {review.time}</span>
-                    {review.sourceUrl && <a href={review.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-10 items-center font-semibold text-cyan-300 hover:text-cyan-200">اقرأ التقييم الأصلي على Google</a>}
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <div id="hawalli-ar-reviews" data-hawalli-ar-review-section="true" className="scroll-mt-28">
+        <HomeLocaleContext.Provider value="ar">
+          <Reviews />
+        </HomeLocaleContext.Provider>
+      </div>
 
       <section data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="border-t border-slate-800/70 px-4 py-10 sm:px-6 sm:py-14">
         <div className="container mx-auto max-w-6xl">
