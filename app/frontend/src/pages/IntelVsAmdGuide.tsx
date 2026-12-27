@@ -93,12 +93,12 @@ const contextualVisuals: Record<string, [string, string, string]> = {
   "intel-architecture": [
     "/images/laptop-motherboard-cpu-thermal-paste-ram-slots.webp",
     "Laptop processor package and nearby memory slots on a motherboard",
-    "Hardware example: a processor is part of an integrated platform; this photograph does not depict a verified Panther Lake die."
+    "Reference motherboard layout showing processor packaging and nearby memory; not a specific CPU die identification."
   ],
   "amd-architecture": [
     "/images/editorial/intel-amd-accelerators.svg",
     "Conceptual comparison of CPU, integrated graphics, NPU and shared memory",
-    "Conceptual architecture diagram, not a die photograph or benchmark."
+    "CPU, integrated graphics, NPU and memory relationship; conceptual, not measured performance."
   ],
   "power-delivery": [
     "/images/gaming-laptop-dual-fan-motherboard-diagnostics.webp",
@@ -118,12 +118,12 @@ const contextualVisuals: Record<string, [string, string, string]> = {
   "benchmarks": [
     "/images/editorial/thermal-throttling-pattern.svg",
     "Illustrative temperature and clock-speed trends during sustained workload",
-    "Conceptual trend only, not measured Intel or AMD benchmark data."
+    "Illustrative thermal and clock behavior; no measured benchmark data."
   ],
   "hidden-variables": [
     "/images/dell-laptop-ram-fan-battery-chassis-open.webp",
     "Laptop interior showing memory, fan and battery",
-    "Check the exact laptop’s battery, memory layout and cooling serviceability. This reference photo illustrates one possible laptop layout; check the exact model."
+    "Reference laptop interior; check the exact model for memory, battery and cooling serviceability."
   ]
 };
 
@@ -506,7 +506,7 @@ export default function IntelVsAmdGuide() {
 
             <Section id="decision-guide" title="Which platform makes sense for your workload?">
               <P>There is no honest one-line winner. Start with the workload, then eliminate laptops that fail the memory, cooling, GPU, battery or serviceability requirements for that workload.</P>
-              <div className="mt-6 -mx-1 overflow-x-auto px-1 pb-2" role="group" aria-label="Filter use cases">
+              <div className="mt-6 overflow-x-auto ps-1 pe-1 pb-2" role="group" aria-label="Filter use cases">
                 <div className="flex w-max min-w-full gap-2">
                   {useCaseFilters.map(filter => (
                     <button key={filter.id} type="button" aria-pressed={useCaseFilter === filter.id}
@@ -518,7 +518,7 @@ export default function IntelVsAmdGuide() {
                 </div>
               </div>
               <p className="mt-2 text-xs text-slate-400" aria-live="polite">{useCaseFilter === 'all' ? 'Showing all buyer personas.' : `Showing ${useCaseFilters.find(filter => filter.id === useCaseFilter)?.label} personas. Select All Use Cases to restore the full guide.`}</p>
-              <DecisionGuide items={useCaseFilter === 'all' ? decisions : decisions.filter(item => useCaseFilters.find(filter => filter.id === useCaseFilter)?.audiences.some(audience => audience === item.audience))} />
+              <DecisionGuide items={decisions} visibleAudiences={useCaseFilter === 'all' ? undefined : useCaseFilters.find(filter => filter.id === useCaseFilter)?.audiences} />
             </Section>
 
             <Section id="exact-cpu" title="Exact-CPU comparison: what to record">
@@ -556,7 +556,7 @@ export default function IntelVsAmdGuide() {
             </Section>
 
             <Section id="faq" title="Frequently asked questions">
-              <div className="-mx-1 mb-5 overflow-x-auto px-1 pb-2" role="group" aria-label="Filter FAQ topics">
+              <div className="mb-5 overflow-x-auto ps-1 pe-1 pb-2" role="group" aria-label="Filter FAQ topics">
                 <div className="flex w-max min-w-full gap-2">
                   {faqFilters.map(filter => (
                     <button key={filter.id} type="button" aria-pressed={faqFilter === filter.id}
