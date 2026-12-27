@@ -14,6 +14,11 @@ export default function HawalliMapPanel({ locale, onDirections }: { locale: 'en'
       <div><h3 className="text-lg font-black">{ar ? 'موقع المختبر على Google Maps' : 'Find our Hawalli workshop'}</h3>
       <address className="mt-2 not-italic leading-7">{address}</address></div>
     </div>
+    <div data-hawalli-landmark-cues="true" className="mt-4 rounded-xl border border-slate-300/20 bg-slate-900/10 p-4 text-start" dir={ar ? "rtl" : "ltr"}>
+      <p className="text-sm font-black">{ar ? "علامات الوصول للمختبر" : "Walk-in orientation"}</p>
+      <p className="mt-2 text-sm leading-7">{ar ? "حولي، شارع ابن خلدون · مجمع الملا · انزل السرداب ودوّر محل رقم 19." : "Hawalli · Ibn Khaldoun Street · Al Mullah Complex · Basement level · Shop 19."}</p>
+      <p className="mt-1 text-xs leading-6">{ar ? "إذا وصلت المجمع وما لقيت المحل، افتح الاتجاهات أو دق علينا ونوصف لك الطريق." : "Once at Al Mullah Complex, head to the basement and look for Shop 19. Use directions or call if you need help finding the entrance."}</p>
+    </div>
     <p className="mt-3 text-sm leading-7">{ar ? 'إذا الخريطة ما فتحت، استخدم رابط الاتجاهات أو اتصل فينا للمساعدة في الوصول إلى محل 19.' : 'If the embedded map is unavailable, open directions directly or contact us for help locating Shop 19.'}</p>
     <div className="mt-4 flex flex-wrap gap-3">
       <a data-hawalli-directions="true" href={directions} target="_blank" rel="noopener noreferrer" onClick={onDirections} className="inline-flex min-h-11 items-center rounded-xl border px-4 py-2 font-bold">{ar ? 'افتح الاتجاهات على Google Maps' : 'Open directions in Google Maps'}</a>

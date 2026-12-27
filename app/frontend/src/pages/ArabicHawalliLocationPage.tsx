@@ -784,6 +784,16 @@ export default function ArabicHawalliLocationPage() {
         </div>
       </section>
 
+      <section data-hawalli-related-specialists="true" data-kcroc-editorial-panel="hawalli-content" data-kcroc-surface="light" className="px-4 sm:px-6 pb-8">
+        <div className="container mx-auto max-w-4xl">
+          <h2 className="text-xl font-black text-white">خدمات تصليح متخصصة مرتبطة بمختبر حولي</h2>
+          <nav aria-label="خدمات التصليح المتخصصة" className="mt-3 flex flex-wrap gap-3">
+            <Link to="/ar/motherboard-repair-kuwait" className="inline-flex min-h-11 items-center rounded-xl border border-slate-700 px-4 py-2 text-sm font-semibold text-cyan-300">تصليح المذربورد للابتوب</Link>
+            <Link to="/ar/laptop-charging-port-repair-kuwait" className="inline-flex min-h-11 items-center rounded-xl border border-slate-700 px-4 py-2 text-sm font-semibold text-cyan-300">تصليح مدخل شحن اللابتوب</Link>
+          </nav>
+        </div>
+      </section>
+
       <div data-hawalli-language-links="true" className="border-t border-slate-800/70 px-4 py-7 sm:px-6">
         <div className="container mx-auto flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between">
           <Link to="/location/hawalli" className="inline-flex min-h-11 items-center gap-2 font-bold text-cyan-300 hover:text-cyan-200">English: Hawalli workshop page <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
