@@ -184,6 +184,32 @@ for(const route of eligible){
  assert.ok(twin&&sitemapPaths.includes(twin),route+' requires indexed language counterpart');
 }
 const authorEN=read('/author/imran'),authorAR=read('/ar/author/imran');
+for (const [route, $] of [['/gallery', enGallery], ['/ar/gallery', arGallery]]) {
+  const gallery = $('main [data-kcroc-rollout="gallery"]');
+  const cards = gallery.find('.kg-grid button[data-gallery-photo]');
+  const photos = gallery.find('button[data-gallery-photo] img');
+  assert.equal(gallery.find('input[type="range"]').length, 2, route + ' comparison sliders');
+  assert.equal(gallery.find('input[type="search"]').length, 1, route + ' archive search');
+  assert.equal(cards.not('[hidden]').length, 24, route + ' first batch');
+  assert.equal(cards.find('.kg-note').length, cards.length, route + ' diagnostic notes');
+  assert.equal(photos.length, cards.length + 5, route + ' hero and comparisons');
+  const nodes = $('script[type="application/ld+json"]').toArray().flatMap(el => {
+    const data = JSON.parse($(el).text());
+    return data['@graph'] ?? [data];
+  });
+  const collection = nodes.find(n => n['@type'] === 'CollectionPage' && n['@id'] === host + route + '#webpage');
+  assert.equal(collection?.image?.length, photos.length, route + ' photo metadata');
+  const urls = new Set(collection.image.map(image => image.contentUrl));
+  assert.equal(urls.size, photos.length, route + ' unique full-size photos');
+  for (const image of collection.image) {
+    assert.ok(image['@type'] === 'ImageObject' && image.name && image.caption && image.creator?.['@id'], route + ' complete image metadata');
+    if (route === '/ar/gallery') assert.match(image.caption, /[\u0600-\u06ff]/);
+  }
+  for (const img of photos.toArray()) {
+    const src = $(img).attr('src').replace(/\.w\d+(?=\.webp$)/, '');
+    assert.ok(urls.has(host + src), route + ' missing full-size URL for ' + src);
+  }
+}
 for(const $ of [authorEN,authorAR]){
  assert.ok($('script[type="application/ld+json"]').toArray().some(x=>$(x).text().includes('https://www.computerrepairkuwait.com/author/imran#person')),'Shared author identity');
  assert.equal($('main h1').length,1);

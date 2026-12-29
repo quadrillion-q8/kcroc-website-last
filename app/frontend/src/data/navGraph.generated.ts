@@ -1338,8 +1338,8 @@ export const NAV_GRAPH = {
     {
       "id": "guide-windows-11-connected-to-wifi-no-internet",
       "slug": "guides/windows-11-connected-to-wifi-but-no-internet",
-      "title": "Connected to Wi-Fi but No Internet in Windows 11: Complete Fix Guide",
-      "description": "Troubleshoot connected-but-no-internet symptoms by separating router, ISP and Windows causes from internal laptop Wi-Fi hardware faults.",
+      "title": "Connected to Wi-Fi but No Internet in Windows 11: “No Internet, Secured” Fix Guide",
+      "description": "Diagnose Windows 11 Wi-Fi connected but no internet with 169.254 APIPA, DNS, gateway, VPN, NCSI, driver and M.2 wireless checks.",
       "iconKey": "shield",
       "date": "2026-09-29",
       "primaryKeyword": "Windows 11"

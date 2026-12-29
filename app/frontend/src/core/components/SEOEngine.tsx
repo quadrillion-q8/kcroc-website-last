@@ -49,6 +49,10 @@ import {
 } from '../../types/knowledgeGraph';
 
 interface SEOEngineProps {
+  gallery?: {
+    updated: string;
+    photos: readonly { src: string; name: string; caption: string; datePublished?: string }[];
+  };
   entityId: string;
   collection?: { title: string; description: string; name: string; items: { name: string; path: string }[] };
 }
@@ -108,7 +112,7 @@ const getDefaultBreadcrumbs = (entity: RoutableEntity): { name: string; url: str
   return crumbs;
 };
 
-export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) => {
+export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection, gallery }) => {
   // 1. Fetch Core Graph Entities
   const entity = SEO_GRAPH.routableEntities.find(e => e.id === entityId);
   const business = SEO_GRAPH.business;
@@ -239,15 +243,26 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
 
   // Generic WebPage node: every indexable document can participate in the
   // same site graph without requiring page-level JSON-LD.
-  if (isHawalliWorkshopPage || schemaTypes?.includes('WebPage') || schemaTypes?.includes('AboutPage') || schemaTypes?.includes('ContactPage') || schemaTypes?.includes('ProfilePage') || schemaTypes?.includes('Article') || schemaTypes?.includes('TechArticle')) {
+  if (gallery || isHawalliWorkshopPage || schemaTypes?.includes('WebPage') || schemaTypes?.includes('AboutPage') || schemaTypes?.includes('ContactPage') || schemaTypes?.includes('ProfilePage') || schemaTypes?.includes('Article') || schemaTypes?.includes('TechArticle')) {
     schemaGraph.push({
-      "@type": schemaTypes?.includes('CollectionPage') ? 'CollectionPage' : (schemaTypes?.includes('AboutPage') ? 'AboutPage' : (schemaTypes?.includes('ContactPage') ? 'ContactPage' : (schemaTypes?.includes('ProfilePage') ? 'ProfilePage' : 'WebPage'))),
+      "@type": gallery || schemaTypes?.includes('CollectionPage') ? 'CollectionPage' : (schemaTypes?.includes('AboutPage') ? 'AboutPage' : (schemaTypes?.includes('ContactPage') ? 'ContactPage' : (schemaTypes?.includes('ProfilePage') ? 'ProfilePage' : 'WebPage'))),
       "@id": `${fullCanonicalUrl}#webpage`,
       "url": fullCanonicalUrl,
       "name": title,
       "description": description,
       "inLanguage": locale || 'en-KW',
       "isPartOf": { "@id": `${business.websiteUrl}/#website` },
+      ...(gallery && {
+        inLanguage: (locale || 'en_KW').replace('_', '-'),
+        dateModified: gallery.updated,
+        image: gallery.photos.map(({ src, name, caption, datePublished }) => ({
+          '@type': 'ImageObject',
+          contentUrl: new URL(src, fullCanonicalUrl).href,
+          name, caption, creator: { '@id': business.websiteUrl + '/#business' },
+          inLanguage: (locale || 'en_KW').replace('_', '-'),
+          ...(datePublished && { datePublished }),
+        })),
+      }),
       ...(schemaTypes?.includes('ProfilePage') && { "mainEntity": { "@id": AUTHOR_ID } }),
       ...(isHawalliWorkshopPage && { "mainEntity": { "@id": `${business.websiteUrl}/#business` } })
     });
@@ -968,7 +983,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection }) =>
       }
 
       // CollectionPage Schema
-      if (type === 'CollectionPage' && entity.entityType === 'WebPage') {
+      if (!gallery && type === 'CollectionPage' && entity.entityType === 'WebPage') {
         const webPage = entity as WebPageEntity;
         schemaGraph.push({
           "@type": "CollectionPage",
