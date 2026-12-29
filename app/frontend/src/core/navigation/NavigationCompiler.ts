@@ -1,579 +1,294 @@
-// File: app/frontend/src/core/navigation/NavigationCompiler.ts
-//
-// 🚀 PERF: Reads from the generated NAV_GRAPH (src/data/navGraph.generated.ts)
-// instead of the full KCROC_GRAPH. NAV_GRAPH is a ~15KB slim projection of
-// graph.ts containing only the fields the nav menus need — regenerated
-// automatically from graph.ts by scripts/generate-nav-data.ts before every
-// dev/build. Header and Footer render on every route, so keeping the full
-// ~190KB graph (services, FAQs, blog posts, every location page's SEO copy,
-// etc.) out of their import chain matters: it's the difference between one
-// small nav dataset shipping on every page vs. the entire content graph.
-import { NAV_GRAPH } from '../../data/navGraph.generated';
-import { isArabicPath } from '../../utils/locale';
-import { CompiledNavigationModel, NavEntity, MegaMenuConfig } from './types';
+import { BookOpen, Cpu, MapPin, Newspaper, Tag, Wrench, Info, Stethoscope, Images } from 'lucide-react';
+import { localizedSitePath, isArabicPath } from '../../utils/locale';
+import type { MenuCopy, MenuItem, MenuSection } from './types';
 
-interface NavSourceEntity {
-  id: string;
-  slug: string;
-  title: string;
-  description: string;
-  iconKey: string;
-  popular: boolean;
-  noFixNoFee: boolean;
-  hasManyFeatures: boolean;
-  hasPricing: boolean;
-}
-
-export class NavigationCompiler {
-  private static calculateEntityWeight(entity: NavSourceEntity): number {
-    let weight = 0;
-    if (entity.popular) weight += 50;
-    if (entity.noFixNoFee) weight += 20;
-    if (entity.hasManyFeatures) weight += 10;
-    return weight;
-  }
-
-  private static compileNavEntity(entity: NavSourceEntity, type: 'Service' | 'Brand' | 'Problem' | 'Page', defaultIcon = 'laptop'): NavEntity {
-    return {
-      id: entity.id || entity.slug,
-      slug: entity.slug,
-      entityType: type,
-      primaryKeyword: entity.title?.toLowerCase() || '',
-      title: entity.title || 'Unknown',
-      description: entity.description || '',
-      iconKey: entity.iconKey || defaultIcon,
-      weight: this.calculateEntityWeight(entity),
-      commercialIntent: entity.hasPricing ? 'high' : 'informational',
-    };
-  }
-
-  // 1. Services Mega Menu
-  private static compileServicesMegaMenu(): MegaMenuConfig {
-    const allServices = (NAV_GRAPH.services || []).map(s => this.compileNavEntity(s, 'Service', 'wrench'));
-    const sorted = [...allServices].sort((a, b) => b.weight - a.weight);
-
-    // 🩹 FIX: The "/services" index page exists (see App.tsx) but was never
-    // linked from its own mega menu — every item pointed at an individual
-    // service, so there was no way to reach the index from the dropdown.
-    const servicesIndex: NavEntity = {
-      id: 'services_index',
-      slug: 'services',
-      entityType: 'Page',
-      primaryKeyword: 'services',
-      title: `All Services (${allServices.length})`,
-      description: 'Browse every repair service we offer',
-      iconKey: 'wrench',
-      weight: 100,
-      commercialIntent: 'info',
-    };
-
-    return {
-      id: 'services_mega',
-      title: 'Repair Services',
-      // 🎨 CONSISTENCY FIX: match the Guides menu's treatment — fill the
-      // full 2-row card grid (top 6 by weight) instead of only 3 cards
-      // plus a crowded row of leftover pill-links.
-      featured: sorted.slice(0, 6),
-      sections: [{
-        title: `More Services & MacBook Repair (${Math.max(0, sorted.length - 6) + 1})`,
-        items: [
-          servicesIndex,
-          {
-            id: 'macbook_battery_replacement',
-            slug: 'macbook-battery-replacement-kuwait',
-            entityType: 'Page' as any,
-            primaryKeyword: 'MacBook battery replacement Kuwait',
-            title: 'MacBook Battery Replacement',
-            description: 'Model-matched MacBook Air and Pro battery diagnosis and replacement in Kuwait.',
-            iconKey: 'battery',
-            weight: 85,
-            commercialIntent: 'high',
-          },
-          ...sorted.slice(6),
-        ],
-      }]
-    };
-  }
-
-  // Dedicated Repairs menu: problem-first navigation and practical next steps.
-  // The Services menu remains the complete service catalogue; this menu helps
-  // visitors who know the symptom or need a quick route to booking information.
-  private static compileRepairsMegaMenu(): MegaMenuConfig {
-    const problems = (NAV_GRAPH.problems || []).map(p => this.compileNavEntity(p, 'Problem', 'shield'));
-    const featured = [...problems].sort((a, b) => b.weight - a.weight).slice(0, 6);
-    const quickLinks: NavEntity[] = [
-      { id: 'repairs_services', slug: 'services', entityType: 'Page' as any, primaryKeyword: 'computer repair services Kuwait', title: 'All Repair Services', description: 'Browse the complete KCROC service catalogue.', iconKey: 'wrench', weight: 100, commercialIntent: 'high' },
-      { id: 'repairs_problems', slug: 'problems', entityType: 'Page' as any, primaryKeyword: 'computer problems', title: 'All Problems', description: 'Explore common symptoms and repair paths.', iconKey: 'shield', weight: 90, commercialIntent: 'info' },
-      { id: 'repairs_pricing', slug: 'pricing', entityType: 'Page' as any, primaryKeyword: 'computer repair prices Kuwait', title: 'Repair Pricing', description: 'Review starting prices before arranging a diagnosis.', iconKey: 'circle-dollar-sign', weight: 80, commercialIntent: 'high' },
-      { id: 'repairs_brands', slug: 'brands', entityType: 'Page' as any, primaryKeyword: 'laptop brands repaired Kuwait', title: 'Supported Brands', description: 'Find support for your laptop or computer brand.', iconKey: 'cpu', weight: 70, commercialIntent: 'info' },
-      { id: 'repairs_locations', slug: 'locations', entityType: 'Page' as any, primaryKeyword: 'computer repair pickup Kuwait', title: 'Service Areas', description: 'Check the Hawalli lab and pickup-and-delivery areas.', iconKey: 'map-pin', weight: 60, commercialIntent: 'high' },
-      { id: 'repairs_contact', slug: 'contact', entityType: 'Page' as any, primaryKeyword: 'book computer repair Kuwait', title: 'Contact & Book Pickup', description: 'Contact KCROC to discuss your device and arrange pickup.', iconKey: 'wrench', weight: 50, commercialIntent: 'high' },
-    ];
-    return {
-      id: 'repairs_mega',
-      title: 'Repair Help',
-      featured,
-      sections: [{ title: 'Quick repair links', items: quickLinks }],
-    };
-  }
-
-  // 2. Brands Mega Menu
-  private static compileBrandsMegaMenu(): MegaMenuConfig {
-    const allBrands = (NAV_GRAPH.brands || []).map(b => this.compileNavEntity(b, 'Brand', 'cpu'));
-
-    // 🩹 FIX: paired with a new "/brands" index page + route (see App.tsx /
-    // pages/BrandsIndex.tsx) — previously there was no index page at all,
-    // so "/brands" 404'd and no dropdown item linked anywhere but individual
-    // brand pages.
-    const brandsIndex: NavEntity = {
-      id: 'brands_index',
-      slug: 'brands',
-      entityType: 'Page' as any,
-      primaryKeyword: 'brands',
-      title: `All Brands (${allBrands.length})`,
-      description: 'Every laptop brand we repair',
-      iconKey: 'cpu',
-      weight: 100,
-      commercialIntent: 'info',
-    };
-
-    return {
-      id: 'brands_mega',
-      title: 'Supported Brands',
-      // 🎨 CONSISTENCY FIX: all 6 brands now get the Guides-style card
-      // treatment, with just the index link tucked below.
-      featured: allBrands.slice(0, 6),
-      sections: [{ title: allBrands.length > 6 ? `More Brands (${allBrands.length - 6})` : 'Browse All Brands', items: [brandsIndex, ...allBrands.slice(6)] }]
-    };
-  }
-
-  // 3. Problems Mega Menu
-  private static compileProblemsMegaMenu(): MegaMenuConfig {
-    const allProblems = (NAV_GRAPH.problems || []).map(p => this.compileNavEntity(p, 'Problem', 'shield'));
-    const sortedProblems = [...allProblems].sort((a, b) => b.weight - a.weight);
-
-    // 🩹 FIX: paired with a new "/problems" index page + route (see App.tsx /
-    // pages/ProblemsIndex.tsx) — same missing-index-page issue as Brands.
-    const problemsIndex: NavEntity = {
-      id: 'problems_index',
-      slug: 'problems',
-      entityType: 'Page' as any,
-      primaryKeyword: 'problems',
-      title: `All Problems (${allProblems.length})`,
-      description: 'Every issue we diagnose and repair',
-      iconKey: 'shield',
-      weight: 100,
-      commercialIntent: 'info',
-    };
-
-    return {
-      id: 'problems_mega',
-      title: 'Common Problems',
-      // 🎨 CONSISTENCY FIX: top 6 problems by weight as cards, same as
-      // Guides; the remaining 8 (14 total) sit in the "More" section as
-      // compact links rather than crowding the card grid.
-      featured: sortedProblems.slice(0, 6),
-      sections: [{ title: `More Problems (${Math.max(0, sortedProblems.length - 6)})`, items: [problemsIndex, ...sortedProblems.slice(6)] }]
-    };
-  }
-
-  // 5. Pricing Mega Menu — pricing categories only; repair services stay
-  // in the dedicated Services mega menu.
-  private static compilePricingMegaMenu(): MegaMenuConfig {
-    const categories: NavEntity[] = [
-      { id: 'price_diagnostics', slug: 'pricing#price-list', entityType: 'Page' as any, primaryKeyword: 'diagnostics pricing', title: 'Diagnostics & System Setup', description: 'Free diagnostic plus Windows, malware and BIOS recovery starting points.', iconKey: 'search', weight: 90, commercialIntent: 'high' },
-      { id: 'price_thermal', slug: 'pricing#price-list', entityType: 'Page' as any, primaryKeyword: 'thermal service pricing', title: 'Thermal & Performance Tuning', description: 'Laptop and gaming PC cleaning, thermal and tuning price ranges.', iconKey: 'thermometer', weight: 80, commercialIntent: 'high' },
-      { id: 'price_hardware', slug: 'pricing#price-list', entityType: 'Page' as any, primaryKeyword: 'hardware replacement pricing', title: 'Hardware Replacements', description: 'Typical labor ranges for batteries, keyboards, screens and chassis work.', iconKey: 'laptop', weight: 70, commercialIntent: 'high' },
-      { id: 'price_board', slug: 'pricing#price-list', entityType: 'Page' as any, primaryKeyword: 'motherboard repair pricing', title: 'Advanced Motherboard Repair', description: 'Component-level, liquid-damage and MacBook board repair starting points.', iconKey: 'cpu', weight: 60, commercialIntent: 'high' },
-    ];
-
-    const priceIndex: NavEntity = {
-      id: 'pricing_index',
-      slug: 'pricing',
-      entityType: 'Page' as any,
-      primaryKeyword: 'pricing',
-      title: 'Full Price List',
-      description: 'See repair pricing and starting points before you book.',
-      iconKey: 'circle-dollar-sign',
-      weight: 100,
-      commercialIntent: 'high',
-    };
-
-    return {
-      id: 'pricing_mega',
-      title: 'Repair Pricing',
-      featured: categories,
-      sections: [{ title: 'Pricing overview', items: [priceIndex] }],
-    };
-  }
-
-  // 6. Blog Mega Menu
-  private static compileBlogMegaMenu(): MegaMenuConfig {
-    const toContentNavEntity = (entry: (typeof NAV_GRAPH.blogEntries)[number]): NavEntity => ({
-      id: entry.id,
-      slug: entry.slug,
-      entityType: 'Page' as any,
-      primaryKeyword: entry.primaryKeyword,
-      title: entry.title,
-      description: entry.description,
-      iconKey: entry.iconKey || 'laptop',
-      weight: 0,
-      commercialIntent: 'informational',
-    });
-
-    const bySlug = new Map<string, NavEntity>(NAV_GRAPH.blogEntries.map((entry) => [entry.slug, toContentNavEntity(entry)]));
-    const featuredPaths = [
-      'blog/why-is-my-laptop-so-slow',
-      'blog/laptop-buying-guide-kuwait-2026',
-      'blog/intel-core-ultra-vs-amd-ryzen-ai',
-      'blog/laptop-temperatures-kuwait-safe-cpu-gpu-temperatures',
-      'blog/why-8gb-ram-is-no-longer-enough-for-windows-11',
-      'blog/gaming-pc-mistakes-kuwait',
-    ];
-
-    const selectedFeatured = featuredPaths
-      .map((path) => bySlug.get(path))
-      .filter((item): item is NavEntity => Boolean(item));
-
-    // Keep the curated cards, but backfill them from the newest entries if a
-    // slug is renamed/removed. This prevents a stale hard-coded path from
-    // silently shrinking the menu.
-    const selectedIds = new Set(selectedFeatured.map((item) => item.id));
-    const fallbackFeatured = NAV_GRAPH.blogEntries
-      .map(toContentNavEntity)
-      .filter((item) => !selectedIds.has(item.id))
-      .slice(0, Math.max(0, 6 - selectedFeatured.length));
-
-    const featured = [...selectedFeatured, ...fallbackFeatured];
-    const featuredIds = new Set(featured.map((item) => item.id));
-    const allOthers = NAV_GRAPH.blogEntries
-      .map(toContentNavEntity)
-      .filter((item) => !featuredIds.has(item.id));
-
-    const blogIndex: NavEntity = {
-      id: 'blog_index',
-      slug: 'blog',
-      title: `All Posts (${NAV_GRAPH.blogEntries.length})`,
-      description: `Browse all ${NAV_GRAPH.blogEntries.length} unique KCROC blog articles`,
-      iconKey: 'laptop',
-      entityType: 'Page' as any,
-      primaryKeyword: 'blog',
-      weight: 100,
-      commercialIntent: 'informational',
-    };
-
-    return {
-      id: 'blog_mega',
-      title: 'Blog & Updates',
-      featured,
-      sections: [{
-        title: `More Articles (${allOthers.length})`,
-        items: [blogIndex, ...allOthers],
-      }],
-    };
-  }
-
-  // 7. News Mega Menu
-  private static compileNewsMegaMenu(): MegaMenuConfig {
-    const toContentNavEntity = (entry: (typeof NAV_GRAPH.newsEntries)[number]): NavEntity => ({
-      id: entry.id,
-      slug: entry.slug,
-      entityType: 'Page' as any,
-      primaryKeyword: entry.primaryKeyword,
-      title: entry.title,
-      description: entry.description,
-      iconKey: entry.iconKey || 'cpu',
-      weight: 0,
-      commercialIntent: 'informational',
-    });
-
-    const latest = NAV_GRAPH.newsEntries.map(toContentNavEntity).slice(0, 6);
-    const categories: NavEntity[] = [
-      { id: 'news_windows', slug: 'news?category=windows', title: 'Windows & Microsoft', description: 'Windows releases, updates, support changes and practical technician context.', iconKey: 'shield', entityType: 'Page' as any, primaryKeyword: 'windows news', weight: 0, commercialIntent: 'informational' },
-      { id: 'news_hardware', slug: 'news?category=hardware', title: 'Hardware', description: 'CPU, GPU, SSD, RAM and component technology news explained in practical terms.', iconKey: 'cpu', entityType: 'Page' as any, primaryKeyword: 'hardware news', weight: 0, commercialIntent: 'informational' },
-      { id: 'news_gaming', slug: 'news?category=gaming', title: 'Gaming Technology', description: 'Gaming hardware, drivers, performance and platform updates.', iconKey: 'gaming', entityType: 'Page' as any, primaryKeyword: 'gaming tech news', weight: 0, commercialIntent: 'informational' },
-      { id: 'news_apple', slug: 'news?category=apple', title: 'Apple & Mac', description: 'Mac, MacBook and Apple hardware/software news with repair implications.', iconKey: 'apple', entityType: 'Page' as any, primaryKeyword: 'apple mac news', weight: 0, commercialIntent: 'informational' },
-      { id: 'news_security', slug: 'news?category=cybersecurity', title: 'Cybersecurity', description: 'Security updates and device risks that matter to Windows and Mac users.', iconKey: 'shield', entityType: 'Page' as any, primaryKeyword: 'cybersecurity news', weight: 0, commercialIntent: 'informational' },
-      { id: 'news_ai', slug: 'news?category=ai', title: 'AI & PC Technology', description: 'AI PCs, processors, software features and changes affecting everyday computers.', iconKey: 'cpu', entityType: 'Page' as any, primaryKeyword: 'ai pc news', weight: 0, commercialIntent: 'informational' },
-    ];
-
-    const newsIndex: NavEntity = {
-      id: 'news_index',
-      slug: 'news',
-      title: `All News (${NAV_GRAPH.newsEntries.length})`,
-      description: 'Browse current KCROC technology news and technician analysis',
-      iconKey: 'cpu',
-      entityType: 'Page' as any,
-      primaryKeyword: 'tech news',
-      weight: 100,
-      commercialIntent: 'informational',
-    };
-
-    return {
-      id: 'news_mega',
-      title: 'Tech News',
-      featured: latest.length ? latest : categories,
-      sections: [{
-        title: latest.length ? 'News Categories' : 'News Desk',
-        items: latest.length ? [newsIndex, ...categories] : [newsIndex, ...categories],
-      }],
-    };
-  }
-
-  // 8. Guides Mega Menu
-  private static compileGuidesMegaMenu(): MegaMenuConfig {
-    const toContentNavEntity = (entry: (typeof NAV_GRAPH.guideEntries)[number]): NavEntity => ({
-      id: entry.id,
-      slug: entry.slug,
-      entityType: 'Page' as any,
-      primaryKeyword: entry.primaryKeyword,
-      title: entry.title,
-      description: entry.description,
-      iconKey: entry.iconKey || 'laptop',
-      weight: 0,
-      commercialIntent: 'informational',
-    });
-
-    const bySlug = new Map<string, NavEntity>(NAV_GRAPH.guideEntries.map((entry) => [entry.slug, toContentNavEntity(entry)]));
-    const featuredPaths = [
-      'guides/laptop-wont-turn-on',
-      'guides/dell-laptop-overheating',
-      'guides/why-is-my-laptop-so-hot',
-      'guides/laptop-battery-warning-signs',
-      'guides/bios-uefi-recovery-kuwait',
-      'guides/gamebar-presence-writer-fix',
-      'guides/windows-10-end-of-support',
-      'guides/windows-11-background-services-audit',
-      'guides/windows-11-settings-tweaks',
-    ];
-
-    const featured = featuredPaths
-      .map((path) => bySlug.get(path))
-      .filter((item): item is NavEntity => Boolean(item));
-
-    const featuredIds = new Set(featured.map((item) => item.id));
-    const additional = NAV_GRAPH.guideEntries
-      .map(toContentNavEntity)
-      .filter((item) => !featuredIds.has(item.id));
-
-    const guidesIndex: NavEntity = {
-      id: 'guides_index',
-      slug: 'guides',
-      title: `All Guides (${NAV_GRAPH.guideEntries.length})`,
-      description: 'Browse every KCROC troubleshooting and repair guide',
-      iconKey: 'laptop',
-      entityType: 'Page' as any,
-      primaryKeyword: 'guides',
-      weight: 100,
-      commercialIntent: 'informational',
-    };
-
-    return {
-      id: 'guides_mega',
-      title: 'DIY & Repair Guides',
-      featured,
-      sections: [{ title: additional.length ? `More Guides (${additional.length})` : 'Browse All Guides', items: [guidesIndex, ...additional] }],
-    };
-  }
-
-  // 9. Locations Mega Menu
-  private static compileLocationsMegaMenu(): MegaMenuConfig {
-    const locations = (NAV_GRAPH.locations || []).map(location => ({
-      id: location.id,
-      slug: `location/${location.slug}`,
-      entityType: 'Page' as any,
-      primaryKeyword: (location.title || '').toLowerCase(),
-      title: location.title === 'Hawalli Repair Center' ? 'Hawalli (Lab)' : location.title,
-      description: location.description || 'Computer and laptop repair service area with free pickup and delivery across Kuwait.',
-      iconKey: 'map-pin',
-      weight: location.navigationPriority ?? 0,
-      commercialIntent: 'transactional',
-    } as NavEntity)).sort((a, b) => b.weight - a.weight);
-
-    return {
-      id: 'locations_mega',
-      title: 'Service Areas',
-      featured: locations.slice(0, 6),
-      sections: [{
-        title: `Locations & Service Areas (${locations.length})`,
-        items: [
-          {
-            id: 'locations_index',
-            slug: 'locations',
-            entityType: 'Page' as any,
-            primaryKeyword: 'computer repair locations Kuwait',
-            title: 'Locations & Service Areas',
-            description: 'Browse KCROC location pages across Kuwait, including the Hawalli repair lab and pickup-and-delivery service areas.',
-            iconKey: 'map-pin',
-            weight: 100,
-            commercialIntent: 'transactional',
-          },
-          ...locations,
-        ],
-      }],
-    };
-  }
-
-  // 10. Resources Mega Menu — combines guides, blog and news
-  private static compileResourcesMegaMenu(): MegaMenuConfig {
-    const links: NavEntity[] = [
-      { id: 'resources-blog', slug: 'blog', title: 'Blog', description: '', iconKey: 'laptop', entityType: 'Page', primaryKeyword: 'tech blog Kuwait', weight: 70, commercialIntent: 'informational' },
-      { id: 'resources-news', slug: 'news', title: 'News', description: '', iconKey: 'newspaper', entityType: 'Page', primaryKeyword: 'tech news', weight: 60, commercialIntent: 'informational' },
-      { id: 'resources-guides', slug: 'guides', title: 'Guides', description: '', iconKey: 'book-open', entityType: 'Page', primaryKeyword: 'computer repair guides', weight: 80, commercialIntent: 'informational' },
-    ];
-
-    return {
-      id: 'resources_mega',
-      title: 'Resources',
-      featured: [],
-      sections: [{ title: 'Resources', items: links }],
-    };
-  }
-
-  // 9. About Mega Menu
-  private static compileAboutMegaMenu(): MegaMenuConfig {
-    return {
-      id: 'about_mega',
-      title: 'Company Info',
-      // 🎨 CONSISTENCY FIX: bumped from 4 to 6 featured cards (2 full rows,
-      // same as Guides) by folding FAQ and Privacy & Security — previously
-      // stranded in a separate "More" pill list — into the card grid.
-      featured: [
-        { id: 'a1', slug: 'about', title: 'About Us', description: 'Our story and the team behind KCROC', iconKey: 'laptop', entityType: 'Page' as any, primaryKeyword: 'about', weight: 0, commercialIntent: 'info' },
-        { id: 'a6', slug: 'contact', title: 'Contact', description: 'Get in touch or find our lab', iconKey: 'laptop', entityType: 'Page' as any, primaryKeyword: 'contact', weight: 0, commercialIntent: 'info' },
-        { id: 'a3', slug: 'faq', title: 'FAQ', description: 'Answers to common repair questions', iconKey: 'laptop', entityType: 'Page' as any, primaryKeyword: 'faq', weight: 0, commercialIntent: 'info' },
-        { id: 'a4', slug: 'privacy-security-kuwait', title: 'Privacy & Security', description: 'How we protect your data and devices', iconKey: 'shield', entityType: 'Page' as any, primaryKeyword: 'privacy', weight: 0, commercialIntent: 'info' },
-      ],
-      sections: [],
-    };
-  }
-
-  // Gallery Mega Menu — visual proof of real KCROC work plus clear next steps.
-  private static compileGalleryMegaMenu(): MegaMenuConfig {
-    const items: NavEntity[] = [
-      { id: 'gallery_index', slug: 'gallery', title: 'Repair Gallery', description: 'Browse real repair-work photos and workshop highlights.', iconKey: 'monitor', entityType: 'Page' as any, primaryKeyword: 'computer repair gallery Kuwait', weight: 100, commercialIntent: 'informational' },
-    ];
-    return {
-      id: 'gallery_mega',
-      title: 'Repair Gallery',
-      featured: items,
-      sections: [{ title: 'Explore KCROC', items: [
-        { id: 'gallery_about', slug: 'about', title: 'About KCROC', description: 'Meet the team and learn about our repair approach.', iconKey: 'shield', entityType: 'Page' as any, primaryKeyword: 'about KCROC', weight: 60, commercialIntent: 'informational' },
-        { id: 'gallery_services', slug: 'services', title: 'All Repair Services', description: 'Find the right service for your device or symptom.', iconKey: 'wrench', entityType: 'Page' as any, primaryKeyword: 'computer repair services Kuwait', weight: 50, commercialIntent: 'transactional' },
-      ] }],
-    };
-  }
-
-  public static compileNavigation(): CompiledNavigationModel {
-    return {
-      header: [
-        { id: 'nav_services', label: 'Services', href: '/services', hasMega: true, megaMenuId: 'services_mega' },
-        { id: 'nav_problems', label: 'Fix a Problem', href: '/problems', hasMega: true, megaMenuId: 'problems_mega' },
-        { id: 'nav_brands', label: 'Brands', href: '/brands', hasMega: true, megaMenuId: 'brands_mega' },
-        { id: 'nav_pricing', label: 'Pricing', href: '/pricing', hasMega: true, megaMenuId: 'pricing_mega' },
-        { id: 'nav_locations', label: 'Service Areas', href: '/locations', hasMega: true, megaMenuId: 'locations_mega' },
-        { id: 'nav_blog', label: 'Blog', href: '/blog', hasMega: true, megaMenuId: 'blog_mega' },
-        { id: 'nav_news', label: 'News', href: '/news', hasMega: true, megaMenuId: 'news_mega' },
-        { id: 'nav_guides', label: 'Guides', href: '/guides', hasMega: true, megaMenuId: 'guides_mega' },
-        { id: 'nav_about', label: 'About', href: '/about', hasMega: true, megaMenuId: 'about_mega' },
-        { id: 'nav_gallery', label: 'Gallery', href: '/gallery', hasMega: true, megaMenuId: 'gallery_mega' },
-      ],
-      megaMenus: {
-        services_mega: this.compileServicesMegaMenu(),
-        repairs_mega: this.compileRepairsMegaMenu(),
-        brands_mega: this.compileBrandsMegaMenu(),
-        problems_mega: this.compileProblemsMegaMenu(),
-        locations_mega: this.compileLocationsMegaMenu(),
-        pricing_mega: this.compilePricingMegaMenu(),
-        blog_mega: this.compileBlogMegaMenu(),
-        news_mega: this.compileNewsMegaMenu(),
-        guides_mega: this.compileGuidesMegaMenu(),
-        resources_mega: this.compileResourcesMegaMenu(),
-        about_mega: this.compileAboutMegaMenu(),
-        gallery_mega: this.compileGalleryMegaMenu(),
-      },
-      footer: {
-        sections: [
-          { title: 'Top Services', items: this.compileServicesMegaMenu().featured }
-        ]
-      }
-    };
-  }
-}
-
-// 🚀 PERF: The navigation model is derived purely from static, build-time
-// data (NAV_GRAPH) — it never changes at runtime. Compiling it once here,
-// at module load, means the work happens off the render path entirely
-// instead of running as a main-thread task inside Header's first render
-// (previously via `useMemo(() => NavigationCompiler.compileNavigation(), [])`,
-// which still has to execute synchronously on mount before paint).
-export const COMPILED_NAVIGATION: CompiledNavigationModel = NavigationCompiler.compileNavigation();
-
-/**
- * Localizes navigation presentation for the current route without rebuilding
- * the static navigation model. English remains the default; Arabic blog
- * routes receive their Arabic counterpart for items that have one.
- *
- * Keeping this transformation here means Header.tsx does not own blog/menu
- * content, while COMPILED_NAVIGATION can remain a build-time, immutable model.
- */
-// Arabic content is represented as explicit entries in the generated menu.
-// This map is reserved for future presentation-only locale swaps.
-const BLOG_ARABIC_VARIANTS: Record<string, Pick<NavEntity, 'slug' | 'title' | 'description' | 'primaryKeyword'>> = {};
-
-const ARABIC_HEADER_VARIANTS: Record<string, { label: string; href?: string }> = {
-  nav_services: { label: 'الخدمات', href: '/ar/services' },
-  nav_problems: { label: 'الأعطال' },
-  nav_brands: { label: 'الماركات' },
-  nav_pricing: { label: 'الأسعار', href: '/ar/pricing' },
-  nav_locations: { label: 'مناطق الخدمة', href: '/ar/near-me' },
-  nav_blog: { label: 'المدونة' },
-  nav_news: { label: 'الأخبار' },
-  nav_guides: { label: 'الأدلة' },
-  nav_about: { label: 'عن KCROC' },
-  nav_gallery: { label: 'معرض الصور' },
+const icons = { book: BookOpen, laptop: Cpu, pin: MapPin, news: Newspaper, price: Tag, wrench: Wrench, info: Info, diagnosis: Stethoscope, gallery: Images };
+type Group = {
+  label: string; icon: keyof typeof icons; allLabel: string; subtitle: string;
+  sections: { heading: [string, string]; items: { slug: string; title: string; ar: string; id?: string }[] }[];
 };
 
-export function getLocalizedNavigation(pathname: string): CompiledNavigationModel {
-  const isArabicRoute = isArabicPath(pathname);
+// Order reflects repair intent. Keep paired labels together and resolve language twins only once.
+const groups = {
+  services: {
+    label: 'Services', icon: 'wrench', allLabel: 'All repair services', subtitle: 'Choose your device or the part you need.',
+    sections: [
+      { heading: ['Laptops', 'اللابتوبات'], items: [
+        { slug: 'laptop-repair-kuwait', title: 'Laptop repair', ar: 'تصليح لابتوب' },
+        { slug: 'laptop-screen-repair-kuwait', title: 'Screen repair', ar: 'تصليح الشاشة' },
+        { slug: 'battery-replacement-kuwait', title: 'Battery replacement', ar: 'تبديل البطارية' },
+        { slug: 'laptop-charging-port-repair-kuwait', title: 'Charging port', ar: 'مدخل الشحن' },
+        { slug: 'laptop-liquid-damage-repair-kuwait', title: 'Liquid damage', ar: 'تصليح أضرار السوائل' },
+        { slug: 'laptop-keyboard-replacement-kuwait', title: 'Keyboard', ar: 'تبديل الكيبورد' },
+        { slug: 'laptop-hinge-repair-kuwait', title: 'Hinges', ar: 'تصليح المفصلات' },
+        { slug: 'laptop-touchpad-replacement-kuwait', title: 'Touchpad', ar: 'تبديل التاتش باد' },
+        { slug: 'laptop-charger-replacement-kuwait', title: 'Charger', ar: 'تبديل الشاحن' },
+        { slug: 'laptop-usb-hdmi-port-replacement-kuwait', title: 'USB & HDMI ports', ar: 'مداخل USB وHDMI' },
+      ] },
+      { heading: ['MacBook', 'ماك بوك'], items: [
+        { slug: 'macbook-repair-kuwait', title: 'MacBook repair', ar: 'تصليح ماك بوك' },
+        { slug: 'macbook-screen-replacement-kuwait', title: 'MacBook screen', ar: 'شاشة ماك بوك' },
+        { id: 'macbook_battery_replacement', slug: 'macbook-battery-replacement-kuwait', title: 'MacBook Battery Replacement', ar: 'تبديل بطارية ماك بوك' },
+        { slug: 'macbook-charging-port-repair-kuwait', title: 'MacBook charging port', ar: 'مدخل شحن الماك بوك' },
+        { slug: 'macbook-motherboard-repair-kuwait', title: 'MacBook motherboard', ar: 'مذربورد الماك بوك' },
+        { slug: 'macbook-keyboard-trackpad-replacement-kuwait', title: 'Keyboard & trackpad', ar: 'الكيبورد والتراك باد' },
+        { slug: 'macbook-liquid-damage-repair-kuwait', title: 'MacBook liquid damage', ar: 'أضرار السوائل بالماك بوك' },
+      ] },
+      { heading: ['Cooling', 'التبريد'], items: [
+        { slug: 'laptop-cleaning-thermal-paste-kuwait', title: 'Laptop cleaning & thermal paste', ar: 'تنظيف اللابتوب وتبديل المعجون' },
+        { slug: 'laptop-fan-replacement-kuwait', title: 'Laptop fan', ar: 'تبديل مروحة اللابتوب' },
+        { slug: 'gaming-laptop-cleaning-kuwait', title: 'Gaming laptop cleaning', ar: 'تنظيف لابتوب قيمنق' },
+        { slug: 'gaming-pc-cleaning-kuwait', title: 'Gaming PC cleaning', ar: 'تنظيف بي سي قيمنق' },
+      ] },
+      { heading: ['Desktop & gaming', 'المكتبي والقيمنق'], items: [
+        { slug: 'gaming-pc-repair-kuwait', title: 'Gaming PC repair', ar: 'تصليح بي سي قيمنق' },
+        { slug: 'gaming-laptop-repair-kuwait', title: 'Gaming laptop repair', ar: 'تصليح لابتوب قيمنق' },
+        { slug: 'desktop-pc-repair-kuwait', title: 'Desktop PC repair', ar: 'تصليح كمبيوتر مكتبي' },
+        { slug: 'all-in-one-computer-repair-kuwait', title: 'All-in-one PC', ar: 'كمبيوتر الكل في واحد' },
+        { slug: 'gaming-pc-upgrade-kuwait', title: 'Gaming PC upgrades', ar: 'تطوير بي سي قيمنق' },
+        { slug: 'pc-power-supply-replacement-kuwait', title: 'Power supply', ar: 'تبديل الباور سبلاي' },
+        { slug: 'gaming-pc-case-replacement-kuwait', title: 'PC case replacement', ar: 'تبديل كيس الكمبيوتر' },
+      ] },
+      { heading: ['Components & software', 'القطع والبرامج'], items: [
+        { slug: 'motherboard-repair-kuwait', title: 'Motherboard repair', ar: 'تصليح المذربورد' },
+        { slug: 'ssd-ram-upgrade-kuwait', title: 'SSD & RAM upgrades', ar: 'ترقية SSD والرام' },
+        { slug: 'windows-installation-kuwait', title: 'Windows installation', ar: 'تنزيل ويندوز' },
+        { slug: 'bios-repair-kuwait', title: 'BIOS repair', ar: 'تصليح البيوس' },
+        { slug: 'valorant-tpm-secure-boot-fix-kuwait', title: 'Valorant TPM & Secure Boot', ar: 'حل مشكلة TPM وSecure Boot بفالورانت' },
+      ] },
+    ],
+  },
+  problems: {
+    label: 'Problems', icon: 'diagnosis', allLabel: 'Find your problem', subtitle: 'Start with what your computer does.',
+    sections: [
+      { heading: ['Power & startup', 'التشغيل والشحن'], items: [
+        { slug: 'laptop-wont-turn-on', title: 'Laptop won’t turn on', ar: 'اللابتوب ما يشتغل' },
+        { slug: 'laptop-black-screen-kuwait', title: 'Power on, black screen', ar: 'يشتغل بس الشاشة سودة' },
+        { slug: 'laptop-plugged-in-not-charging', title: 'Plugged in, not charging', ar: 'الشاحن مشبوك وما يشحن' },
+        { slug: 'windows-wont-boot-kuwait', title: 'Windows won’t start', ar: 'ويندوز ما يفتح' },
+      ] },
+      { heading: ['Heat & performance', 'الحرارة والأداء'], items: [
+        { slug: 'laptop-overheating-kuwait', title: 'Laptop overheating', ar: 'اللابتوب يسخن' },
+        { slug: 'laptop-running-very-slow', title: 'Slow laptop', ar: 'اللابتوب بطيء' },
+        { slug: 'computer-freezing-crashing-kuwait', title: 'Freezes or crashes', ar: 'الجهاز يعلّق أو يطفي' },
+        { slug: 'blue-screen-of-death-bsod-fix-kuwait', title: 'Blue screen errors', ar: 'الشاشة الزرقا' },
+      ] },
+      { heading: ['Damage & input', 'الكسر والسوائل والكيبورد'], items: [
+        { slug: 'spilled-water-on-laptop', title: 'Spilled liquid', ar: 'انكب ماي على اللابتوب' },
+        { slug: 'laptop-screen-cracked-kuwait', title: 'Cracked screen', ar: 'الشاشة مكسورة' },
+        { slug: 'laptop-hinge-broken', title: 'Broken hinge', ar: 'المفصل مكسور' },
+        { slug: 'laptop-keyboard-not-working', title: 'Keyboard not working', ar: 'الكيبورد ما يشتغل' },
+      ] },
+    ],
+  },
+  brands: {
+    label: 'Brands', icon: 'laptop', allLabel: 'All laptop brands', subtitle: 'Find support for your laptop model.',
+    sections: [
+      { heading: ['Laptop repair by brand', 'تصليح حسب الماركة'], items: [
+        { slug: 'dell-laptop-repair-kuwait', title: 'Dell', ar: 'ديل' },
+        { slug: 'hp-laptop-repair-kuwait', title: 'HP', ar: 'إتش بي' },
+        { slug: 'lenovo-laptop-repair-kuwait', title: 'Lenovo', ar: 'لينوفو' },
+        { slug: 'asus-laptop-repair-kuwait', title: 'ASUS', ar: 'أسوس' },
+        { slug: 'acer-laptop-repair-kuwait', title: 'Acer', ar: 'إيسر' },
+        { slug: 'msi-laptop-repair-kuwait', title: 'MSI', ar: 'إم إس آي' },
+      ] },
+    ],
+  },
+  pricing: {
+    label: 'Pricing', icon: 'price', allLabel: 'Pricing', subtitle: '',
+    sections: [],
+  },
+  locations: {
+    label: 'Service Areas', icon: 'pin', allLabel: 'Locations & Service Areas', subtitle: 'Find the Hawalli lab or arrange pickup.',
+    sections: [
+      { heading: ['Lab & nearby areas', 'المختبر والمناطق القريبة'], items: [
+        { slug: 'location/hawalli', title: 'Hawalli lab', ar: 'مختبر حولي' },
+        { slug: 'near-me', title: 'Repair near me', ar: 'تصليح قريب مني' },
+        { slug: 'location/salmiya', title: 'Salmiya', ar: 'السالمية' },
+        { slug: 'location/jabriya', title: 'Jabriya', ar: 'الجابرية' },
+        { slug: 'location/bayan', title: 'Bayan', ar: 'بيان' },
+        { slug: 'location/rumaithiya', title: 'Rumaithiya', ar: 'الرميثية' },
+        { slug: 'location/mishref', title: 'Mishref', ar: 'مشرف' },
+      ] },
+      { heading: ['Kuwait City & suburbs', 'العاصمة وضواحيها'], items: [
+        { slug: 'location/kuwait-city', title: 'Kuwait City', ar: 'مدينة الكويت' },
+        { slug: 'location/abdullah-al-salem', title: 'Abdullah Al Salem', ar: 'ضاحية عبدالله السالم' },
+        { slug: 'location/shuwaikh-residential', title: 'Shuwaikh Residential', ar: 'الشويخ السكنية' },
+        { slug: 'location/adailiya', title: 'Adailiya', ar: 'العديلية' },
+        { slug: 'location/nuzha', title: 'Nuzha', ar: 'النزهة' },
+        { slug: 'location/shamiya', title: 'Shamiya', ar: 'الشامية' },
+        { slug: 'location/kaifan', title: 'Kaifan', ar: 'كيفان' },
+        { slug: 'location/yarmouk', title: 'Yarmouk', ar: 'اليرموك' },
+        { slug: 'location/qortuba', title: 'Qortuba', ar: 'قرطبة' },
+        { slug: 'location/surra', title: 'Surra', ar: 'السرة' },
+      ] },
+      { heading: ['Farwaniya & Jahra', 'الفروانية والجهراء'], items: [
+        { slug: 'location/farwaniya', title: 'Farwaniya', ar: 'الفروانية' },
+        { slug: 'location/jahra', title: 'Jahra', ar: 'الجهراء' },
+        { slug: 'location/khaitan', title: 'Khaitan', ar: 'خيطان' },
+        { slug: 'location/riggae', title: 'Riggae', ar: 'الرقعي' },
+      ] },
+      { heading: ['South & coast', 'الجنوب والساحل'], items: [
+        { slug: 'location/ahmadi', title: 'Ahmadi', ar: 'الأحمدي' },
+        { slug: 'location/fahaheel', title: 'Fahaheel', ar: 'الفحيحيل' },
+        { slug: 'location/mangaf', title: 'Mangaf', ar: 'المنقف' },
+        { slug: 'location/abu-halifa', title: 'Abu Halifa', ar: 'أبو حليفة' },
+        { slug: 'location/mahboula', title: 'Mahboula', ar: 'المهبولة' },
+        { slug: 'location/messila', title: 'Messila', ar: 'المسيلة' },
+        { slug: 'location/mubarak-al-kabeer', title: 'Mubarak Al Kabeer', ar: 'مبارك الكبير' },
+        { slug: 'location/sabah-al-salem', title: 'Sabah Al Salem', ar: 'صباح السالم' },
+      ] },
+    ],
+  },
+  about: {
+    label: 'About', icon: 'info', allLabel: 'About KCROC', subtitle: 'Meet the team behind the repairs.',
+    sections: [
+      { heading: ['Workshop & support', 'المختبر والتواصل'], items: [
+        { slug: 'gallery', title: 'Repair gallery', ar: 'صور التصليح' },
+        { slug: 'contact', title: 'Contact us', ar: 'تواصل معانا' },
+        { slug: 'faq', title: 'Frequently asked questions', ar: 'أسئلة متكررة' },
+        { slug: 'privacy-security-kuwait', title: 'Privacy & security', ar: 'خصوصيتك وأمان جهازك' },
+      ] },
+    ],
+  },
+  guides: {
+    label: 'Guides', icon: 'book', allLabel: 'Troubleshooting guides', subtitle: 'Step-by-step checks for hardware and Windows.',
+    sections: [
+      { heading: ['Laptop checks', 'فحص اللابتوب'], items: [
+        { slug: 'guides/laptop-wont-turn-on', title: 'Laptop won’t start', ar: 'اللابتوب ما يشتغل' },
+        { slug: 'guides/dell-laptop-overheating', title: 'Dell overheating', ar: 'حرارة لابتوب ديل' },
+        { slug: 'guides/why-is-my-laptop-so-hot', title: 'Laptop temperatures', ar: 'حرارة اللابتوب' },
+        { slug: 'guides/laptop-battery-warning-signs', title: 'Battery warning signs', ar: 'علامات تلف البطارية' },
+        { slug: 'guides/bios-uefi-recovery-kuwait', title: 'BIOS & UEFI recovery', ar: 'استرجاع البيوس' },
+        { slug: 'guides/bitlocker-recovery-key-after-bios-update', title: 'BitLocker after a BIOS update', ar: 'مفتاح BitLocker بعد تحديث البيوس' },
+      ] },
+      { heading: ['Windows & storage', 'ويندوز والتخزين'], items: [
+        { slug: 'guides/windows-troubleshooting-complete-guide', title: 'Windows troubleshooting', ar: 'حل مشاكل ويندوز' },
+        { slug: 'guides/ssd-not-detected-windows-11', title: 'SSD not detected', ar: 'ويندوز ما يتعرّف على SSD' },
+        { slug: 'guides/windows-11-connected-to-wifi-but-no-internet', title: 'Wi-Fi with no internet', ar: 'الواي فاي مشبوك بس ما في نت' },
+        { slug: 'guides/windows-11-wifi-keeps-disconnecting', title: 'Wi-Fi disconnects', ar: 'الواي فاي يفصل' },
+        { slug: 'guides/windows-11-update-problems', title: 'Update failures', ar: 'مشاكل التحديث' },
+        { slug: 'guides/windows-11-100-cpu-usage', title: 'CPU at 100%', ar: 'استخدام المعالج ١٠٠٪' },
+        { slug: 'guides/windows-11-settings-tweaks', title: 'Windows 11 settings', ar: 'إعدادات ويندوز ١١' },
+        { slug: 'guides/windows-11-background-services-audit', title: 'Background services', ar: 'خدمات الخلفية' },
+        { slug: 'guides/windows-10-end-of-support', title: 'Windows 10 support', ar: 'دعم ويندوز ١٠' },
+      ] },
+      { heading: ['Gaming', 'القيمنق'], items: [
+        { slug: 'guides/gaming-pc-not-turning-on-kuwait', title: 'PC won’t start', ar: 'البي سي ما يشتغل' },
+        { slug: 'guides/gaming-pc-black-screen-no-display-kuwait', title: 'No display', ar: 'ما في صورة' },
+        { slug: 'guides/gaming-gpu-artifacts-repair-kuwait', title: 'GPU artifacts', ar: 'تشويش كرت الشاشة' },
+        { slug: 'guides/gaming-pc-random-shutdown-kuwait', title: 'Random shutdowns', ar: 'البي سي يطفي فجأة' },
+        { slug: 'guides/windows-gaming-performance-stutter-fix', title: 'Game stutter', ar: 'تقطيع الألعاب' },
+        { slug: 'guides/gaming-pc-optimization-2026', title: 'Gaming PC settings', ar: 'إعدادات بي سي القيمنق' },
+        { slug: 'guides/windows-gaming-frame-time-stutter', title: 'Frame timing', ar: 'وقت عرض الفريمات' },
+        { slug: 'guides/shader-compilation-stutter-windows', title: 'Shader compilation', ar: 'تقطيع تجميع الشيدرز' },
+        { slug: 'guides/dpc-latency-gaming-stutter', title: 'DPC latency', ar: 'تأخير DPC' },
+        { slug: 'guides/gamebar-presence-writer-fix', title: 'Game Bar issues', ar: 'مشاكل Game Bar' },
+        { slug: 'guides/valorant-van-9001-9003', title: 'Valorant VAN 9001 / 9003', ar: 'أخطاء فالورانت 9001 و9003' },
+      ] },
+    ],
+  },
+  blog: {
+    label: 'Blog', icon: 'book', allLabel: 'Repair blog', subtitle: 'Buying advice, upgrades and maintenance.',
+    sections: [
+      { heading: ['Buying & upkeep', 'الشراء والعناية'], items: [
+        { slug: 'blog/laptop-buying-guide-kuwait-2026', title: 'Buying a laptop in Kuwait', ar: 'شلون تختار لابتوب بالكويت' },
+        { slug: 'blog/how-often-clean-laptop-replace-thermal-paste-kuwait', title: 'When to clean a laptop', ar: 'متى تنظف اللابتوب؟' },
+        { slug: 'blog/laptop-temperatures-kuwait-safe-cpu-gpu-temperatures', title: 'CPU & GPU temperatures', ar: 'حرارة المعالج وكرت الشاشة' },
+        { slug: 'blog/how-to-protect-laptop-screen', title: 'Protecting the screen', ar: 'حماية الشاشة' },
+        { slug: 'blog/laptop-repair-kuwait-2026', title: 'Repair options in Kuwait', ar: 'خيارات التصليح بالكويت' },
+      ] },
+      { heading: ['PC performance', 'أداء الكمبيوتر'], items: [
+        { slug: 'blog/why-is-my-laptop-so-slow', title: 'Why laptops slow down', ar: 'ليش اللابتوب يبطّئ؟' },
+        { slug: 'blog/why-8gb-ram-is-no-longer-enough-for-windows-11', title: 'Is 8 GB enough?', ar: 'تكفي ٨ جيجا رام؟' },
+        { slug: 'blog/windows-11-100-disk-usage-causes-solutions', title: 'Disk usage at 100%', ar: 'استخدام القرص ١٠٠٪' },
+        { slug: 'blog/intel-core-ultra-vs-amd-ryzen-ai', title: 'Core Ultra vs Ryzen AI', ar: 'مقارنة Core Ultra وRyzen AI' },
+        { slug: 'blog/pc-gaming-graphics-settings-better-visuals-fps', title: 'Game graphics settings', ar: 'إعدادات الجرافيكس' },
+        { slug: 'blog/gaming-pc-mistakes-kuwait', title: 'Gaming PC mistakes', ar: 'أخطاء تجميع البي سي' },
+        { slug: 'blog/gaming-pc-cooling', title: 'Gaming PC cooling', ar: 'تبريد البي سي' },
+        { slug: 'blog/10-reasons-why-people-are-dumping-windows-11', title: 'Windows 11 concerns', ar: 'ملاحظات على ويندوز ١١' },
+      ] },
+    ],
+  },
+  news: {
+    label: 'News', icon: 'news', allLabel: 'Technology news', subtitle: 'Windows, hardware and gaming updates.',
+    sections: [
+      { heading: ['Updates', 'المستجدات'], items: [
+        { slug: 'news/micron-mobile-nand-laptop-ssd-upgrade', title: 'Micron NAND & laptop SSDs', ar: 'ذاكرة Micron وأقراص SSD' },
+        { slug: 'news/windows-11-boot-loop-after-update-pxhlpa64', title: 'Windows update boot loop', ar: 'تكرار الإقلاع بعد التحديث' },
+        { slug: 'news/apple-m6-macbook-pro-imac-official-specs', title: 'Apple M6 specifications', ar: 'مواصفات Apple M6' },
+        { slug: 'news/nvidia-dlss-5-neural-rendering-explained', title: 'NVIDIA DLSS 5', ar: 'تقنية NVIDIA DLSS 5' },
+        { slug: 'news/ibm-quantum-system-two-nighthawk-r2-chicago', title: 'IBM Quantum System Two', ar: 'كمبيوتر IBM الكمي' },
+        { slug: 'news/microsoft-windows-surface-event-october-7-2026', title: 'Windows & Surface event', ar: 'مؤتمر ويندوز وسيرفس' },
+        { slug: 'news/windows-11-26h2-iso-released', title: 'Windows 11 26H2 ISO', ar: 'ملف ويندوز ١١ 26H2' },
+      ] },
+      { heading: ['Topics', 'المواضيع'], items: [
+        { slug: 'news?category=windows', title: 'Windows', ar: 'ويندوز' },
+        { slug: 'news?category=hardware', title: 'Hardware', ar: 'الهاردوير' },
+        { slug: 'news?category=gaming', title: 'Gaming technology', ar: 'تقنيات القيمنق' },
+        { slug: 'news?category=apple', title: 'Apple & Mac', ar: 'أبل وماك' },
+        { slug: 'news?category=ai', title: 'AI & PCs', ar: 'الذكاء الاصطناعي والكمبيوتر' },
+      ] },
+    ],
+  },
+  gallery: { label: 'Gallery', icon: 'gallery', allLabel: 'Gallery', subtitle: '', sections: [] },
+} satisfies Record<string, Group>;
 
-  if (!isArabicRoute) return COMPILED_NAVIGATION;
+type Key = keyof typeof groups;
+const arabic: Record<`nav_${Key}`, Omit<MenuCopy, 'allHref'> & { label: string }> = {
+  nav_services: { label: 'الخدمات', allLabel: 'كل خدمات التصليح', subtitle: 'اختار جهازك أو القطعة اللي تبي تصلحها.' },
+  nav_problems: { label: 'الأعطال', allLabel: 'شوف كل الأعطال', subtitle: 'شنو يصير لما تشغّل الجهاز؟' },
+  nav_brands: { label: 'الماركات', allLabel: 'كل الماركات', subtitle: 'اختار ماركة لابتوبك.' },
+  nav_pricing: { label: 'الأسعار', allLabel: 'الأسعار', subtitle: '' },
+  nav_locations: { label: 'مناطق الخدمة', allLabel: 'كل مناطق الخدمة', subtitle: 'شوف مكان مختبر حولي أو رتّب استلام جهازك.' },
+  nav_about: { label: 'عن KCROC', allLabel: 'عن المختبر', subtitle: 'تعرّف على فريق التصليح.' },
+  nav_guides: { label: 'الأدلة', allLabel: 'أدلة حل المشاكل', subtitle: 'خطوات لفحص الجهاز وحل مشاكل ويندوز.' },
+  nav_blog: { label: 'المدونة', allLabel: 'مدونة التصليح', subtitle: 'نصايح للشراء والتطوير والعناية بالجهاز.' },
+  nav_news: { label: 'الأخبار', allLabel: 'أخبار التقنية', subtitle: 'آخر أخبار ويندوز والهاردوير والألعاب.' },
+  nav_gallery: { label: 'الصور', allLabel: 'صور التصليح', subtitle: '' },
+};
 
-  const blogMenu = COMPILED_NAVIGATION.megaMenus.blog_mega;
-  const resourcesMenu = COMPILED_NAVIGATION.megaMenus.resources_mega;
-  const localize = (item: NavEntity): NavEntity => {
-    const variant = BLOG_ARABIC_VARIANTS[item.id];
-    return variant ? { ...item, ...variant } : item;
+export function getMenuCopy(id: string): MenuCopy {
+  const key = id.replace(/_mega$/, '') as Key;
+  const { allLabel, subtitle } = groups[key];
+  return { allLabel, subtitle, allHref: '/' + key };
+}
+
+export function localizeMenuCopy(id: string, copy: MenuCopy, ar: boolean): MenuCopy {
+  if (!ar) return copy;
+  const key = id.replace(/_mega$/, '') as Key;
+  return { ...arabic[`nav_${key}`], allHref: localizedSitePath(copy.allHref, 'ar') };
+}
+
+function compile(ar: boolean, editorial: boolean): MenuItem[] {
+  const path = (slug: string) => localizedSitePath('/' + slug, ar ? 'ar' : 'en');
+  const item = (key: Key): MenuItem => {
+    const group: Group = groups[key];
+    const sections: MenuSection[] = group.sections.map(({ heading, items }) => ({
+      title: heading[ar ? 1 : 0],
+      items: items.filter(row => !(editorial && row.slug === 'gallery')).map(row => ({
+        href: path(row.slug), label: ar ? row.ar : row.title,
+      })),
+    }));
+    return {
+      id: 'nav_' + key, label: ar ? arabic[`nav_${key}`].label : group.label,
+      href: path(key), icon: icons[group.icon], megaMenuId: key + '_mega', sections,
+    };
   };
+  if (editorial) return [item('guides'), item('blog'), item('news'), item('about'), item('gallery')];
 
-  return {
-    ...COMPILED_NAVIGATION,
-    header: COMPILED_NAVIGATION.header.map((link) => {
-      const variant = ARABIC_HEADER_VARIANTS[link.id];
-      return variant ? { ...link, label: variant.label, ...(variant.href ? { href: variant.href } : {}) } : link;
-    }),
-    megaMenus: blogMenu ? {
-      ...COMPILED_NAVIGATION.megaMenus,
-      resources_mega: {
-        ...resourcesMenu,
-        title: 'المصادر',
-        sections: resourcesMenu.sections.map((section) => ({
-          ...section,
-          title: 'المصادر',
-          items: section.items.map((item) => ({
-            ...item,
-            title: ARABIC_HEADER_VARIANTS[`nav_${item.slug}`].label,
-          })),
-        })),
-      },
-      blog_mega: {
-        ...blogMenu,
-        featured: blogMenu.featured.map(localize),
-        sections: blogMenu.sections.map(section => ({
-          ...section,
-          items: section.items.map(localize),
-        })),
-      },
-    } : COMPILED_NAVIGATION.megaMenus,
-  };
+  const resources = item('guides');
+  resources.id = 'nav_resources';
+  resources.label = ar ? 'المصادر' : 'Resources';
+  for (const key of ['blog', 'news'] as const) {
+    const { href, label, sections } = item(key);
+    resources.sections.push({ title: label, items: [{ href, label }, ...sections.flatMap(s => s.items)] });
+  }
+  return [item('services'), item('problems'), item('brands'), item('pricing'), item('locations'), resources, item('about')];
+}
+
+const standard = { en: compile(false, false), ar: compile(true, false) };
+const editorialLinks = compile(false, true);
+export function getLocalizedNavigation(pathname: string, editorial = false) {
+  return editorial ? editorialLinks : standard[isArabicPath(pathname) ? 'ar' : 'en'];
 }
