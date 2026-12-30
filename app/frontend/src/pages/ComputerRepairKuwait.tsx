@@ -15,10 +15,10 @@ import {
   Truck,
   Wrench,
 } from 'lucide-react';
-import { KCROC_GRAPH } from '../data/graph';
+import { COMMERCIAL as KCROC_GRAPH } from '../data/commercial.generated';
 import { IMAGES } from '../constants/images';
 import { getWarrantyLabel } from '../constants/businessPolicy';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/CommercialSEO';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
 

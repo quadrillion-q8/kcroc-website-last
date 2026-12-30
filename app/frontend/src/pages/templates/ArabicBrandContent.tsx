@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ShieldCheck, CheckCircle, Wrench, ArrowLeft, MapPin } from 'lucide-react';
-import { KCROC_GRAPH } from '../../data/graph';
+import { COMMERCIAL as KCROC_GRAPH } from '../../data/commercial.generated';
 import type { BrandEntity } from '../../types/knowledgeGraph';
-import { SEOEngine } from '../../core/components/SEOEngine';
+import { SEOEngine } from '../../core/components/CommercialSEO';
 import SchemaMarkup from '../../components/seo/SchemaMarkup';
 import { BrandFaultAdvice, WarrantyCheck } from '../../components/content/BrandRepairAdvice';
 import ServiceConversionActions from '../../components/content/ServiceConversionActions';
 import { buildWhatsAppLink, getPageWhatsAppLink } from '../../utils/whatsappIntent';
 import { localizedSitePath } from '../../utils/locale';
-import { arabicLocationInventory } from '../../utils/arabicLocationRoutes';
+import { arabicLocationInventory } from '../../utils/commercialAreas';
 import { ARABIC_SERVICE_COPY, arabicHomePrice } from '../../components/home/homeLocale';
 import { ARABIC_BRANDS, ARABIC_BRAND_FAMILY_GUIDANCE } from '../../data/brandArabic';
 

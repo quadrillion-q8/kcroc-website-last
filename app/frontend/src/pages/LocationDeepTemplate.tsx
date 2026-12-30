@@ -29,10 +29,11 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/CommercialSEO';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import MapComponent from '../components/MapComponent';
-import { KCROC_GRAPH } from '../data/graph';
+import { COMMERCIAL as KCROC_GRAPH } from '../data/commercial.generated';
+import { useDetail } from '../data/commercialRoute';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import { IMAGES } from '../constants/images';
 import CoreRepairPillars from '../components/content/CoreRepairPillars';
@@ -122,7 +123,7 @@ export default function LocationDeepTemplate() {
   });
   const [openFaqId, setOpenFaqId] = useState<string | null>(null);
 
-  const location = KCROC_GRAPH.locations.find((l) => l.slug === slug && l.isActive !== false);
+  const location = useDetail('Location');
   const business = KCROC_GRAPH.business;
 
   // Not a known location, or someone hits this route for the physical

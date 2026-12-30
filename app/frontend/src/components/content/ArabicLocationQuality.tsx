@@ -1,10 +1,10 @@
 import React,{useState} from 'react';
 import {Link} from 'react-router-dom';
-import {KCROC_GRAPH} from '../../data/graph';
+import { COMMERCIAL as KCROC_GRAPH } from '../../data/commercial.generated';
 import {localizedSitePath} from '../../utils/locale';
 import {buildWhatsAppLink} from '../../utils/whatsappIntent';
 import {useAnalytics} from '../../core/analytics/AnalyticsProvider';
-type LocationEntry=typeof KCROC_GRAPH.locations[number];
+import type { LocationEntity as LocationEntry } from '../../types/knowledgeGraph';
 const serviceCopy:Record<string,[string,string,string]>={
  'srv-laptop':['تصليح اللابتوب','عدم التشغيل أو التعليق أو مشكلة بالهيكل','نفصل بين مسارات الطاقة والإقلاع والعرض والتبريد حسب الموديل.'],
  'srv-screen':['شاشة اللابتوب','شاشة مكسورة أو سوداء أو فيها خطوط','نفحص اللوحة والكابل والموصل والإضاءة قبل مطابقة الشاشة.'],

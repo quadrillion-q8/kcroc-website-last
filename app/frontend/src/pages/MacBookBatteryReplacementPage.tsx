@@ -11,9 +11,9 @@ import {
   Truck,
   Zap
 } from 'lucide-react';
-import { KCROC_GRAPH } from '../data/graph';
+import { COMMERCIAL as KCROC_GRAPH } from '../data/commercial.generated';
 import { IMAGES } from '../constants/images';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/CommercialSEO';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { BatteryDecisionFacts, BatteryReviewLink, BatteryDiagnosticVisual } from '../components/content/MacBookBatteryExcellence';

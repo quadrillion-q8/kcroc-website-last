@@ -1,13 +1,15 @@
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import ServiceConversionActions from '../components/content/ServiceConversionActions';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/CommercialSEO';
 import { KCROC_POLICY } from '../constants/businessPolicy';
-import { KCROC_GRAPH } from '../data/graph';
+
+import { useDetail } from '../data/commercialRoute';
+import type { ServiceEntity } from '../types/knowledgeGraph';
 import { SSD_RAM_BRANDS, SSD_RAM_RELATED_SERVICES } from '../data/ssdRamUpgradeContent';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
 
 const id = 'srv-ssd-ram';
-const entity = KCROC_GRAPH.services.find(service => service.id === id)!;
+
 const { min, max, currency } = KCROC_POLICY.ssdRamInstallationLabour;
 const whatsapp = buildWhatsAppLink('Hi KCROC, I need an SSD or RAM compatibility check. Device model or desktop motherboard: ____. Desired capacity or performance issue: ____. Kuwait pickup area: ____. Please confirm compatible options and pricing.');
 
@@ -22,7 +24,7 @@ const panel = 'rounded-2xl border border-stone-300 bg-[var(--kcroc-ui-surface-li
 const heading = 'text-2xl font-bold leading-snug sm:text-3xl';
 const link = 'inline-flex min-h-11 items-center font-bold text-[#8f4f2c] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f4f2c]';
 
-type UpgradeImage = NonNullable<typeof entity.contentImages>[number];
+type UpgradeImage = NonNullable<ServiceEntity['contentImages']>[number];
 
 function UpgradeFigure({ image, eager = false }: { image: UpgradeImage; eager?: boolean }) {
   return (
@@ -34,6 +36,8 @@ function UpgradeFigure({ image, eager = false }: { image: UpgradeImage; eager?: 
 }
 
 export default function SsdRamUpgradePage() {
+  const entity = useDetail('Service');
+  if (!entity) return <Navigate to="/404" replace />;
   const hero = entity.contentImages?.find(image => image.placement === 'hero');
   const storage = entity.contentImages?.find(image => image.placement === 'coreFeatures');
   const memory = entity.contentImages?.find(image => image.placement === 'commonIssues');

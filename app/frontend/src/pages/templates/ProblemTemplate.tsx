@@ -2,8 +2,9 @@
 import React from 'react';
 import './ProblemTemplate.css';
 import { useLocation, Navigate, Link } from 'react-router-dom';
-import { KCROC_GRAPH } from '../../data/graph';
-import { SEOEngine } from '../../core/components/SEOEngine';
+import { COMMERCIAL as KCROC_GRAPH } from '../../data/commercial.generated';
+import { useDetail } from '../../data/commercialRoute';
+import { SEOEngine } from '../../core/components/CommercialSEO';
 import { buildWhatsAppLink, getIntentWhatsAppLink } from '../../utils/whatsappIntent';
 import { AlertOctagon, CheckCircle2, ShieldAlert, ArrowRight, Wrench, MapPin, HelpCircle, BookOpen, Clock3, ExternalLink } from 'lucide-react';
 
@@ -74,7 +75,7 @@ const ProblemTemplate: React.FC = () => {
   const selectedThermalGuidance = THERMAL_TRIAGE_OPTIONS.find((option) => option.id === thermalPattern) ?? THERMAL_TRIAGE_OPTIONS[0];
   const slug = location.pathname.replace(/^\/+/, ''); 
   
-  const problem = KCROC_GRAPH.problems.find(p => p.slug === slug);
+  const problem = useDetail('Problem');
 
   if (!problem) return <Navigate to="/404" replace />;
 

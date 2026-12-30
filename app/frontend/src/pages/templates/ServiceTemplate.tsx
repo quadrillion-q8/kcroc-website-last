@@ -3,8 +3,9 @@ import { ScreenQuoteGuide } from '../../components/service/ScreenQuoteGuide';
 import './ServiceTemplateLaptopLayout.css';
 import { Navigate, Link } from 'react-router-dom';
 import { ShieldCheck, MessageCircle, ChevronDown, AlertTriangle, ArrowRight } from 'lucide-react';
-import { KCROC_GRAPH } from '../../data/graph';
-import { SEOEngine } from '../../core/components/SEOEngine';
+import { COMMERCIAL as KCROC_GRAPH } from '../../data/commercial.generated';
+import { useDetail } from '../../data/commercialRoute';
+import { SEOEngine } from '../../core/components/CommercialSEO';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 import { buildWhatsAppLink, macbookScreenRequest, repairRequestFor } from '../../utils/whatsappIntent';
 import CoreRepairPillars from '../../components/content/CoreRepairPillars';
@@ -54,7 +55,7 @@ interface ServiceTemplateProps {
 export default function ServiceTemplate({ entityId }: ServiceTemplateProps) {
   const { trackConversion } = useAnalytics();
 
-  const entity = KCROC_GRAPH.services.find((e) => e.id === entityId);
+  const entity = useDetail('Service');
 
   if (!entity) {
     console.warn(`[ServiceTemplate] No service found for entityId: ${entityId}`);

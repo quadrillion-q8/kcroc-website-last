@@ -1,7 +1,7 @@
 // File: app/frontend/src/core/routing/DynamicRoutes.tsx
 import React, { lazy } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
-import { KCROC_GRAPH } from '../../data/graph';
+import { COMMERCIAL as KCROC_GRAPH } from '../../data/commercial.generated';
 
 // Lazy load the templates only when a route matches
 const SsdRamUpgradePage = lazy(() => import('../../pages/SsdRamUpgradePage'));

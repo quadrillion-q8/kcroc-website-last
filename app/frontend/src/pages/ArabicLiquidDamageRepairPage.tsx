@@ -15,8 +15,8 @@ import {
   Truck,
   Wrench,
 } from 'lucide-react';
-import { KCROC_GRAPH } from '../data/graph';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { COMMERCIAL as KCROC_GRAPH } from '../data/commercial.generated';
+import { SEOEngine } from '../core/components/CommercialSEO';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import './templates/ServiceTemplateLaptopLayout.css';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
