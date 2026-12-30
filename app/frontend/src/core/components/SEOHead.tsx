@@ -1129,7 +1129,7 @@ export const SEOHead: React.FC<SEOEngineProps & { graph: SEOProjectionGraph }> =
   // URLs are normalized to absolute URLs because social crawlers and Discover
   // need a fetchable canonical asset URL.
   const images: { src: string; placement?: string; width?: number; height?: number }[] =
-    'contentImages' in entity && Array.isArray(entity.contentImages) ? entity.contentImages : [];
+    entity.entityType === 'Problem' && 'contentImages' in entity && Array.isArray(entity.contentImages) ? entity.contentImages : [];
   const contentImage = images?.find(image => image.placement === 'hero') ?? images?.[0];
 
   // Last-resort, first-party image selection for article/guide routes that do

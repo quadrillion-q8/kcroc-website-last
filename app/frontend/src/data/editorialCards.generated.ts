@@ -27,6 +27,7 @@ export const EDITORIAL_CARDS: Omit<BlogPost, "content">[] = [
     "author": "KCROC Editorial Desk",
     "category": "AI & PC Technology",
     "readTime": "7 min read",
+    "editorialFormat": "engineering-analysis",
     "contentType": "news"
   },
   {
