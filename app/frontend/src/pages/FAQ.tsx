@@ -230,7 +230,7 @@ export default function FAQ() {
         {categories.length === 0 ? (
           <div className="text-center py-20 bg-slate-900/30 rounded-3xl border border-slate-800 border-dashed">
             <Search className="mx-auto text-slate-600 mb-4" size={40} aria-hidden="true" />
-            <h3 role="status" className="text-xl font-bold text-white mb-2">No exact matches found</h3>
+            <p role="status" className="text-xl font-bold text-white mb-2">No exact matches found</p>
             <p className="text-slate-400">Try adjusting your search terms or browse the categories.</p>
           </div>
         ) : (
@@ -284,7 +284,9 @@ export default function FAQ() {
 
                         <div className="px-6 pb-6 text-slate-300 leading-relaxed text-base md:text-lg border-t border-slate-800/50 mt-2 pt-6">
                           {faq.answer}
-                          <div className="mt-3 flex flex-wrap items-center gap-4">
+                        </div>
+                        <div className="px-6 pb-5">
+                          <div className="flex flex-wrap items-center gap-4">
                             <button type="button" onClick={(e) => copyToClipboard(faq.id, e)}
                               className="inline-flex min-h-11 items-center gap-2 underline">
                               {isCopied ? <CheckCircle2 size={16} aria-hidden="true" /> : <LinkIcon size={16} aria-hidden="true" />}

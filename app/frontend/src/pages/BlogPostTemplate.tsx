@@ -1681,7 +1681,7 @@ export default function BlogPostTemplate() {
               {post.image && (
                 <figure className="mb-6">
                   <div data-kcroc-editorial-hero-image="true" className="rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl">
-                    <img src={post.image} alt={post.imageAlt || post.title} {...(post.imageDimensions ?? imageDimensions(post.image))} className="block w-full h-auto object-cover" loading="eager" decoding="async" fetchPriority="high" />
+                    <img src={post.image} alt={post.imageAlt || post.title} {...(post.imageDimensions ?? imageDimensions(post.image))} style={!post.imageDimensions && post.image.startsWith('https://') ? { aspectRatio: 'auto 16 / 9' } : undefined} className="block w-full h-auto object-cover" loading="eager" decoding="async" fetchPriority="high" />
                   </div>
                   {post.imageCaption && (
                     <figcaption className="mt-2 text-center text-xs leading-5 text-slate-500">

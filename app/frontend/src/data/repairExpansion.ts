@@ -1,3 +1,4 @@
+import { imageDimensions } from '../utils/imageDimensions';
 // First-wave bilingual repair offerings. Publish only after a capability/parts review.
 // Each page owns a distinct repair procedure; do not add excluded services here.
 import type { ServiceEntity, WebPageEntity } from '../types/knowledgeGraph';
@@ -1159,7 +1160,7 @@ export const REPAIR_EXPANSION_ENTITIES: Record<string, ServiceEntity | WebPageEn
       relatedBrandIds: [], relatedResourcePaths: [{ label: 'Related repair service', path: item.parent }],
       relatedLocationIds: ['loc-hawalli'], relatedCaseStudyIds: [],
       contentImages: [
-        { src: item.photo, alt: 'hero' in item ? item.hero[1] : item.title + ' - repair process illustration from KCROC image library', placement: 'hero', ...('ogPhoto' in item ? { width: 1440, height: 810 } : {}) },
+        { src: item.photo, alt: 'hero' in item ? item.hero[1] : item.title + ' - repair process illustration from KCROC image library', placement: 'hero', ...('ogPhoto' in item ? { width: 1440, height: 810 } : imageDimensions(item.photo)) },
         { src: item.pricingPhoto, alt: 'detail' in item ? item.detail[1] : item.title + ' - complementary internal component view', placement: 'coreFeatures' },
       ],
       coreFeatures: [...item.checks], faqs: enFaqs,

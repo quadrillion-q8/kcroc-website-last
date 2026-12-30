@@ -1,3 +1,4 @@
+import { imageDimensions } from '../utils/imageDimensions';
 import { TouchpadGuide } from './TouchpadGuide';
 import { GamingUpgradeGuide } from './GamingUpgradeGuide';
 import { MacBoardGuide } from './MacBoardGuide';
@@ -105,6 +106,8 @@ export default function RepairExpansionPage() {
   const locale = ar ? 'ar' : 'en';
   const t = (english: string, arabic: string) => ar ? arabic : english;
   const copy = ar ? item.ar : item;
+  const heroSize = imageDimensions(item.photo);
+  const detailSize = imageDimensions('detailPhoto' in item ? item.detailPhoto : item.pricingPhoto);
   const isTouchpad = item.id === 'srv-touchpad';
   const isUpgrade = item.id === 'srv-gaming-upgrade';
   const isMacBoard = item.id === 'srv-macbook-motherboard';
@@ -256,8 +259,8 @@ export default function RepairExpansionPage() {
                 <div className="kcroc-repair-image-wrap">
                   <img
                     src={item.photo}
-                    width={isTouchpad ? 1400 : specialist ? 1440 : isMacSpill || isValorant ? 1400 : undefined}
-                    height={isTouchpad ? 1400 : specialist ? 810 : isMacSpill || isValorant ? 1400 : undefined}
+                    width={isTouchpad ? 1400 : specialist ? 1440 : isMacSpill || isValorant ? 1400 : heroSize.width}
+                    height={isTouchpad ? 1400 : specialist ? 810 : isMacSpill || isValorant ? 1400 : heroSize.height}
                     alt={ar ? visual.hero.ar : visual.hero.en}
                     data-kcroc-service-photo="hero"
                     loading="eager"
@@ -393,8 +396,8 @@ export default function RepairExpansionPage() {
               <figure className="kcroc-repair-detail-figure">
                 <img
                   src={'detailPhoto' in item ? item.detailPhoto : item.pricingPhoto}
-                  width={isUpgrade ? 1000 : specialist || isMacSpill || isValorant ? 1400 : undefined}
-                  height={isUpgrade ? 1000 : specialist || isMacSpill || isValorant ? 1400 : undefined}
+                  width={isUpgrade ? 1000 : specialist || isMacSpill || isValorant ? 1400 : detailSize.width}
+                  height={isUpgrade ? 1000 : specialist || isMacSpill || isValorant ? 1400 : detailSize.height}
                   alt={ar ? visual.detail.ar : visual.detail.en}
                   data-kcroc-service-photo="detail"
                   loading="lazy"

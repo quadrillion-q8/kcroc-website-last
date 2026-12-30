@@ -104,7 +104,7 @@ const sizes: Record<string, readonly [number, number]> = {
   '/images/zotac-gaming-graphics-card-gpu-upgrade.webp': [1000, 1000],
 };
 
-export function imageDimensions(src: string) {
+export function imageDimensions(src: string): { width?: number; height?: number } {
   const size = sizes[src];
   return size ? { width: size[0], height: size[1] } : {};
 }
