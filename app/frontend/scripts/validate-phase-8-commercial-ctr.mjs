@@ -6,7 +6,7 @@ const domain='https://www.computerrepairkuwait.com';
 const targets={
   "/ar/brands/hp-laptop-repair-kuwait": {
     "title": "تصليح لابتوب HP في الكويت – مختبر مستقل | KCROC",
-    "description": "لابتوب HP ما يشحن أو يطفي فجأة؟ نفحصه مجاناً في مختبرنا المستقل بحولي، غير المعتمد من HP. بعض التصليحات تبدأ من 15 د.ك مع استلام وتوصيل مجاني."
+    "description": "خلص ضمان لابتوب HP؟ مختبرنا بحولي مستقل ومو مركز معتمد من HP. دزّ لنا رقم الموديل ووصف العطل. بعض التصليحات تبدأ من 15 د.ك بعد الفحص، والاستلام مجاني."
   },
   "/laptop-liquid-damage-repair-kuwait": {
     "title": "Laptop Liquid Damage Repair Kuwait – Free Diagnosis",
@@ -29,8 +29,8 @@ const targets={
     "description": "Windows laptop battery replacement cost in Kuwait: external removable batteries from 15 KD and internal from 25 KD, with free installation. We check battery health, charging and model fit before confirming availability and your quote. Free pickup and delivery."
   },
   "/hp-laptop-repair-kuwait": {
-    "title": "HP Laptop Repair Kuwait – Independent Specialists | KCROC",
-    "description": "HP laptop not charging? Independent lab, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable. Free pickup."
+    "title": "HP Laptop Repair Kuwait | Independent Hawalli Lab | KCROC",
+    "description": "Out-of-warranty HP laptop? Our independent Hawalli lab is not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN and Victus. Selected repairs from 15 KWD."
   },
   "/lenovo-laptop-repair-kuwait": {
     "title": "Lenovo Laptop Service & Repair Kuwait | Independent Lab | KCROC",
@@ -38,11 +38,11 @@ const targets={
   },
   "/location/hawalli": {
     "title": "Computer & Laptop Repair Hawalli | Ibn Khaldoun St | KCROC",
-    "description": "Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup."
+    "description": "Walk in for laptop or PC repair on Ibn Khaldoun St, Hawalli. Al Mullah Complex, Basement Shop 19. Open daily 10 AM–10 PM. Free initial check and pickup."
   },
   "/location/salmiya": {
     "title": "Laptop & Computer Repair Salmiya | Free Pickup | KCROC",
-    "description": "Liquid spill or MacBook won’t turn on? Free pickup and return in Salmiya, Bidaa and Salwa. Get a quote from our Hawalli lab before repair."
+    "description": "Book free laptop or PC pickup in Salmiya, Bidaa or Salwa. Get a quote before repair at our Hawalli lab and free delivery back to your home or office."
   },
   "/location/farwaniya": {
     "title": "Computer & Laptop Repair Farwaniya | Free Pickup | KCROC",
@@ -54,7 +54,7 @@ const targets={
   },
   "/ar/computer-repair-salmiya": {
     "title": "تصليح لابتوب وكمبيوتر السالمية | استلام مجاني | KCROC",
-    "description": "لابتوبك انكب عليه ماي أو الماك بوك ما يشتغل؟ نستلمه من السالمية أو البدع أو سلوى ونرجعه مجاناً. نفحصه في مختبر KCROC بحولي ونعطيك السعر قبل التصليح."
+    "description": "نستلم اللابتوب أو الكمبيوتر من بيتك أو مكتبك بالسالمية أو البدع أو سلوى. نفحصه في مختبر KCROC بحولي ونعطيك السعر قبل التصليح. الاستلام والتوصيل مجاناً."
   }
 };
 for (const [route, expected] of Object.entries(targets)) {
@@ -137,4 +137,14 @@ for (const [route, phrase] of Object.entries({
     const url = new URL($(link).attr('href'));
     return url.pathname === '/96555301913' && url.searchParams.get('text')?.includes(phrase);
   }), route+' missing bilingual repair or pickup prompt');
+}
+
+for (const prefix of ['', '/ar']) {
+  const route = prefix + '/computer-repair-kuwait';
+  const $ = load(fs.readFileSync(path.join('dist', route + '.html'), 'utf8'));
+  const links = $('main [data-laptop-power-links] a');
+  assert.deepEqual(links.map((_, el) => $(el).attr('href')).get(), [
+    prefix + '/laptop-wont-turn-on',
+    prefix + '/laptop-plugged-in-not-charging'
+  ], route + ' must distinguish no power from a charging fault in the current language');
 }

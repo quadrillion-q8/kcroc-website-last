@@ -1828,6 +1828,11 @@ function ArabicComputerRepairPage({
             <p className="mt-4 leading-8 text-slate-400">
               سواء تدور على مصلح كمبيوتر أو محل تصليح كمبيوترات في الكويت، ابدأ من الأعراض الظاهرة. نحدد نوع صيانة الكمبيوتر المطلوبة قبل ما نفترض أن قطعة معينة لازم تتبدل. خدمتنا لشاشات اللابتوب المدمجة، مو المونيتور المنفصل.
             </p>
+            <p className="mt-4 font-semibold text-white">شنو يصير لما توصل الشاحن؟</p>
+            <div className="flex flex-wrap gap-x-6" data-laptop-power-links>
+              <Link to="/ar/laptop-wont-turn-on" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">اللابتوب ما يشتغل</Link>
+              <Link to="/ar/laptop-plugged-in-not-charging" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">اللابتوب يشتغل بس ما يشحن</Link>
+            </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {issueCards.map((item) => (

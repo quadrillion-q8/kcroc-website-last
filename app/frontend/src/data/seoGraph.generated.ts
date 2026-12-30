@@ -2177,8 +2177,8 @@ export const SEO_GRAPH = {
       "title": "Home",
       "slug": "",
       "seo": {
-        "title": "Laptop & Computer Repair Kuwait | KCROC Repair Lab",
-        "description": "Need laptop or PC repair? Get free pickup across Kuwait and a free initial check at KCROC’s Hawalli lab. Quote before work and a 30-day repair warranty.",
+        "title": "Laptop & Computer Repair Shop in Kuwait | KCROC Hawalli",
+        "description": "Visit our computer repair shop in Hawalli or book free pickup across Kuwait. Get a free initial check, a quote before work and a 30-day repair warranty.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/",
         "locale": "en_KW",
         "alternates": {
@@ -2261,7 +2261,7 @@ export const SEO_GRAPH = {
       "slug": "ar",
       "seo": {
         "title": "KCROC الكويت | مختبر تصليح الكمبيوتر واللابتوب في حولي",
-        "description": "تبي تصلّح لابتوبك أو كمبيوترك؟ نستلمه ونوصله مجاناً بكل الكويت. الفحص الأولي مجاني بمختبر KCROC بحولي. نعطيك السعر قبل التصليح وضمان 30 يوم على التصليح.",
+        "description": "تبي تصلّح لابتوبك أو كمبيوترك؟ مرّ علينا بمختبر KCROC بحولي أو احجز استلام وتوصيل مجاني بكل الكويت. الفحص الأولي مجاني، ونعطيك السعر قبل التصليح وضمان 30 يوم عليه.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar",
         "locale": "ar_KW",
         "alternates": {
@@ -2284,7 +2284,7 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "تبي تصلّح لابتوبك أو كمبيوترك؟ نستلمه ونوصله مجاناً بكل الكويت. الفحص الأولي مجاني بمختبر KCROC بحولي. نعطيك السعر قبل التصليح وضمان 30 يوم على التصليح.",
+      "description": "تبي تصلّح لابتوبك أو كمبيوترك؟ مرّ علينا بمختبر KCROC بحولي أو احجز استلام وتوصيل مجاني بكل الكويت. الفحص الأولي مجاني، ونعطيك السعر قبل التصليح وضمان 30 يوم عليه.",
       "featuredFAQIds": [
         "faq-ar-home-motherboard",
         "faq-ar-home-pickup",
@@ -3371,7 +3371,7 @@ export const SEO_GRAPH = {
       "slug": "computer-repair-kuwait",
       "seo": {
         "title": "Computer Repair Kuwait | PC, Laptop & MacBook | KCROC",
-        "description": "Computer repair in Kuwait for desktops, laptops, gaming PCs and MacBooks. Diagnosis first, free pickup and delivery, a clear quote before repair and 30-day warranty.",
+        "description": "Need a computer technician in Kuwait? We collect desktops, laptops, gaming PCs and MacBooks for free. Our Hawalli lab checks the fault and quotes before repair.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/computer-repair-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -3396,7 +3396,7 @@ export const SEO_GRAPH = {
           }
         ]
       },
-      "description": "Computer repair in Kuwait for desktops, laptops, gaming PCs and MacBooks. Diagnosis first, free pickup and delivery, a clear quote before repair and 30-day warranty.",
+      "description": "Need a computer technician in Kuwait? We collect desktops, laptops, gaming PCs and MacBooks for free. Our Hawalli lab checks the fault and quotes before repair.",
       "featuredFAQIds": [
         "faq-cost",
         "faq-pick-and-drop",
@@ -3412,8 +3412,8 @@ export const SEO_GRAPH = {
       "title": "تصليح كمبيوتر في الكويت",
       "slug": "ar/computer-repair-kuwait",
       "seo": {
-        "title": "تصليح كمبيوتر في الكويت | فني كمبيوتر واستلام مجاني | KCROC",
-        "description": "تدور على فني كمبيوتر بالكويت؟ نصلح الكمبيوتر واللابتوب في مختبرنا بحولي. فحص أولي واستلام وتوصيل مجاني، سعر قبل التصليح وضمان 30 يومًا على الإصلاح.",
+        "title": "فني كمبيوتر بالكويت | تصليح بالورشة واستلام مجاني | KCROC",
+        "description": "تدور على فني كمبيوتر بالكويت؟ نستلم البي سي أو اللابتوب من بيتك أو مكتبك ونفحصه بمختبرنا بحولي. الفحص الأولي والتوصيل مجاناً، ونعطيك السعر قبل لا نبلّش.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -3732,7 +3732,7 @@ export const SEO_GRAPH = {
       "slug": "ar/computer-repair-hawalli",
       "seo": {
         "title": "تصليح كمبيوتر ولابتوب في حولي | شارع ابن خلدون | KCROC",
-        "description": "تصليح كمبيوتر حولي في مختبر KCROC، شارع ابن خلدون، مجمع الملا، السرداب محل 19. يوميًا 10 ص–10 م، فحص واستلام مجاني.",
+        "description": "تدور على فني كمبيوتر بحولي؟ تلقانا بشارع ابن خلدون، مجمع الملا، السرداب، محل 19. نفتح كل يوم من 10 الصبح لي 10 بالليل. الفحص الأولي والاستلام مجاناً.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-hawalli",
         "locale": "ar_KW",
         "alternates": {
@@ -3770,7 +3770,7 @@ export const SEO_GRAPH = {
       "slug": "ar/computer-repair-salmiya",
       "seo": {
         "title": "تصليح لابتوب وكمبيوتر السالمية | استلام مجاني | KCROC",
-        "description": "لابتوبك انكب عليه ماي أو الماك بوك ما يشتغل؟ نستلمه من السالمية أو البدع أو سلوى ونرجعه مجاناً. نفحصه في مختبر KCROC بحولي ونعطيك السعر قبل التصليح.",
+        "description": "نستلم اللابتوب أو الكمبيوتر من بيتك أو مكتبك بالسالمية أو البدع أو سلوى. نفحصه في مختبر KCROC بحولي ونعطيك السعر قبل التصليح. الاستلام والتوصيل مجاناً.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/computer-repair-salmiya",
         "locale": "ar_KW",
         "alternates": {
@@ -4434,7 +4434,7 @@ export const SEO_GRAPH = {
       "slug": "ar/brands/hp-laptop-repair-kuwait",
       "seo": {
         "title": "تصليح لابتوب HP في الكويت – مختبر مستقل | KCROC",
-        "description": "لابتوب HP ما يشحن أو يطفي فجأة؟ نفحصه مجاناً في مختبرنا المستقل بحولي، غير المعتمد من HP. بعض التصليحات تبدأ من 15 د.ك مع استلام وتوصيل مجاني.",
+        "description": "خلص ضمان لابتوب HP؟ مختبرنا بحولي مستقل ومو مركز معتمد من HP. دزّ لنا رقم الموديل ووصف العطل. بعض التصليحات تبدأ من 15 د.ك بعد الفحص، والاستلام مجاني.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar/brands/hp-laptop-repair-kuwait",
         "locale": "ar_KW",
         "alternates": {
@@ -8189,7 +8189,7 @@ export const SEO_GRAPH = {
       "slug": "hawalli",
       "seo": {
         "title": "Computer & Laptop Repair Hawalli | Ibn Khaldoun St | KCROC",
-        "description": "Visit KCROC at Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial diagnosis and pickup.",
+        "description": "Walk in for laptop or PC repair on Ibn Khaldoun St, Hawalli. Al Mullah Complex, Basement Shop 19. Open daily 10 AM–10 PM. Free initial check and pickup.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/location/hawalli",
         "alternates": {
           "en-KW": "https://www.computerrepairkuwait.com/location/hawalli",
@@ -8314,7 +8314,7 @@ export const SEO_GRAPH = {
       "slug": "salmiya",
       "seo": {
         "title": "Laptop & Computer Repair Salmiya | Free Pickup | KCROC",
-        "description": "Liquid spill or MacBook won’t turn on? Free pickup and return in Salmiya, Bidaa and Salwa. Get a quote from our Hawalli lab before repair.",
+        "description": "Book free laptop or PC pickup in Salmiya, Bidaa or Salwa. Get a quote before repair at our Hawalli lab and free delivery back to your home or office.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/location/salmiya",
         "alternates": {
           "en-KW": "https://www.computerrepairkuwait.com/location/salmiya",
@@ -9958,8 +9958,8 @@ export const SEO_GRAPH = {
       "title": "HP Laptop Repair Kuwait",
       "slug": "hp-laptop-repair-kuwait",
       "seo": {
-        "title": "HP Laptop Repair Kuwait – Independent Specialists | KCROC",
-        "description": "HP laptop not charging? Independent lab, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable. Free pickup.",
+        "title": "HP Laptop Repair Kuwait | Independent Hawalli Lab | KCROC",
+        "description": "Out-of-warranty HP laptop? Our independent Hawalli lab is not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN and Victus. Selected repairs from 15 KWD.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait",
         "locale": "en_KW",
         "alternates": {
@@ -13390,8 +13390,8 @@ export const SEO_GRAPH = {
         "title": "HP Laptop Repair Kuwait",
         "officialWebsite": "https://www.hp.com",
         "seo": {
-          "title": "HP Laptop Repair Kuwait – Independent Specialists | KCROC",
-          "description": "HP laptop not charging? Independent lab, not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN & Victus. Selected repairs from 15 KWD where applicable. Free pickup.",
+          "title": "HP Laptop Repair Kuwait | Independent Hawalli Lab | KCROC",
+          "description": "Out-of-warranty HP laptop? Our independent Hawalli lab is not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN and Victus. Selected repairs from 15 KWD.",
           "canonicalUrl": "https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait",
           "locale": "en_KW",
           "alternates": {
