@@ -151,7 +151,7 @@ export default function About() {
           </div>
           <div className="bg-white border border-[#e3dace] rounded-3xl p-2 sm:p-3 shadow-lg relative group">
             <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl pointer-events-none" aria-hidden="true" />
-            <img
+            <img width={1000} height={750}
               src="/images/laptop-motherboard-diagnostic-bench-repair.webp"
               alt="Laptop motherboard on a diagnostic bench for component-level repair at KCROC"
               loading="lazy"
@@ -179,7 +179,7 @@ export default function About() {
             {teamMembers.map((member) => (
               <div key={member.name} data-kcroc-surface="light" className="w-full group bg-white border border-[#e3dace] rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col">
                 <div className="relative h-64 sm:h-80 overflow-hidden shrink-0">
-                  <img
+                  <img width={144} height={144}
                     src={member.image}
                     alt={`${member.name} – ${member.role} at KCROC Kuwait`}
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"

@@ -1,3 +1,4 @@
+import { useFaqLink } from '../hooks/useFaqLink';
 // File: app/frontend/src/pages/FAQ.tsx
 import React, { useState, useMemo, useEffect } from 'react';
 import './KCROCEditorialRollout.css';
@@ -43,7 +44,7 @@ export default function FAQ() {
 
   const [searchQuery, setSearchQuery]   = useState('');
   const [openFaqs, setOpenFaqs]         = useState<Set<string>>(new Set());
-  const [copiedId, setCopiedId]         = useState<string | null>(null);
+  const { copied: copiedId, copyError, copyToClipboard } = useFaqLink(ROUTES.FAQ);
 
   /* ─── SEARCH & GROUP ─── */
   const filteredFAQs = useMemo(() => {
@@ -77,9 +78,10 @@ export default function FAQ() {
         next.add(id);
         return next;
       });
-      setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const timer = window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
       }, 150);
+      return () => window.clearTimeout(timer);
     }
   }, [location.hash]);
 
@@ -94,18 +96,9 @@ export default function FAQ() {
     });
   };
 
-  const copyToClipboard = (id: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const url = `${window.location.origin}${ROUTES.FAQ}#${id}`;
-    navigator.clipboard.writeText(url);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
-
   const scrollToCategory = (category: string) => {
     const id = `cat-${category.toLowerCase().replace(/\s+/g, '-')}`;
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
   };
 
   /* ─── WA LINK ─── */
@@ -237,7 +230,7 @@ export default function FAQ() {
         {categories.length === 0 ? (
           <div className="text-center py-20 bg-slate-900/30 rounded-3xl border border-slate-800 border-dashed">
             <Search className="mx-auto text-slate-600 mb-4" size={40} aria-hidden="true" />
-            <h3 className="text-xl font-bold text-white mb-2">No exact matches found</h3>
+            <h3 role="status" className="text-xl font-bold text-white mb-2">No exact matches found</h3>
             <p className="text-slate-400">Try adjusting your search terms or browse the categories.</p>
           </div>
         ) : (
@@ -264,30 +257,18 @@ export default function FAQ() {
                         data-kcroc-faq-item="true"
                         id={faq.id}
                         open={isOpen}
-                        onClick={(e) => toggleFaq(faq.id, e)}
                         className={`group bg-slate-900/40 backdrop-blur-sm border ${
                           isOpen
                             ? 'border-cyan-500/50 shadow-[0_0_20px_rgba(6,182,212,0.1)]'
                             : 'border-slate-700/50 hover:border-slate-600'
                         } rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden transition-all duration-300 scroll-mt-32`}
                       >
-                        <summary className="flex items-start md:items-center justify-between cursor-pointer p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-2xl list-none">
+                        <summary onClick={(e) => toggleFaq(faq.id, e)} className="flex items-start md:items-center justify-between cursor-pointer p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-2xl list-none">
                           <h3 className={`pr-6 text-lg font-bold transition-colors ${isOpen ? 'text-cyan-400' : 'text-white group-hover:text-cyan-200'}`}>
                             {faq.question}
                           </h3>
 
                           <div className="flex items-center gap-3 shrink-0 mt-1 md:mt-0">
-                            <button
-                              onClick={(e) => copyToClipboard(faq.id, e)}
-                              className="p-2 rounded-full bg-slate-800/80 hover:bg-cyan-500/20 text-slate-400 hover:text-cyan-400 transition-colors border border-slate-700 hover:border-cyan-500/30"
-                              aria-label={isCopied ? 'Link copied' : 'Copy direct link to this FAQ'}
-                              title="Copy direct link"
-                            >
-                              {isCopied
-                                ? <CheckCircle2 size={16} className="text-emerald-400" aria-hidden="true" />
-                                : <LinkIcon size={16} aria-hidden="true" />
-                              }
-                            </button>
                             <span
                               className={`bg-slate-800 p-2 rounded-full transition-colors ${isOpen ? 'bg-cyan-500/20 text-cyan-400' : 'text-slate-400'}`}
                               aria-hidden="true"
@@ -303,6 +284,17 @@ export default function FAQ() {
 
                         <div className="px-6 pb-6 text-slate-300 leading-relaxed text-base md:text-lg border-t border-slate-800/50 mt-2 pt-6">
                           {faq.answer}
+                          <div className="mt-3 flex flex-wrap items-center gap-4">
+                            <button type="button" onClick={(e) => copyToClipboard(faq.id, e)}
+                              className="inline-flex min-h-11 items-center gap-2 underline">
+                              {isCopied ? <CheckCircle2 size={16} aria-hidden="true" /> : <LinkIcon size={16} aria-hidden="true" />}
+                              {isCopied ? 'Link copied' : 'Copy link'}
+                            </button>
+                            <a className="inline-flex min-h-11 items-center underline" href={ROUTES.FAQ + '#' + faq.id}>Direct link</a>
+                          </div>
+                          <span role="status" className={copyError === faq.id ? 'text-sm' : 'sr-only'}>
+                            {copyError === faq.id ? 'Could not copy. Use the direct link instead.' : isCopied ? 'Link copied' : ''}
+                          </span>
                         </div>
                       </details>
                     );

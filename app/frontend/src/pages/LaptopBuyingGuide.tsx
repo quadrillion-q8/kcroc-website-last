@@ -388,7 +388,7 @@ export default function LaptopBuyingGuide() {
       </section>
 
       <figure data-signature-hero-image="true" className="mx-auto mb-10 max-w-5xl overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-        <img src="/images/blog/laptop-buying-guide-kuwait-2026.webp"
+        <img width={2752} height={1536} src="/images/blog/laptop-buying-guide-kuwait-2026.webp"
           alt="Laptop hardware and buying decisions illustrated for the Kuwait 2026 laptop guide"
           loading="eager" fetchPriority="high" decoding="async"
           className="max-h-[440px] w-full object-contain" />
@@ -608,7 +608,7 @@ export default function LaptopBuyingGuide() {
               limit. The letter at the end of the model number tells the manufacturer how much power, and
               therefore how much sustained performance, that specific chip is allowed to draw.
             </p>
-          </Prose></div><figure data-signature-visual="true"><img src="/images/blog/intel-core-ultra-vs-amd-ryzen-ai-comparison.webp" alt="Illustrative processor comparison" loading="lazy" decoding="async" /><figcaption>Check exact processor, power limits and laptop-level tests.</figcaption></figure></div>
+          </Prose></div><figure data-signature-visual="true"><img width={2752} height={1536} src="/images/blog/intel-core-ultra-vs-amd-ryzen-ai-comparison.webp" alt="Illustrative processor comparison" loading="lazy" decoding="async" /><figcaption>Check exact processor, power limits and laptop-level tests.</figcaption></figure></div>
 
           <DataTable
             headers={['Suffix', 'General Position', "What It's Built For", 'Fits Best']}
@@ -666,7 +666,7 @@ export default function LaptopBuyingGuide() {
             </p>
 
             <h3 className="text-white font-semibold text-base sm:text-lg pt-2">Capacity</h3>
-          <p>For an existing slow laptop, check <Link to="/ssd-ram-upgrade-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">SSD and RAM upgrade options</Link> before buying a replacement.</p></Prose></div><figure data-signature-visual="true"><img src="/images/laptop-ram-sticks-comparison-upgrade.webp" alt="Laptop RAM modules" loading="lazy" decoding="async" /><figcaption>Check memory capacity, channels and upgradeability.</figcaption></figure></div>
+          <p>For an existing slow laptop, check <Link to="/ssd-ram-upgrade-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">SSD and RAM upgrade options</Link> before buying a replacement.</p></Prose></div><figure data-signature-visual="true"><img width={1000} height={1000} src="/images/laptop-ram-sticks-comparison-upgrade.webp" alt="Laptop RAM modules" loading="lazy" decoding="async" /><figcaption>Check memory capacity, channels and upgradeability.</figcaption></figure></div>
           <BulletList
             items={[
               '<strong class="text-white">8GB</strong> — Windows and a modern browser alone can consume most of this before any other application opens. Fine for very light, single-task use; not recommended for general purpose use in 2026.',
@@ -741,7 +741,7 @@ export default function LaptopBuyingGuide() {
             </p>
 
             <h3 className="text-white font-semibold text-base sm:text-lg pt-2">PCIe Generations</h3>
-          </Prose></div><figure data-signature-visual="true"><img src="/images/m2-nvme-ssd-motherboard-installation.webp" alt="M.2 SSD installed on motherboard" loading="lazy" decoding="async" /><figcaption>Confirm the supported slot and interface.</figcaption></figure></div>
+          </Prose></div><figure data-signature-visual="true"><img width={1000} height={1000} src="/images/m2-nvme-ssd-motherboard-installation.webp" alt="M.2 SSD installed on motherboard" loading="lazy" decoding="async" /><figcaption>Confirm the supported slot and interface.</figcaption></figure></div>
           <BulletList
             items={[
               '<strong class="text-white">PCIe Gen3</strong> — up to roughly 3,500 MB/s. Adequate for general use, increasingly dated.',
@@ -842,7 +842,7 @@ export default function LaptopBuyingGuide() {
               laptop marketing. The same GPU model can be configured across a fairly wide wattage range
               depending on the laptop's cooling and power delivery design.
             </p>
-          </Prose></div><figure data-signature-visual="true"><img src="/images/msi-gaming-laptop-and-gpu-repair-workstation.webp" alt="Gaming laptop at hardware workstation" loading="lazy" decoding="async" /><figcaption>Compare graphics power limits and cooling as well as GPU model.</figcaption></figure></div>
+          </Prose></div><figure data-signature-visual="true"><img width={1000} height={1000} src="/images/msi-gaming-laptop-and-gpu-repair-workstation.webp" alt="Gaming laptop at hardware workstation" loading="lazy" decoding="async" /><figcaption>Compare graphics power limits and cooling as well as GPU model.</figcaption></figure></div>
 
           <div className="mt-5">
             <Callout>
@@ -888,7 +888,7 @@ export default function LaptopBuyingGuide() {
               one.
             </p>
             <h3 className="text-white font-semibold text-base sm:text-lg pt-2">Cooling Technologies</h3>
-          </Prose></div><figure data-signature-visual="true"><img src="/images/gallery/clogged-laptop-heatsink-fins-dust-removal.webp" alt="Dust blocking laptop heatsink fins" loading="lazy" decoding="async" /><figcaption>Dust trapped in heatsink fins reduces airflow and cooling headroom.</figcaption></figure></div>
+          </Prose></div><figure data-signature-visual="true"><img width={1400} height={1400} src="/images/gallery/clogged-laptop-heatsink-fins-dust-removal.webp" alt="Dust blocking laptop heatsink fins" loading="lazy" decoding="async" /><figcaption>Dust trapped in heatsink fins reduces airflow and cooling headroom.</figcaption></figure></div>
           <BulletList
             items={[
               '<strong class="text-white">Heat pipes</strong> — copper tubes that carry heat away from the chip to the fans; the standard cooling method across most laptops.',
@@ -965,7 +965,7 @@ export default function LaptopBuyingGuide() {
         </div>
       </section>
 
-      <section className="py-8 sm:py-16 px-4 sm:px-6"><div className="container mx-auto max-w-4xl"><SectionHeading id="build-quality" kicker="Repairability in practice" title="Build Quality, Hinges & Charging Ports" icon={Hammer} /><div data-signature-pair="build-quality"><div data-signature-copy="true"><Prose><h3>Hinges and chassis</h3><p>Some laptop designs anchor metal hinges to brass inserts in plastic mounting points. Repeated stiff hinge torque can crack the mounts, distort the bezel and strain the display cable. There is no universal failure timeline. With the seller’s permission, open the lid gently from its center; look for smooth motion, uneven gaps or creaking. Never force the hinge or deliberately flex a display. Metal outer covers do not guarantee strong internal mounts.</p><p>If the lid already separates or creaks, stop forcing it and arrange <Link to="/laptop-hinge-repair-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">hinge and chassis diagnosis</Link>.</p><h3>USB-C versus DC barrel charging</h3><p>Board-mounted USB-C ports can be stressed by sideways cable loads; some DC jacks use replaceable harnesses, while others are soldered. Check the port construction, supported USB-C Power Delivery wattage, charger quality and cable strain relief. Charging intermittently does not prove that the jack is the fault; the controller or charger may be involved. See <Link to="/laptop-charging-port-repair-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">charging-port diagnosis</Link>.</p></Prose></div><figure data-signature-visual="true"><img src="/images/broken-laptop-hinge-plastic-chassis-damage.webp" alt="Broken laptop hinge and damaged plastic mounting area" loading="lazy" decoding="async"/><figcaption>A damaged hinge mounting area illustrates why internal construction matters more than cosmetic finish.</figcaption></figure></div></div></section>
+      <section className="py-8 sm:py-16 px-4 sm:px-6"><div className="container mx-auto max-w-4xl"><SectionHeading id="build-quality" kicker="Repairability in practice" title="Build Quality, Hinges & Charging Ports" icon={Hammer} /><div data-signature-pair="build-quality"><div data-signature-copy="true"><Prose><h3>Hinges and chassis</h3><p>Some laptop designs anchor metal hinges to brass inserts in plastic mounting points. Repeated stiff hinge torque can crack the mounts, distort the bezel and strain the display cable. There is no universal failure timeline. With the seller’s permission, open the lid gently from its center; look for smooth motion, uneven gaps or creaking. Never force the hinge or deliberately flex a display. Metal outer covers do not guarantee strong internal mounts.</p><p>If the lid already separates or creaks, stop forcing it and arrange <Link to="/laptop-hinge-repair-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">hinge and chassis diagnosis</Link>.</p><h3>USB-C versus DC barrel charging</h3><p>Board-mounted USB-C ports can be stressed by sideways cable loads; some DC jacks use replaceable harnesses, while others are soldered. Check the port construction, supported USB-C Power Delivery wattage, charger quality and cable strain relief. Charging intermittently does not prove that the jack is the fault; the controller or charger may be involved. See <Link to="/laptop-charging-port-repair-kuwait" className="font-semibold text-cyan-400 underline underline-offset-4">charging-port diagnosis</Link>.</p></Prose></div><figure data-signature-visual="true"><img width={1000} height={1000} src="/images/broken-laptop-hinge-plastic-chassis-damage.webp" alt="Broken laptop hinge and damaged plastic mounting area" loading="lazy" decoding="async"/><figcaption>A damaged hinge mounting area illustrates why internal construction matters more than cosmetic finish.</figcaption></figure></div></div></section>
 
       {/* Battery */}
       <section className="py-8 sm:py-16 px-4 sm:px-6">

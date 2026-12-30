@@ -136,7 +136,7 @@ export default function DellLaptopOverheatingPageAR() {
           </header>
 
           <figure data-signature-hero-image="true" className="mb-9 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-            <img src="/images/dell-laptop-ram-fan-battery-chassis-open.webp"
+            <img width={1000} height={1000} src="/images/dell-laptop-ram-fan-battery-chassis-open.webp"
               alt="لابتوب Dell مفتوح يوضح المروحة والمذربورد والبطارية لفحص الحرارة"
               loading="eager" decoding="async" className="h-auto w-full object-cover"/>
             <figcaption className="px-5 py-3 text-sm leading-loose text-slate-300">مكان المروحة والمشتت يختلف حسب موديل Dell؛ الصورة للتوضيح وليست تعليمات لفك جهازك.</figcaption>
@@ -172,7 +172,7 @@ export default function DellLaptopOverheatingPageAR() {
           </section>
 
           <section className="border-t border-slate-800 pt-9 mb-9">
-            <h2 id="dell-ar-fan" className="text-2xl sm:text-3xl font-bold text-white mb-5">2. شنو معنى أكواد مروحة Dell؟</h2><div data-signature-pair="dell-ar-fan"><div data-signature-copy="true"><p className="leading-8 text-slate-300">شكل المروحة والمشتت يختلف من موديل لي موديل. افحص نتيجة تشخيص Dell أولاً قبل تبديل أي قطعة.</p></div><figure data-signature-visual="true"><img src="/images/laptop-cooling-fins-dust-removal-kuwait-1000.webp" alt="غبار متراكم في زعانف تبريد لابتوب" loading="lazy" decoding="async" /><figcaption>الصورة توضح مسار التهوية؛ مو تشخيص لخلل معين في جهاز Dell.</figcaption></figure></div>
+            <h2 id="dell-ar-fan" className="text-2xl sm:text-3xl font-bold text-white mb-5">2. شنو معنى أكواد مروحة Dell؟</h2><div data-signature-pair="dell-ar-fan"><div data-signature-copy="true"><p className="leading-8 text-slate-300">شكل المروحة والمشتت يختلف من موديل لي موديل. افحص نتيجة تشخيص Dell أولاً قبل تبديل أي قطعة.</p></div><figure data-signature-visual="true"><img width={1000} height={1000} src="/images/laptop-cooling-fins-dust-removal-kuwait-1000.webp" alt="غبار متراكم في زعانف تبريد لابتوب" loading="lazy" decoding="async" /><figcaption>الصورة توضح مسار التهوية؛ مو تشخيص لخلل معين في جهاز Dell.</figcaption></figure></div>
             <div className="grid md:grid-cols-3 gap-4">
               <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
                 <p className="font-mono text-lg font-bold text-red-300">2000-0501</p>

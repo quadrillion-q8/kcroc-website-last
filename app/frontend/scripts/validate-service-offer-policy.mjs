@@ -13,6 +13,13 @@ const bannedSlugs = [
 ];
 const forbiddenPaths = new Set(bannedSlugs.flatMap(slug => ['/' + slug, '/ar/' + slug]));
 const failures = [];
+const { redirects } = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+for (const {source, destination} of redirects) {
+  const target = new URL(destination, domain);
+  if (target.origin === domain && forbiddenPaths.has(target.pathname.replace(/\/+$/, ''))) {
+    failures.push(source + ': redirects to retired offering ' + target.pathname);
+  }
+}
 const exists = relative => fs.existsSync(path.join(root,relative));
 function htmlFor(url) {
   const p = url.replace(/^\//,'');

@@ -1,3 +1,4 @@
+import { imageDimensions } from '../utils/imageDimensions';
 // File: app/frontend/src/pages/Blog.tsx
 
 import React, { useMemo } from 'react';
@@ -317,7 +318,7 @@ export default function Blog() {
               >
                 {displayPosts.slice(0, index).some(previous => previous.image === post.image) ? (
                   <div className="flex h-full w-full items-center justify-center bg-slate-800" aria-label={post.title}><BookOpen className="h-12 w-12 text-slate-400" aria-hidden="true" /></div>
-                ) : <img
+                ) : <img {...imageDimensions(post.image)}
                   src={post.image}
                   alt={post.title}
                   loading="lazy"

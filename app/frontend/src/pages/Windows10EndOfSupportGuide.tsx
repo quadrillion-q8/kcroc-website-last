@@ -1,3 +1,4 @@
+import { imageDimensions } from '../utils/imageDimensions';
 import SignatureGuideTOC from '../components/blog/SignatureGuideTOC';
 import './SignatureEditorial.css';
 // File: app/frontend/src/pages/Windows10EndOfSupportGuide.tsx
@@ -120,7 +121,7 @@ const Section = ({ id, title, children }: { id?: string; title: string; children
 
 const Figure = ({ src, alt, caption, contextual = false }: { src: string; alt: string; caption: string; contextual?: boolean }) => (
   <figure data-signature-visual={contextual ? "true" : undefined} className="my-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
-    <img src={src} alt={alt} loading="lazy" className="w-full h-auto object-cover" />
+    <img {...imageDimensions(src)} src={src} alt={alt} loading="lazy" className="w-full h-auto object-cover" />
     <figcaption className="px-5 py-4 text-sm text-slate-400">{caption}</figcaption>
   </figure>
 );

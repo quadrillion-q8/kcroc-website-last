@@ -1,3 +1,4 @@
+import { imageDimensions } from '../utils/imageDimensions';
 // File: app/frontend/src/pages/BrandsIndex.tsx
 import React from 'react';
 import './KCROCEditorialRollout.css';
@@ -42,7 +43,7 @@ export default function BrandsIndex() {
                   className="group flex h-full flex-col rounded-2xl border border-slate-800 bg-slate-900/65 p-7 transition-all duration-300 hover:border-cyan-500/50 hover:bg-slate-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   {brand.contentImages?.[0] && (
-                     <img src={brand.contentImages[0].src} alt={brand.contentImages[0].alt}
+                     <img {...imageDimensions(brand.contentImages[0].src)} src={brand.contentImages[0].src} alt={brand.contentImages[0].alt}
                        loading="lazy" decoding="async"
                        className="mb-5 aspect-[16/10] w-full rounded-xl bg-slate-950 object-cover object-center" />
                    )}

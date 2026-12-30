@@ -1,7 +1,7 @@
 // File: app/frontend/src/App.tsx
 import React, { lazy } from 'react';
 import { RouteObject, Navigate, Outlet } from 'react-router-dom';
-import { REPAIR_EXPANSION } from './data/repairExpansion';
+import { NAV_GRAPH } from './data/navGraph.generated';
 import { RootLayout } from './core/components/layout/RootLayout';
 import { RouteErrorBoundary } from './core/components/RouteErrorBoundary';
 import { AnalyticsProvider } from './core/analytics/AnalyticsProvider';
@@ -37,7 +37,7 @@ export const routes: RouteObject[] = [
           { path: 'ar/services', lazy: async () => ({ Component: (await import('./pages/ArabicLocalizedPages')).ArabicServicesPage }) },
           { path: 'near-me', lazy: async () => ({ Component: (await import('./pages/NearMe')).default }) },
           { path: 'ar/near-me', lazy: async () => ({ Component: (await import('./pages/NearMeAR')).default }) },
-          ...REPAIR_EXPANSION.map((service) => ({ path: 'ar/' + service.slug, lazy: async () => ({ Component: (await import('./pages/RepairExpansionPage')).default }) })),
+          ...NAV_GRAPH.repairSlugs.map((slug) => ({ path: 'ar/' + slug, lazy: async () => ({ Component: (await import('./pages/RepairExpansionPage')).default }) })),
           { path: 'ar/pricing', lazy: async () => ({ Component: (await import('./pages/ArabicPricingPage')).default }) },
           { path: 'ar/book', lazy: async () => ({ Component: (await import('./pages/ArabicBookingPage')).default }) },
           { path: 'ar/contact', lazy: async () => ({ Component: (await import('./pages/ArabicContactPage')).default }) },
@@ -84,7 +84,7 @@ export const routes: RouteObject[] = [
           { path: 'ar/terms-of-service', lazy: async () => ({ Component: (await import('./pages/ArabicLegalPages')).ArabicTermsOfService }) },
           { path: 'ar/privacy-security-kuwait', lazy: async () => ({ Component: (await import('./pages/ArabicLegalPages')).ArabicPrivacySecurity }) },
           { path: 'ar/:slug', lazy: async () => ({ Component: (await import('./pages/ArabicCommercialPage')).default }) },
-          ...REPAIR_EXPANSION.map((service) => ({ path: service.slug, lazy: async () => ({ Component: (await import('./pages/RepairExpansionPage')).default }) })),
+          ...NAV_GRAPH.repairSlugs.map((slug) => ({ path: slug, lazy: async () => ({ Component: (await import('./pages/RepairExpansionPage')).default }) })),
           { path: 'macbook-battery-replacement-kuwait', lazy: async () => ({ Component: (await import('./pages/MacBookBatteryReplacementPage')).default }) },
           { path: 'computer-repair-kuwait', lazy: async () => ({ Component: (await import('./pages/ComputerRepairKuwait')).default }) },
           { path: 'services', lazy: async () => ({ Component: (await import('./pages/Services')).default }) },
@@ -166,7 +166,6 @@ export const routes: RouteObject[] = [
 
           { path: 'data-security', element: <Navigate to="/privacy-security-kuwait" replace /> },
           { path: 'computer-repair-in-mubarakalkabeer', element: <Navigate to="/location/mubarak-al-kabeer" replace /> },
-          { path: 'virus-removal-kuwait', element: <Navigate to="/virus-malware-removal-kuwait" replace /> },
           { path: 'blog/windows-11-settings-tweaks', element: <Navigate to="/guides/windows-11-settings-tweaks" replace /> },
           { path: 'guides/windows-11-100-disk-usage-causes-solutions', element: <Navigate to="/blog/windows-11-100-disk-usage-causes-solutions" replace /> },
           { path: 'laptop-ssd-ram-upgrade-kuwait', element: <Navigate to="/ssd-ram-upgrade-kuwait" replace /> },

@@ -20,6 +20,36 @@ const fixture=load('<main><nav aria-label="Breadcrumb"><a id="b" href="/ar">Home
 for(const id of ['b','n','a'])assert.equal(placement(fixture,fixture('#'+id)[0]),'navigation');
 assert.equal(placement(fixture,fixture('#c')[0]),'body');
 const findings=[];
+const ids = new Map();
+const fragments = [];
+const metadata = new Map();
+function checkDocument($, route) {
+  for (const selector of ['head title', 'head meta[name="description"]', 'head link[rel="canonical"]', 'main', 'h1']) {
+    assert.equal($(selector).length, 1, route + ': expected one ' + selector);
+  }
+  for (const value of [$('head title').text(), $('head meta[name="description"]').attr('content')]) {
+    const key = value?.trim().replace(/\s+/g, ' ').toLowerCase();
+    assert.ok(key, route + ': empty metadata');
+    assert.ok(!metadata.has(key), route + ': duplicate metadata with ' + metadata.get(key));
+    metadata.set(key, route);
+  }
+  const canonical = $('head link[rel="canonical"]').attr('href');
+  assert.equal(norm(canonical), norm(host + route), route + ': incorrect canonical');
+  $('script[type="application/ld+json"]').each((_, el) => {
+    assert.doesNotThrow(() => JSON.parse($(el).text()), route + ': invalid JSON-LD');
+  });
+  const headings = $('main h1, main h2, main h3').toArray();
+  assert.equal(headings[0]?.name, 'h1', route + ': first main heading');
+  assert.notEqual(headings[1]?.name, 'h3', route + ': skipped H2');
+  ids.set(route, new Set($('[id]').toArray().map(el => $(el).attr('id'))));
+  $('a[href*="#"]').each((_, el) => {
+    const target = new URL($(el).attr('href'), host + route);
+    const dest = norm(target.pathname);
+    if (target.origin === host && known.has(dest) && target.hash) {
+      fragments.push({ route, dest, id: decodeURIComponent(target.hash.slice(1)) });
+    }
+  });
+}
 const redirectSources=new Set(JSON.parse(fs.readFileSync('vercel.json','utf8')).redirects.map(r=>r.source));
 const internal=(value,base)=>{
   try {const u=new URL(value,host+base);return ['http:','https:'].includes(u.protocol)&&['www.computerrepairkuwait.com','computerrepairkuwait.com'].includes(u.hostname)?norm(u.pathname):null;} catch{return null;}
@@ -29,6 +59,7 @@ for(const route of routes){
   const file=(route==='/'?['index.html']:[slug+'.html',slug+'/index.html']).map(p=>path.join(root,p)).find(p=>fs.existsSync(p));
   assert.ok(file,'Missing sitemap HTML '+route);
   const $=load(fs.readFileSync(file,'utf8'));
+  checkDocument($, route);
   const links=[];
   $('main a[href]').each((_,el)=>{
     const href=$(el).attr('href');if(!href||href.startsWith('#'))return;
@@ -44,6 +75,10 @@ for(const route of routes){
   });
   data.set(route,links);
 }
+for (const {route, dest, id} of fragments) {
+  assert.ok(ids.get(dest).has(id), route + ': missing destination ' + dest + '#' + id);
+}
+console.log('Verified document metadata, headings, JSON-LD and ' + fragments.length + ' fragment links.');
 const required={
  '/ar/laptop-repair-kuwait':['/ar/laptop-plugged-in-not-charging','/guides/ar/bios-uefi-recovery-kuwait','/ar/laptop-overheating-kuwait','/ar'],
  '/ar/laptop-charging-port-repair-kuwait':['/ar/laptop-plugged-in-not-charging','/ar'],

@@ -654,7 +654,8 @@ export const NAV_GRAPH = {
       "popular": true,
       "noFixNoFee": false,
       "hasManyFeatures": false,
-      "hasPricing": true
+      "hasPricing": true,
+      "brandName": "Dell"
     },
     {
       "id": "brand-hp",
@@ -665,7 +666,8 @@ export const NAV_GRAPH = {
       "popular": true,
       "noFixNoFee": false,
       "hasManyFeatures": false,
-      "hasPricing": true
+      "hasPricing": true,
+      "brandName": "HP"
     },
     {
       "id": "brand-lenovo",
@@ -676,7 +678,8 @@ export const NAV_GRAPH = {
       "popular": true,
       "noFixNoFee": false,
       "hasManyFeatures": false,
-      "hasPricing": true
+      "hasPricing": true,
+      "brandName": "Lenovo"
     },
     {
       "id": "brand-asus",
@@ -687,7 +690,8 @@ export const NAV_GRAPH = {
       "popular": false,
       "noFixNoFee": false,
       "hasManyFeatures": false,
-      "hasPricing": true
+      "hasPricing": true,
+      "brandName": "ASUS"
     },
     {
       "id": "brand-acer",
@@ -698,7 +702,8 @@ export const NAV_GRAPH = {
       "popular": false,
       "noFixNoFee": false,
       "hasManyFeatures": false,
-      "hasPricing": true
+      "hasPricing": true,
+      "brandName": "Acer"
     },
     {
       "id": "brand-msi",
@@ -709,7 +714,101 @@ export const NAV_GRAPH = {
       "popular": false,
       "noFixNoFee": false,
       "hasManyFeatures": false,
-      "hasPricing": true
+      "hasPricing": true,
+      "brandName": "MSI"
+    }
+  ],
+  "repairSlugs": [
+    "macbook-motherboard-repair-kuwait",
+    "gaming-pc-upgrade-kuwait",
+    "laptop-usb-hdmi-port-replacement-kuwait",
+    "all-in-one-computer-repair-kuwait",
+    "gaming-pc-case-replacement-kuwait",
+    "laptop-touchpad-replacement-kuwait",
+    "laptop-cleaning-thermal-paste-kuwait",
+    "laptop-fan-replacement-kuwait",
+    "macbook-charging-port-repair-kuwait",
+    "bios-repair-kuwait",
+    "pc-power-supply-replacement-kuwait",
+    "macbook-liquid-damage-repair-kuwait",
+    "windows-installation-kuwait",
+    "macbook-keyboard-trackpad-replacement-kuwait",
+    "gaming-pc-cleaning-kuwait",
+    "laptop-charger-replacement-kuwait",
+    "valorant-tpm-secure-boot-fix-kuwait"
+  ],
+  "editorialIntents": [
+    {
+      "route": "/blog/windows-11-100-disk-usage-causes-solutions",
+      "title": "Windows 11 100% Disk Usage: Causes & Solutions"
+    },
+    {
+      "route": "/blog/why-is-my-laptop-so-slow",
+      "title": "Why Is My Laptop So Slow in 2026? 15 Causes, Tests & Fixes"
+    },
+    {
+      "route": "/guides/laptop-battery-warning-signs",
+      "title": "Laptop Battery Warning Signs: 15+ Signs & Tests"
+    },
+    {
+      "route": "/guides/bios-uefi-recovery-kuwait",
+      "title": "BIOS & UEFI Troubleshooting, Update Failures & Firmware Recovery"
+    },
+    {
+      "route": "/blog/intel-core-ultra-vs-amd-ryzen-ai",
+      "title": "Intel Core Ultra vs AMD Ryzen AI: Which Is Better?"
+    },
+    {
+      "route": "/blog/laptop-buying-guide-kuwait-2026",
+      "title": "Laptop Buying Guide Kuwait 2026 | Specs That Matter | KCROC"
+    },
+    {
+      "route": "/guides/ar/bios-uefi-recovery-kuwait",
+      "title": "استرداد BIOS بعد فشل التحديث: دليل UEFI والأعطال"
+    },
+    {
+      "route": "/blog/ar/laptop-buying-guide-kuwait-2026",
+      "title": "دليل شراء اللابتوب في الكويت 2026: شلون تختار حسب استخدامك؟"
+    },
+    {
+      "route": "/blog/ar/how-often-clean-laptop-replace-thermal-paste-kuwait",
+      "title": "كل كم لازم تنظف لابتوب القيمنق وتغيّر المعجون الحراري في الكويت؟"
+    },
+    {
+      "route": "/guides/dell-laptop-overheating",
+      "title": "Dell Laptop Overheating: F12 Diagnostics, Fan Error Codes & Thermal Profiles"
+    },
+    {
+      "route": "/guides/ar/dell-laptop-overheating",
+      "title": "لابتوب Dell يسخن أو يطفّي؟ دليل التشخيص والمروحة"
+    },
+    {
+      "route": "/guides/valorant-van-9001-9003",
+      "title": "VALORANT VAN 9001 and VAN 9003: What to check in Windows"
+    },
+    {
+      "route": "/guides/ar/valorant-van-9001-9003",
+      "title": "حل أخطاء فالورانت VAN 9001 وVAN 9003 في ويندوز"
+    },
+    {
+      "route": "/guides/gamebar-presence-writer-fix",
+      "title": "GameBarPresenceWriter.exe: Safe Testing, Game Bar Settings and Gaming Stutter"
+    },
+    {
+      "route": "/guides/why-is-my-laptop-so-hot",
+      "title": "Why Is My Laptop So Hot? Universal Overheating Causes, Diagnosis & Fixes"
+    },
+    {
+      "route": "/guides/windows-10-end-of-support",
+      "title": "Windows 10 End of Support: What It Means and What to Do in 2026"
+    },
+    {
+      "route": "/guides/windows-11-background-services-audit",
+      "title": "Windows 11 Services to Disable (and Keep): 2026 Audit"
+    },
+    {
+      "route": "/guides/windows-11-settings-tweaks",
+      "title": "18 Windows 11 Settings Worth Changing for Privacy, Speed & Better Control"
     }
   ],
   "problems": [

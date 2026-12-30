@@ -1,3 +1,4 @@
+import { imageDimensions } from '../utils/imageDimensions';
 // File: app/frontend/src/pages/BlogPostTemplate.tsx
 import { Head } from 'vite-react-ssg';
 import './KCROCEditorialRollout.css';
@@ -1001,7 +1002,7 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
     case 'image':
       return (
         <figure className="my-10">
-          <img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" decoding="async" className="w-full rounded-2xl border border-slate-800" />
+          <img src={block.src} alt={block.alt} {...(block.width && block.height ? { width: block.width, height: block.height } : imageDimensions(block.src))} loading="lazy" decoding="async" className="w-full rounded-2xl border border-slate-800" />
           {block.caption && <figcaption className="text-xs text-slate-500 text-center mt-2">{block.caption}</figcaption>}
         </figure>
       );
@@ -1680,7 +1681,7 @@ export default function BlogPostTemplate() {
               {post.image && (
                 <figure className="mb-6">
                   <div data-kcroc-editorial-hero-image="true" className="rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl">
-                    <img src={post.image} alt={post.imageAlt || post.title} width={post.imageDimensions?.width} height={post.imageDimensions?.height} className="block w-full h-auto object-cover" loading="eager" decoding="async" fetchPriority="high" />
+                    <img src={post.image} alt={post.imageAlt || post.title} {...(post.imageDimensions ?? imageDimensions(post.image))} className="block w-full h-auto object-cover" loading="eager" decoding="async" fetchPriority="high" />
                   </div>
                   {post.imageCaption && (
                     <figcaption className="mt-2 text-center text-xs leading-5 text-slate-500">
@@ -1724,7 +1725,7 @@ export default function BlogPostTemplate() {
                 <aside data-kcroc-editorial-author="true" className="mb-10 rounded-2xl border p-5 sm:p-6" aria-label="Author and technical review">
                   <div className="flex items-start gap-4">
                     {!isGlobalNewsArticle && (
-                      <img
+                      <img width={144} height={144}
                         src={AUTHOR_IMAGE_URL}
                         alt={isGlobalEditorialArticle ? 'Imran Natiq — Hardware Repair Engineer' : 'Imran Natiq — Hardware Repair Engineer at KCROC'}
                         className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover border border-stone-300 shrink-0"
@@ -1832,7 +1833,7 @@ export default function BlogPostTemplate() {
                         </div>
                         {section.visual && (
                           <figure data-kcroc-contextual-visual="true">
-                            <img src={section.visual.src} alt={section.visual.alt} loading="lazy" decoding="async" />
+                            <img {...imageDimensions(section.visual.src)} src={section.visual.src} alt={section.visual.alt} loading="lazy" decoding="async" />
                             {section.visual.caption && <figcaption>{section.visual.caption}</figcaption>}
                           </figure>
                         )}

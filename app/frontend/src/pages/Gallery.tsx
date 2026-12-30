@@ -13,7 +13,7 @@ const WA_LINK = buildWhatsAppLink('Hi KCROC, I need a professional repair. Pleas
 const CALL_LINK = `tel:+${KCROC_GRAPH.business!.telephone}`;
 const PAGE_SIZE = 24;
 
-const Shot = React.memo(function Shot({ photo, priority = false }: { photo: Photo; priority?: boolean }) {
+const Shot = React.memo(function Shot({ photo, ar, priority = false }: { photo: Photo; ar: boolean; priority?: boolean }) {
   const { image, name } = photo;
   const ref = useRef<HTMLImageElement>(null);
   const [state, setState] = useState('loading');
@@ -30,7 +30,9 @@ const Shot = React.memo(function Shot({ photo, priority = false }: { photo: Phot
         if (image.thumb && e.currentTarget.getAttribute('src') === image.thumb) e.currentTarget.src = image.src;
         else setState('error');
       }} />
-    <Maximize2 aria-hidden="true" size={18} />
+    {state === 'error' ? <span className="kg-failure">
+      {ar ? 'الصورة ما تحمّلت. اضغط عشان تفتحها.' : 'Preview unavailable. Open the full photo.'}
+    </span> : <Maximize2 aria-hidden="true" size={18} />}
   </span>;
 });
 
@@ -45,7 +47,7 @@ function Comparison({ pair, title, text, ar, open }: {
       {pair.map((photo, index) => <button key={photo.key} type="button" data-gallery-photo="true"
         onClick={() => open(photo, pair)} onFocus={() => setSplit(s => Math.min(85, Math.max(15, s)))}
         aria-label={(ar ? 'كبّر الصورة ' : 'Open photo ') + photo.name}>
-        <Shot photo={photo} />
+        <Shot ar={ar} photo={photo} />
         <span className="kg-tag">{index ? (ar ? 'نظيف' : 'Clear') : (ar ? 'مسكّر' : 'Blocked')}</span>
       </button>)}
       <input type="range" min="0" max="100" value={split} aria-label={title}
@@ -54,6 +56,16 @@ function Comparison({ pair, title, text, ar, open }: {
     </div>
     <figcaption><strong>{title}</strong>{text}</figcaption>
   </figure>;
+}
+
+function FullPhoto({ photo, ar }: { photo: Photo; ar: boolean }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <div className="kg-failure">
+    <span role="status">{ar ? 'ما قدرنا نحمّل الصورة.' : 'Unable to load this photo.'}</span>
+    <button type="button" onClick={() => setFailed(false)}>{ar ? 'جرّب مرة ثانية' : 'Retry'}</button>
+  </div>;
+  return <img src={photo.src} alt={photo.name} width={photo.image.width} height={photo.image.height}
+    onError={() => setFailed(true)} />;
 }
 
 function Viewer({ group, start, ar, close }: { group: Photo[]; start: number; ar: boolean; close: () => void }) {
@@ -106,7 +118,7 @@ function Viewer({ group, start, ar, close }: { group: Photo[]; start: number; ar
           touch.current=null;
           if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5) move((dx>0)===ar?1:-1);
         }}>
-        <img src={photo.src} alt={photo.name} width={photo.image.width} height={photo.image.height}/>
+        <FullPhoto photo={photo} ar={ar} />
       </div>
       <div className="kg-details" aria-live="polite">
         <h2 id="kg-name">{photo.name}</h2>
@@ -165,7 +177,7 @@ export default function Gallery() {
           </div>
           <figure>
             <button type="button" data-gallery-photo="true" onClick={() => open(hero,photos)}>
-              <Shot photo={hero} priority/>
+              <Shot ar={ar} photo={hero} priority/>
             </button>
             <figcaption>{ar?'فحص مذربورد ماك بوك برو في مختبرنا بحولي.':'Inspecting a MacBook Pro motherboard at the Hawalli workbench.'}</figcaption>
           </figure>
@@ -205,7 +217,7 @@ export default function Gallery() {
           <div ref={grid} className="kg-grid">
             {matches.map((photo,index) => <button type="button" key={photo.key} hidden={index>=shown}
               data-gallery-photo="true" data-position={index} onClick={()=>open(photo,matches)}>
-              {index < shown ? <Shot photo={photo}/> :
+              {index < shown ? <Shot ar={ar} photo={photo}/> :
                 <img loading="lazy" alt={photo.name} src={photo.image.thumb || photo.src}
                   width={photo.image.thumbWidth || photo.image.width} height={photo.image.thumbHeight || photo.image.height}/>}
               <span className="kg-copy">
