@@ -166,6 +166,7 @@ const salmiyaRelationship =
 
 const url = 'https://www.computerrepairkuwait.com/ar/pricing';
 const arabicHomeSource = await read('pages/ArabicLocalizedPages.tsx');
+const arabicServicesSource = await read('pages/ArabicServicesPage.tsx');
 const sharedHomeSource = await read('pages/Home.tsx');
 const sharedServicesSource = await read('pages/Services.tsx');
 const sharedServiceCopy = await read('components/home/homeLocale.ts');
@@ -834,8 +835,8 @@ add('Arabic localized homepage and services hub have dedicated content and local
   arabicHomeSource.includes('export function ArabicHomePage') &&
   arabicHomeGraph.includes('تصليح وصيانة الكمبيوتر واللابتوب في الكويت') &&
   arabicHomeSource.includes('<Home locale="ar" />') && sharedHomeSource.includes('dir={ar ? "rtl" : undefined}') &&
-  arabicHomeSource.includes('export function ArabicServicesPage') &&
-  arabicHomeSource.includes('<Services locale="ar" />') && sharedServicesSource.includes('خدمات تصليح الكمبيوتر واللابتوب في الكويت') &&
+  arabicServicesSource.includes('export function ArabicServicesPage') &&
+  arabicServicesSource.includes('<Services locale="ar" />') && sharedServicesSource.includes('خدمات تصليح الكمبيوتر واللابتوب في الكويت') &&
   sharedServiceCopy.includes("'laptop-liquid-damage-repair-kuwait':") && sharedServiceCopy.includes("'/ar/laptop-liquid-damage-repair-kuwait'"));
 add('Arabic homepage and services hub are included in generated SEO and sitemap output',
   seoProjection.includes('"id": "page-ar-home"') &&

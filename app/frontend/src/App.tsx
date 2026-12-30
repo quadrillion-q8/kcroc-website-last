@@ -1,10 +1,20 @@
 // File: app/frontend/src/App.tsx
 import React, { lazy } from 'react';
-import { RouteObject, Navigate, Outlet } from 'react-router-dom';
+import { type LoaderFunctionArgs, RouteObject, Navigate, Outlet } from 'react-router-dom';
 import { NAV_GRAPH } from './data/navGraph.generated';
 import { RootLayout } from './core/components/layout/RootLayout';
 import { RouteErrorBoundary } from './core/components/RouteErrorBoundary';
 import { AnalyticsProvider } from './core/analytics/AnalyticsProvider';
+
+// vite-react-ssg embeds the matched article in the HTML and writes per-route
+// JSON for client navigation. Keep the full publication archive off the client.
+async function loadArticle({ params }: LoaderFunctionArgs) {
+  if (import.meta.env.SSR || import.meta.env.DEV) {
+    const { BLOG_POSTS } = await import('./constants/blogPosts');
+    return BLOG_POSTS.find(post => post.slug === params.slug) ?? null;
+  }
+  return null;
+}
 
 // High-level wrapper to maintain Context Providers without a BrowserRouter
 // (ViteReactSSG provides its own Router implementation automatically)
@@ -34,7 +44,7 @@ export const routes: RouteObject[] = [
           { path: 'ar/brands/:slug', lazy: async () => ({ Component: (await import('./pages/templates/BrandTemplate')).default }) },
           { path: 'ar/locations', lazy: async () => ({ Component: (await import('./pages/ArabicDirectories')).ArabicLocationsDirectory }) },
           { path: 'ar/problems', lazy: async () => ({ Component: (await import('./pages/ArabicDirectories')).ArabicProblemsDirectory }) },
-          { path: 'ar/services', lazy: async () => ({ Component: (await import('./pages/ArabicLocalizedPages')).ArabicServicesPage }) },
+          { path: 'ar/services', lazy: async () => ({ Component: (await import('./pages/ArabicServicesPage')).ArabicServicesPage }) },
           { path: 'near-me', lazy: async () => ({ Component: (await import('./pages/NearMe')).default }) },
           { path: 'ar/near-me', lazy: async () => ({ Component: (await import('./pages/NearMeAR')).default }) },
           ...NAV_GRAPH.repairSlugs.map((slug) => ({ path: 'ar/' + slug, lazy: async () => ({ Component: (await import('./pages/RepairExpansionPage')).default }) })),
@@ -169,11 +179,11 @@ export const routes: RouteObject[] = [
           { path: 'blog/windows-11-settings-tweaks', element: <Navigate to="/guides/windows-11-settings-tweaks" replace /> },
           { path: 'guides/windows-11-100-disk-usage-causes-solutions', element: <Navigate to="/blog/windows-11-100-disk-usage-causes-solutions" replace /> },
           { path: 'laptop-ssd-ram-upgrade-kuwait', element: <Navigate to="/ssd-ram-upgrade-kuwait" replace /> },
-          { path: 'guides/:slug', lazy: async () => ({ Component: (await import('./pages/BlogPostTemplate')).default }) },
+          { path: 'guides/:slug', loader: loadArticle, lazy: async () => ({ Component: (await import('./pages/BlogPostTemplate')).default }) },
           { path: 'blog/windows-11-background-services-audit', element: <Navigate to="/guides/windows-11-background-services-audit" replace /> },
           { path: 'blog/why-is-my-laptop-so-slow-2026', element: <Navigate to="/blog/why-is-my-laptop-so-slow" replace /> },
-          { path: 'blog/:slug', lazy: async () => ({ Component: (await import('./pages/BlogPostTemplate')).default }) },
-          { path: 'news/:slug', lazy: async () => ({ Component: (await import('./pages/BlogPostTemplate')).default }) },
+          { path: 'blog/:slug', loader: loadArticle, lazy: async () => ({ Component: (await import('./pages/BlogPostTemplate')).default }) },
+          { path: 'news/:slug', loader: loadArticle, lazy: async () => ({ Component: (await import('./pages/BlogPostTemplate')).default }) },
           // Keep explicit client fallbacks alongside the server-side 301s in vercel.json.
           { path: 'computer-repair-in-farwaniya', element: <Navigate to="/location/farwaniya" replace /> },
           { path: 'laptop-repair-in-hawalli', element: <Navigate to="/location/hawalli" replace /> },

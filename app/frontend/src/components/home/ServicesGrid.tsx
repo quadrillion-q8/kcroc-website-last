@@ -3,8 +3,8 @@ import React, { useState } from 'react';
 import { useHomeLocale } from './homeLocale';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { KCROC_GRAPH } from '../../data/graph';
-import { ServiceEntity } from '../../types/knowledgeGraph';
+import { HOME_GRAPH as KCROC_GRAPH } from '../../data/home.generated';
+type ServiceEntity = (typeof KCROC_GRAPH.services)[number];
 import { homepageServiceImage } from './homeImagePlan';
 import { SERVICE_DIRECTORY_IMAGE_ALTS_AR } from '../../data/serviceDirectoryImages';
 import { SectionHeader } from '@/components/ui/section-header';
@@ -122,7 +122,7 @@ export default function ServicesGrid() {
   const orderedServices = [...initialServices, ...services.filter(service => !INITIAL_SERVICE_IDS.includes(service.id))];
   const visibleServices = showAllServices ? orderedServices : orderedServices.slice(0, 6);
   const featuredServiceIds = ['srv-laptop', 'srv-screen', 'srv-battery'];
-  const everydayThermalService = KCROC_GRAPH.routableEntities.find((entity) => entity.id === 'srv-laptop-thermal-service' && entity.isActive);
+  const everydayThermalService = KCROC_GRAPH.services.find((entity) => entity.id === 'srv-laptop-thermal-service' && entity.isActive);
   const featuredServices = featuredServiceIds
     .map((id) => services.find((service) => service.id === id))
     .filter((service): service is ServiceEntity => Boolean(service));

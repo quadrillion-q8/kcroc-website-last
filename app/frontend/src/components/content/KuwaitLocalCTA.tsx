@@ -1,11 +1,11 @@
 // File: src/components/content/KuwaitLocalCTA.tsx
 import React, { useEffect, useState } from 'react';
 import { MessageCircle, Phone, MapPin } from 'lucide-react';
-import { KCROC_GRAPH } from '../../data/graph';
+import { NAV_GRAPH } from '../../data/navGraph.generated';
 import { buildWhatsAppLink } from '../../utils/whatsappIntent';
 import { trackLead } from '../../utils/analytics';
 
-const business = KCROC_GRAPH.business!;
+const business = NAV_GRAPH.business!;
 
 /**
  * Detects a visitor browsing from Kuwait using only browser signals

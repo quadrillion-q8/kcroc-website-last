@@ -654,7 +654,6 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: auto;
   object-fit: cover;
 }
 [data-kcroc-rollout="brand"] [data-brand-content] [data-brand-hardware-evidence] > div {

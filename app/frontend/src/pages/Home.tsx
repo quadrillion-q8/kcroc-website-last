@@ -2,7 +2,7 @@
 import React from 'react';
 import { HomeLocaleContext } from '../components/home/homeLocale';
 import './BilingualHome.css';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/IndexSEOEngine';
 import Hero from '../components/home/Hero';
 import { TrustBar } from '../components/home/TrustBar';
 import { StatsRow } from '../components/home/StatsRow';

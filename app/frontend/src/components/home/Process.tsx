@@ -1,7 +1,7 @@
 // File: app/frontend/src/components/home/Process.tsx
 import React from 'react';
 import { useHomeLocale } from './homeLocale';
-import { KCROC_GRAPH } from '../../data/graph';
+import { HOME_GRAPH as KCROC_GRAPH } from '../../data/home.generated';
 import { ShieldCheck, Cpu } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/section-header';
 

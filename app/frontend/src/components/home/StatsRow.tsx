@@ -1,11 +1,11 @@
 // File: src/components/home/StatsRow.tsx
 import React from 'react';
 import { useHomeLocale } from './homeLocale';
-import { KCROC_GRAPH } from '../../data/graph';
+import { HOME_GRAPH as KCROC_GRAPH } from '../../data/home.generated';
 
 export const StatsRow = () => {
   const { ar } = useHomeLocale();
-  const statsEntity = KCROC_GRAPH.entities['stats-row'];
+  const statsEntity = KCROC_GRAPH.stats;
   const stats = statsEntity?.entityType === 'Stats' ? statsEntity.items : [];
   if (stats.length === 0) return null;
 

@@ -8,12 +8,13 @@ import { Calendar, Clock, ArrowRight, BookOpen } from 'lucide-react';
 
 import { ROUTES, getBlogRoute } from '../constants/routes';
 import { EDITORIAL_CARDS } from '../data/editorialCards.generated';
-import { KCROC_GRAPH } from '../data/graph';
+import { NAV_GRAPH } from '../data/navGraph.generated';
+import { EDITORIAL_DIRECTORY } from '../data/editorialDirectory.generated';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/IndexSEOEngine';
 
 // Single source of truth for business identity — see graph.ts 'biz-kcroc'.
-const business = KCROC_GRAPH.business!;
+const business = NAV_GRAPH.business!;
 
 // Canonical Person @id for the real author bio page.
 const IMRAN_AUTHOR_ID =
@@ -96,7 +97,7 @@ export default function Blog() {
         return [];
       }
 
-      const entity = KCROC_GRAPH.pages.find(
+      const entity = EDITORIAL_DIRECTORY.pages.find(
         (page) => page.id === guide.entityId
       );
 
