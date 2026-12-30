@@ -26,7 +26,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: auto;
+  /* Preserve the intrinsic aspect ratio supplied by width and height. */
   max-block-size: none;
   object-fit: cover;
   object-position: center;
@@ -77,7 +77,6 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: auto;
   object-fit: cover;
   object-position: center;
   padding: 0;

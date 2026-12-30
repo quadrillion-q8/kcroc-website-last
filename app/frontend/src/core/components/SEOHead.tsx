@@ -1197,6 +1197,9 @@ export const SEOHead: React.FC<SEOEngineProps & { graph: SEOProjectionGraph }> =
   return (
     <Head htmlAttributes={htmlAttributes}>
       <title>{title}</title>
+      {entity.id === 'page-ar-home' && (
+        <link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      )}
       <meta name="description" content={description} />
       {shouldIndex && <link rel="canonical" href={fullCanonicalUrl} />}
       <meta name="robots" content={resolvedRobots} />
