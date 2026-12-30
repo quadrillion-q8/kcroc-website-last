@@ -1,5 +1,5 @@
 // File: app/frontend/src/pages/GuidesIndex.tsx
-// The guide index derives its content metadata from KCROC_GRAPH + BLOG_POSTS
+// The guide index derives its content metadata from KCROC_GRAPH + EDITORIAL_CARDS
 // so the sitemap, navigation and index cannot drift into separate inventories.
 import React, { useState } from 'react';
 import './KCROCEditorialRollout.css';
@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 import { BatteryWarning, Cpu, HardDrive, Gamepad2, Shield, Power, Settings2, ChevronRight, MonitorUp, Wifi, Globe2, RefreshCcw, Search, ArrowRight, BookOpen, Thermometer, Languages } from 'lucide-react';
 import { SEOEngine } from '../core/components/SEOEngine';
 import { KCROC_GRAPH } from '../data/graph';
-import { BLOG_POSTS } from '../constants/blogPosts';
+import { EDITORIAL_CARDS } from '../data/editorialCards.generated';
 import { getContentRoute } from '../constants/routes';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
 import { getWarrantyLabel } from '../constants/businessPolicy';
@@ -115,7 +115,7 @@ for (const page of KCROC_GRAPH.pages ?? []) {
   });
 }
 
-for (const post of BLOG_POSTS.filter((entry) => entry.contentType === 'guide')) {
+for (const post of EDITORIAL_CARDS.filter((entry) => entry.contentType === 'guide')) {
   const route = normalizeRoute(getContentRoute(post.slug, 'guide'));
   const readTime = 'readTime' in post && typeof post.readTime === 'string' ? post.readTime : undefined;
   const existing = guideByRoute.get(route);

@@ -1,5 +1,5 @@
 // File: app/frontend/src/pages/News.tsx
-// First-class KCROC News hub. Inventory is derived from BLOG_POSTS (news
+// First-class KCROC News hub. Inventory is derived from EDITORIAL_CARDS (news
 // articles) while the page identity/SEO comes from KCROC_GRAPH (page-news).
 import React, { useMemo } from 'react';
 import './KCROCEditorialRollout.css';
@@ -7,7 +7,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Calendar, ChevronRight, Cpu, Shield, Gamepad2, Apple, Bot, Newspaper } from 'lucide-react';
 import { SEOEngine } from '../core/components/SEOEngine';
 import { KCROC_GRAPH } from '../data/graph';
-import { BLOG_POSTS } from '../constants/blogPosts';
+import { EDITORIAL_CARDS } from '../data/editorialCards.generated';
 import { editorialFormat, EDITORIAL_FORMAT_LABEL } from '../utils/editorialPolicy';
 import { getNewsRoute, ROUTES } from '../constants/routes';
 
@@ -28,8 +28,8 @@ export default function News() {
   const pageEntity = KCROC_GRAPH.pages.find((page) => page.id === 'page-news');
 
   const newsPosts = useMemo(
-    () => BLOG_POSTS
-      .filter((post) => post.contentType === 'news' && !post.redirectTo)
+    () => EDITORIAL_CARDS
+      .filter((post) => post.contentType === 'news')
       .filter((post) => !categoryParam || normalize(post.category).includes(normalize(categoryParam)) || normalize(categoryParam).includes(normalize(post.category)))
       .sort((a, b) => +new Date(b.date) - +new Date(a.date)),
     [categoryParam],
