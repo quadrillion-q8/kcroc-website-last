@@ -140,11 +140,6 @@
       "permanent": true
     },
     {
-      "source": "/virus-removal-kuwait",
-      "destination": "/virus-malware-removal-kuwait",
-      "permanent": true
-    },
-    {
       "source": "/blog/windows-11-settings-tweaks",
       "destination": "/guides/windows-11-settings-tweaks",
       "permanent": true

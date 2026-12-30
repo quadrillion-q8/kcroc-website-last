@@ -135,7 +135,7 @@ export function ThermalServiceDetails({ ar }: Props) {
     <section className="kcroc-thermal-section kcroc-thermal-terms" aria-labelledby="thermal-price-title"><div className="kcroc-repair-container">
       <p className="kcroc-repair-eyebrow">{t.terms.eyebrow}</p><h2 id="thermal-price-title">{t.terms.title}</h2>
       <div className="kcroc-thermal-price-grid">
-        <div className="kcroc-thermal-price-primary"><strong className="kcroc-thermal-price-value">{t.terms.price}</strong><p>{t.terms.priceDetail}</p><Link to={ar ? '/ar/pricing#thermal' : '/pricing#thermal'}>{ar ? 'شوف قائمة الأسعار المنشورة' : 'See published repair pricing'}</Link></div>
+        <div className="kcroc-thermal-price-primary"><strong className="kcroc-thermal-price-value">{t.terms.price}</strong><p>{t.terms.priceDetail}</p><Link to={ar ? '/ar/pricing#arabic-pricing-cooling' : '/pricing#pricing-thermal'}>{ar ? 'شوف قائمة الأسعار المنشورة' : 'See published repair pricing'}</Link></div>
         <div className="kcroc-thermal-price-secondary"><strong>{t.terms.diagnostic}</strong><strong>{t.terms.timing}</strong><p>{t.terms.timingDetail}</p></div>
       </div><p className="kcroc-thermal-terms-note">{t.terms.note}</p><Link data-thermal-book-cta="true" className="kcroc-thermal-book" to={ar ? '/ar/book' : '/book'}>{ar ? 'احجز استلام لابتوبك مجاناً' : 'Book free laptop pickup'}</Link>
     </div></section>

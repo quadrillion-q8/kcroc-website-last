@@ -250,7 +250,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection, gall
       "url": fullCanonicalUrl,
       "name": title,
       "description": description,
-      "inLanguage": locale || 'en-KW',
+      "inLanguage": (locale || 'en-KW').replace('_', '-'),
       "isPartOf": { "@id": `${business.websiteUrl}/#website` },
       ...(gallery && {
         inLanguage: (locale || 'en_KW').replace('_', '-'),
@@ -297,7 +297,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection, gall
             "@id": `${fullCanonicalUrl}#emergency-howto`,
             "name": `What to do after ${problemEntity.title.toLowerCase()}`,
             "description": "Immediate safety actions after a laptop liquid spill. Keep the device powered off and disconnected; do not attempt to test or charge it.",
-            "inLanguage": locale || 'en-KW',
+            "inLanguage": (locale || 'en-KW').replace('_', '-'),
             "mainEntityOfPage": { "@id": `${fullCanonicalUrl}#webpage` },
             "step": emergencySteps.map((step, index) => ({
               "@type": "HowToStep",
@@ -932,7 +932,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection, gall
             "@id": `${fullCanonicalUrl}#article`,
             "headline": webPage.title,
             "description": webPage.description,
-            "inLanguage": locale || 'en-KW',
+            "inLanguage": (locale || 'en-KW').replace('_', '-'),
             "author": {
               "@id": webPage.authorUrl ? `${webPage.authorUrl}#person` : AUTHOR_ID
             },
@@ -966,7 +966,7 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection, gall
             "url": asset.url.startsWith('http') ? asset.url : `${business.websiteUrl}${asset.url.startsWith('/') ? asset.url : `/${asset.url}`}`,
             "name": asset.name,
             "caption": asset.name,
-            "inLanguage": locale || 'en-KW'
+            "inLanguage": (locale || 'en-KW').replace('_', '-')
           });
         });
       }
@@ -1130,8 +1130,9 @@ export const SEOEngine: React.FC<SEOEngineProps> = ({ entityId, collection, gall
   // silently falling back to the same generic site-wide OG image. All image
   // URLs are normalized to absolute URLs because social crawlers and Discover
   // need a fetchable canonical asset URL.
-  const contentImage = (entity as any).contentImages?.find((image: any) => image?.placement === 'hero')
-    || (entity as any).contentImages?.[0];
+  const images: { src: string; placement?: string; width?: number; height?: number }[] =
+    'contentImages' in entity && Array.isArray(entity.contentImages) ? entity.contentImages : [];
+  const contentImage = images?.find(image => image.placement === 'hero') ?? images?.[0];
 
   // Last-resort, first-party image selection for article/guide routes that do
   // not yet have an explicit graph/SEO image. These files are already present
