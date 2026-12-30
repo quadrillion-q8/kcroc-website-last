@@ -37,7 +37,7 @@ export function BatteryDiagnosticVisual({ ar }: { ar: boolean }) {
         ].map(([title,description]) => <article key={title} className="rounded-xl border border-slate-700 bg-slate-950/50 p-4"><h3 className="font-bold text-cyan-200">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-300">{description}</p></article>)}
       </div>
       <figure className="self-start overflow-hidden rounded-xl border border-slate-700">
-        <img src="/images/gallery/macbook-pro-16-inch-2021-internal-fans-battery-a2527.webp" alt={t('Internal layout of a 2021 16-inch MacBook Pro with fans and battery','التركيب الداخلي لماك بوك Pro مقاس 16 إنش 2021 مع المراوح والبطارية')} loading="lazy" decoding="async" className="block h-auto w-full object-contain"/>
+        <img width={1400} height={1400} src="/images/gallery/macbook-pro-16-inch-2021-internal-fans-battery-a2527.webp" alt={t('Internal layout of a 2021 16-inch MacBook Pro with fans and battery','التركيب الداخلي لماك بوك Pro مقاس 16 إنش 2021 مع المراوح والبطارية')} loading="lazy" decoding="async" className="block h-auto w-full object-contain"/>
         <figcaption className="p-4 text-sm leading-6 text-slate-300">{t('Model-specific internal layout. Similar-looking Macs may use different battery assemblies.','التركيب الداخلي يختلف حسب الموديل، حتى لو شكل الجهاز متشابه.')}</figcaption>
       </figure>
     </div>

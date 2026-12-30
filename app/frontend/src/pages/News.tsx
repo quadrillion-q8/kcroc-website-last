@@ -111,7 +111,7 @@ export default function News() {
                 {newsPosts.map((post) => (
                   <article key={post.id} className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/40 transition-colors hover:border-[#c9804d] motion-reduce:transition-none">
                     <Link to={getNewsRoute(post.slug)} className="block aspect-[16/9] overflow-hidden bg-slate-950">
-                      <img src={post.image} alt={post.imageAlt || post.title} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                      <img width={640} height={360} src={post.image} alt={post.imageAlt || post.title} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     </Link>
                     <div className="p-6">
                       <div className="flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-wider text-slate-500">

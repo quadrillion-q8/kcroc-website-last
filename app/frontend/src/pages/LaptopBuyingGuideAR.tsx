@@ -5,7 +5,7 @@ import SignatureGuideTOC from '../components/blog/SignatureGuideTOC';
 import './SignatureEditorial.css';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
   Cpu, MemoryStick, HardDrive, Gauge, Thermometer, Battery,
@@ -416,9 +416,9 @@ export default function LaptopBuyingGuideAR() {
         <div className="container mx-auto max-w-4xl">
           <Card className="border-cyan-500/30 bg-gradient-to-bl from-cyan-500/10 via-slate-900/70 to-emerald-500/10">
             <CardHeader className="pb-2">
-              <CardTitle className="text-lg sm:text-2xl text-white flex items-center gap-2">
+              <h2 className="font-bold text-lg sm:text-2xl text-white flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-cyan-400" /> الخلاصة السريعة قبل شراء اللابتوب
-              </CardTitle>
+              </h2>
             </CardHeader>
             <CardContent className="text-start text-sm sm:text-base leading-relaxed text-slate-300">
               <p>للاستخدام اليومي والدراسة، ابدأ عادةً بـ16GB RAM و512GB SSD وشاشة مريحة وبطارية جيدة. للبرمجة والمشاريع الثقيلة، فكّر في 32GB RAM ومساحة أكبر إذا تحتاجها. للألعاب أو 3D والمونتاج، قارن موديل GPU الكامل وVRAM وTGP والتبريد، ولا تشتري على اسم المعالج أو البطاقة فقط.</p>

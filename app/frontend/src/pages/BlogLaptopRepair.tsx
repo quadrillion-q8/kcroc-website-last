@@ -427,7 +427,7 @@ export default function BlogLaptopRepair() {
       </section>
 
       <figure data-signature-hero-image="true" className="mx-auto my-10 max-w-5xl overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-        <img src="/images/laptop-repair-kuwait.webp"
+        <img width={1000} height={1000} src="/images/laptop-repair-kuwait.webp"
           alt="Opened laptop at a computer hardware repair workbench"
           loading="eager" fetchPriority="high" decoding="async"
           className="h-auto w-full object-cover" />

@@ -397,7 +397,7 @@ export default function GamingPCCooling() {
             <Card className="overflow-hidden border-cyan-400/25 bg-gradient-to-br from-slate-900 to-slate-900/70">
               <CardHeader className="pb-3">
                 <Badge className="w-fit border-emerald-400/25 bg-emerald-400/10 text-emerald-200">The quick answer</Badge>
-                <CardTitle id="quick-answer" className="text-xl text-white sm:text-2xl">Measure first. Fix the cause—not the temperature number.</CardTitle>
+                <h2 id="quick-answer" className="font-bold text-xl text-white sm:text-2xl">Measure first. Fix the cause—not the temperature number.</h2>
                 <CardDescription className="text-sm leading-7 text-slate-300 sm:text-base">
                   A hot reading does not automatically mean a component is failing. Confirm the exact sensor, compare it with the part’s own specification, and look for sustained throttling or performance loss under a repeatable workload.
                 </CardDescription>
@@ -599,7 +599,7 @@ export default function GamingPCCooling() {
               </p>
             </div>
             </div><figure data-signature-visual="true" className="mb-6 overflow-hidden rounded-2xl border border-slate-700 bg-slate-900">
-              <img
+              <img width={1000} height={1000}
                 src="/images/evga-pc-case-dual-fan-interior.webp"
                 alt="Interior of a desktop PC case showing installed cooling fans and component airflow space"
                 loading="lazy"
@@ -699,7 +699,7 @@ export default function GamingPCCooling() {
               </p>
             </div>
             </div><figure data-signature-visual="true" className="mb-6 overflow-hidden rounded-2xl border border-slate-700 bg-slate-900">
-              <img
+              <img width={1000} height={1000}
                 src="/images/applying-thermal-paste-pc-cpu-build.webp"
                 alt="Thermal compound being applied to a desktop processor before cooler installation"
                 loading="lazy"
@@ -731,7 +731,7 @@ export default function GamingPCCooling() {
             </div>
             <div className="grid gap-4 md:grid-cols-[0.9fr_1.1fr]">
               <figure className="overflow-hidden rounded-2xl border border-slate-700 bg-slate-900">
-                <img
+                <img width={1000} height={1000}
                   src="/images/custom-pc-aio-liquid-cooler-installation.webp"
                   alt="Liquid cooling radiator and fans installed in a desktop gaming PC"
                   loading="lazy"

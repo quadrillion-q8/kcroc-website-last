@@ -193,7 +193,7 @@ export default function GamingLaptopCleaningAR() {
 
         <aside className="mb-12 rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:p-6">
           <div className="flex items-start gap-4">
-            <img src={AUTHOR_IMAGE_URL} alt="عمران ناطق — مهندس صيانة هاردوير في KCROC" className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover border border-slate-800 shrink-0" loading="lazy" decoding="async" />
+            <img width={144} height={144} src={AUTHOR_IMAGE_URL} alt="عمران ناطق — مهندس صيانة هاردوير في KCROC" className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover border border-slate-800 shrink-0" loading="lazy" decoding="async" />
             <div className="min-w-0">
               <p className="text-xs font-black uppercase tracking-wider text-cyan-400 mb-1">كتبه وراجعه فنياً</p>
               <Link to="/author/imran" className="text-lg font-bold text-white hover:text-cyan-400">Imran Natiq</Link>
@@ -248,7 +248,7 @@ export default function GamingLaptopCleaningAR() {
           <p>لا تحكم من قراءة حرارة وحدة. إذا تقدر، قارن الجهاز بنفس اللعبة ونفس الإعدادات ونفس ظروف الاستخدام. إذا كان جهازك قبل مستقر وصار مع الوقت يحمى أكثر، أو المراوح صارت أعلى، أو الأداء صار ينزل، هذي علامة أهم من رقم واحد تشوفه على برنامج مراقبة الحرارة.</p>
 
           </div><figure data-signature-visual="true" className="my-10 not-prose">
-            <img src={COOLING_IMAGE_URL} alt="ارتفاع حرارة نظام تبريد لابتوب قيمنق في الكويت" className="w-full rounded-2xl border border-slate-800" loading="lazy" decoding="async" />
+            <img width={863} height={647} src={COOLING_IMAGE_URL} alt="ارتفاع حرارة نظام تبريد لابتوب قيمنق في الكويت" className="w-full rounded-2xl border border-slate-800" loading="lazy" decoding="async" />
             <figcaption className="text-sm text-slate-500 mt-3">الحرارة المستمرة ممكن تظهر من خلال ارتفاع الحرارة، صوت المراوح ونزول الأداء أو الـthermal throttling.</figcaption>
           </figure></div>
 

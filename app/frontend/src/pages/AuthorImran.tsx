@@ -110,7 +110,7 @@ export default function AuthorImran() {
         <div className="container mx-auto max-w-4xl">
           <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm">
             <CardContent className="p-5 sm:p-10 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
-              <img
+              <img width={144} height={144}
                 src={AUTHOR_IMAGE_URL}
                 alt={ar?"عمران ناطق — المؤسس والفني الرئيسي في KCROC":"Imran Natiq — Founder & Lead Technician at KCROC Kuwait"}
                 loading="eager"
