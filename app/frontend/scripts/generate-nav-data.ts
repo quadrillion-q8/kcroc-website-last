@@ -9,6 +9,7 @@
 // This build-time projection keeps graph.ts as the source of truth while
 // exporting only the small fields the global navigation actually needs.
 import fs from 'fs';
+import { REPAIR_EXPANSION } from '../src/data/repairExpansion';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { KCROC_GRAPH } from '../src/data/graph';
@@ -184,7 +185,12 @@ const navData = {
     iconKey: b.iconKey,
   })),
   services: (KCROC_GRAPH.services ?? []).map(slimEntity),
-  brands: (KCROC_GRAPH.brands ?? []).map(slimEntity),
+  brands: (KCROC_GRAPH.brands ?? []).map(brand => ({ ...slimEntity(brand), brandName: brand.brandName })),
+  repairSlugs: REPAIR_EXPANSION.map(service => service.slug),
+  editorialIntents: KCROC_GRAPH.routableEntities.flatMap(entity => {
+    const route = entity.seo?.canonicalUrl?.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '');
+    return route && /^\/(blog|guides)\//.test(route) ? [{ route, title: entity.title }] : [];
+  }),
   problems: (KCROC_GRAPH.problems ?? []).map(slimEntity),
   caseStudies: (KCROC_GRAPH.caseStudies ?? []).map(slimCaseStudy),
   // Keep retired location entities out of the header count and dropdown.

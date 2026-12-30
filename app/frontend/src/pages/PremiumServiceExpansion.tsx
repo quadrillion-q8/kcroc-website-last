@@ -1,11 +1,11 @@
-import { specialistRepairs } from '../data/specialistRepairs';
+import { imageDimensions } from '../utils/imageDimensions';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { localizedSitePath } from '../utils/locale';
 import './RepairExpansionPage.css';
 
 type Pair = [string, string];
-type Spec = { image: string; caption: Pair; heading: Pair; lead: Pair; rows: [string,string,string,string][]; included: Pair; separate: Pair; prepare: Pair; handover: Pair; links: [string,string,string][]; inbound: string[] };
+type Spec = { image: string; caption: Pair; heading: Pair; lead: Pair; rows: [string,string,string,string][]; included: Pair; separate: Pair; prepare: Pair; handover: Pair; links: [string,string,string][] };
 const CONTENT: Record<string, Spec> = {
   "pc-power-supply-replacement-kuwait": {
   "image": "/images/breadboarding-motherboard-with-corsair-power-supply.webp",
@@ -73,12 +73,6 @@ const CONTENT: Record<string, Spec> = {
       "Component-level motherboard repair",
       "تصليح المذربورد على مستوى المكونات"
     ]
-  ],
-  "inbound": [
-    "/desktop-pc-repair-kuwait",
-    "/gaming-pc-repair-kuwait",
-    "/guides/gaming-pc-not-turning-on-kuwait",
-    "/location/hawalli"
   ]
 },
   "laptop-charger-replacement-kuwait": {
@@ -157,14 +151,6 @@ const CONTENT: Record<string, Spec> = {
         "Motherboard charging circuit repair",
         "تصليح دائرة الشحن بالمذربورد"
       ]
-    ],
-    "inbound": [
-      "/laptop-repair-kuwait",
-      "/macbook-repair-kuwait",
-      "/laptop-charging-port-repair-kuwait",
-      "/macbook-charging-port-repair-kuwait",
-      "/battery-replacement-kuwait",
-      "/motherboard-repair-kuwait"
     ]
   },
   "windows-installation-kuwait": {
@@ -243,12 +229,6 @@ const CONTENT: Record<string, Spec> = {
         "MacBook repair",
         "تصليح ماك بوك"
       ]
-    ],
-    "inbound": [
-      "/laptop-repair-kuwait",
-      "/desktop-pc-repair-kuwait",
-      "/windows-wont-boot-kuwait",
-      "/ssd-ram-upgrade-kuwait"
     ]
   },
   "macbook-keyboard-trackpad-replacement-kuwait": {
@@ -332,12 +312,6 @@ const CONTENT: Record<string, Spec> = {
         "MacBook charging-port repair",
         "تصليح مدخل شحن ماك بوك"
       ]
-    ],
-    "inbound": [
-      "/macbook-repair-kuwait",
-      "/macbook-battery-replacement-kuwait",
-      "/macbook-liquid-damage-repair-kuwait",
-      "/laptop-keyboard-replacement-kuwait"
     ]
   },
   "gaming-pc-cleaning-kuwait": {
@@ -421,12 +395,6 @@ const CONTENT: Record<string, Spec> = {
         "Everyday laptop cooling service",
         "تنظيف وتبريد اللابتوب العادي"
       ]
-    ],
-    "inbound": [
-      "/gaming-pc-repair-kuwait",
-      "/desktop-pc-repair-kuwait",
-      "/pc-power-supply-replacement-kuwait",
-      "/gaming-laptop-cleaning-kuwait"
     ]
   }
 };
@@ -443,7 +411,7 @@ export function PremiumServiceDecision({ slug, ar }: { slug: string; ar: boolean
       <p className="kcroc-repair-premium-lead">{pick(spec.lead)}</p>
       <div className="kcroc-repair-premium-grid">
         <div className="kcroc-repair-decision-list">{spec.rows.map((row) => <article key={row[0]}><h3>{ar ? row[2] : row[0]}</h3><p>{ar ? row[3] : row[1]}</p></article>)}</div>
-        <figure className="kcroc-repair-premium-figure"><img src={spec.image} alt={pick(spec.caption)} loading="lazy" decoding="async" data-kcroc-service-photo="decision" /><figcaption>{pick(spec.caption)}</figcaption></figure>
+        <figure className="kcroc-repair-premium-figure"><img {...imageDimensions(spec.image)} src={spec.image} alt={pick(spec.caption)} loading="lazy" decoding="async" data-kcroc-service-photo="decision" /><figcaption>{pick(spec.caption)}</figcaption></figure>
       </div>
     </div>
   </section>;
@@ -465,56 +433,3 @@ export function PremiumServiceHandover({ slug, ar }: { slug: string; ar: boolean
   </section>;
 }
 const INTENT_COPY: Record<string, {heading:Pair; description:Pair}> = {"laptop-charger-replacement-kuwait":{"heading":["External charger vs device charging fault","عطل الشاحن أو عطل الشحن داخل الجهاز"],"description":["This page is for external laptop and MacBook adapter testing and model-matched replacement. A loose charging port, failed battery or charging circuit has its own diagnosis. Replacement is quoted after compatibility and sourcing checks, not a general accessory sales offer.","هالصفحة لفحص شاحن اللابتوب وماك بوك الخارجي وتبديله ببديل متوافق. مدخل الشحن أو البطارية أو دائرة الشحن لها فحص منفصل. السعر بعد التأكد من التوافق والتوفر، مو بيع إكسسوارات عام."]},"windows-installation-kuwait":{"heading":["Choose the right Windows repair service","اختار خدمة ويندوز المناسبة"],"description":["This service is for Windows installation, formatting and operating-system repair. For a PC that cannot reach BIOS or has no power, start with hardware fault diagnosis. If you only need a faster or larger drive, use the SSD upgrade service.","هالخدمة لتنزيل ويندوز والفورمات وإصلاح النظام. إذا الجهاز ما يوصل للـBIOS أو ما فيه باور، ابدأ بفحص الهاردوير. وإذا تبي تخزين أسرع أو أكبر، شوف خدمة ترقية SSD."]},"macbook-keyboard-trackpad-replacement-kuwait":{"heading":["MacBook input repair, not general laptop keyboard replacement","تصليح إدخال ماك بوك مو تبديل كيبورد لابتوب عادي"],"description":["Choose this page for MacBook Air and Pro keyboard, trackpad, flex and top-case faults. Standard Windows laptop keyboards have their own replacement service; swollen MacBook batteries and liquid exposure require separate diagnosis.","هالصفحة لأعطال كيبورد وتراك باد وفلاتة وتوب كيس ماك بوك Air وPro. كيبورد لابتوبات ويندوز له خدمة منفصلة؛ انتفاخ بطارية الماك أو السوائل يحتاج فحص منفصل."]},"gaming-pc-cleaning-kuwait":{"heading":["Desktop gaming cooling, not laptop cleaning","تبريد بي سي مكتبي مو تنظيف لابتوب"],"description":["Choose this service for an existing complete desktop tower with restricted airflow, dust or CPU cooling concerns. Gaming laptops use a separate thermal service. No-power or display faults need full-system diagnosis, not a cleaning promise.","اختار هالخدمة للبي سي المكتبي الكامل إذا فيه غبار أو ضعف هواء أو مشكلة تبريد المعالج. لابتوب القيمنق له خدمة تبريد منفصلة. أعطال عدم التشغيل أو الصورة تحتاج فحص كامل مو وعد إن التنظيف يحلها."]}};
-const LABELS: Record<string,Pair> = {
-  ...Object.fromEntries(specialistRepairs.map(item => [item.slug, [item.title, item.arabicTitle]])),
-  'valorant-tpm-secure-boot-fix-kuwait': ['VALORANT blocked on Windows 11? Check TPM and Secure Boot', 'فالورانت ما تفتح على ويندوز 11؟ افحص السكيور بوت ووحدة الحماية'],
-  "pc-power-supply-replacement-kuwait": ["Desktop & gaming PC power supply testing and replacement","فحص وتبديل باور سبلاي الكمبيوتر المكتبي والبي سي قيمنق"],
-  "laptop-charger-replacement-kuwait": ["Laptop & MacBook charger testing","فحص وتبديل شاحن لابتوب وماك بوك"],
-  'windows-installation-kuwait':['Windows installation, formatting and OS repair','فورمات كمبيوتر وتنزيل ويندوز'],
-  'macbook-keyboard-trackpad-replacement-kuwait':['MacBook keyboard and trackpad replacement','تبديل كيبورد وتراك باد ماك بوك'],
-  'gaming-pc-cleaning-kuwait':['Gaming PC cleaning and thermal service','تنظيف وتبريد بي سي قيمنق'],
-  'macbook-liquid-damage-repair-kuwait':['MacBook water and coffee spill repair','فحص وتصليح الماك بوك عقب انسكاب ماي أو قهوة']
-};
-export function ExpansionContextLinks({ pathname, ar }: { pathname: string; ar: boolean }) {
-  const normalized = pathname.replace(/\/+$/, '') || '/';
-  const clean = localizedSitePath(normalized, 'en');
-  // The spill page renders its keyboard handoff with its other repair links.
-  if (clean === '/macbook-liquid-damage-repair-kuwait') return null;
-  const links = Object.entries(CONTENT)
-    .filter(([, spec]) => spec.inbound.includes(clean) || clean === '/computer-repair-kuwait')
-    .map(([slug]) => slug);
-  if (['/', '/ar', '/computer-repair-kuwait', '/macbook-repair-kuwait', '/laptop-liquid-damage-repair-kuwait',
-    '/motherboard-repair-kuwait', '/location/hawalli', '/location/salmiya', '/spilled-water-on-laptop'].includes(clean)) {
-    links.unshift('macbook-liquid-damage-repair-kuwait');
-  }
-  // Surra also serves Jabriya. Its former standalone route is inactive.
-  if (['/gaming-laptop-repair-kuwait', '/location/hawalli', '/location/salmiya',
-    '/location/kuwait-city', '/location/surra', '/location/farwaniya', '/location/jahra',
-    '/location/sabah-al-salem'].includes(clean)) {
-    links.push('valorant-tpm-secure-boot-fix-kuwait');
-  }
-  for (const item of specialistRepairs) {
-    const boardReferral = item.id === 'srv-macbook-motherboard' && [
-      '/', '/ar', '/motherboard-repair-kuwait', '/location/hawalli', '/laptop-wont-turn-on',
-      '/laptop-plugged-in-not-charging', '/macbook-charging-port-repair-kuwait', '/spilled-water-on-laptop',
-    ].includes(clean);
-    const upgradeReferral = item.id === 'srv-gaming-upgrade' && [
-      '/ssd-ram-upgrade-kuwait', '/pc-power-supply-replacement-kuwait', '/location/hawalli',
-      '/valorant-tpm-secure-boot-fix-kuwait', '/gaming-pc-cleaning-kuwait', '/pricing',
-      '/guides/windows-gaming-performance-stutter-fix', '/guides/windows-gaming-frame-time-stutter',
-      '/guides/gaming-pc-optimization-2026', '/blog/gaming-pc-cooling'
-    ].includes(clean);
-    const touchpadReferral = item.id === 'srv-touchpad' && [
-      '/laptop-keyboard-replacement-kuwait', '/battery-replacement-kuwait', '/windows-installation-kuwait',
-      '/spilled-water-on-laptop', '/location/hawalli'
-    ].includes(clean);
-    if (touchpadReferral || upgradeReferral || boardReferral || item.parent === clean || (clean === '/motherboard-repair-kuwait' && item.related.includes('srv-motherboard'))) {
-      links.push(item.slug);
-    }
-  }
-  if (!links.length) return null;
-  return <section className="kcroc-expansion-inbound" data-expansion-inbound="true" aria-labelledby="expansion-inbound-title" dir={ar ? 'rtl' : 'ltr'}>
-    <h2 id="expansion-inbound-title">{ar ? 'خدمات متخصصة مرتبطة بجهازك' : 'Related specialist repair services'}</h2>
-    <div>{links.map((slug) => <Link key={slug} to={localizedSitePath('/'+slug, ar ? 'ar' : 'en')}>{slug === 'laptop-touchpad-replacement-kuwait' ? (ar ? 'التاتش باد مرتفع أو ما يستجيب؟ فحص وتصليح لوحة لمس لابتوب ويندوز' : 'Raised or unresponsive touchpad? Windows laptop touchpad repair') : slug === 'gaming-pc-upgrade-kuwait' ? (ar ? 'جهازك شغّال؟ تأكد من توافق القطع وطوّر أداء بي سي القيمنق' : 'PC working? Check gaming desktop upgrades, cooling and tuning') : LABELS[slug][ar ? 1 : 0]}</Link>)}</div>
-  </section>;
-}

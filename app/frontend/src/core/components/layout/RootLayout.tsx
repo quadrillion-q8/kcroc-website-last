@@ -12,7 +12,7 @@ import { CookieConsentBanner } from '../CookieConsentBanner';
 import { StickyMobileCTA } from '../../../components/home/StickyMobileCTA';
 import { NAV_GRAPH } from '../../../data/navGraph.generated';
 import { isEnglishTechnicalGuideRoute } from '../../../constants/routes';
-import { ExpansionContextLinks } from '../../../pages/PremiumServiceExpansion';
+import { ExpansionContextLinks } from '../../../pages/ExpansionContextLinks';
 
 // 🚀 CWV: AnimatedBackground is a pure SVG/CSS effect now (no particle
 // engine — an earlier tsParticles-based version was already replaced), but

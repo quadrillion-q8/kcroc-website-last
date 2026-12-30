@@ -1,9 +1,9 @@
 import { specialistRepairs } from '../data/specialistRepairs';
 // File: src/utils/whatsappIntent.ts
-import { KCROC_GRAPH } from '../data/graph';
+import { NAV_GRAPH } from '../data/navGraph.generated';
 import { isArabicPath } from './locale';
 
-const business = KCROC_GRAPH.business!;
+const business = NAV_GRAPH.business!;
 
 // Shared by the main repair action and mobile contact link.
 export const macSpillRequest = {
@@ -138,7 +138,7 @@ export const getPageWhatsAppLink = (pathname: string): string => {
     return buildWhatsAppLink('Hi KCROC, I need HP laptop diagnosis in Kuwait. Exact HP model / product number: ____. Symptoms or warning shown: ____. Long and short Caps Lock flashes if any: ____. Charger type if relevant: ____. Kuwait area: ____. Please advise on the diagnosis and confirm the total quote before paid work.');
   }
 
-  const brand = KCROC_GRAPH.brands.find(({ slug }) => path === `/${slug}` || path === `/ar/brands/${slug}`);
+  const brand = NAV_GRAPH.brands.find(({ slug }) => path === `/${slug}` || path === `/ar/brands/${slug}`);
   if (brand) {
     const details: Partial<Record<string, [string, string]>> = {
       'brand-hp': ['Product number and any warning shown', 'رقم المنتج وأي تنبيه ظهر وعدد ومضات Caps Lock إذا موجودة'],
@@ -203,18 +203,14 @@ export const getPageWhatsAppLink = (pathname: string): string => {
     return buildWhatsAppLink(macbookScreenRequest.en);
   }
 
-  const service = KCROC_GRAPH.services.find((item) => `/${item.slug}` === path);
+  const service = NAV_GRAPH.services.find((item) => `/${item.slug}` === path);
   if (service) return getIntentWhatsAppLink('service', service.title);
 
-  const location = KCROC_GRAPH.locations.find((item) => `/location/${item.slug}` === path);
+  const location = NAV_GRAPH.locations.find((item) => `/location/${item.slug}` === path);
   if (location) return getIntentWhatsAppLink('location', location.title);
 
-  const entity = KCROC_GRAPH.routableEntities.find((item) => {
-    const canonicalPath = item.seo?.canonicalUrl?.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '') || '';
-    return canonicalPath === path;
-  });
-
-  if (entity && (path.startsWith('/blog/') || path.startsWith('/guides/'))) {
+  const entity = NAV_GRAPH.editorialIntents.find(item => item.route === path);
+  if (entity) {
     return getIntentWhatsAppLink('blog', entity.title);
   }
 
