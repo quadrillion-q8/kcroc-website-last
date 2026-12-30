@@ -1191,15 +1191,20 @@ export const SEOHead: React.FC<SEOEngineProps & { graph: SEOProjectionGraph }> =
   // future Arabic entity gets correct RTL rendering and hreflang for free
   // just by setting `locale` + `alternates` in graph.ts.
   const isArabic = resolvedLocale.toLowerCase().startsWith('ar');
+  // Preload only the Arabic faces used above the fold on measured routes.
+  // The booking fallback also uses semibold links before the form hydrates.
+  const priorityWeights = entity.id === 'page-ar-booking' ? [700, 400, 600]
+    : entity.id === 'page-ar-pricing' ? [700, 400]
+    : entity.id === 'page-ar-home' ? [700] : [];
   const htmlLang = resolvedLocale.replace('_', '-');
   const htmlAttributes = isArabic ? { lang: htmlLang, dir: 'rtl' } : { lang: htmlLang };
 
   return (
     <Head htmlAttributes={htmlAttributes}>
       <title>{title}</title>
-      {entity.id === 'page-ar-home' && (
-        <link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-      )}
+      {priorityWeights.map(weight => (
+        <link key={weight} rel="preload" href={`/fonts/ibm-plex-sans-arabic-arabic-${weight}-normal.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
+      ))}
       <meta name="description" content={description} />
       {shouldIndex && <link rel="canonical" href={fullCanonicalUrl} />}
       <meta name="robots" content={resolvedRobots} />
