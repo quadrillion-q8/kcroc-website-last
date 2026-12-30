@@ -146,10 +146,10 @@ requireContains(contact, 'Dropping off in person?', 'pages/Contact.tsx', 'contac
 requireContains(contact, 'Basement Shop 19, Hawalli', 'pages/Contact.tsx', 'contact directions must retain the precise Hawalli workshop location.');
 requireContains(footer, 'role="list" aria-label="KCROC contact details" className="m-0 list-none space-y-4 p-0"', 'core/components/layout/Footer.tsx', 'contact information must use a named, marker-free semantic list.');
 requireContains(footer, 'MapPin className="w-5 h-5 text-[#dfa86f] flex-shrink-0 mt-0.5" aria-hidden="true"', 'core/components/layout/Footer.tsx', 'decorative footer icons must be hidden from assistive technology.');
-const seoEngine = await read('core/components/SEOEngine.tsx');
-requireContains(seoEngine, '"email": business.email', 'core/components/SEOEngine.tsx', 'the primary business schema must expose its contact email.');
-requireContains(seoEngine, '"availableLanguage": ["en", "ar"]', 'core/components/SEOEngine.tsx', 'the primary business contact point must declare English and Arabic.');
-requireContains(seoEngine, '"mainEntity": { "@id": `${business.websiteUrl}/#business` }', 'core/components/SEOEngine.tsx', 'the dedicated ContactPage schema must resolve to the canonical business entity.');
+const seoEngine = await read('core/components/SEOHead.tsx');
+requireContains(seoEngine, '"email": business.email', 'core/components/SEOHead.tsx', 'the primary business schema must expose its contact email.');
+requireContains(seoEngine, '"availableLanguage": ["en", "ar"]', 'core/components/SEOHead.tsx', 'the primary business contact point must declare English and Arabic.');
+requireContains(seoEngine, '"mainEntity": { "@id": `${business.websiteUrl}/#business` }', 'core/components/SEOHead.tsx', 'the dedicated ContactPage schema must resolve to the canonical business entity.');
 requireContains(cookie, 'role="region"', 'core/components/CookieConsentBanner.tsx', 'the non-modal consent banner must not claim modal dialog semantics.');
 requireContains(cookie, 'aria-labelledby="cookie-consent-title"', 'core/components/CookieConsentBanner.tsx', 'the consent region must have an accessible name.');
 requireContains(hero, 'fetchPriority="high"', 'components/home/Hero.tsx', 'the hero image must retain high fetch priority.');

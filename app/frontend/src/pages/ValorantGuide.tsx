@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/StandaloneSEOEngine';
 import { isArabicPath } from '../utils/locale';
 
 export default function ValorantGuide() {

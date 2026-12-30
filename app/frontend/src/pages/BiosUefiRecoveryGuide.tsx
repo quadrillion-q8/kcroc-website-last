@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/StandaloneSEOEngine';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { IMAGES } from '../constants/images';
 import { StandaloneRelatedLinks } from '@/components/content/StandaloneRelatedLinks';
