@@ -5,8 +5,8 @@ import React, { useMemo } from 'react';
 import './KCROCEditorialRollout.css';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Calendar, ChevronRight, Cpu, Shield, Gamepad2, Apple, Bot, Newspaper } from 'lucide-react';
-import { SEOEngine } from '../core/components/SEOEngine';
-import { KCROC_GRAPH } from '../data/graph';
+import { SEOEngine } from '../core/components/IndexSEOEngine';
+import { EDITORIAL_DIRECTORY } from '../data/editorialDirectory.generated';
 import { EDITORIAL_CARDS } from '../data/editorialCards.generated';
 import { editorialFormat, EDITORIAL_FORMAT_LABEL } from '../utils/editorialPolicy';
 import { getNewsRoute, ROUTES } from '../constants/routes';
@@ -25,7 +25,7 @@ const normalize = (value: string) => value.trim().toLowerCase().replace(/&/g, 'a
 export default function News() {
   const [params] = useSearchParams();
   const categoryParam = params.get('category') ?? '';
-  const pageEntity = KCROC_GRAPH.pages.find((page) => page.id === 'page-news');
+  const pageEntity = EDITORIAL_DIRECTORY.pages.find((page) => page.id === 'page-news');
 
   const newsPosts = useMemo(
     () => EDITORIAL_CARDS

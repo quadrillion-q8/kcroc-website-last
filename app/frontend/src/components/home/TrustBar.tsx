@@ -1,5 +1,5 @@
 import { useHomeLocale } from './homeLocale';
-import { KCROC_GRAPH } from '../../data/graph';
+import { HOME_GRAPH as KCROC_GRAPH } from '../../data/home.generated';
 
 const ARABIC_LABELS: Record<string, string> = {
   'badge-privacy': 'خصوصية الملفات أثناء الفحص',

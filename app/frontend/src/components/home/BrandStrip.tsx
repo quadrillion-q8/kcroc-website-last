@@ -2,7 +2,7 @@
 import React from 'react';
 import { useHomeLocale } from './homeLocale';
 import { Link } from 'react-router-dom';
-import { KCROC_GRAPH } from '../../data/graph';
+import { HOME_GRAPH as KCROC_GRAPH } from '../../data/home.generated';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 
 export const BrandStrip = () => {

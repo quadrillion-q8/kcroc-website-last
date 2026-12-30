@@ -1,8 +1,7 @@
 // File: app/frontend/src/components/home/ServiceAreas.tsx
 import React from 'react';
 import { useHomeLocale } from './homeLocale';
-import { arabicLocationInventory } from '../../utils/arabicLocationRoutes';
-import { KCROC_GRAPH } from '../../data/graph';
+import { HOME_GRAPH as KCROC_GRAPH } from '../../data/home.generated';
 import { MapPin, ShieldCheck, Truck, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -17,8 +16,7 @@ const GOVERNORATES = [
 
 export const ServiceAreas = () => {
   const { ar, t, path } = useHomeLocale();
-  const loc = KCROC_GRAPH.entities['loc-hawalli'] as any;
-  const areas = loc?.serviceAreas || [];
+  const areas = KCROC_GRAPH.serviceAreas;
 
   return (
     <section className="py-12 sm:py-12 px-4 sm:px-6 bg-slate-900/40 border-t border-slate-800 relative overflow-hidden">
@@ -107,7 +105,7 @@ export const ServiceAreas = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {ar ? arabicLocationInventory().map((area) => <Link key={area.slug} to={area.path} className="flex min-h-12 min-w-0 items-center rounded-xl border border-white/[0.10] bg-white/[0.035] px-3 py-2 text-sm leading-snug text-[#D4DBDE] whitespace-normal break-words">{area.title}{!area.hasArabic && <span className="ms-2 text-[10px] text-slate-400">(بالإنجليزي)</span>}</Link>) : areas.map((area: string) => (
+          {ar ? KCROC_GRAPH.arabicAreas.map((area) => <Link key={area.slug} to={area.path} className="flex min-h-12 min-w-0 items-center rounded-xl border border-white/[0.10] bg-white/[0.035] px-3 py-2 text-sm leading-snug text-[#D4DBDE] whitespace-normal break-words">{area.title}{!area.hasArabic && <span className="ms-2 text-[10px] text-slate-400">(بالإنجليزي)</span>}</Link>) : areas.map((area: string) => (
             <span key={area} className="flex min-h-12 min-w-0 items-center rounded-xl border border-white/[0.10] bg-white/[0.035] px-3 py-2 text-sm leading-snug text-[#D4DBDE] whitespace-normal break-words">
               {area}
             </span>

@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { useHomeLocale } from './homeLocale';
 import { Link } from 'react-router-dom';
 import { ChevronDown, ArrowRight } from 'lucide-react';
-import { KCROC_GRAPH } from '../../data/graph';
+import { HOME_GRAPH as KCROC_GRAPH } from '../../data/home.generated';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 import { SectionHeader } from '@/components/ui/section-header';
 import { ROUTES } from '../../constants/routes';

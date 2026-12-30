@@ -1,7 +1,7 @@
 // File: app/frontend/src/components/home/LeadMagnet.tsx
 import React, { useMemo, useState } from 'react';
 import { useHomeLocale } from './homeLocale';
-import { KCROC_GRAPH } from '../../data/graph';
+import { HOME_GRAPH as KCROC_GRAPH } from '../../data/home.generated';
 import { buildWhatsAppLink } from '../../utils/whatsappIntent';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 import {

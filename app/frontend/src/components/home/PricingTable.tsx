@@ -1,5 +1,5 @@
 import { useHomeLocale } from './homeLocale';
-import { KCROC_GRAPH } from '../../data/graph';
+import { HOME_GRAPH as KCROC_GRAPH } from '../../data/home.generated';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 import { Link } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';

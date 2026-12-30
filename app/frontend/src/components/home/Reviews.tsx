@@ -1,6 +1,7 @@
 import { ExternalLink, Star } from 'lucide-react';
 import { useHomeLocale } from './homeLocale';
-import { KCROC_GRAPH } from '../../data/graph';
+import { NAV_GRAPH } from '../../data/navGraph.generated';
+import { REVIEWS } from '../../data/reviews.generated';
 import { isReviewPublishable } from '../../utils/publicationEligibility';
 import RepairProofCTA from './RepairProofCTA';
 import './Reviews.css';
@@ -9,8 +10,8 @@ const starPositions = [1, 2, 3, 4, 5];
 
 export default function Reviews() {
   const { ar, t } = useHomeLocale();
-  const googleProfileUrl = KCROC_GRAPH.business?.socialLinks?.googleMaps;
-  const reviews = (KCROC_GRAPH.reviews?.items ?? []).filter(isReviewPublishable).slice(0, 3);
+  const googleProfileUrl = NAV_GRAPH.business?.socialLinks?.googleMaps;
+  const reviews = (REVIEWS?.items ?? []).filter(isReviewPublishable).slice(0, 3);
 
   return (
     <section id="google-reviews" tabIndex={-1} className="google-reviews-section w-full scroll-mt-28 border-t border-slate-800/50 px-4 py-8 sm:px-6 lg:py-10" aria-labelledby="homepage-reviews-title">

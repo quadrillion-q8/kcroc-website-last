@@ -1,4 +1,4 @@
-import { KCROC_GRAPH } from '../../data/graph';
+import { HOME_GRAPH as KCROC_GRAPH } from '../../data/home.generated';
 import { IMAGES } from '../../constants/images';
 import { homeHeroImage } from './homeHeroImage';
 

@@ -6,17 +6,16 @@ import { useParams, Navigate, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { ROUTES } from '../constants/routes';
 
-// 🚀 FIXED: Pointing directly to the newly upgraded blogPosts constant
-import { BLOG_POSTS } from '../constants/blogPosts';
-import { KCROC_GRAPH } from '../data/graph';
+import { PILLAR_POSTS } from '../data/pillarPosts.generated';
+import { NAV_GRAPH } from '../data/navGraph.generated';
 
-const business = KCROC_GRAPH.business!;
+const business = NAV_GRAPH.business!;
 
 export default function PillarTemplate() {
   const { slug } = useParams<{ slug: string }>();
 
   // Fetch the specific pillar page data from the unified blog posts array
-  const pillarData = BLOG_POSTS.find((p) => p.slug === slug);
+  const pillarData = PILLAR_POSTS.find((p) => p.slug === slug);
 
   if (!pillarData) {
     return <Navigate to={ROUTES.HOME} replace />;

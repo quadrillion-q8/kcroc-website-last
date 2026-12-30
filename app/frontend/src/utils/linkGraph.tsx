@@ -1,7 +1,12 @@
 // File: app/frontend/src/utils/linkGraph.tsx
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { KCROC_GRAPH } from '../data/graph';
+import { LINK_TERMS } from '../data/linkTerms.generated';
+
+const terms = LINK_TERMS.map(entity => {
+  const escaped = entity.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return { ...entity, regex: new RegExp(`\\b(${escaped})\\b`, 'gi') };
+});
 
 interface AutoLinkProps {
   text: string;
@@ -15,64 +20,14 @@ interface AutoLinkProps {
  */
 export const AutoLink: React.FC<AutoLinkProps> = ({ text, currentEntityId, excludeEntityIds }) => {
   
-  // Memoize the term dictionary so we only build this massive array once per render cycle
-  const sortedTerms = useMemo(() => {
-    const terms: { phrase: string; entityId: string; url: string; title: string }[] = [];
-    // Generic navigation labels should not become semantic article links.
-    // In particular, the entity title "Services" can collide with ordinary
-    // Windows phrasing such as "Windows services" and create misleading
-    // links to KCROC's /services page.
-    const excludedGenericPhrases = new Set(['service', 'services']);
-
-    Object.values(KCROC_GRAPH.entities).forEach((entity: any) => {
-      // 1. Skip inactive entities or the current page (No self-linking)
-      if (!entity.isActive) return;
-      if (currentEntityId && entity.id === currentEntityId) return;
-      if (excludeEntityIds?.includes(entity.id)) return;
-
-      // 🚀 FIX: Safely skip utility entities (USPs, Badges, Stats) that don't have SEO blocks
-      if (!entity.seo || !entity.seo.canonicalUrl) return;
-
-      // Ensure React Router uses relative paths to prevent hard page reloads
-      const relativeUrl = entity.seo.canonicalUrl.replace(/^https?:\/\/[^/]+/, '') || '/';
-
-      // 2. Gather all possible anchor text variations
-      const phrases = [
-        entity.title,
-        entity.primaryKeyword,
-        ...(entity.secondaryKeywords || []),
-        ...(entity.synonyms || []),
-        ...(entity.aliases || [])
-      ];
-
-      phrases.forEach(phrase => {
-        const normalizedPhrase = typeof phrase === 'string' ? phrase.trim().toLowerCase() : '';
-        if (phrase && typeof phrase === 'string' && normalizedPhrase.length > 3 && !excludedGenericPhrases.has(normalizedPhrase)) {
-          terms.push({
-            phrase: phrase.trim(),
-            entityId: entity.id,
-            url: relativeUrl,
-            title: entity.title
-          });
-        }
-      });
-    });
-
-    // 3. Sort by length descending (Match "MacBook Motherboard" before "MacBook")
-    return terms.sort((a, b) => b.phrase.length - a.phrase.length);
-  }, [currentEntityId, excludeEntityIds]);
-
   const renderLinkedText = () => {
     let parts: React.ReactNode[] = [text];
     const linkedEntityIds = new Set<string>(); // Tracks linked entities to prevent duplicate links in one block
 
-    sortedTerms.forEach(({ phrase, entityId, url, title }) => {
-      // SEO Rule: Only link to an entity ONCE per text block to prevent over-optimization
-      if (linkedEntityIds.has(entityId)) return;
-
-      // Escape regex special characters
-      const escapedPhrase = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const regex = new RegExp(`\\b(${escapedPhrase})\\b`, 'gi');
+    terms.forEach(entity => {
+      if (entity.id === currentEntityId || excludeEntityIds?.includes(entity.id)) return;
+      const { phrase, id: entityId, url, title, regex } = entity;
+      if (linkedEntityIds.has(entityId) || text.search(regex) < 0) return;
 
       let matchedInThisPass = false;
 

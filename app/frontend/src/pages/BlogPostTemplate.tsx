@@ -7,7 +7,7 @@ import './SSDGuideExperience.css';
 import { editorialFormat, EDITORIAL_FORMAT_LABEL } from '../utils/editorialPolicy';
 import { contextualSections } from '../utils/contextualEditorial';
 import React, { useMemo, useState, useEffect, useRef, useCallback } from 'react';
-import { useParams, Navigate, Link, useLocation } from 'react-router-dom';
+import { useLoaderData, Navigate, Link, useLocation } from 'react-router-dom';
 import {
   Calendar, Clock, User, ArrowLeft, ExternalLink, Share2, ChevronRight, Network,
   List, Info, Lightbulb, Sparkles, AlertTriangle, HelpCircle, Quote as QuoteIcon,
@@ -15,8 +15,10 @@ import {
 } from 'lucide-react';
 
 import { ROUTES, getBlogRoute, getContentRoute } from '../constants/routes';
-import { BLOG_POSTS, BlogPost, ContentBlock, HeadingBlock } from '../constants/blogPosts';
-import { KCROC_GRAPH } from '../data/graph';
+import { ALL_CARDS, type EditorialCard } from '../data/editorialCards.generated';
+import type { BlogPost, ContentBlock, HeadingBlock } from '../constants/blogPosts';
+import { NAV_GRAPH } from '../data/navGraph.generated';
+import { EDITORIAL_DIRECTORY } from '../data/editorialDirectory.generated';
 import { AutoLink } from '../utils/linkGraph';
 import { getIntentWhatsAppLink } from '../utils/whatsappIntent';
 import { trackLead } from '../utils/analytics';
@@ -31,9 +33,9 @@ import SSDGuideVisuals from '@/components/content/SSDGuideVisuals';
 
 // Single source of truth for business identity — see graph.ts 'biz-kcroc'.
 // (Previously duplicated via constants/data.ts's BUSINESS_INFO.)
-const business = KCROC_GRAPH.business!;
+const business = NAV_GRAPH.business!;
 
-// Standalone guide pages are not BLOG_POSTS records. Add a lightweight card
+// Standalone guide pages are not ALL_CARDS records. Add a lightweight card
 // record so editorial cluster links can point to the dedicated React route.
 const GAMEBAR_PRESENCE_WRITER_GUIDE_CARD: BlogPost = {
   id: 'guide-gamebar-presence-writer',
@@ -1024,17 +1026,16 @@ const RichBlock: React.FC<{ block: ContentBlock; headingRef?: (el: HTMLElement |
 ═══════════════════════════════════════════════════════════════════ */
 
 export default function BlogPostTemplate() {
-  const { slug } = useParams<{ slug: string }>();
+  const post = useLoaderData() as BlogPost | null;
   const location = useLocation();
   const isGuide = location.pathname.startsWith('/guides/');
   const isNews = location.pathname.startsWith('/news/');
-  const contentRoute = (post: BlogPost) =>
+  const contentRoute = (post: EditorialCard) =>
     getContentRoute(post.slug, post.contentType ?? 'blog');
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
   const currentGraphEntityId = useMemo(() => {
     if (!post) return undefined;
     const route = contentRoute(post);
-    const matchingEntity = KCROC_GRAPH.pages.find((page) => {
+    const matchingEntity = EDITORIAL_DIRECTORY.pages.find((page) => {
       const canonicalPath = page.seo.canonicalUrl.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '') || '/';
       return canonicalPath === route;
     });
@@ -1042,13 +1043,13 @@ export default function BlogPostTemplate() {
   }, [post]);
 
   const currentGraphEntity = useMemo(
-    () => currentGraphEntityId ? KCROC_GRAPH.pages.find((page) => page.id === currentGraphEntityId) : undefined,
+    () => currentGraphEntityId ? EDITORIAL_DIRECTORY.pages.find((page) => page.id === currentGraphEntityId) : undefined,
     [currentGraphEntityId]
   );
 
   const graphRelatedServices = useMemo(() => {
     return (currentGraphEntity?.relatedServiceIds ?? [])
-      .map((id) => KCROC_GRAPH.services.find((service) => service.id === id))
+      .map((id) => EDITORIAL_DIRECTORY.services.find((service) => service.id === id))
       .filter(Boolean)
       .slice(0, 6);
   }, [currentGraphEntity]);
@@ -1056,7 +1057,7 @@ export default function BlogPostTemplate() {
   const graphArabicEquivalent = useMemo(() => {
     const englishCanonical = currentGraphEntity?.seo.canonicalUrl;
     if (!englishCanonical) return undefined;
-    return KCROC_GRAPH.pages.find((page) =>
+    return EDITORIAL_DIRECTORY.pages.find((page) =>
       page.isActive &&
       page.seo.locale === 'ar_KW' &&
       page.seo.alternates?.['en-KW'] === englishCanonical
@@ -1188,22 +1189,22 @@ export default function BlogPostTemplate() {
     if (!post) return [];
     if (post.relatedPostSlugs?.length) {
       const postsBySlug = new Map(
-        [...BLOG_POSTS, GAMEBAR_PRESENCE_WRITER_GUIDE_CARD, BIOS_UEFI_RECOVERY_GUIDE_CARD, WINDOWS_GAMING_STUTTER_GUIDE_CARD].map((item) => [item.slug, item] as const)
+        [...ALL_CARDS, GAMEBAR_PRESENCE_WRITER_GUIDE_CARD, BIOS_UEFI_RECOVERY_GUIDE_CARD, WINDOWS_GAMING_STUTTER_GUIDE_CARD].map((item) => [item.slug, item] as const)
       );
       return post.relatedPostSlugs
         .map((relatedSlug) => postsBySlug.get(relatedSlug))
-        .filter((item): item is BlogPost => Boolean(
+        .filter((item): item is EditorialCard => Boolean(
           item && !item.redirectTo &&
           typeof item.slug === 'string' && item.slug.trim() &&
           typeof item.title === 'string' && item.title.trim()
         ));
     }
     if (post.isPillar) {
-      return BLOG_POSTS.filter(p => p.clusterParent === post.slug).slice(0, 5);
+      return ALL_CARDS.filter(p => p.clusterParent === post.slug).slice(0, 5);
     } else if (post.clusterParent) {
-      const parent = BLOG_POSTS.find(p => p.slug === post.clusterParent);
-      const siblings = BLOG_POSTS.filter(p => p.clusterParent === post.clusterParent && p.slug !== post.slug);
-      return [parent, ...siblings].filter(Boolean) as BlogPost[];
+      const parent = ALL_CARDS.find(p => p.slug === post.clusterParent);
+      const siblings = ALL_CARDS.filter(p => p.clusterParent === post.clusterParent && p.slug !== post.slug);
+      return [parent, ...siblings].filter(Boolean) as EditorialCard[];
     }
     return [];
   }, [post]);
@@ -1216,7 +1217,7 @@ export default function BlogPostTemplate() {
   }, [post, relatedPosts]);
 
   const recentPosts = useMemo(
-    () => post ? BLOG_POSTS
+    () => post ? ALL_CARDS
       .filter((item) => Boolean(
         item && !item.redirectTo &&
         typeof item.slug === 'string' && item.slug.trim() && item.slug !== post.slug &&
@@ -1249,7 +1250,7 @@ export default function BlogPostTemplate() {
       'BIOS & Firmware': 'Motherboard & BIOS',
     };
     const map = new Map<string, number>();
-    BLOG_POSTS.forEach((p) => {
+    ALL_CARDS.forEach((p) => {
       const group = categoryGroups[p.category] || 'Other';
       map.set(group, (map.get(group) || 0) + 1);
     });

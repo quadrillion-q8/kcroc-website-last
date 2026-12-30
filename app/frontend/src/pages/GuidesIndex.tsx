@@ -6,8 +6,9 @@ import './KCROCEditorialRollout.css';
 import './GuidesDiagnosticHub.css';
 import { Link } from 'react-router-dom';
 import { BatteryWarning, Cpu, HardDrive, Gamepad2, Shield, Power, Settings2, ChevronRight, MonitorUp, Wifi, Globe2, RefreshCcw, Search, ArrowRight, BookOpen, Thermometer, Languages } from 'lucide-react';
-import { SEOEngine } from '../core/components/SEOEngine';
-import { KCROC_GRAPH } from '../data/graph';
+import { SEOEngine } from '../core/components/IndexSEOEngine';
+import { NAV_GRAPH } from '../data/navGraph.generated';
+import { EDITORIAL_DIRECTORY } from '../data/editorialDirectory.generated';
 import { EDITORIAL_CARDS } from '../data/editorialCards.generated';
 import { getContentRoute } from '../constants/routes';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
@@ -104,7 +105,7 @@ const normalizeRoute = (route: string) => (route.startsWith('/') ? route : `/${r
 // navigation. This page owns only presentation order and icon selection.
 const guideByRoute = new Map<string, GuideLink>();
 
-for (const page of KCROC_GRAPH.pages ?? []) {
+for (const page of EDITORIAL_DIRECTORY.pages ?? []) {
   const route = normalizeRoute(page.slug);
   if (!route.startsWith('/guides/')) continue;
   guideByRoute.set(route, {
@@ -142,7 +143,7 @@ const GUIDES: GuideLink[] = [
 
 
 
-const business = KCROC_GRAPH.business!;
+const business = NAV_GRAPH.business!;
 const phoneDigits = business.telephone.replace(/\D/g, '').replace(/^965/, '');
 const displayPhone = `+965 ${phoneDigits}`;
 

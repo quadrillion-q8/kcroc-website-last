@@ -75,22 +75,29 @@ console.log(`Generated ${path.relative(process.cwd(), outPath)} (${(output.lengt
 
 // Keep pages that render without KCROC_GRAPH independent of the full graph.
 // They only need their own metadata, referenced FAQs and the workshop identity.
-const standaloneIds = new Set([
+function writePageGroup(filename: string, name: string, pageIds: string[]) {
+  const ids = new Set(pageIds);
+  const standalonePages = routableEntities.filter(page => ids.has(page.id));
+  if (standalonePages.length !== ids.size) {
+    throw new Error('Missing standalone SEO page. Check the standalone route IDs.');
+  }
+  const faqIds = new Set(standalonePages.flatMap(page => page.featuredFAQIds ?? []));
+  const standalone = {
+    routableEntities: standalonePages,
+    business,
+    faqs: faqEntities.filter(faq => faqIds.has(faq.id)),
+    related: { locations: related.locations.filter(location => location.id === 'loc-hawalli'), services: [], brands: [], problems: [] },
+  };
+  fs.writeFileSync(path.join(__dirname, '../src/data/' + filename + '.generated.ts'),
+    banner + "import type { SEOProjectionGraph } from '../types/seoProjection';\n" +
+    "import type { WebPageEntity } from '../types/knowledgeGraph';\n" +
+    'type StandaloneGraph = Omit<SEOProjectionGraph, "routableEntities"> & { routableEntities: WebPageEntity[] };\n' +
+    'export const ' + name + ' = ' + JSON.stringify(standalone, null, 2) + ' satisfies StandaloneGraph;\n');
+}
+
+writePageGroup('standaloneSeo', 'STANDALONE_SEO', [
   'page-404', 'page-ar-about', 'guide-battery', 'guide-bios-uefi', 'guide-valorant', 'guide-valorant-ar',
 ]);
-const standalonePages = routableEntities.filter(page => standaloneIds.has(page.id));
-if (standalonePages.length !== standaloneIds.size) {
-  throw new Error('Missing standalone SEO page. Check the standalone route IDs.');
-}
-const faqIds = new Set(standalonePages.flatMap(page => page.featuredFAQIds ?? []));
-const standalone = {
-  routableEntities: standalonePages,
-  business,
-  faqs: faqEntities.filter(faq => faqIds.has(faq.id)),
-  related: { locations: related.locations.filter(location => location.id === 'loc-hawalli'), services: [], brands: [], problems: [] },
-};
-fs.writeFileSync(path.join(__dirname, '../src/data/standaloneSeo.generated.ts'),
-  banner + "import type { SEOProjectionGraph } from '../types/seoProjection';\n" +
-  "import type { WebPageEntity } from '../types/knowledgeGraph';\n" +
-  'type StandaloneGraph = Omit<SEOProjectionGraph, "routableEntities"> & { routableEntities: WebPageEntity[] };\n' +
-  'export const STANDALONE_SEO = ' + JSON.stringify(standalone, null, 2) + ' satisfies StandaloneGraph;\n');
+writePageGroup('indexSeo', 'INDEX_SEO', [
+  'page-blog', 'page-guides', 'page-news', 'page-home', 'page-ar-home',
+]);

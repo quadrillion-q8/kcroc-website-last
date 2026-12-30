@@ -57,7 +57,7 @@ export function arabicHomePath(english: string): string {
 export function useHomeLocale() {
  const ar = useContext(HomeLocaleContext) === 'ar';
  return {ar,t:(en:string,arabic:string)=>ar?arabic:en,path:(english:string)=>ar?arabicHomePath(english):english,
- serviceCopy:(service:ServiceEntity)=>ar?ARABIC_SERVICE_COPY[service.slug]:undefined,
- priceLabel:(service:ServiceEntity,english:string)=>ar?arabicHomePrice(service):english,
+ serviceCopy:(service:Pick<ServiceEntity, 'slug'>)=>ar?ARABIC_SERVICE_COPY[service.slug]:undefined,
+ priceLabel:(service:Pick<ServiceEntity, 'pricing'>,english:string)=>ar?arabicHomePrice(service):english,
  trackName:(name:string)=>ar?name+'_ar':name};
 }
