@@ -1,5 +1,5 @@
 import React from 'react';
-import { KCROC_GRAPH } from '../../data/graph';
+import { NAV_GRAPH as KCROC_GRAPH } from '../../data/navGraph.generated';
 import MotherboardEnquiry from './MotherboardEnquiry';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Phone, MessageCircle, Tag, Truck } from 'lucide-react';

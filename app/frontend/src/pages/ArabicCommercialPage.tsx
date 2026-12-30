@@ -3,9 +3,10 @@ import ArabicLocationQuality from '../components/content/ArabicLocationQuality';
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, BadgeCheck, BatteryCharging, CheckCircle2, ChevronDown, CircleCheck, ClipboardCheck, Cpu, Gauge, MapPin, MessageCircle, Microscope, MonitorCog, Phone, Power, ShieldCheck, Star, Thermometer, Truck, Wrench } from 'lucide-react';
-import { KCROC_GRAPH } from '../data/graph';
-import { arabicLocationPath } from '../utils/arabicLocationRoutes';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { COMMERCIAL as KCROC_GRAPH } from '../data/commercial.generated';
+import { useDetail } from '../data/commercialRoute';
+import { arabicLocationPath } from '../utils/commercialAreas';
+import { SEOEngine } from '../core/components/CommercialSEO';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { BatteryDecisionFacts, BatteryReviewLink, BatteryDiagnosticVisual, ArabicBatteryQuoteBuilder } from '../components/content/MacBookBatteryExcellence';
@@ -20,7 +21,7 @@ import LaptopRepairAdditions from '../components/content/LaptopRepairAdditions';
 import LaptopRepairConversionStrip from '../components/content/LaptopRepairConversionStrip';
 import { LAPTOP_EXTRA_FAQS_AR, laptopExtraOfferCatalog } from '../data/laptopRepairAdditions';
 import { localizedSitePath } from '../utils/locale';
-import { arabicLocationDestination } from '../utils/arabicLocationRoutes';
+import { arabicLocationDestination } from '../utils/commercialAreas';
 import LocationHeroActions from '../components/content/LocationHeroActions';
 import './KCROCEditorialRollout.css';
 
@@ -2195,7 +2196,7 @@ export default function ArabicCommercialPage() {
   const { slug } = useParams<{ slug: string }>();
   const cfg = slug ? CONFIG[slug] : undefined;
   const locationProof = slug ? AR_LOCATION_PROOF[slug] : undefined;
-  const locationEntity = KCROC_GRAPH.locations.find((location) => slug === 'computer-repair-' + location.slug && location.isActive !== false && !location.isPhysicalLocation);
+  const locationEntity = useDetail('Location');
   const areaName = locationEntity ? arabicLocationDestination(locationEntity.slug).title : undefined;
   const trackLocationCta = (event: 'whatsapp_click' | 'phone_call_click' | 'book_pickup_click' | 'faq_expand', position: string) => {
     if (!locationEntity) return;

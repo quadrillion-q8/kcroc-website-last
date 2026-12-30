@@ -19,8 +19,9 @@ import {
   Wrench,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { KCROC_GRAPH } from '../data/graph';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { COMMERCIAL as KCROC_GRAPH } from '../data/commercial.generated';
+import { useDetail } from '../data/commercialRoute';
+import { SEOEngine } from '../core/components/CommercialSEO';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import HawalliMapPanel from '../components/content/HawalliMapPanel';
 import Reviews from '../components/home/Reviews';
@@ -29,7 +30,7 @@ import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import { IMAGES } from '../constants/images';
 import { buildWhatsAppLink, getPageWhatsAppLink } from '../utils/whatsappIntent';
 import { ENGLISH_TO_ARABIC } from '../utils/locale';
-import { arabicLocationInventory } from '../utils/arabicLocationRoutes';
+import { arabicLocationInventory } from '../utils/commercialAreas';
 import { isReviewPublishable } from '../utils/publicationEligibility';
 
 const BASE_URL = KCROC_GRAPH.business?.websiteUrl ?? 'https://www.computerrepairkuwait.com';
@@ -135,7 +136,7 @@ function formatArabicTime(value: string) {
 
 export default function ArabicHawalliLocationPage() {
   const { trackConversion } = useAnalytics();
-  const location = KCROC_GRAPH.locations.find((item) => item.id === 'loc-hawalli');
+  const location = useDetail('Location');
   const business = KCROC_GRAPH.business;
   const reviews = KCROC_GRAPH.reviews;
   const services = KCROC_GRAPH.services.filter((service) => ARABIC_SERVICES[service.id]);

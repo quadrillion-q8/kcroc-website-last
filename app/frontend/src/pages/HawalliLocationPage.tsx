@@ -28,12 +28,13 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/CommercialSEO';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import HawalliMapPanel from '../components/content/HawalliMapPanel';
 import Reviews from '../components/home/Reviews';
 import { HomeLocaleContext } from '../components/home/homeLocale';
-import { KCROC_GRAPH } from '../data/graph';
+import { COMMERCIAL as KCROC_GRAPH } from '../data/commercial.generated';
+import { useDetail } from '../data/commercialRoute';
 import { getPageWhatsAppLink } from '../utils/whatsappIntent';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
 import CoreRepairPillars from '../components/content/CoreRepairPillars';
@@ -125,7 +126,7 @@ const HAWALLI_WORKFLOW_STEPS = [
 export default function HawalliLocationPage() {
   const { trackConversion } = useAnalytics();
 
-  const location = KCROC_GRAPH.locations.find((l) => l.id === 'loc-hawalli');
+  const location = useDetail('Location');
   const business = KCROC_GRAPH.business;
   const reviews = KCROC_GRAPH.reviews;
   const hawalliReviews = reviews?.items.filter((r) => r.location === 'Hawalli' && isReviewPublishable(r)).slice(0, 3) ?? [];

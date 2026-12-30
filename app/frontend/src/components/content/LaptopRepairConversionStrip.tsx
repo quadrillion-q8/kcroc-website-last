@@ -1,6 +1,6 @@
 import React from 'react';
 import { Clock3, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { KCROC_GRAPH } from '../../data/graph';
+import { NAV_GRAPH as KCROC_GRAPH } from '../../data/navGraph.generated';
 import { useAnalytics } from '../../core/analytics/AnalyticsProvider';
 
 type Props = {

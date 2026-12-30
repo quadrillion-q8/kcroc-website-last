@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import { KCROC_GRAPH } from '../data/graph';
+import { COMMERCIAL as KCROC_GRAPH } from '../data/commercial.generated';
+import { useDetail } from '../data/commercialRoute';
 import { ARABIC_LOCATIONS } from '../data/arabicLocations';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/CommercialSEO';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { ARABIC_PROBLEMS } from '../data/arabicProblems';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
@@ -10,7 +11,7 @@ import ArabicLocationQuality from '../components/content/ArabicLocationQuality';
 import { ARABIC_LOCATION_QUALITY } from '../data/arabicLocationQuality';
 import LocationHeroActions from '../components/content/LocationHeroActions';
 import { buildWhatsAppLink, repairRequestFor } from '../utils/whatsappIntent';
-import { arabicLocationDestination } from '../utils/arabicLocationRoutes';
+import { arabicLocationDestination } from '../utils/commercialAreas';
 import { localizedSitePath } from '../utils/locale';
 import './KCROCEditorialRollout.css';
 
@@ -20,7 +21,7 @@ const labels:Record<string,string>={
 export default function ArabicLocationPage(){
  const slug=useLocation().pathname.replace(/^\/ar\/computer-repair-/,'').replace(/\/+$/,'');
  const {trackConversion}=useAnalytics();
- const loc=KCROC_GRAPH.locations.find(l=>l.slug===slug && !l.isPhysicalLocation);
+ const loc=useDetail('Location');
  const copy=ARABIC_LOCATIONS[slug];
  const page=KCROC_GRAPH.pages.find(p=>p.slug==='ar/computer-repair-'+slug);
  const business=KCROC_GRAPH.business;

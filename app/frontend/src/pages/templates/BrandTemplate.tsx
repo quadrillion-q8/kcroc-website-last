@@ -2,8 +2,9 @@
 import React from 'react';
 import '../KCROCEditorialRollout.css';
 import { useLocation, Navigate, Link } from 'react-router-dom';
-import { KCROC_GRAPH } from '../../data/graph';
-import { SEOEngine } from '../../core/components/SEOEngine';
+import { COMMERCIAL as KCROC_GRAPH } from '../../data/commercial.generated';
+import { useDetail } from '../../data/commercialRoute';
+import { SEOEngine } from '../../core/components/CommercialSEO';
 import { buildWhatsAppLink, getPageWhatsAppLink } from '../../utils/whatsappIntent';
 import CoreRepairPillars from '../../components/content/CoreRepairPillars';
 import ArabicBrandContent from './ArabicBrandContent';
@@ -25,8 +26,7 @@ import {
 const BrandTemplate: React.FC = () => {
   const location = useLocation();
   const ar = location.pathname.startsWith('/ar/brands/');
-  const slug = location.pathname.replace(/^\/+/, '').replace(/^ar\/brands\//, '');
-  const brand = KCROC_GRAPH.brands.find((b) => b.slug === slug);
+  const brand = useDetail('Brand');
 
   if (!brand) return <Navigate to="/404" replace />;
   if (ar) return <ArabicBrandContent brand={brand} />;

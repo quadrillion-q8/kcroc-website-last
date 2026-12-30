@@ -1,13 +1,14 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import { KCROC_GRAPH } from '../data/graph';
+import { COMMERCIAL as KCROC_GRAPH } from '../data/commercial.generated';
+import { useDetail } from '../data/commercialRoute';
 import { ARABIC_PROBLEMS } from '../data/arabicProblems';
 import { ARABIC_PROBLEM_QUALITY } from '../data/arabicProblemQuality';
 import ArabicKeyboardDiagnostics from '../components/content/ArabicKeyboardDiagnostics';
 import ArabicProblemDiagnostics from '../components/content/ArabicProblemDiagnostics';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/CommercialSEO';
 import { buildWhatsAppLink } from '../utils/whatsappIntent';
 import { isArabicPath, localizedSitePath } from '../utils/locale';
 import { useAnalytics } from '../core/analytics/AnalyticsProvider';
@@ -58,7 +59,7 @@ const diagnosticIntake: Record<string,string> = {
 export default function ArabicProblemPage() {
  const slug=useLocation().pathname.replace(/^\/ar\//,'').replace(/\/+$/,'');
  const {trackConversion}=useAnalytics();
- const problem=KCROC_GRAPH.problems.find(p=>p.slug===slug);
+ const problem=useDetail('Problem');
  const copy=slug?ARABIC_PROBLEMS[slug]:undefined;
  const page=KCROC_GRAPH.pages.find(p=>p.slug==='ar/'+slug);
  if(!problem||!copy||!page)return <Navigate to="/404" replace/>;

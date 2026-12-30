@@ -11,10 +11,10 @@ import {
   ArrowUpRight, BadgeCheck, CheckCircle2, ChevronDown, ClipboardCheck, Clock,
   MapPin, ShieldCheck, Truck, Wrench,
 } from 'lucide-react';
-import { KCROC_GRAPH } from '../data/graph';
+import { COMMERCIAL as KCROC_GRAPH } from '../data/commercial.generated';
 import { KCROC_POLICY, getWarrantyLabel } from '../constants/businessPolicy';
 import { REPAIR_EXPANSION } from '../data/repairExpansion';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/CommercialSEO';
 import { localizedSitePath } from '../utils/locale';
 import { SpecialistQuote } from './SpecialistQuote';
 import { specialistQuotes } from '../data/specialistQuotes';
