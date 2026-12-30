@@ -50,7 +50,7 @@ const [app, graph, seoProjection, locale, pricingPage, sitemap, hero, reviews, f
 
 const guideRouteRules = await read('constants/routes.ts');
 const vercelConfig = await readFile(path.resolve('vercel.json'), 'utf8');
-const seoEngine = await read('core/components/SEOEngine.tsx');
+const seoEngine = await read('core/components/SEOHead.tsx');
 const locationTypeSchema = await read('types/knowledgeGraph.ts');
 const seoGenerator = await readFile(path.resolve('scripts/generate-seo-data.ts'), 'utf8');
 const arabicContact = await read('pages/ArabicContactPage.tsx');
@@ -1009,12 +1009,12 @@ add('Arabic MacBook workflow exposes six clean single-numbered process steps wit
 const screenService = graph.slice(graph.indexOf("    'srv-screen': {"), graph.indexOf("    'srv-battery': {"));
 add('Laptop screen metadata targets repair-cost intent and clearly separates labour from panel price', screenService.includes("title: 'Laptop Screen Repair Kuwait'") && screenService.includes("title: 'Laptop Screen Repair Kuwait | Labour from 30 KWD | KCROC'") && screenService.includes("Cracked, flickering or black laptop screen? Replacement labour starts at 30 KWD; the compatible panel is quoted separately. Free diagnosis, Kuwait-wide pickup and a full quote before repair.") && screenService.includes("lastModified: '2026-12-19T00:00:00+03:00'") && screenService.includes("Screen replacement labour starts from 30 KWD") && seoProjection.includes("Laptop Screen Repair Kuwait | Labour from 30 KWD | KCROC") && seoProjection.includes("Cracked, flickering or black laptop screen? Replacement labour starts at 30 KWD; the compatible panel is quoted separately. Free diagnosis, Kuwait-wide pickup and a full quote before repair."));
 const screenTemplate = await read('pages/templates/ServiceTemplate.tsx');
-const screenSEOEngine = await read('core/components/SEOEngine.tsx');
+const screenSEOEngine = await read('core/components/SEOHead.tsx');
 const screenStickyCTA = await read('components/home/StickyMobileCTA.tsx');
 add('Laptop screen page has a dedicated heading, model-specific quote message and relevant information links', screenService.includes("title: 'Laptop Screen Repair Kuwait'") && screenService.includes("path: '/blog/how-to-protect-laptop-screen'") && screenService.includes("placement: 'hero'") && screenTemplate.includes('Laptop Screen Repair & Replacement in Kuwait') && screenTemplate.includes('Get a Screen Repair Quote on WhatsApp') && screenTemplate.includes('Please confirm compatible panel availability'));
 add('Laptop screen content avoids unverified OEM-quality, stocked-panel, and unconditional same-day claims', !screenService.includes('OEM-quality panel replacement') && !screenService.includes('in almost every case') && !screenService.includes('same day in most cases') && !screenService.includes('A meaningful share') && !screenService.includes('fraction of the cost') && screenService.includes('before you approve the quote'));
 const gamingLaptopServiceEntity = graph.slice(graph.indexOf("'srv-gaming-laptop': {"), graph.indexOf("'srv-gaming-laptop-cleaning': {"));
-const gamingLaptopSEOEngine = await read('core/components/SEOEngine.tsx');
+const gamingLaptopSEOEngine = await read('core/components/SEOHead.tsx');
 add('Gaming laptop page includes model-specific thermal/power guidance, transparent price anchors and service catalog schema', (gamingLaptopServiceEntity.match(/id: 'gaming-laptop-faq-\d+'/g) || []).length === 13 && gamingLaptopServiceEntity.includes('Honeywell PTM7950') && gamingLaptopServiceEntity.includes('15–20 KWD') && gamingLaptopServiceEntity.includes('25–60 KWD') && gamingLaptopServiceEntity.includes('modelFaultMatrix: [') && serviceTemplate.includes('entity.advancedTechnicalSection.items.map') && serviceTemplate.includes('entity.modelFaultMatrix.map') && gamingLaptopSEOEngine.includes('Gaming Laptop Diagnostic & Repair Services') && gamingLaptopSEOEngine.includes('"@type": "Country", "name": "Kuwait"'));
 
 add('Laptop and MacBook screen structured offers describe labour-only pricing and do not imply panel stock', screenSEOEngine.includes('The 30 KWD starting figure is labour only; the replacement panel is priced separately.') && screenSEOEngine.includes('The 30 KWD starting figure is replacement labour only; the compatible MacBook display assembly is priced separately.') && screenSEOEngine.includes("['laptop-screen-repair-kuwait', 'macbook-screen-replacement-kuwait', 'laptop-keyboard-replacement-kuwait'].includes(service.slug)"));
@@ -1376,7 +1376,7 @@ const macbookScreenServiceBlock = macbookScreenSourceStart >= 0 && macbookScreen
   ? graph.slice(macbookScreenSourceStart, macbookScreenSourceEnd)
   : '';
 const macbookScreenTemplateSource = await read('pages/templates/ServiceTemplate.tsx');
-const macbookScreenSeoSchemaSource = await read('core/components/SEOEngine.tsx');
+const macbookScreenSeoSchemaSource = await read('core/components/SEOHead.tsx');
 add('MacBook screen replacement has model-specific Intel/M1-M5 A-number coverage and qualified display diagnostics',
   macbookScreenServiceBlock.includes('A2337') &&
   macbookScreenServiceBlock.includes('A3113') &&

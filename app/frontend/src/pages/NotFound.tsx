@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldAlert, Home, Wrench } from 'lucide-react';
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/StandaloneSEOEngine';
 
 export default function NotFound() {
   return (

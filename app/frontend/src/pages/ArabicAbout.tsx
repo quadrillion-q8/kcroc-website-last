@@ -1,7 +1,7 @@
 import { IMAGES } from '../constants/images';
 import React from 'react';
 import {Link} from 'react-router-dom';
-import {SEOEngine} from '../core/components/SEOEngine';
+import {SEOEngine} from '../core/components/StandaloneSEOEngine';
 import {buildWhatsAppLink} from '../utils/whatsappIntent';
 import './KCROCEditorialRollout.css';
 const team=[

@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import { Calendar, Clock, ArrowRight, BookOpen } from 'lucide-react';
 
 import { ROUTES, getBlogRoute } from '../constants/routes';
-import { BLOG_POSTS } from '../constants/blogPosts';
+import { EDITORIAL_CARDS } from '../data/editorialCards.generated';
 import { KCROC_GRAPH } from '../data/graph';
 import SchemaMarkup from '../components/seo/SchemaMarkup';
 import { SEOEngine } from '../core/components/SEOEngine';
@@ -76,7 +76,7 @@ export default function Blog() {
   const pageUrl = business.websiteUrl + ROUTES.BLOG;
 
   const displayPosts: BlogCardItem[] = useMemo(() => {
-    const fromBlogPosts: BlogCardItem[] = BLOG_POSTS.filter((post) => !post.redirectTo && post.contentType !== 'guide' && post.contentType !== 'news').map((post) => ({
+    const fromBlogPosts: BlogCardItem[] = EDITORIAL_CARDS.filter((post) => post.contentType !== 'guide' && post.contentType !== 'news').map((post) => ({
       key: post.slug,
       href: getBlogRoute(post.slug),
       title: post.title,
@@ -90,7 +90,7 @@ export default function Blog() {
     const blogPostHrefs = new Set(fromBlogPosts.map((post) => post.href));
 
     const fromGraph: BlogCardItem[] = EXTRA_GUIDES.flatMap((guide) => {
-      // A few older custom pages are also present in BLOG_POSTS. Keep the
+      // A few older custom pages are also present in EDITORIAL_CARDS. Keep the
       // Blog index one-card-per-URL rather than rendering the same article twice.
       if (blogPostHrefs.has(guide.href)) {
         return [];
@@ -153,7 +153,7 @@ export default function Blog() {
           })),
         },
 
-        ...BLOG_POSTS.filter((post) => !post.redirectTo && post.contentType !== 'guide' && post.contentType !== 'news').map((post) => ({
+        ...EDITORIAL_CARDS.filter((post) => post.contentType !== 'guide' && post.contentType !== 'news').map((post) => ({
           '@type': 'BlogPosting',
           '@id':
             business.websiteUrl +

@@ -12,7 +12,7 @@ import { StandaloneRelatedLinks } from '@/components/content/StandaloneRelatedLi
 import SignatureGuideTOC from '../components/blog/SignatureGuideTOC';
 import './SignatureEditorial.css';
 
-import { SEOEngine } from '../core/components/SEOEngine';
+import { SEOEngine } from '../core/components/StandaloneSEOEngine';
 import { IMAGES } from '../constants/images';
 
 // Shared section wrapper styles keep every block visually consistent —
