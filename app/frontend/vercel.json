@@ -110,6 +110,26 @@
       "permanent": true
     },
     {
+      "source": "/services/battery-replacement",
+      "destination": "/battery-replacement-kuwait",
+      "permanent": true
+    },
+    {
+      "source": "/ai/macbook-repair-kuwait",
+      "destination": "/macbook-repair-kuwait",
+      "permanent": true
+    },
+    {
+      "source": "/laptop-repair-in-jleeb",
+      "destination": "/location/farwaniya",
+      "permanent": true
+    },
+    {
+      "source": "/laptop-repair-in-shuwaikh",
+      "destination": "/location/kuwait-city",
+      "permanent": true
+    },
+    {
       "source": "/services/laptop-repair",
       "destination": "/laptop-repair-kuwait",
       "permanent": true
