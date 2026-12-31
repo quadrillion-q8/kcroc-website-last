@@ -50,7 +50,26 @@ function checkDocument($, route) {
     }
   });
 }
-const redirectSources=new Set(JSON.parse(fs.readFileSync('vercel.json','utf8')).redirects.map(r=>r.source));
+const { redirects } = JSON.parse(fs.readFileSync('vercel.json','utf8'));
+const redirectSources = new Set(redirects.map(r => r.source));
+const legacyRepairs = [
+  ['/services/battery-replacement', '/battery-replacement-kuwait'],
+  ['/ai/macbook-repair-kuwait', '/macbook-repair-kuwait'],
+  ['/laptop-repair-in-jleeb', '/location/farwaniya'],
+  ['/laptop-repair-in-shuwaikh', '/location/kuwait-city'],
+];
+for (const [source, destination] of legacyRepairs) {
+  const matches = redirects.filter(rule => rule.source === source);
+  assert.equal(matches.length, 1, 'Expected one redirect for ' + source);
+  assert.equal(matches[0].destination, destination, source);
+  assert.equal(matches[0].permanent, true, source);
+  assert.ok(known.has(destination) && !redirectSources.has(destination), 'Invalid final target ' + destination);
+  assert.ok(!known.has(source), 'Legacy URL in sitemap ' + source);
+  if (source.startsWith('/services/')) {
+    const wildcard = redirects.findIndex(rule => rule.source === '/services/:serviceSlug');
+    assert.ok(wildcard < 0 || redirects.indexOf(matches[0]) < wildcard, 'Generic service rule shadows ' + source);
+  }
+}
 const internal=(value,base)=>{
   try {const u=new URL(value,host+base);return ['http:','https:'].includes(u.protocol)&&['www.computerrepairkuwait.com','computerrepairkuwait.com'].includes(u.hostname)?norm(u.pathname):null;} catch{return null;}
 };
@@ -79,6 +98,12 @@ for (const {route, dest, id} of fragments) {
   assert.ok(ids.get(dest).has(id), route + ': missing destination ' + dest + '#' + id);
 }
 console.log('Verified document metadata, headings, JSON-LD and ' + fragments.length + ' fragment links.');
+for (const [from, to] of [
+  ['/location/mishref', '/location/bayan'],
+  ['/ar/computer-repair-mishref', '/ar/computer-repair-bayan'],
+]) {
+  assert.ok(contextualInbound.get(to)?.has(from), from + ' missing contextual link to ' + to);
+}
 const required={
  '/ar/laptop-repair-kuwait':['/ar/laptop-plugged-in-not-charging','/guides/ar/bios-uefi-recovery-kuwait','/ar/laptop-overheating-kuwait','/ar'],
  '/ar/laptop-charging-port-repair-kuwait':['/ar/laptop-plugged-in-not-charging','/ar'],
