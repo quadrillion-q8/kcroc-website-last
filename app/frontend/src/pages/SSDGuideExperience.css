@@ -147,7 +147,8 @@
   text-decoration: none;
 }
 
-[data-kcroc-article-slug="ssd-not-detected-windows-11"] [aria-label="Computer repair in Kuwait"] a[href^="https://wa.me/"] {
+/* Keep WhatsApp readable when shared editorial link and button styles load last. */
+[data-kcroc-rollout="article"][data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-panel="article-body"] [aria-label="Computer repair in Kuwait"] a[href^="https://wa.me/"] {
   border-color: #16803d !important;
   background: #25d366 !important;
   color: #102519 !important;
@@ -192,12 +193,12 @@
     margin-bottom: 1rem;
   }
 
-  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero-image] {
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero] [data-kcroc-editorial-hero-image] {
     aspect-ratio: 16 / 9;
-    max-height: 18rem;
+    max-height: none;
   }
 
-  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero-image] img {
+  [data-kcroc-article-slug="ssd-not-detected-windows-11"] [data-kcroc-editorial-hero] [data-kcroc-editorial-hero-image] > img {
     width: 100%;
     height: 100%;
     object-fit: cover;
