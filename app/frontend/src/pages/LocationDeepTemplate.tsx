@@ -1271,8 +1271,14 @@ export default function LocationDeepTemplate() {
               Free Pickup &amp; Delivery Across Kuwait
             </h2>
             <p className="text-slate-400 text-sm mb-6 max-w-2xl">
-              {location.title} is one of many areas we serve from our central Hawalli workshop,
-              including:
+              {location.slug === 'mishref' ? (
+                <>If your pickup address is in Bayan, see our{' '}
+                  <Link to="/location/bayan" className="font-semibold text-cyan-300 hover:text-cyan-200 underline underline-offset-2">
+                    Bayan computer repair page
+                  </Link>. Our Hawalli workshop also offers pickup in these areas:</>
+              ) : (
+                <>{location.title} is one of many areas we serve from our central Hawalli workshop, including:</>
+              )}
             </p>
             <div className="flex flex-wrap gap-3">
               {displayedOtherLocations.map((loc) => (
