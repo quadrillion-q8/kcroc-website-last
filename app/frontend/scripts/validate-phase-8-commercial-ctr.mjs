@@ -4,9 +4,21 @@ import path from 'node:path';
 import { load } from 'cheerio';
 const domain='https://www.computerrepairkuwait.com';
 const targets={
+  "/": {
+    "title": "Computer & Laptop Repair Shop in Kuwait | KCROC Hawalli",
+    "description": "PC won’t start or laptop won’t charge? Visit our Hawalli shop or book free pickup across Kuwait. Free initial check, upfront quote and 30-day repair warranty."
+  },
+  "/ar": {
+    "title": "تصليح كمبيوتر ولابتوب في الكويت | استلام مجاني | KCROC",
+    "description": "تدور على فني كمبيوتر؟ مرّ علينا بمختبر KCROC بحولي أو احجز استلام وتوصيل مجاني بكل الكويت. الفحص الأولي مجاني ونعطيك السعر قبل التصليح وضمان 30 يوم عليه."
+  },
+  "/ar/computer-repair-hawalli": {
+    "title": "فني كمبيوتر في حولي | تصليح لابتوب بشارع ابن خلدون | KCROC",
+    "description": "تبي تصلّح كمبيوترك أو لابتوبك؟ مرّنا بشارع ابن خلدون، مجمع الملا، السرداب، محل 19. نفتح كل يوم من 10 الصبح لي 10 بالليل. الفحص الأولي والاستلام مجاناً."
+  },
   "/ar/brands/hp-laptop-repair-kuwait": {
-    "title": "تصليح لابتوب HP في الكويت – مختبر مستقل | KCROC",
-    "description": "خلص ضمان لابتوب HP؟ مختبرنا بحولي مستقل ومو مركز معتمد من HP. دزّ لنا رقم الموديل ووصف العطل. بعض التصليحات تبدأ من 15 د.ك بعد الفحص، والاستلام مجاني."
+    "title": "تصليح لابتوب HP في الكويت | صيانة مستقلة بحولي | KCROC",
+    "description": "خلص ضمان لابتوب HP؟ نصلّح أجهزة OMEN وVictus وPavilion بمختبرنا المستقل بحولي. مو مركز معتمد من HP. الاستلام مجاني وبعض التصليحات تبدأ من 15 د.ك."
   },
   "/laptop-liquid-damage-repair-kuwait": {
     "title": "Laptop Liquid Damage Repair Kuwait – Free Diagnosis",
@@ -29,20 +41,20 @@ const targets={
     "description": "Windows laptop battery replacement cost in Kuwait: external removable batteries from 15 KD and internal from 25 KD, with free installation. We check battery health, charging and model fit before confirming availability and your quote. Free pickup and delivery."
   },
   "/hp-laptop-repair-kuwait": {
-    "title": "HP Laptop Repair Kuwait | Independent Hawalli Lab | KCROC",
-    "description": "Out-of-warranty HP laptop? Our independent Hawalli lab is not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN and Victus. Selected repairs from 15 KWD."
+    "title": "HP Laptop Repair in Kuwait | Independent Service | KCROC",
+    "description": "Out-of-warranty HP OMEN, Victus, Pavilion or EliteBook? Our Hawalli lab is independent and not HP-authorized. Free pickup. Selected repairs from 15 KWD."
   },
   "/lenovo-laptop-repair-kuwait": {
     "title": "Lenovo Laptop Service & Repair Kuwait | Independent Lab | KCROC",
     "description": "Independent Lenovo laptop repair in Kuwait—not Lenovo-authorized. ThinkPad, Legion, IdeaPad, Yoga and LOQ diagnosis. Selected repairs from 15 KWD where applicable, free diagnosis, pickup and a quote before work."
   },
   "/location/hawalli": {
-    "title": "Computer & Laptop Repair Hawalli | Ibn Khaldoun St | KCROC",
-    "description": "Walk in for laptop or PC repair on Ibn Khaldoun St, Hawalli. Al Mullah Complex, Basement Shop 19. Open daily 10 AM–10 PM. Free initial check and pickup."
+    "title": "Computer Repair Shop in Hawalli | Ibn Khaldoun St | KCROC",
+    "description": "Bring your laptop or PC to Al Mullah Complex, Basement Shop 19, Ibn Khaldoun St, Hawalli. Open daily 10 AM–10 PM. Free initial check and pickup."
   },
   "/location/salmiya": {
-    "title": "Laptop & Computer Repair Salmiya | Free Pickup | KCROC",
-    "description": "Book free laptop or PC pickup in Salmiya, Bidaa or Salwa. Get a quote before repair at our Hawalli lab and free delivery back to your home or office."
+    "title": "Laptop & Computer Repair in Salmiya | Free Pickup | KCROC",
+    "description": "Laptop or PC won’t start? Book free pickup and return in Salmiya, Bidaa or Salwa. We check your device at our Hawalli lab and quote before repair."
   },
   "/location/farwaniya": {
     "title": "Computer & Laptop Repair Farwaniya | Free Pickup | KCROC",
@@ -53,12 +65,12 @@ const targets={
     "description": "تحتاج تصليح كمبيوتر أو لابتوب بالجهراء؟ استلام وتوصيل مجاني من الجهراء والمناطق المجاورة، وفحص أولي مجاني في مختبر KCROC بحولي."
   },
   "/ar/computer-repair-salmiya": {
-    "title": "تصليح لابتوب وكمبيوتر السالمية | استلام مجاني | KCROC",
-    "description": "نستلم اللابتوب أو الكمبيوتر من بيتك أو مكتبك بالسالمية أو البدع أو سلوى. نفحصه في مختبر KCROC بحولي ونعطيك السعر قبل التصليح. الاستلام والتوصيل مجاناً."
+    "title": "تصليح لابتوب وكمبيوتر في السالمية | استلام مجاني | KCROC",
+    "description": "تحتاج فني كمبيوتر بالسالمية؟ نستلم جهازك ونردّه لك مجاناً بالسالمية والبدع وسلوى. نفحصه في مختبر KCROC بحولي ونعطيك السعر قبل التصليح."
   }
 };
 for (const [route, expected] of Object.entries(targets)) {
-  const slug=route.slice(1);
+  const slug=route.slice(1)||'index';
   const file=[slug+'.html',slug+'/index.html'].map(p=>path.join('dist',p)).find(p=>fs.existsSync(p));
   assert.ok(file, 'Missing SSG '+route);
   const $=load(fs.readFileSync(file,'utf8'));
