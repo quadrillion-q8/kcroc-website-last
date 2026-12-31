@@ -478,7 +478,9 @@ try {
     const trigger=await page.waitForSelector(toggle,{visible:true,timeout:10000});
     assert.equal(await trigger.evaluate(el=>el.getAttribute('aria-expanded')),'false',route+' menu initially closed');
     await trigger.click();
-    await page.waitForSelector('dialog#mobile-nav-panel[open][data-premium-chrome="mobile-menu"]',{visible:true,timeout:10000});
+    const drawer=await page.waitForSelector('dialog#mobile-nav-panel[open][data-premium-chrome="mobile-menu"]',{visible:true,timeout:10000});
+    await drawer.evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished)));
+    assert.ok(await drawer.evaluate(el=>el.scrollWidth<=el.clientWidth+2),route+' drawer horizontal overflow');
     assert.ok(await trigger.evaluate(el=>el.getAttribute('aria-expanded')==='true' &&
       el.getAttribute('aria-controls')==='mobile-nav-panel' &&
       document.getElementById('mobile-nav-panel')?.contains(document.activeElement)),route+' menu state and focus');
