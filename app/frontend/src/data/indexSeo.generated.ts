@@ -12,8 +12,8 @@ export const INDEX_SEO = {
       "title": "Home",
       "slug": "",
       "seo": {
-        "title": "Laptop & Computer Repair Shop in Kuwait | KCROC Hawalli",
-        "description": "Visit our computer repair shop in Hawalli or book free pickup across Kuwait. Get a free initial check, a quote before work and a 30-day repair warranty.",
+        "title": "Computer & Laptop Repair Shop in Kuwait | KCROC Hawalli",
+        "description": "PC won’t start or laptop won’t charge? Visit our Hawalli shop or book free pickup across Kuwait. Free initial check, upfront quote and 30-day repair warranty.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/",
         "locale": "en_KW",
         "alternates": {
@@ -49,8 +49,8 @@ export const INDEX_SEO = {
       "title": "تصليح وصيانة الكمبيوتر واللابتوب في الكويت | مختبر KCROC حولي",
       "slug": "ar",
       "seo": {
-        "title": "KCROC الكويت | مختبر تصليح الكمبيوتر واللابتوب في حولي",
-        "description": "تبي تصلّح لابتوبك أو كمبيوترك؟ مرّ علينا بمختبر KCROC بحولي أو احجز استلام وتوصيل مجاني بكل الكويت. الفحص الأولي مجاني، ونعطيك السعر قبل التصليح وضمان 30 يوم عليه.",
+        "title": "تصليح كمبيوتر ولابتوب في الكويت | استلام مجاني | KCROC",
+        "description": "تدور على فني كمبيوتر؟ مرّ علينا بمختبر KCROC بحولي أو احجز استلام وتوصيل مجاني بكل الكويت. الفحص الأولي مجاني ونعطيك السعر قبل التصليح وضمان 30 يوم عليه.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/ar",
         "locale": "ar_KW",
         "alternates": {
@@ -73,7 +73,7 @@ export const INDEX_SEO = {
           }
         ]
       },
-      "description": "تبي تصلّح لابتوبك أو كمبيوترك؟ مرّ علينا بمختبر KCROC بحولي أو احجز استلام وتوصيل مجاني بكل الكويت. الفحص الأولي مجاني، ونعطيك السعر قبل التصليح وضمان 30 يوم عليه.",
+      "description": "تدور على فني كمبيوتر؟ مرّ علينا بمختبر KCROC بحولي أو احجز استلام وتوصيل مجاني بكل الكويت. الفحص الأولي مجاني ونعطيك السعر قبل التصليح وضمان 30 يوم عليه.",
       "featuredFAQIds": [
         "faq-ar-home-motherboard",
         "faq-ar-home-pickup",

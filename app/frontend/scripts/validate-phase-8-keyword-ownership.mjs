@@ -3,10 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { load } from 'cheerio';
 const expectations = {
-  "/ar": "KCROC الكويت | مختبر تصليح الكمبيوتر واللابتوب في حولي",
+  "/ar": "تصليح كمبيوتر ولابتوب في الكويت | استلام مجاني | KCROC",
   "/ar/computer-repair-kuwait": "فني كمبيوتر بالكويت | تصليح بالورشة واستلام مجاني | KCROC",
   "/laptop-repair-kuwait": "Laptop Repair Kuwait | Board-Level Lab & Free Pickup | KCROC",
-  "/ar/computer-repair-hawalli": "تصليح كمبيوتر ولابتوب في حولي | شارع ابن خلدون | KCROC"
+  "/ar/computer-repair-hawalli": "فني كمبيوتر في حولي | تصليح لابتوب بشارع ابن خلدون | KCROC"
 };
 const domain='https://www.computerrepairkuwait.com';
 for(const [route,title] of Object.entries(expectations)){

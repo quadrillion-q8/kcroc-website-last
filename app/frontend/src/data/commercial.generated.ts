@@ -1284,8 +1284,8 @@ export const COMMERCIAL = { business: NAV_GRAPH.business, trustBadges: NAV_GRAPH
       "brandName": "HP",
       "officialWebsite": "https://www.hp.com",
       "seo": {
-        "title": "HP Laptop Repair Kuwait | Independent Hawalli Lab | KCROC",
-        "description": "Out-of-warranty HP laptop? Our independent Hawalli lab is not HP-authorized. Pavilion, EliteBook, ProBook, Envy, OMEN and Victus. Selected repairs from 15 KWD.",
+        "title": "HP Laptop Repair in Kuwait | Independent Service | KCROC",
+        "description": "Out-of-warranty HP OMEN, Victus, Pavilion or EliteBook? Our Hawalli lab is independent and not HP-authorized. Free pickup. Selected repairs from 15 KWD.",
         "canonicalUrl": "https://www.computerrepairkuwait.com/hp-laptop-repair-kuwait",
         "locale": "en_KW",
         "alternates": {
