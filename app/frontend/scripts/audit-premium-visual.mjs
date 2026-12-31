@@ -473,12 +473,19 @@ try {
    if(!header.present||!header.footer||header.href!==(route==='/ar'?'/ar/book':'/book')||header.overflow>2|| (route==='/ar'&&header.rtl!=='rtl'))failures.push({route,width,header});
    if(width===1440&&(!Number.isFinite(header.contrast)||header.contrast<4.5))failures.push({route,width,error:'Header booking contrast',header});
    if(width===390){
-    const trigger=await page.$('header button[aria-controls="mobile-nav-panel"]');
-    if(!trigger){failures.push({route,width,error:'Missing mobile navigation trigger'});continue;}
-    await trigger.evaluate(el=>el.click());
-    await page.waitForSelector('#mobile-nav-panel[data-premium-chrome="mobile-menu"]',{timeout:10000});
+    // The drawer mounts on demand. aria-controls only exists while its target is mounted.
+    const toggle='header[data-premium-chrome="header"] button.kc-burger[aria-haspopup="dialog"]';
+    const trigger=await page.waitForSelector(toggle,{visible:true,timeout:10000});
+    assert.equal(await trigger.evaluate(el=>el.getAttribute('aria-expanded')),'false',route+' menu initially closed');
+    await trigger.click();
+    await page.waitForSelector('dialog#mobile-nav-panel[open][data-premium-chrome="mobile-menu"]',{visible:true,timeout:10000});
+    assert.ok(await trigger.evaluate(el=>el.getAttribute('aria-expanded')==='true' &&
+      el.getAttribute('aria-controls')==='mobile-nav-panel' &&
+      document.getElementById('mobile-nav-panel')?.contains(document.activeElement)),route+' menu state and focus');
     await page.screenshot({path:'premium-visual-evidence/home-'+(route==='/ar'?'ar':'en')+'-mobile-menu.png'});
     await page.keyboard.press('Escape');
+    await page.waitForFunction(selector=>!document.querySelector('#mobile-nav-panel[open]') &&
+      document.activeElement?.matches(selector+'[aria-expanded="false"]'),{timeout:10000},toggle);
    }else{
     const trigger=await page.$('header nav button[aria-controls^="mega-menu-"]');
     if(!trigger){failures.push({route,width,error:'Missing desktop mega menu trigger'});continue;}
