@@ -233,6 +233,12 @@ export default function Gallery() {
           </div>}
         </section>
 
+        <p id="photo-permissions" className="kg-byline scroll-mt-32">
+          <bdi>© {KCROC_GRAPH.business!.legalName}</bdi>.{' '}
+          {ar ? 'قبل ما تنسخ أو تعيد نشر أي صورة من المعرض، ' : 'Before copying or republishing a gallery photo, '}
+          <a href={ar ? '/ar/contact' : '/contact'}>{ar ? 'تواصل معانا لطلب الإذن' : 'contact us for permission'}</a>.
+          {ar ? ' دزّ لنا رابط الصورة ووضّح وين تبي تستخدمها.' : ' Include the photo link and how you plan to use it.'}
+        </p>
         <section className="max-w-4xl mx-auto text-center" data-kcroc-editorial-panel="gallery-conversion">
             <div className="bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
               <h2 className="text-xl sm:text-3xl font-black text-white mb-4 sm:mb-6">{ar?"تحتاج تصليح جهازك؟":"See a repair you need?"}</h2>

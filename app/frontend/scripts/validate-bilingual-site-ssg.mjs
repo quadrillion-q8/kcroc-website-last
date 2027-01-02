@@ -201,8 +201,20 @@ for (const [route, $] of [['/gallery', enGallery], ['/ar/gallery', arGallery]]) 
   assert.equal(collection?.image?.length, photos.length, route + ' photo metadata');
   const urls = new Set(collection.image.map(image => image.contentUrl));
   assert.equal(urls.size, photos.length, route + ' unique full-size photos');
+  const contact = route === '/ar/gallery' ? '/ar/contact' : '/contact';
+  const permissions = $('main #photo-permissions');
+  assert.equal(permissions.length, 1, route + ' photo permissions section');
+  assert.equal(permissions.find('a').attr('href'), contact, route + ' photo permission requests');
   for (const image of collection.image) {
     assert.ok(image['@type'] === 'ImageObject' && image.name && image.caption && image.creator?.['@id'], route + ' complete image metadata');
+    assert.equal(image.creator['@type'], 'Organization');
+    assert.equal(image.creator['@id'], host + '/#business');
+    assert.ok(image.creator.name?.trim());
+    assert.equal(image.creditText, image.creator.name);
+    assert.equal(image.copyrightNotice, '© ' + image.creator.name);
+    assert.ok(permissions.text().includes(image.copyrightNotice));
+    assert.equal(image.license, host + route + '#photo-permissions');
+    assert.equal(image.acquireLicensePage, host + contact);
     if (route === '/ar/gallery') assert.match(image.caption, /[\u0600-\u06ff]/);
   }
   for (const img of photos.toArray()) {

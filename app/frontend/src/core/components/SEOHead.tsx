@@ -258,7 +258,16 @@ export const SEOHead: React.FC<SEOEngineProps & { graph: SEOProjectionGraph }> =
         image: gallery.photos.map(({ src, name, caption, datePublished }) => ({
           '@type': 'ImageObject',
           contentUrl: new URL(src, fullCanonicalUrl).href,
-          name, caption, creator: { '@id': business.websiteUrl + '/#business' },
+          name, caption,
+          creator: {
+            '@id': business.websiteUrl + '/#business',
+            '@type': 'Organization',
+            name: business.legalName,
+          },
+          creditText: business.legalName,
+          copyrightNotice: '© ' + business.legalName,
+          license: fullCanonicalUrl + '#photo-permissions',
+          acquireLicensePage: business.websiteUrl + (isArabicLocale ? '/ar/contact' : '/contact'),
           inLanguage: (locale || 'en_KW').replace('_', '-'),
           ...(datePublished && { datePublished }),
         })),
